@@ -117,7 +117,7 @@ Format per entry:
 
 ## [AW-13] Party leader follows overworld
 - Source: PF-10
-- Status: In progress (proof of concept works; most species have no sprite yet)
+- Status: In progress, paused 2026-12-23 (proof of concept committed; the full implementation is deferred)
 - Context: Branch `feat/pf10-overworld-follower` (off dev 375cc2ff4), commit bc1607cbc. AW-11 and AW-12 are taken on unmerged branches.
   - The follower is an object event with the reserved `LOCALID_FOLLOWER_MON` (254). `UpdateFollowerMon` (src/follower_mon.c) runs every overworld frame from `OverworldBasic` (src/overworld.c) and records each tile the player leaves; the follower walks that trail at the player's speed, and faster when behind. This follows scripted and forced movement too.
   - It is the first party member that is not an egg and has HP. It is removed while biking or surfing. After a warp, a dismount or landing it appears on the player's first step.
@@ -125,7 +125,14 @@ Format per entry:
   - Sprites: 27 species have front, back and side frames and are enabled (`sFollowerMonGraphicsIds`). 13 more have front frames only (legendaries, Snorlax). No other species has an overworld sprite. None has walking frames, so they slide.
   - Verified in the emulator, checking the follower's position every frame: walking, running, reversing, ledges, tall grass, doors, stairs, map borders, spinner tiles, surfing, Start menu screens, changing or fainting the leader, wild battles, trainer sight, a scripted walk (Pewter gym guide), save and reload, the quest log recap, reflections, all 27 species.
 - Remaining:
-  - Decide the art for the other species. `graphicsId` is a u8 with 152 values used and 240-255 reserved, so all species cannot each get one: resolve the follower's graphics by species instead. Unique colours also need their own palette slot (candidate: `PALSLOT_NPC_SPECIAL`, shared with the S.S. Anne, Seagallop and Meteorite).
+  - Choose the art for the other species (undecided): a full walking sprite set, whose credit and usage terms must be checked, or the party menu icons as a placeholder (they exist for every species but face one way).
+  - Size and memory of a full set. Usage is measured from the build at bc1607cbc; the set itself is a projection for 386 species at 32x32, 6 frames, uncompressed:
+    - ROM: about 1.2 MB of frames plus 65 KB of tables and palettes (normal and shiny). It fits: the linker's 45.9% includes an empty 5.8 MiB gap between `multiboot_data` and `gfx_data` (0x08D00000), which `.rodata` can grow into, so the .gba stays at 16 MiB. 64x64 frames (about 4.5 MiB) would fit too.
+    - EWRAM: about 0 more. 1,036 bytes are free (99.6% used) and the proof of concept uses 40. Frames are copied from ROM to VRAM (`RequestSpriteFrameImageCopy`, src/sprite.c:810), so keep them uncompressed: unpacking would need a RAM buffer.
+    - IWRAM: 0 more. VRAM: 16 tiles for one follower instead of 4, of 1,024. Save layout: unchanged, as the follower uses an existing `objectEvents` slot.
+  - Graphics lookup: `graphicsId` is a u8 with 152 values used and 240-255 reserved, so the species cannot each get one. Resolve the follower's graphics by species. Do not widen `graphicsId`: it is stored in the save (`objectEvents`, include/global.h:788).
+  - Palettes are the tightest limit: 12 of the 16 sprite palettes are reserved in the overworld, and unique colours need one. Candidate: `PALSLOT_NPC_SPECIAL` and its reflection slot. By map data only 12 maps use it: the nine Seagallop harbors, Cinnabar Island (Seagallop), S.S. Anne exterior and Birth Island exterior (Meteorite). Hide the follower or share colours there.
+  - Do not raise the 16-object limit for this: it costs EWRAM and changes the save layout.
   - Fly: the follower stays behind while the player flies off, until the fade (seen in play). Teleport, Dig and Escape Rope probably do the same (hypothesis).
   - Shop buy menu: the follower is probably not drawn, because `GetObjectEventIdByPosition` skips it (from code, not checked).
   - Object limit (16): Lorelei's house can fill it, leaving no room for the follower. In Sevault Canyon the follower takes the last slot, so a trainer facing south with range over 3 may not notice the player (`GetTrainerApproachDistanceSouth`). From map data, not seen in play.

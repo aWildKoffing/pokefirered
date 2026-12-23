@@ -8,7 +8,6 @@ ViridianCity_OnTransition::
 	call_if_eq VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN, 1, ViridianCity_EventScript_SetOldManStandingByRoad
 	call_if_ge VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN, 2, ViridianCity_EventScript_SetOldManNormal
 	call_if_eq VAR_MAP_SCENE_VIRIDIAN_CITY_GYM_DOOR, 0, ViridianCity_EventScript_TryUnlockGym
-	call ViridianCity_EventScript_TryHideGymOfficial
 	end
 
 ViridianCity_EventScript_SetOldManNormal::
@@ -237,31 +236,27 @@ ViridianCity_EventScript_DoTutorialBattle::
 	msgbox ViridianCity_Text_WatchThatToLearnBasics
 	return
 
-@ This Gym only has an official in Hard Mode, to enforce the level cap
-ViridianCity_EventScript_TryHideGymOfficial::
-	goto_if_unset FLAG_SYS_HARD_MODE, ViridianCity_EventScript_HideGymOfficial
-	goto_if_set FLAG_DEFEATED_LEADER_GIOVANNI, ViridianCity_EventScript_HideGymOfficial
-	return
-
-ViridianCity_EventScript_HideGymOfficial::
-	setflag FLAG_TEMP_3
-	return
-
 ViridianCity_EventScript_GymEntrance::
-	goto_if_unset FLAG_SYS_HARD_MODE, EventScript_ReleaseEnd
 	goto_if_set FLAG_DEFEATED_LEADER_GIOVANNI, EventScript_ReleaseEnd
 	lock
 	applymovement LOCALID_VIRIDIAN_GYMKEEPER, ViridianCity_Mov_GuardHalt
 	applymovement LOCALID_PLAYER, ViridianCity_Mov_PlayerStepBack
-	msgbox Text_GymLevelCapHalt, MSGBOX_DEFAULT
+	msgbox ViridianCity_Text_GymGateKeeper_Halt, MSGBOX_DEFAULT
 	delay 20
 	checkgymlevelcap TRAINER_LEADER_GIOVANNI
+	goto_if_eq VAR_RESULT, FALSE, ViridianCity_EventScript_GymGateKeeperDenyLevel
+	checkgympartylimit TRAINER_LEADER_GIOVANNI
 	goto_if_eq VAR_RESULT, TRUE, ViridianCity_EventScript_GymGateKeeperAllowEntry
-	call EventScript_GymLevelCapDeny
+	msgbox ViridianCity_Text_GymGateKeeper_Deny, MSGBOX_DEFAULT
+ViridianCity_EventScript_GymGateKeeperTurnAway::
 	applymovement LOCALID_VIRIDIAN_GYMKEEPER, ViridianCity_Mov_GuardReset
 	waitmovement LOCALID_VIRIDIAN_GYMKEEPER
 	release
 	end
+
+ViridianCity_EventScript_GymGateKeeperDenyLevel::
+	call EventScript_GymLevelCapDeny
+	goto ViridianCity_EventScript_GymGateKeeperTurnAway
 
 ViridianCity_EventScript_GymGateKeeperAllowEntry::
 	msgbox ViridianCity_Text_GymGateKeeper_Allow, MSGBOX_DEFAULT

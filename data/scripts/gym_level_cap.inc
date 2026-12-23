@@ -5,12 +5,6 @@ EventScript_GymLevelCapDeny::
 	msgbox Text_GymLevelCapDeny, MSGBOX_DEFAULT
 	return
 
-@ For the officials that only check levels
-Text_GymLevelCapHalt::
-	.string "OFFICIAL: Halt!\p"
-	.string "Before you enter, I must check\n"
-	.string "the levels of your POKéMON.$"
-
 Text_GymLevelCapDeny::
 	.string "OFFICIAL: In HARD MODE, no POKéMON\n"
 	.string "above Lv. {STR_VAR_1} may enter this GYM.\p"

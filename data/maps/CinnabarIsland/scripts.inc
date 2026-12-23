@@ -6,7 +6,6 @@ CinnabarIsland_MapScripts::
 CinnabarIsland_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_CINNABAR_ISLAND
 	call CinnabarIsland_EventScript_CheckUnlockGym
-	call CinnabarIsland_EventScript_TryHideGymOfficial
 	call_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND, 1, CinnabarIsland_EventScript_ReadyObjectsSailToOneIsland
 	call_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND, 3, CinnabarIsland_EventScript_ReadyObjectsReturnFromSeviiIslands
 	call_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND_2, 1, CinnabarIsland_EventScript_ReadyObjectsSailToOneIslandFromPokeCenter
@@ -352,31 +351,27 @@ CinnabarIsland_EventScript_GymSign::
 	releaseall
 	end
 
-@ This Gym only has an official in Hard Mode, to enforce the level cap
-CinnabarIsland_EventScript_TryHideGymOfficial::
-	goto_if_unset FLAG_SYS_HARD_MODE, CinnabarIsland_EventScript_HideGymOfficial
-	goto_if_set FLAG_DEFEATED_BLAINE, CinnabarIsland_EventScript_HideGymOfficial
-	return
-
-CinnabarIsland_EventScript_HideGymOfficial::
-	setflag FLAG_TEMP_3
-	return
-
 CinnabarIsland_EventScript_GymEntrance::
-	goto_if_unset FLAG_SYS_HARD_MODE, EventScript_ReleaseEnd
 	goto_if_set FLAG_DEFEATED_BLAINE, EventScript_ReleaseEnd
 	lock
 	applymovement LOCALID_CINNABAR_GYMKEEPER, CinnabarIsland_Mov_GuardHalt
 	applymovement LOCALID_PLAYER, CinnabarIsland_Mov_PlayerStepBack
-	msgbox Text_GymLevelCapHalt, MSGBOX_DEFAULT
+	msgbox CinnabarIsland_Text_GymGateKeeper_Halt, MSGBOX_DEFAULT
 	delay 20
 	checkgymlevelcap TRAINER_LEADER_BLAINE
+	goto_if_eq VAR_RESULT, FALSE, CinnabarIsland_EventScript_GymGateKeeperDenyLevel
+	checkgympartylimit TRAINER_LEADER_BLAINE
 	goto_if_eq VAR_RESULT, TRUE, CinnabarIsland_EventScript_GymGateKeeperAllowEntry
-	call EventScript_GymLevelCapDeny
+	msgbox CinnabarIsland_Text_GymGateKeeper_Deny, MSGBOX_DEFAULT
+CinnabarIsland_EventScript_GymGateKeeperTurnAway::
 	applymovement LOCALID_CINNABAR_GYMKEEPER, CinnabarIsland_Mov_GuardReset
 	waitmovement LOCALID_CINNABAR_GYMKEEPER
 	release
 	end
+
+CinnabarIsland_EventScript_GymGateKeeperDenyLevel::
+	call EventScript_GymLevelCapDeny
+	goto CinnabarIsland_EventScript_GymGateKeeperTurnAway
 
 CinnabarIsland_EventScript_GymGateKeeperAllowEntry::
 	msgbox CinnabarIsland_Text_GymGateKeeper_Allow, MSGBOX_DEFAULT

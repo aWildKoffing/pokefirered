@@ -121,10 +121,11 @@ Format per entry:
 - Context (branch `add-new-sprites`, off dev 234a849e3):
   - Added the Rocket Admin (design approved by the user 2026-12-23), `OBJ_EVENT_GFX_ROCKET_ADMIN` (152, include/constants/event_objects.h:158), art in graphics/object_events/pics/people/rocket_admin.png. It uses the shared `npc_white` palette, and combines the Rocker's head with a recolored Scientist coat.
   - Added Brittany, `OBJ_EVENT_GFX_BRITTANY` (153, include/constants/event_objects.h:159), art in graphics/object_events/pics/people/brittany.png: long red hair with orange highlights and a purple headband, no hat (chosen by the user 2026-12-23 over twin tails and three other styles). It uses the shared `npc_blue` palette; the hair is based on Daisy and the body on Woman_1. She replaces RS May in data/maps/ViridianForest/map.json.
-  - Steps for adding more are in docs/adding_overworld_sprites.md.
-  - Verified: builds without warnings. In the emulator, all nine frames and the mirrored right-facing ones match the PNG for both sprites, and dialogue is blue for the Admin and red for Brittany. Tested with temporary map edits in the Cerulean Pokémon Center and Viridian Forest, since reverted. Brittany's challenge was not replayed: the save used had already beaten her.
+  - Added the Rocket Admin's battle portrait, `TRAINER_PIC_ROCKET_ADMIN` (148), art in graphics/trainers/front_pics/rocket_admin_front_pic.png: open black coat with a red lining and swept-back blond hair, based on Drake's body and Maxie's head. Added the class `TRAINER_CLASS_ROCKET_ADMIN` (108, "ROCKET ADMIN"), prize money 10 like the Magma and Aqua Admins (src/battle_main.c:469). No trainer uses either yet.
+  - Steps for adding more sprites, portraits and classes are in docs/adding_overworld_sprites.md.
+  - Verified: builds without warnings. In the emulator, all nine frames and the mirrored right-facing ones match the PNG for both sprites, and dialogue is blue for the Admin and red for Brittany. Tested with temporary map edits in the Cerulean Pokémon Center and Viridian Forest, since reverted. Brittany's challenge was not replayed: the save used had already beaten her. The Admin's portrait, title and prize money were checked in a full battle by temporarily giving them to a Cerulean Gym trainer, since reverted.
 - Remaining:
-  - The Rocket Admin is not placed on any map and has no battle portrait or trainer class. The user plans to swap him for a grunt in Rocket Hideout and Silph Co. after walking those maps.
+  - The Rocket Admin is not placed on any map and no trainer uses his portrait or class. The user plans to swap him for a grunt in Rocket Hideout and Silph Co. after walking those maps.
   - Brittany's battle portrait is still RS May (src/data/trainers.h, `TRAINER_BRITTANY_EARLY`).
   - Sprites for Nick, Ben and Yang. Nick uses RS Brendan and Ben uses Youngster for now.
 - Last updated: 2026-12-23

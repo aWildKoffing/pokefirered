@@ -70,7 +70,41 @@ make -j"$(nproc)"
 
 In the game, look at all four directions, walking and standing, and talk to the character to check the text colour. The Rocket Admin was tested by temporarily giving its `graphics_id` to an NPC in `data/maps/CeruleanCity_PokemonCenter_1F/map.json` with `MOVEMENT_TYPE_WANDER_AROUND`.
 
+## 5. Battle portrait (optional)
+
+A portrait is a separate image from the map sprite: one 64x64 indexed PNG with its own 16-color palette, position 0 transparent. Example: `TRAINER_PIC_ROCKET_ADMIN`.
+
+Copy an existing portrait and its palette, then edit both:
+
+- `graphics/trainers/front_pics/NEW_NAME_front_pic.png`: the image
+- `graphics/trainers/palettes/NEW_NAME.pal`: the colors the game uses, in the same order as in the PNG. If you change a color in one, change it in the other.
+
+There is no build rule to add. In each file, copy the last entry and rename it:
+
+| File | Add |
+|---|---|
+| `include/constants/trainers.h:169` | `TRAINER_PIC_...` with the next number |
+| `include/graphics.h:2594` and `:2748` | `extern` lines for the image and the palette |
+| `src/data/graphics/trainers.h:445` | The image and palette data |
+| `src/data/trainer_graphics/front_pic_tables.h:151`, `:304` and `:457` | One more `{.size = 8, .y_offset = 1}` line at the end of `gTrainerFrontPicCoords`, a `TRAINER_SPRITE` and a `TRAINER_PAL` |
+| `src/data/trainer_graphics/front_pic_anims.h:741` and `:896` | `sAnims_...`, and its table entry |
+
+The `gTrainerFrontPicCoords` lines have no names, so that one is easy to miss. The table needs one line per portrait.
+
+Use it by setting `.trainerPic` on a trainer in `src/data/trainers.h`.
+
+## 6. Trainer class (optional)
+
+The class is the title before the trainer's name in battle. Example: `TRAINER_CLASS_ROCKET_ADMIN`.
+
+| File | Add |
+|---|---|
+| `include/constants/trainers.h:292` | `TRAINER_CLASS_...` with the next number |
+| `src/data/text/trainer_class_names.h:110` | The title, 12 characters at most |
+| `src/battle_main.c:469` | Prize money: 4 x the level of the last Pokemon x this number. Without an entry it is 5. |
+
+Use it by setting `.trainerClass` on a trainer in `src/data/trainers.h`.
+
 ## Not covered here
 
-- **Battle portrait:** a separate 64x64 image with its own palette, in `graphics/trainers/front_pics/`, chosen by `.trainerPic` in `src/data/trainers.h`.
 - **A palette of its own:** possible through `PALSLOT_NPC_SPECIAL`, but there is one such slot, so two characters with different custom palettes cannot be on screen together.

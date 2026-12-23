@@ -52,11 +52,11 @@ In each file, copy the `rocket_m` / `RocketM` entry and rename it.
 | `src/data/object_events/object_event_graphics.h:120` | `gObjectEventPic_...`, the image data |
 | `src/data/object_events/object_event_pic_tables.h:946` | `sPicTable_...`, the nine frames |
 | `src/data/object_events/object_event_graphics_info.h:1426` | `gObjectEventGraphicsInfo_...`, the sprite's properties |
-| `src/data/object_events/object_event_graphics_info_pointers.h:153` and `:309` | The declaration, and the ID-to-info entry |
+| `src/data/object_events/object_event_graphics_info_pointers.h:153` and `:310` | The declaration, and the ID-to-info entry |
 | `src/dynamic_placeholder_text_util.c:88` | Dialogue colour: `NPC_TEXT_COLOR_MALE` (blue) or `_FEMALE` (red). Without it, text is black. |
 
-- **Palette:** in `graphics_info.h`, `.paletteTag` and `.paletteSlot` must match the palette you drew with: blue is `PALSLOT_NPC_1`, pink `_2`, green `_3`, white `_4`.
-- **Dialogue colour:** each row holds two IDs, even then odd. An even ID starts a new row. The next odd ID fills the second value of the last row: the ID after the Rocket Admin (153) replaces its `NPC_TEXT_COLOR_NEUTRAL`.
+- **Palette:** in `graphics_info.h`, `.paletteTag` and `.paletteSlot` must match the palette you drew with: blue is `PALSLOT_NPC_1`, pink `_2`, green `_3`, white `_4`. Brittany's entry was copied from the Rocket Admin's (white) and changed to blue.
+- **Dialogue colour:** each row holds two IDs, even then odd. An even ID starts a new row. The next odd ID fills the second value of the last row: Brittany (153) shares the Rocket Admin's (152) row.
 
 ## 3. Use it
 

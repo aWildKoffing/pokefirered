@@ -19,7 +19,7 @@ Format per entry:
 ## Open
 
 ## [BG-3] Game hard-freezes on Unown encounters in Pokémon Tower 3F–6F
-- Status: Needs testing
+- Status: Needs testing (playtest passed 2026-12-22, awaiting approval to close)
 - Severity: High
 - Repro:
   1. Load (local, gitignored) `playtests/2026-12-22-run2-cyndaquil/saves/tower2f.sav` (any save that can reach the Tower works).
@@ -37,12 +37,13 @@ Format per entry:
 - Fix (commit c9a6a5cab, branch `bug/unown-crash-encounter`, PR 6 merged into dev at 277529dca): Unown stays in the Tower. New `ChooseUnownLetter` (src/wild_encounter.c:243) uses `sUnownLetterSlots` only inside the seven Tanoby chambers (map group and number both checked) and returns `Random() % NUM_UNOWN_FORMS` everywhere else. Encounter tables unchanged.
   - Verified, in temporary builds with every Tower 4F slot set to Unown: the old code froze in 2 of 4 encounters; the fixed code started 25 of 25 battles.
   - Verified, with a temporary self-test: all 7 chambers x 12 slots still give their table letter, and all 28 letters appear in the Tower.
-  - Left: close once confirmed fixed in an end-to-end playtest. The optional encounter-page.py check was not done.
+  - Verified in play with no Repel (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`): 5 wild Unown in 73 counted encounters and no freeze. 3F 2 of 17, 4F 1 of 6, 5F 1 of 39, 6F 1 of 11. One was caught and shows as No 201 with its letter.
+  - Left: nothing to test. The optional encounter-page.py check was not done.
 - Added: 2026-12-22
 - Last updated: 2026-12-22
 
 ## [BG-4] Johto/Hoenn evolutions are always cancelled before the National Dex (incl. Johto/Hoenn starters)
-- Status: Needs testing
+- Status: Needs testing (playtest passed 2026-12-22, awaiting approval to close)
 - Severity: High
 - Repro:
   1. New game. At Oak's lab, pick JOHTO and take Cyndaquil (or any Johto or Hoenn starter).
@@ -63,8 +64,9 @@ Format per entry:
   - src/pokemon.c:5874: `SpeciesToPokedexNum` always returns the national number, so the summary screen and Hall of Fame no longer show "???" above 151.
   - Verified, same inputs before and after the fix, without the National Dex: Rare Candy on Cyndaquil L38 (existing run 2 save) and Treecko L17 gave no evolution before, Quilava and Grovyle after. Moon Stone on Eevee was spent with no evolution before, Umbreon after. Cyndaquil's summary number was "???" before, 155 after.
   - Verified in code: seen/caught flags were never gated, so the "may not register" hypothesis above is wrong. Hoenn species stay hidden in the Pokédex list until the National Dex; accepted for now.
-  - Not tested: evolution after a battle, the trade scene and the Hall of Fame screen. No evolution uses a trade method since 5bf7cadf8, so the trade scene and the check at src/pokemon.c:5166 (left as is) are unreachable.
-  - Left: close once confirmed in an end-to-end playtest.
+  - Verified in play after normal battles (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`): Totodile at 18 and 30, Mudkip at 16, wild-caught Sentret at 15, wild-caught Mareep at 15 and 30. Summary numbers 159, 160, 162, 180 and 259 show correctly.
+  - Not tested: the trade scene and the Hall of Fame screen. No evolution uses a trade method since 5bf7cadf8, so the trade scene and the check at src/pokemon.c:5166 (left as is) are unreachable.
+  - Left: only the Hall of Fame screen is unseen; the trade scene is unreachable.
 - Added: 2026-12-22
 - Last updated: 2026-12-22
 
@@ -84,7 +86,7 @@ Format per entry:
 - Added: 2026-12-22
 
 ## [BG-6] Gym gatekeeper party limit never triggers at Vermilion and Celadon (and likely Cerulean)
-- Status: Needs testing
+- Status: Needs testing (playtest passed 2026-12-22, awaiting approval to close)
 - Severity: Med
 - Repro:
   1. Get HM01 from the S.S. Anne captain (this advances `VAR_MAP_SCENE_VERMILION_CITY`). It is not required to reach the Vermilion gym; see the correction below.
@@ -105,7 +107,8 @@ Format per entry:
   - Verified with a temporary build without the flag check, on saves with the story vars already advanced: all four gatekeepers fired.
   - Extension (commit b657f42bd): added the missing officials at Fuchsia (Koga) and Saffron (Sabrina), limit 4 each, with the same trigger and flag check. Saffron's official uses `FLAG_HIDE_SAFFRON_CIVILIANS`, so he appears once Silph Co. is cleared and the Rocket grunt leaves the gym door.
     - Verified in play: both refuse 5, admit 4, and let a party of 5 back in after the leader is beaten. The unbeaten Saffron cases used a temporary build with that gym's exit blocker disabled, to walk out of a save made inside.
-  - Left: see refusals in play at Pewter (3+ Pokémon), Cerulean (4+) and Celadon (5+). Close once confirmed in an end-to-end playtest.
+  - Verified in one normal playthrough, all six gyms (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`): Pewter refused 4 and admitted 2; Cerulean refused 4 and admitted 3; Vermilion (after HM01) refused 5 and admitted 3; Celadon, Fuchsia and Saffron refused 5 and admitted 4. After each win a party over the limit walked in.
+  - Left: nothing to test.
 - Added: 2026-12-22
 
 ## [BG-7] Fuchsia Mart sells Safari Balls for ₽0
@@ -135,6 +138,8 @@ Format per entry:
   - The battle-related dev changes I reviewed (move split, Thick Fat, Aipom Stick/Thick Club, expOnCatch fields added at the end of `BattleScripting`) don't show an obvious fault.
 - Proposed fix: replay the battle several times from the save with mGBA logging on, using the new `pt_pc` probe in tools/playtest/shim.c. Save a state every turn so the frame before the reset can be inspected. Close the ticket if it doesn't reproduce after about 10 tries.
 - Added: 2026-12-22
+- Repro attempts: not reproduced in 10 of 10 replays from the save, with varied timing, 7-10 Aipom turns each and a state saved every turn (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`). This meets the "about 10 tries" condition for closing; awaiting approval.
+- Last updated: 2026-12-22
 
 ## [BG-9] Foe name shows as "Bad EGG" after a trainer uses a healing item (not reproduced)
 - Status: Open (needs repro)
@@ -147,6 +152,9 @@ Format per entry:
 - Suspected cause: hypothesis. Battle message names come from `GetMonData(…, MON_DATA_NICKNAME)` on gEnemyParty. "Bad EGG" means that mon's box checksum failed, so something wrote to gEnemyParty[n] without recomputing the checksum around the AI item use. No dev change I reviewed touches that path, so this may be a vanilla timing issue made visible by the new AI items.
 - Proposed fix: reproduce first, then add a debug check of the enemy mon's checksum after the AI's item use (`HandleAction_UseItem` / opponent `SetMonData`).
 - Added: 2026-12-22
+- Repro attempts: not reproduced in 26 battles from the save. In 14 of them Surge healed a Flaaffy that was not poisoned, and the next 4-15 turns were watched (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`). No enemy mon had its Bad EGG flag set.
+- Lead, hypothesis: `GetMonData` / `SetMonData` decrypt the party data in place, so a read from an interrupt at that moment would fail the checksum. No such read was found in `VBlankCB_Battle`; other interrupt handlers were not checked.
+- Last updated: 2026-12-22
 
 ## [BG-11] Pokédex rewards broken since KANTO_DEX_COUNT became 251 (Oak's rating, diploma, Trainer Card star)
 - Status: Open
@@ -162,6 +170,32 @@ Format per entry:
 - Proposed fix: decide first whether these rewards should cover 151 or 251 species.
   - 151: use a separate constant for them and leave `KANTO_DEX_COUNT` for the Pokédex display.
   - 251: add rating tiers from 150 to 250 and exclude the unobtainable mythicals.
+- Added: 2026-12-22
+
+## [BG-12] Nick in Cerulean can be battled without limit
+- Status: Open
+- Severity: Med
+- Repro:
+  1. Load (local, gitignored) `playtests/2026-12-22-run4-totodile/saves/nick-returned.sav`. Nick has already been beaten and is back.
+  2. Talk to Nick at 39,11 and win the battle.
+  3. Leave Cerulean, come back, and repeat.
+- Expected / Actual: Expected: Nick is gone after losing, like Ben in Mt. Moon. Actual: he disappears, but returns when the map is reloaded. Each win pays ₽1200 and gave Croconaw L29 441 EXP. Screenshot: `playtests/2026-12-22-run4-totodile/screenshots/30-nick-returned.png`.
+- Suspected cause:
+  - Verified in code: his object has `"flag": "0"` (data/maps/CeruleanCity/map.json:199), so `removeobject` in `CeruleanCity_EventScript_Nick` (data/maps/CeruleanCity/scripts.inc:360) has no flag to set and lasts only until the map reloads.
+  - Verified in code: his script never checks whether he was beaten. `trainerbattle_earlyrival` (scripts.inc:369) goes straight to `EventScript_DoNoIntroTrainerBattle` (src/battle_setup.c:854), which does not check the trainer flag.
+  - Verified in play: beaten again from the save above.
+- Proposed fix: give him a flag, as Ben has (`FLAG_BEAT_BEN_MT_MOON`: data/maps/MtMoon_B2F/map.json:187, set at data/maps/MtMoon_B2F/scripts.inc:79).
+- Added: 2026-12-22
+
+## [BG-13] Friendship bar on the summary screen is labelled "EXP"
+- Status: Open
+- Severity: Low (cosmetic)
+- Repro:
+  1. Open a Pokémon's summary and go to the Skills page.
+  2. Look at the bar under its picture.
+- Expected / Actual: Expected: a bar that reads as friendship. Actual: it has the same "EXP" label and colours as the real EXP bar on the same page, so it looks like a second EXP bar. Screenshot (local, gitignored): `playtests/2026-12-22-partC/friend-128-p2.png`.
+- Suspected cause: verified in code: `CreateFriendBarObjs` (src/pokemon_summary_screen.c:4415) loads `gSummaryScreen_ExpBar_Gfx`, which includes the "EXP" cap tiles.
+- Proposed fix: give the bar its own cap tiles, for example a heart. Related: AW-2.
 - Added: 2026-12-22
 
 ## Closed

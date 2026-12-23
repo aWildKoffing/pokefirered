@@ -109,15 +109,22 @@ CeladonCity_EventScript_GymEntrance::
 	applymovement LOCALID_PLAYER, CeladonCity_Mov_PlayerStepBack
 	msgbox CeladonCity_Text_GymGateKeeper_Halt, MSGBOX_DEFAULT
 	delay 20
+	checkgymlevelcap TRAINER_LEADER_ERIKA
+	goto_if_eq VAR_RESULT, FALSE, CeladonCity_EventScript_GymGateKeeperDenyLevel
 	checkgympartylimit TRAINER_LEADER_ERIKA
 	compare VAR_RESULT, 1
 	goto_if_eq CeladonCity_GymGateKeeperAllowEntry
 	// else block the player from entering
 	msgbox CeladonCity_Text_GymGateKeeper_Deny, MSGBOX_DEFAULT
+CeladonCity_EventScript_GymGateKeeperTurnAway::
 	applymovement LOCALID_CELADON_GYMKEEPER, CeladonCity_Mov_GuardReset
 	waitmovement LOCALID_CELADON_GYMKEEPER
 	release
 	end
+
+CeladonCity_EventScript_GymGateKeeperDenyLevel::
+	call EventScript_GymLevelCapDeny
+	goto CeladonCity_EventScript_GymGateKeeperTurnAway
 
 CeladonCity_Mov_GuardFacePlayer::
 	faceplayer

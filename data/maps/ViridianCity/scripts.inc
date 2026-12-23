@@ -8,6 +8,7 @@ ViridianCity_OnTransition::
 	call_if_eq VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN, 1, ViridianCity_EventScript_SetOldManStandingByRoad
 	call_if_ge VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN, 2, ViridianCity_EventScript_SetOldManNormal
 	call_if_eq VAR_MAP_SCENE_VIRIDIAN_CITY_GYM_DOOR, 0, ViridianCity_EventScript_TryUnlockGym
+	call ViridianCity_EventScript_TryHideGymOfficial
 	end
 
 ViridianCity_EventScript_SetOldManNormal::
@@ -235,3 +236,59 @@ ViridianCity_EventScript_DoTutorialBattle::
 	giveitem ITEM_TEACHY_TV
 	msgbox ViridianCity_Text_WatchThatToLearnBasics
 	return
+
+@ This Gym only has an official in Hard Mode, to enforce the level cap
+ViridianCity_EventScript_TryHideGymOfficial::
+	goto_if_unset FLAG_SYS_HARD_MODE, ViridianCity_EventScript_HideGymOfficial
+	goto_if_set FLAG_DEFEATED_LEADER_GIOVANNI, ViridianCity_EventScript_HideGymOfficial
+	return
+
+ViridianCity_EventScript_HideGymOfficial::
+	setflag FLAG_TEMP_3
+	return
+
+ViridianCity_EventScript_GymEntrance::
+	goto_if_unset FLAG_SYS_HARD_MODE, EventScript_ReleaseEnd
+	goto_if_set FLAG_DEFEATED_LEADER_GIOVANNI, EventScript_ReleaseEnd
+	lock
+	applymovement LOCALID_VIRIDIAN_GYMKEEPER, ViridianCity_Mov_GuardHalt
+	applymovement LOCALID_PLAYER, ViridianCity_Mov_PlayerStepBack
+	msgbox Text_GymLevelCapHalt, MSGBOX_DEFAULT
+	delay 20
+	checkgymlevelcap TRAINER_LEADER_GIOVANNI
+	goto_if_eq VAR_RESULT, TRUE, ViridianCity_EventScript_GymGateKeeperAllowEntry
+	call EventScript_GymLevelCapDeny
+	applymovement LOCALID_VIRIDIAN_GYMKEEPER, ViridianCity_Mov_GuardReset
+	waitmovement LOCALID_VIRIDIAN_GYMKEEPER
+	release
+	end
+
+ViridianCity_EventScript_GymGateKeeperAllowEntry::
+	msgbox ViridianCity_Text_GymGateKeeper_Allow, MSGBOX_DEFAULT
+	applymovement LOCALID_VIRIDIAN_GYMKEEPER, ViridianCity_Mov_GuardReset
+	waitmovement LOCALID_VIRIDIAN_GYMKEEPER
+	applymovement LOCALID_PLAYER, ViridianCity_Mov_PlayerEnterGym
+	waitmovement LOCALID_PLAYER
+	release
+	end
+
+ViridianCity_Mov_GuardHalt:
+	face_right
+	walk_right
+	step_end
+
+ViridianCity_Mov_PlayerStepBack:
+	walk_right
+	face_left
+	step_end
+
+ViridianCity_Mov_GuardReset:
+	face_left
+	walk_left
+	face_down
+	step_end
+
+ViridianCity_Mov_PlayerEnterGym:
+	walk_left
+	face_up
+	step_end

@@ -73,3 +73,6 @@ CinnabarIsland_Text_IfYouHaveTriPassYouCanGoAgain::
     .string "VERMILION PORT.\p"
     .string "All right, thanks for your company!$"
 
+CinnabarIsland_Text_GymGateKeeper_Allow::
+    .string "You're all set. Good luck\n"
+    .string "in the CINNABAR ISLAND GYM!$"

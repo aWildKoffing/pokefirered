@@ -47,7 +47,7 @@ Format per entry:
 - Added: 2026-12-22
 
 ## [BG-8] Game reset to the intro in the middle of a trainer battle (not reproduced)
-- Status: Open (needs repro; one round of testing done, no repro)
+- Status: Open (reproduced 2026-12-23; very likely a playtest tool fault, not the game)
 - Severity: High (if real)
 - Repro (only seen once):
   1. Load (local, gitignored) `playtests/2026-12-22-run3-squirtle/saves/cerulean.sav`. This is the run 3 save just before the Cerulean rival, though from the replay rather than the crashing attempt.
@@ -61,10 +61,11 @@ Format per entry:
 - Proposed fix: replay the battle several times from the save with mGBA logging on, using the new `pt_pc` probe in tools/playtest/shim.c. Save a state every turn so the frame before the reset can be inspected. Close the ticket if it doesn't reproduce after about 10 tries.
 - Added: 2026-12-22
 - Repro attempts: not reproduced in 10 of 10 replays from the save, with varied timing, 7-10 Aipom turns each and a state saved every turn (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`). Decided 2026-12-22: keep open for at least one more round of testing before closing, even though this round reached the "about 10 tries" above.
-- Last updated: 2026-12-22
+- Root cause of the 2026-12-23 repro (verified): the playtest tool. Right after a reset mGBA restores a THUMB savestate one instruction too early, so one instruction runs twice at the start of a tool call. Against Misty in Hard Mode the state had been saved inside `GetSubstruct` (src/pokemon.c), just before its jump table, so the game jumped to a garbage address and reset. It happened every time from that state, and never with the state loaded twice (tools/playtest/shim.c, `pt_load_state`, cb4a66fea). That the first sighting had the same cause is a hypothesis: that state no longer exists. States and steps: (local, gitignored) `playtests/2026-12-23-bg8-bg9-repro/`.
+- Last updated: 2026-12-23
 
 ## [BG-9] Foe name shows as "Bad EGG" after a trainer uses a healing item (not reproduced)
-- Status: Open (needs repro)
+- Status: Open (reproduced 2026-12-23; very likely a playtest tool fault, not the game)
 - Severity: Med
 - Repro (only seen once):
   1. Load (local, gitignored) `playtests/2026-12-21-run1-bulbasaur/saves/before-Surge.sav`.
@@ -76,7 +77,8 @@ Format per entry:
 - Added: 2026-12-22
 - Repro attempts: not reproduced in 26 battles from the save. In 14 of them Surge healed a Flaaffy that was not poisoned, and the next 4-15 turns were watched (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`). No enemy mon had its Bad EGG flag set.
 - Lead, hypothesis: `GetMonData` / `SetMonData` decrypt the party data in place, so a read from an interrupt at that moment would fail the checksum. No such read was found in `VBlankCB_Battle`; other interrupt handlers were not checked.
-- Last updated: 2026-12-22
+- Root cause of the 2026-12-23 repro (verified): the same playtest tool fault as BG-8. Against Misty, Bellsprout became "Bad EGG" and went from L19 to L27, because its stored checksum no longer matched its data. It happened every time from that state; with the fixed tool (cb4a66fea) the same commands gave a normal win and L20. That the first sighting had the same cause is a hypothesis. States and steps: (local, gitignored) `playtests/2026-12-23-bg8-bg9-repro/`.
+- Last updated: 2026-12-23
 
 ## [BG-11] Pokédex rewards broken since KANTO_DEX_COUNT became 251 (Oak's rating, diploma, Trainer Card star)
 - Status: Open

@@ -8,6 +8,7 @@
 #include "field_effect_helpers.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
+#include "follower_mon.h"
 #include "metatile_behavior.h"
 #include "overworld.h"
 #include "quest_log.h"
@@ -1514,7 +1515,7 @@ static bool8 GetAvailableObjectEventId(u16 localId, u8 mapNum, u8 mapGroup, u8 *
     return FALSE;
 }
 
-static void RemoveObjectEvent(struct ObjectEvent *objectEvent)
+void RemoveObjectEvent(struct ObjectEvent *objectEvent)
 {
     objectEvent->active = FALSE;
     RemoveObjectEventInternal(objectEvent);
@@ -2309,6 +2310,7 @@ void UpdateObjectEventCoordsForCameraUpdate(void)
     {
         dx = gCamera.x;
         dy = gCamera.y;
+        ShiftFollowerMonCoords(dx, dy);
         for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
         {
             if (gObjectEvents[i].active)
@@ -2330,7 +2332,7 @@ u8 GetObjectEventIdByPosition(u16 x, u16 y, u8 elevation)
 
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
     {
-        if (gObjectEvents[i].active)
+        if (gObjectEvents[i].active && !IsFollowerMon(&gObjectEvents[i]))
         {
             if (gObjectEvents[i].currentCoords.x == x
              && gObjectEvents[i].currentCoords.y == y
@@ -4899,6 +4901,12 @@ static bool8 IsMetatileDirectionallyImpassable(struct ObjectEvent *objectEvent, 
     return FALSE;
 }
 
+// The follower must not block the player, or a trainer's path to the player.
+static bool8 CanWalkThroughFollowerMon(struct ObjectEvent *objectEvent, struct ObjectEvent *other)
+{
+    return IsFollowerMon(other) && (objectEvent->isPlayer || objectEvent->trainerType != TRAINER_TYPE_NONE);
+}
+
 static bool8 DoesObjectCollideWithObjectAt(struct ObjectEvent *objectEvent, s16 x, s16 y)
 {
     u8 i;
@@ -4907,7 +4915,7 @@ static bool8 DoesObjectCollideWithObjectAt(struct ObjectEvent *objectEvent, s16 
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
     {
         curObject = &gObjectEvents[i];
-        if (curObject->active && curObject != objectEvent)
+        if (curObject->active && curObject != objectEvent && !CanWalkThroughFollowerMon(objectEvent, curObject))
         {
             if ((curObject->currentCoords.x == x && curObject->currentCoords.y == y) || (curObject->previousCoords.x == x && curObject->previousCoords.y == y))
             {

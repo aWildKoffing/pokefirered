@@ -18,6 +18,7 @@
 #include "field_weather.h"
 #include "fieldmap.h"
 #include "fldeff.h"
+#include "follower_mon.h"
 #include "heal_location.h"
 #include "help_system.h"
 #include "link.h"
@@ -1457,6 +1458,7 @@ static void OverworldBasic(void)
     ScriptContext_RunScript();
     RunTasks();
     AnimateSprites();
+    UpdateFollowerMon();
     CameraUpdate();
     SetQuestLogEvent_Arrived();
     UpdateCameraPanning();

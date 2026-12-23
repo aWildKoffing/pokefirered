@@ -2,6 +2,7 @@
 #include "quest_log.h"
 #include "fieldmap.h"
 #include "field_player_avatar.h"
+#include "follower_mon.h"
 #include "metatile_behavior.h"
 
 void QL_RecordObjects(struct QuestLogScene * questLog)
@@ -10,7 +11,7 @@ void QL_RecordObjects(struct QuestLogScene * questLog)
 
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
     {
-        questLog->objectEvents[i].active                         = gObjectEvents[i].active;
+        questLog->objectEvents[i].active                         = gObjectEvents[i].active && !IsFollowerMon(&gObjectEvents[i]);
         questLog->objectEvents[i].triggerGroundEffectsOnStop     = gObjectEvents[i].triggerGroundEffectsOnStop;
         questLog->objectEvents[i].disableCoveringGroundEffects   = gObjectEvents[i].disableCoveringGroundEffects;
         questLog->objectEvents[i].landingJump                    = gObjectEvents[i].landingJump;

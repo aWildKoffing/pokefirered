@@ -114,3 +114,15 @@ Format per entry:
   - A normal playthrough with a Johto or Hoenn starter. Start a new game: on older saves the flags of Brittany, Nick and Ben do not carry over.
   - Parties for Pokémon Tower, Silph, Route 22 (late), Champion and Champion rematch are tracked in BG-5.
 - Last updated: 2026-12-22
+
+## [AW-12] Custom overworld sprites
+- Source: ad-hoc (related to SL-1, AW-5)
+- Status: In progress
+- Context (branch `add-new-sprites`, off dev 234a849e3):
+  - Added the Rocket Admin (design approved by the user 2026-12-23), `OBJ_EVENT_GFX_ROCKET_ADMIN` (152, include/constants/event_objects.h:158), art in graphics/object_events/pics/people/rocket_admin.png. It uses the shared `npc_white` palette, and combines the Rocker's head with a recolored Scientist coat.
+  - Steps for adding more are in docs/adding_overworld_sprites.md.
+  - Verified: builds without warnings. In the emulator, all nine frames and the mirrored right-facing ones match the PNG, and dialogue is blue. Tested on a temporary NPC in the Cerulean Pokémon Center, since reverted.
+- Remaining:
+  - The Rocket Admin is not placed on any map and has no battle portrait or trainer class. The user plans to swap him for a grunt in Rocket Hideout and Silph Co. after walking those maps.
+  - Sprites for Brittany, Nick, Ben and Yang. The first three use RS May, RS Brendan and Youngster for now.
+- Last updated: 2026-12-23

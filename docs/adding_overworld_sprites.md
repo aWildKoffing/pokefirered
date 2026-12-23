@@ -1,0 +1,76 @@
+# Adding an overworld sprite
+
+Worked example: the Rocket Admin (`OBJ_EVENT_GFX_ROCKET_ADMIN`), a copy of `rocket_m` with new art. To see every place it touches:
+
+```bash
+grep -rnE "ROCKET_ADMIN\b|RocketAdmin\b|rocket_admin" spritesheet_rules.mk include src | grep -vi team
+```
+
+Line numbers below are from when this was written. If they have moved, search for the names.
+
+## 1. Draw the PNG
+
+Copy an existing sprite that already uses the palette you want and has nine frames (blue: `bill`, white: `rocket_m`), then edit the copy:
+
+```bash
+cp graphics/object_events/pics/people/rocket_m.png graphics/object_events/pics/people/NEW_NAME.png
+```
+
+The sheet is 144x32: nine frames of 16x32, in this order.
+
+| 0 | 1 | 2 | 3, 4 | 5, 6 | 7, 8 |
+|---|---|---|---|---|---|
+| stand down | stand up | stand left | walk down | walk up | walk left |
+
+Right is frames 2, 7 and 8 mirrored, so an asymmetric detail swaps sides. Walking frames sit one pixel lower than standing frames.
+
+**Keep the copied palette, including its order.** The game stores colour *positions* (0-15), not colours, and NPCs share four palettes (`graphics/object_events/palettes/npc_*.pal`). Position 0 is transparent.
+
+| Palette | Skin (1-4) | 5-7 | 8-10 | 11-13 | Example |
+|---|---|---|---|---|---|
+| `npc_blue` | same in all | yellow | purple | orange | `youngster` |
+| `npc_pink` | | pink | blue | grey | `gym_guy` |
+| `npc_green` | | gold | green | magenta | `blue` |
+| `npc_white` | | tan | red | grey | `rocket_m` |
+
+Position 14 is white and 15 is black in all four. In an editor such as LibreSprite, stay in Indexed mode and do not add, sort or remove palette colours. RGB PNGs fail the build ("unsupported color type"), but a reordered palette builds and shows wrong colours in the game.
+
+Check the file against the sprite you copied. It should print `P (144, 32) True`:
+
+```bash
+python3 -c "from PIL import Image; a,b=[Image.open('graphics/object_events/pics/people/%s.png'%n) for n in ('NEW_NAME','rocket_m')]; print(a.mode, a.size, a.getpalette()[:48]==b.getpalette()[:48])"
+```
+
+## 2. Wire it in
+
+In each file, copy the `rocket_m` / `RocketM` entry and rename it.
+
+| File | Add |
+|---|---|
+| `spritesheet_rules.mk:223` | Build rule with `-mwidth 2 -mheight 4` (the frame size in 8x8 tiles) |
+| `include/constants/event_objects.h:158` | `OBJ_EVENT_GFX_...` with the next free ID, and raise `NUM_OBJ_EVENT_GFX` by one. IDs must stay below 240. |
+| `src/data/object_events/object_event_graphics.h:120` | `gObjectEventPic_...`, the image data |
+| `src/data/object_events/object_event_pic_tables.h:946` | `sPicTable_...`, the nine frames |
+| `src/data/object_events/object_event_graphics_info.h:1426` | `gObjectEventGraphicsInfo_...`, the sprite's properties |
+| `src/data/object_events/object_event_graphics_info_pointers.h:153` and `:309` | The declaration, and the ID-to-info entry |
+| `src/dynamic_placeholder_text_util.c:88` | Dialogue colour: `NPC_TEXT_COLOR_MALE` (blue) or `_FEMALE` (red). Without it, text is black. |
+
+- **Palette:** in `graphics_info.h`, `.paletteTag` and `.paletteSlot` must match the palette you drew with: blue is `PALSLOT_NPC_1`, pink `_2`, green `_3`, white `_4`.
+- **Dialogue colour:** each row holds two IDs, even then odd. An even ID starts a new row. The next odd ID fills the second value of the last row: the ID after the Rocket Admin (153) replaces its `NPC_TEXT_COLOR_NEUTRAL`.
+
+## 3. Use it
+
+Set `"graphics_id": "OBJ_EVENT_GFX_..."` on a person in `data/maps/MAP/map.json`, or pick it in Porymap.
+
+## 4. Build and check
+
+```bash
+make -j"$(nproc)"
+```
+
+In the game, look at all four directions, walking and standing, and talk to the character to check the text colour. The Rocket Admin was tested by temporarily giving its `graphics_id` to an NPC in `data/maps/CeruleanCity_PokemonCenter_1F/map.json` with `MOVEMENT_TYPE_WANDER_AROUND`.
+
+## Not covered here
+
+- **Battle portrait:** a separate 64x64 image with its own palette, in `graphics/trainers/front_pics/`, chosen by `.trainerPic` in `src/data/trainers.h`.
+- **A palette of its own:** possible through `PALSLOT_NPC_SPECIAL`, but there is one such slot, so two characters with different custom palettes cannot be on screen together.

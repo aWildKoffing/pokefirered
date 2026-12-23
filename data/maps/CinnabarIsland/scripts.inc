@@ -356,6 +356,8 @@ CinnabarIsland_EventScript_GymEntrance::
 	lock
 	applymovement LOCALID_CINNABAR_GYMKEEPER, CinnabarIsland_Mov_GuardHalt
 	applymovement LOCALID_PLAYER, CinnabarIsland_Mov_PlayerStepBack
+	checkgympartylimit TRAINER_LEADER_BLAINE
+	buffernumberstring STR_VAR_1, VAR_0x8001
 	msgbox CinnabarIsland_Text_GymGateKeeper_Halt, MSGBOX_DEFAULT
 	delay 20
 	checkgymlevelcap TRAINER_LEADER_BLAINE

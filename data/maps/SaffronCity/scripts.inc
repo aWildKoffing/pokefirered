@@ -128,6 +128,8 @@ SaffronCity_EventScript_GymEntrance::
 	lock
 	applymovement LOCALID_SAFFRON_GYMKEEPER, SaffronCity_Mov_GuardHalt
 	applymovement LOCALID_PLAYER, SaffronCity_Mov_PlayerStepBack
+	checkgympartylimit TRAINER_LEADER_SABRINA
+	buffernumberstring STR_VAR_1, VAR_0x8001
 	msgbox SaffronCity_Text_GymGateKeeper_Halt, MSGBOX_DEFAULT
 	delay 20
 	checkgymlevelcap TRAINER_LEADER_SABRINA

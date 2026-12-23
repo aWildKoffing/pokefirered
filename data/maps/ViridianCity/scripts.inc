@@ -241,6 +241,8 @@ ViridianCity_EventScript_GymEntrance::
 	lock
 	applymovement LOCALID_VIRIDIAN_GYMKEEPER, ViridianCity_Mov_GuardHalt
 	applymovement LOCALID_PLAYER, ViridianCity_Mov_PlayerStepBack
+	checkgympartylimit TRAINER_LEADER_GIOVANNI
+	buffernumberstring STR_VAR_1, VAR_0x8001
 	msgbox ViridianCity_Text_GymGateKeeper_Halt, MSGBOX_DEFAULT
 	delay 20
 	checkgymlevelcap TRAINER_LEADER_GIOVANNI

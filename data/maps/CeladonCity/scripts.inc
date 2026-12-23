@@ -107,6 +107,8 @@ CeladonCity_EventScript_GymEntrance::
 	lock
 	applymovement LOCALID_CELADON_GYMKEEPER, CeladonCity_Mov_GuardHalt
 	applymovement LOCALID_PLAYER, CeladonCity_Mov_PlayerStepBack
+	checkgympartylimit TRAINER_LEADER_ERIKA
+	buffernumberstring STR_VAR_1, VAR_0x8001
 	msgbox CeladonCity_Text_GymGateKeeper_Halt, MSGBOX_DEFAULT
 	delay 20
 	checkgymlevelcap TRAINER_LEADER_ERIKA

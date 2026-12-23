@@ -2593,6 +2593,8 @@ extern const u32 gTrainerFrontPic_Lady[];
 extern const u32 gTrainerFrontPic_Painter[];
 extern const u32 gTrainerFrontPic_RocketAdmin[];
 extern const u32 gTrainerFrontPic_Brittany[];
+extern const u32 gTrainerFrontPic_Nick[];
+extern const u32 gTrainerFrontPic_NickChampion[];
 
 extern const u32 gTrainerPalette_AquaLeaderArchie[];
 extern const u32 gTrainerPalette_AquaGruntM[];
@@ -2748,6 +2750,8 @@ extern const u32 gTrainerPalette_Lady[];
 extern const u32 gTrainerPalette_Painter[];
 extern const u32 gTrainerPalette_RocketAdmin[];
 extern const u32 gTrainerPalette_Brittany[];
+extern const u32 gTrainerPalette_Nick[];
+extern const u32 gTrainerPalette_NickChampion[];
 
 extern const u8 gMenuInfoElements_Gfx[];
 extern const u16 gMenuInfoElements1_Pal[];

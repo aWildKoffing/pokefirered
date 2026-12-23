@@ -84,10 +84,10 @@ There is no build rule to add. In each file, copy the last entry and rename it:
 | File | Add |
 |---|---|
 | `include/constants/trainers.h:169` | `TRAINER_PIC_...` with the next number |
-| `include/graphics.h:2594` and `:2749` | `extern` lines for the image and the palette |
+| `include/graphics.h:2594` and `:2751` | `extern` lines for the image and the palette |
 | `src/data/graphics/trainers.h:445` | The image and palette data |
-| `src/data/trainer_graphics/front_pic_tables.h:152`, `:305` and `:459` | One more `{.size = 8, .y_offset = 1}` line at the end of `gTrainerFrontPicCoords`, a `TRAINER_SPRITE` and a `TRAINER_PAL` |
-| `src/data/trainer_graphics/front_pic_anims.h:741` and `:901` | `sAnims_...`, and its table entry |
+| `src/data/trainer_graphics/front_pic_tables.h:154`, `:307` and `:463` | One more `{.size = 8, .y_offset = 1}` line at the end of `gTrainerFrontPicCoords`, a `TRAINER_SPRITE` and a `TRAINER_PAL` |
+| `src/data/trainer_graphics/front_pic_anims.h:741` and `:911` | `sAnims_...`, and its table entry |
 
 The `gTrainerFrontPicCoords` lines have no names, so that one is easy to miss. The table needs one line per portrait.
 
@@ -99,7 +99,7 @@ The class is the title before the trainer's name in battle. Example: `TRAINER_CL
 
 | File | Add |
 |---|---|
-| `include/constants/trainers.h:293` | `TRAINER_CLASS_...` with the next number |
+| `include/constants/trainers.h:295` | `TRAINER_CLASS_...` with the next number |
 | `src/data/text/trainer_class_names.h:110` | The title, 12 characters at most |
 | `src/battle_main.c:469` | Prize money: 4 x the level of the last Pokemon x this number. Without an entry it is 5. |
 

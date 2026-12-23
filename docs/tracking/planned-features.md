@@ -38,12 +38,6 @@ Format per entry:
 - Dependencies: Overworld/battle sprite sets, intro sequence
 - Added: 2026-09-11
 
-## [PF-6] Hard Mode option
-- Objective: Toggleable mode: no items in battle, Set battle style only, no XP from captures, level caps on gym leaders.
-- Priority: Med
-- Dependencies: AW-4 (XP on capture already exists as opt-in `FLAG_SYS_EXP_ON_CATCH`; Hard Mode should force it off and lock the GBA Kid toggle). AW-6 (gym challenge rules: the party-size limit already exists; level caps should layer onto the same gym-battle hook).
-- Added: 2026-09-11
-
 ## [PF-7] Nuzlocke Mode
 - Objective: Superset of Hard Mode (PF-6) — fainted Pokémon can't be healed/revived and must be released/boxed.
 - Priority: Low

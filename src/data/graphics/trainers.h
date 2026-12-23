@@ -445,6 +445,9 @@ const u32 gTrainerPalette_Painter[] = INCBIN_U32("graphics/trainers/palettes/pai
 const u32 gTrainerFrontPic_RocketAdmin[] = INCBIN_U32("graphics/trainers/front_pics/rocket_admin_front_pic.4bpp.lz");
 const u32 gTrainerPalette_RocketAdmin[] = INCBIN_U32("graphics/trainers/palettes/rocket_admin.gbapal.lz");
 
+const u32 gTrainerFrontPic_Brittany[] = INCBIN_U32("graphics/trainers/front_pics/brittany_front_pic.4bpp.lz");
+const u32 gTrainerPalette_Brittany[] = INCBIN_U32("graphics/trainers/palettes/brittany.gbapal.lz");
+
 const u8 gTrainerBackPic_Red[] = INCBIN_U8("graphics/trainers/back_pics/red_back_pic.4bpp");
 const u8 gTrainerBackPic_Leaf[] = INCBIN_U8("graphics/trainers/back_pics/leaf_back_pic.4bpp");
 const u8 gTrainerBackPic_Pokedude[] = INCBIN_U8("graphics/trainers/back_pics/pokedude_back_pic.4bpp");

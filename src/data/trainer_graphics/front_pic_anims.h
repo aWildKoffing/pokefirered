@@ -743,6 +743,11 @@ static const union AnimCmd *const sAnims_RocketAdmin[] =
     sAnim_GeneralFrame0,
 };
 
+static const union AnimCmd *const sAnims_Brittany[] =
+{
+    sAnim_GeneralFrame0,
+};
+
 const union AnimCmd *const *const gTrainerFrontAnimsPtrTable[] =
 {
     [TRAINER_PIC_AQUA_LEADER_ARCHIE]    = sAnims_AquaLeaderArchie,
@@ -894,4 +899,5 @@ const union AnimCmd *const *const gTrainerFrontAnimsPtrTable[] =
     [TRAINER_PIC_LADY]                  = sAnims_Lady,
     [TRAINER_PIC_PAINTER]               = sAnims_Painter,
     [TRAINER_PIC_ROCKET_ADMIN]          = sAnims_RocketAdmin,
+    [TRAINER_PIC_BRITTANY]              = sAnims_Brittany,
 };

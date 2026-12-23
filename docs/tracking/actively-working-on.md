@@ -72,12 +72,12 @@ Format per entry:
 - Source: ad-hoc (related to PF-6 level caps)
 - Status: Needs testing
 - Context: gym leaders + Giovanni and the Elite 4 revised (gym-leaders branch). Rule set, verified in code:
-  - Party limit: an official outside the gym refuses a party larger than the leader's own (`GetPartySizeLimit`, src/scrcmd.c:2268). Pewter 2, Cerulean 3, Vermilion 3, Celadon 4, Fuchsia 4, Saffron 4. He stops checking once the leader is beaten. Commits 821caf0, face3e4, fixed in 42d86d0b9, Fuchsia and Saffron added in b657f42bd (see BG-6). Cinnabar and Viridian have no official.
+  - Party limit: an official outside the gym refuses a party larger than the leader's own (`GetPartySizeLimit`, src/scrcmd.c:2268). Pewter 2, Cerulean 3, Vermilion 3, Celadon 4, Fuchsia 4, Saffron 4, Cinnabar 4, Viridian 5. He stops checking once the leader is beaten. Commits 821caf0, face3e4, fixed in 42d86d0b9, Fuchsia and Saffron added in b657f42bd (see BG-6), Cinnabar and Viridian in fd64be4ad and 4744a4ba6 (AW-11). Viridian's official does not name the leader, whose identity is a secret until the battle.
   - One attempt: a blocker on the exit mat keeps the player in until the leader is beaten, in all eight gyms (data/scripts/gym_exit_blocker.inc; d0b09ad, f3122883a, PR 2). Saffron Gym no longer allows Escape Rope or Dig.
   - Reward: two copies of the leader's TM (e514533). Brock TM39, Misty TM03, Lt. Surge TM34, Erika TM19, Koga TM06, Sabrina TM04, Blaine TM38, Giovanni TM26.
   - Weather (2103aab): Pewter sandstorm, Cerulean rain, Celadon shade, Fuchsia fog, Cinnabar `WEATHER_SUNNY` (no effect, see PF-17). None in the others.
-- Remaining: Decide whether Cinnabar and Viridian should get an official too (their leaders have 4 and 5 Pokémon). Playtest each gym. Gym weather: the Viridian drought hang (BG-2) is closed with Viridian Gym set to `WEATHER_NONE`, and harsh-sun gyms are PF-17.
-- Last updated: 2026-12-22
+- Remaining: Playtest each gym. Gym weather: the Viridian drought hang (BG-2) is closed with Viridian Gym set to `WEATHER_NONE`, and harsh-sun gyms are PF-17.
+- Last updated: 2026-12-23
 
 ## [AW-7] Early-game progression & content rebalance
 - Source: ad-hoc
@@ -118,17 +118,16 @@ Format per entry:
 ## [AW-11] Hard Mode option
 - Source: PF-6
 - Status: Needs testing
-- Context (branch `feat/hard-mode`, commits 2bf4a9624, fd64be4ad, cc7cff325):
+- Context (branch `feat/hard-mode`, commits 2bf4a9624, fd64be4ad, cc7cff325, 4744a4ba6):
   - Chosen in the bedroom at the start of a new game, before the player can move, and confirmed with Yes/No (data/maps/PalletTown_PlayersHouse_2F/scripts.inc:28). Stored in `FLAG_SYS_HARD_MODE` (include/constants/flags.h:1377). Nothing changes it afterwards. Saves made before this are in Normal Mode.
   - No items in battle: trainer battles refuse the bag (src/battle_main.c:3189). In wild battles only Poké Balls can be used (`OpenContextMenu`, src/item_menu.c:1347). Opponents still use their items, and held items still work.
   - Battle style: always Set in battle (src/battle_main.c:2263), and locked in the option menu (src/option_menu.c:421).
   - No XP from captures: forced off in battle (src/battle_main.c:2283), and the GBA Kid refuses to change it (AW-4).
   - Level caps: new script command `checkgymlevelcap` (`ScrCmd_checkgymlevelcap`, src/scrcmd.c:2323). The cap is the level of the leader's strongest Pokémon minus 1, read from the trainer data, so it follows any rebalance. Currently Brock 13, Misty 20, Lt. Surge 23, Erika 28, Koga 43, Sabrina 45, Blaine 48, Giovanni 49. The official checks the party on entry, before the party limit (AW-6), until the leader is beaten. Eggs are ignored.
-  - Cinnabar and Viridian had no official, so fd64be4ad adds one that is there only in Hard Mode, until the leader is beaten, and only checks levels.
+  - Cinnabar and Viridian had no official. Decided 2026-12-23: they get one in every mode, like the other gyms, with the party limit (AW-6) and the Hard Mode level cap (fd64be4ad, 4744a4ba6).
   - The playtest tool's `intro` takes `HARD`.
-  - Verified in the emulator: the choice (both modes, declining, B does nothing). All eight gyms let a party in at the cap and refuse one level above it, and let it in again in Normal Mode or once the leader is beaten. Bag, switch prompt and capture XP compared between the modes. Misty still uses her Super Potion. Bag refused in the first rival battle. GBA Kid. Party limit in Hard Mode.
+  - Verified in the emulator: the choice (both modes, declining, B does nothing). All eight gyms let a party in at the cap and refuse one level above it, and let it in again in Normal Mode or once the leader is beaten. Bag, switch prompt and capture XP compared between the modes. Misty still uses her Super Potion. Bag refused in the first rival battle. GBA Kid. Party limit in Hard Mode. Cinnabar and Viridian in both modes: party at and over the limit, and leader beaten; in Normal Mode, gym still locked.
 - Remaining:
   - A normal playthrough in Hard Mode.
   - Not tested in play: double battles, the old man's catching tutorial, the Teachy TV and the Berry Pouch in Hard Mode, and an Egg in the party at a gym.
-  - Decide whether to keep the Cinnabar and Viridian officials (see the open question in AW-6).
 - Last updated: 2026-12-23

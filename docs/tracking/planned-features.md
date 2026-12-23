@@ -57,12 +57,6 @@ Format per entry:
 - Dependencies: None
 - Added: 2026-09-11
 
-## [PF-10] Party leader follows overworld
-- Objective: Lead party Pokémon follows the player outside its ball in the overworld.
-- Priority: Low
-- Dependencies: Overworld sprite/animation system
-- Added: 2026-09-11
-
 ## [PF-11] Fighting Dojo rematch (other Hitmon)
 - Objective: Add a rematch at the Fighting Dojo offering the Hitmon the player didn't originally choose.
 - Priority: Low

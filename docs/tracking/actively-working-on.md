@@ -114,3 +114,21 @@ Format per entry:
   - A normal playthrough with a Johto or Hoenn starter. Start a new game: on older saves the flags of Brittany, Nick and Ben do not carry over.
   - Parties for Pokémon Tower, Silph, Route 22 (late), Champion and Champion rematch are tracked in BG-5.
 - Last updated: 2026-12-22
+
+## [AW-13] Party leader follows overworld
+- Source: PF-10
+- Status: In progress (proof of concept works; most species have no sprite yet)
+- Context: Branch `feat/pf10-overworld-follower` (off dev 375cc2ff4), commit bc1607cbc. AW-11 and AW-12 are taken on unmerged branches.
+  - The follower is an object event with the reserved `LOCALID_FOLLOWER_MON` (254). `UpdateFollowerMon` (src/follower_mon.c) runs every overworld frame from `OverworldBasic` (src/overworld.c) and records each tile the player leaves; the follower walks that trail at the player's speed, and faster when behind. This follows scripted and forced movement too.
+  - It is the first party member that is not an egg and has HP. It is removed while biking or surfing. After a warp, a dismount or landing it appears on the player's first step.
+  - The player and trainers can pass through it; wandering NPCs cannot. It hides while another character stands on its tile. A press of A ignores it. Quest log scenes do not record it.
+  - Sprites: 27 species have front, back and side frames and are enabled (`sFollowerMonGraphicsIds`). 13 more have front frames only (legendaries, Snorlax). No other species has an overworld sprite. None has walking frames, so they slide.
+  - Verified in the emulator, checking the follower's position every frame: walking, running, reversing, ledges, tall grass, doors, stairs, map borders, spinner tiles, surfing, Start menu screens, changing or fainting the leader, wild battles, trainer sight, a scripted walk (Pewter gym guide), save and reload, the quest log recap, reflections, all 27 species.
+- Remaining:
+  - Decide the art for the other species. `graphicsId` is a u8 with 152 values used and 240-255 reserved, so all species cannot each get one: resolve the follower's graphics by species instead. Unique colours also need their own palette slot (candidate: `PALSLOT_NPC_SPECIAL`, shared with the S.S. Anne, Seagallop and Meteorite).
+  - Fly: the follower stays behind while the player flies off, until the fade (seen in play). Teleport, Dig and Escape Rope probably do the same (hypothesis).
+  - Shop buy menu: the follower is probably not drawn, because `GetObjectEventIdByPosition` skips it (from code, not checked).
+  - Object limit (16): Lorelei's house can fill it, leaving no room for the follower. In Sevault Canyon the follower takes the last slot, so a trainer facing south with range over 3 may not notice the player (`GetTrainerApproachDistanceSouth`). From map data, not seen in play.
+  - Not tested: Seafoam currents, Safari Zone, elevators, the Cycling Road, link play, credits, long story cutscenes (Oak's Lab, Saffron, islands).
+  - Not started: talking to the follower, recall and send-out animation, an on/off option.
+- Last updated: 2026-12-23

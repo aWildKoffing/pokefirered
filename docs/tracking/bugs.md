@@ -18,58 +18,6 @@ Format per entry:
 
 ## Open
 
-## [BG-3] Game hard-freezes on Unown encounters in Pokémon Tower 3F–6F
-- Status: Needs testing (playtest passed 2026-12-22, awaiting approval to close)
-- Severity: High
-- Repro:
-  1. Load (local, gitignored) `playtests/2026-12-22-run2-cyndaquil/saves/tower2f.sav` (any save that can reach the Tower works).
-  2. Walk to Pokémon Tower 3F, 4F, 5F or 6F without a Repel.
-  3. Walk in the encounter area until a wild battle should start. Unown is in slot 6 (all four floors) and slot 10 (4F–6F), about 6% of encounters.
-- Expected / Actual: Expected: a wild Unown battle starts. Actual: the screen freezes with the map-name popup still up. Start does nothing, and input is no longer read. In one case the game later reset to the copyright screen. It happened three times across runs 2 and 3.
-- Suspected cause:
-  - Verified: `GenerateWildMon` (src/wild_encounter.c:226) handles Unown by computing `chamber = mapNum - MAP_NUM(MAP_SEVEN_ISLAND_TANOBY_RUINS_MONEAN_CHAMBER)` (line 237) and indexing `sUnownLetterSlots[chamber][slot]` (line 238). Outside the Tanoby chambers that index is out of bounds. The value read can be a letter Unown can never have, so the `do/while` in `GenerateUnownPersonalityByLetter` (line 243) never ends.
-  - Verified: sampling the program counter of the frozen game showed the CPU spinning in `GenerateUnownPersonalityByLetter`, `GetUnownLetterByPersonalityLoByte` and `Random`.
-  - Verified: Unown was added to `sPokemonTower3F–6F_FireRed` in src/data/wild_encounters.json by commit ec1051960 ("Revise Pokemon Tower and Power Plant").
-- Proposed fix:
-  - Data: remove Unown from the Tower tables, or move it to the Tanoby chambers.
-  - Code guard, so a future table edit can't reintroduce it: in `GenerateWildMon`, only use `sUnownLetterSlots` when the player is in a Tanoby chamber. Otherwise use `CreateMonWithNature`, or `GenerateUnownPersonalityByLetter(Random() % NUM_UNOWN_FORMS)`. Bounds-check `chamber` either way.
-  - Optional: have the encounter-table tooling (encounter-page.py) flag Unown outside Tanoby.
-- Fix (commit c9a6a5cab, branch `bug/unown-crash-encounter`, PR 6 merged into dev at 277529dca): Unown stays in the Tower. New `ChooseUnownLetter` (src/wild_encounter.c:243) uses `sUnownLetterSlots` only inside the seven Tanoby chambers (map group and number both checked) and returns `Random() % NUM_UNOWN_FORMS` everywhere else. Encounter tables unchanged.
-  - Verified, in temporary builds with every Tower 4F slot set to Unown: the old code froze in 2 of 4 encounters; the fixed code started 25 of 25 battles.
-  - Verified, with a temporary self-test: all 7 chambers x 12 slots still give their table letter, and all 28 letters appear in the Tower.
-  - Verified in play with no Repel (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`): 5 wild Unown in 73 counted encounters and no freeze. 3F 2 of 17, 4F 1 of 6, 5F 1 of 39, 6F 1 of 11. One was caught and shows as No 201 with its letter.
-  - Left: nothing to test. The optional encounter-page.py check was not done.
-- Added: 2026-12-22
-- Last updated: 2026-12-22
-
-## [BG-4] Johto/Hoenn evolutions are always cancelled before the National Dex (incl. Johto/Hoenn starters)
-- Status: Needs testing (playtest passed 2026-12-22, awaiting approval to close)
-- Severity: High
-- Repro:
-  1. New game. At Oak's lab, pick JOHTO and take Cyndaquil (or any Johto or Hoenn starter).
-  2. Level it past 14.
-  3. Alternatively, level any wild Johto Pokémon past its evolution level: Sentret, Hoppip, Mareep, Marill, Spinarak, Ledyba, Golbat → Crobat, and so on.
-- Expected / Actual: Expected: Cyndaquil evolves into Quilava at 14. Actual: it never evolves. In run 2 it stayed Cyndaquil to L45, which crippled the starter for the whole run.
-- Suspected cause:
-  - Verified: src/evolution_scene.c:641 forces `EVOSTATE_CANCEL` whenever `!IsNationalPokedexEnabled() && tPostEvoSpecies > SPECIES_MEW`. The same check is at src/evolution_scene.c:1099 for the trade scene.
-  - Verified: about 34 evolutions available in the current wild pool hit this check, e.g. Chikorita, Cyndaquil, Totodile, Sentret, Hoppip/Skiploom, Mareep/Flaaffy, Marill, Golbat→Crobat, Eevee→Espeon/Umbreon (now stone evolutions), Onix→Steelix, Scyther→Scizor, Slowpoke→Slowking, Poliwhirl→Politoed.
-  - Related, hypothesis, not tested: `SpeciesToPokedexNum` (src/pokemon.c:5878) returns 0xFFFF for species above `KANTO_SPECIES_END` without the National Dex. Hoenn starters and their evolutions may not register in the Pokédex. src/pokemon.c:5166 has the same kind of gate on trade-item evolutions.
-- Proposed fix:
-  - Remove the auto-cancel blocks at evolution_scene.c:641 and :1099, or replace `> SPECIES_MEW` with a check against the dex that is actually enabled. Commit 123d79ec1 already widened `KANTO_DEX_COUNT` to Celebi.
-  - Because Hoenn starters are offered, gating on Johto alone still leaves Treecko, Torchic and Mudkip broken. Removing the block is the simplest fix.
-  - Review pokemon.c:5166 and :5878 at the same time.
-- Fix (commit c12f89c1d, branch `bug/national-dex-evolutions-broken`, PR 7 merged into dev at 251c7c03c): evolutions no longer check the National Dex. The National Dex itself still unlocks after the League; enabling it from the start was rejected because it blocks the first Elite Four visit (data/maps/IndigoPlateau_PokemonCenter_1F/scripts.inc:8) and opens the Sevii post-game early.
-  - src/evolution_scene.c: removed the auto-cancel blocks from `Task_EvolutionScene` and `Task_TradeEvolutionScene`.
-  - src/party_menu.c: removed `MonCanEvolve`. It let Johto stone evolutions through to the scene, which cancelled them after the stone was spent.
-  - src/pokemon.c:5874: `SpeciesToPokedexNum` always returns the national number, so the summary screen and Hall of Fame no longer show "???" above 151.
-  - Verified, same inputs before and after the fix, without the National Dex: Rare Candy on Cyndaquil L38 (existing run 2 save) and Treecko L17 gave no evolution before, Quilava and Grovyle after. Moon Stone on Eevee was spent with no evolution before, Umbreon after. Cyndaquil's summary number was "???" before, 155 after.
-  - Verified in code: seen/caught flags were never gated, so the "may not register" hypothesis above is wrong. Hoenn species stay hidden in the Pokédex list until the National Dex; accepted for now.
-  - Verified in play after normal battles (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`): Totodile at 18 and 30, Mudkip at 16, wild-caught Sentret at 15, wild-caught Mareep at 15 and 30. Summary numbers 159, 160, 162, 180 and 259 show correctly.
-  - Not tested: the trade scene and the Hall of Fame screen. No evolution uses a trade method since 5bf7cadf8, so the trade scene and the check at src/pokemon.c:5166 (left as is) are unreachable.
-  - Left: only the Hall of Fame screen is unseen; the trade scene is unreachable.
-- Added: 2026-12-22
-- Last updated: 2026-12-22
-
 ## [BG-5] Rival uses Kanto-starter teams from Pokémon Tower onward when the player chose Johto/Hoenn
 - Status: Open
 - Severity: Med
@@ -83,32 +31,6 @@ Format per entry:
   - Verified: these scripts branch only on `VAR_STARTER_MON` and ignore `VAR_STARTER_SET`: data/maps/PokemonTower_2F/scripts.inc:31-33, data/maps/SilphCo_7F/scripts.inc:45-47, data/maps/Route22/scripts.inc:184-186, data/maps/PokemonLeague_ChampionsRoom/scripts.inc:104-106 (first battle) and :110-112 (rematch).
 - Tracking: this is the open "Remaining" item in AW-5. No longer blocked: AW-10 (commit 5f02b6b29) added the runtime party lookup, so no new trainer IDs or script branches are needed.
 - Proposed fix: add Totodile/Chikorita/Cyndaquil/Mudkip/Treecko/Torchic parties for Tower, Silph, Route 22 (late) and Champion (first fight and rematch) to trainer_parties.h, and one entry per battle and starter type to `gRivalPartyVariants` (src/data/rival_parties.h). The BG-4 evolution fix is merged, so nothing blocks this.
-- Added: 2026-12-22
-
-## [BG-6] Gym gatekeeper party limit never triggers at Vermilion and Celadon (and likely Cerulean)
-- Status: Needs testing (playtest passed 2026-12-22, awaiting approval to close)
-- Severity: Med
-- Repro:
-  1. Get HM01 from the S.S. Anne captain (this advances `VAR_MAP_SCENE_VERMILION_CITY`). It is not required to reach the Vermilion gym; see the correction below.
-  2. Walk to the Vermilion Gym door with 4 or more Pokémon in the party.
-  3. Same for Celadon (limit 4) with 5 or more Pokémon.
-- Expected / Actual: Expected: the gatekeeper stops you and asks you to deposit down to 3 (Vermilion) or 4 (Celadon). Actual: you walk straight in. This was observed at Vermilion in run 2 with 4 Pokémon. After that I kept to the limits voluntarily.
-- Suspected cause:
-  - Verified: the Vermilion trigger (data/maps/VermilionCity/map.json, coord event at 14,26) fires only when `VAR_MAP_SCENE_VERMILION_CITY == 0`. data/maps/SSAnne_CaptainsOffice/scripts.inc:21 sets that var to 1, then SSAnne_Exterior/scripts.inc:26 sets it to 2 and VermilionCity/scripts.inc:14 sets it to 3. So the trigger works only until the Captain's scene, and never after it.
-  - Verified: the Celadon trigger (data/maps/CeladonCity/map.json, coord event at 11,31) also keys on `VAR_MAP_SCENE_VERMILION_CITY == 0`, which looks like a copy-paste. By Celadon the var is 3.
-  - Verified in code, not observed in play: the Cerulean trigger (CeruleanCity/map.json, 31,22) keys on `VAR_MAP_SCENE_CERULEAN_CITY_RIVAL == 0`, and CeruleanCity/scripts.inc:56 sets that var to 1 after the rival battle. That battle normally comes before Misty. My parties were at 3 or fewer there, so I couldn't see it happen.
-  - Pewter's trigger, on `VAR_MAP_SCENE_PEWTER_CITY`, worked in run 2.
-  - Correction, verified: Cut is not needed to reach Lt. Surge. Commit 662238d4b removed Vermilion's only Cut tree (19,24). On a save from before the S.S. Anne, with no Cut in the party, the player walked to the gym and the gatekeeper worked. Surge before the S.S. Anne is intended (user decision, 2026-12-22).
-  - Verified in code: the Vermilion and Cerulean triggers also never check the leader, so beating Surge before the S.S. Anne, or Misty before the rival, leaves the gatekeeper stopping you after the win.
-  - Related: AW-6 (gym challenge rules; League Officials added in face3e4).
-- Fix (commit 42d86d0b9, branch `bug/gym-gatekeeper-party-limit`, PR 8 merged into dev at b7115f4e4): all four triggers now use `VAR_TEMP_2 == 0`, as the gym exit blockers do, and each `*_EventScript_GymEntrance` starts with `goto_if_set FLAG_DEFEATED_<LEADER>, EventScript_ReleaseEnd`. No new save data.
-  - Related fix (commit f86f2135a): removed the three remaining Cut trees in Celadon Gym. They walled off Erika while the exit blocker kept the player inside, so entering without Cut trapped the player.
-  - Verified in play: after beating each leader, all four gatekeepers let the player back in without stopping them. With the leader unbeaten, Vermilion refused a party of 4 and admitted 3, and Cerulean admitted 3. Erika can be reached without Cut on a fresh entry.
-  - Verified with a temporary build without the flag check, on saves with the story vars already advanced: all four gatekeepers fired.
-  - Extension (commit b657f42bd): added the missing officials at Fuchsia (Koga) and Saffron (Sabrina), limit 4 each, with the same trigger and flag check. Saffron's official uses `FLAG_HIDE_SAFFRON_CIVILIANS`, so he appears once Silph Co. is cleared and the Rocket grunt leaves the gym door.
-    - Verified in play: both refuse 5, admit 4, and let a party of 5 back in after the leader is beaten. The unbeaten Saffron cases used a temporary build with that gym's exit blocker disabled, to walk out of a save made inside.
-  - Verified in one normal playthrough, all six gyms (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`): Pewter refused 4 and admitted 2; Cerulean refused 4 and admitted 3; Vermilion (after HM01) refused 5 and admitted 3; Celadon, Fuchsia and Saffron refused 5 and admitted 4. After each win a party over the limit walked in.
-  - Left: nothing to test.
 - Added: 2026-12-22
 
 ## [BG-7] Fuchsia Mart sells Safari Balls for ₽0
@@ -125,7 +47,7 @@ Format per entry:
 - Added: 2026-12-22
 
 ## [BG-8] Game reset to the intro in the middle of a trainer battle (not reproduced)
-- Status: Open (needs repro)
+- Status: Open (needs repro; one round of testing done, no repro)
 - Severity: High (if real)
 - Repro (only seen once):
   1. Load (local, gitignored) `playtests/2026-12-22-run3-squirtle/saves/cerulean.sav`. This is the run 3 save just before the Cerulean rival, though from the replay rather than the crashing attempt.
@@ -138,7 +60,7 @@ Format per entry:
   - The battle-related dev changes I reviewed (move split, Thick Fat, Aipom Stick/Thick Club, expOnCatch fields added at the end of `BattleScripting`) don't show an obvious fault.
 - Proposed fix: replay the battle several times from the save with mGBA logging on, using the new `pt_pc` probe in tools/playtest/shim.c. Save a state every turn so the frame before the reset can be inspected. Close the ticket if it doesn't reproduce after about 10 tries.
 - Added: 2026-12-22
-- Repro attempts: not reproduced in 10 of 10 replays from the save, with varied timing, 7-10 Aipom turns each and a state saved every turn (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`). This meets the "about 10 tries" condition for closing; awaiting approval.
+- Repro attempts: not reproduced in 10 of 10 replays from the save, with varied timing, 7-10 Aipom turns each and a state saved every turn (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`). Decided 2026-12-22: keep open for at least one more round of testing before closing, even though this round reached the "about 10 tries" above.
 - Last updated: 2026-12-22
 
 ## [BG-9] Foe name shows as "Bad EGG" after a trainer uses a healing item (not reproduced)
@@ -199,6 +121,82 @@ Format per entry:
 - Added: 2026-12-22
 
 ## Closed
+
+## [BG-6] Gym gatekeeper party limit never triggers at Vermilion and Celadon (and likely Cerulean)
+- Status: Closed (2026-12-22, PR 8 merged into dev at b7115f4e4; fix in 42d86d0b9, f86f2135a and b657f42bd)
+- Severity: Med
+- Repro:
+  1. Get HM01 from the S.S. Anne captain (this advances `VAR_MAP_SCENE_VERMILION_CITY`). It is not required to reach the Vermilion gym; see the correction below.
+  2. Walk to the Vermilion Gym door with 4 or more Pokémon in the party.
+  3. Same for Celadon (limit 4) with 5 or more Pokémon.
+- Expected / Actual: Expected: the gatekeeper stops you and asks you to deposit down to 3 (Vermilion) or 4 (Celadon). Actual: you walk straight in. This was observed at Vermilion in run 2 with 4 Pokémon. After that I kept to the limits voluntarily.
+- Suspected cause:
+  - Verified: the Vermilion trigger (data/maps/VermilionCity/map.json, coord event at 14,26) fires only when `VAR_MAP_SCENE_VERMILION_CITY == 0`. data/maps/SSAnne_CaptainsOffice/scripts.inc:21 sets that var to 1, then SSAnne_Exterior/scripts.inc:26 sets it to 2 and VermilionCity/scripts.inc:14 sets it to 3. So the trigger works only until the Captain's scene, and never after it.
+  - Verified: the Celadon trigger (data/maps/CeladonCity/map.json, coord event at 11,31) also keys on `VAR_MAP_SCENE_VERMILION_CITY == 0`, which looks like a copy-paste. By Celadon the var is 3.
+  - Verified in code, not observed in play: the Cerulean trigger (CeruleanCity/map.json, 31,22) keys on `VAR_MAP_SCENE_CERULEAN_CITY_RIVAL == 0`, and CeruleanCity/scripts.inc:56 sets that var to 1 after the rival battle. That battle normally comes before Misty. My parties were at 3 or fewer there, so I couldn't see it happen.
+  - Pewter's trigger, on `VAR_MAP_SCENE_PEWTER_CITY`, worked in run 2.
+  - Correction, verified: Cut is not needed to reach Lt. Surge. Commit 662238d4b removed Vermilion's only Cut tree (19,24). On a save from before the S.S. Anne, with no Cut in the party, the player walked to the gym and the gatekeeper worked. Surge before the S.S. Anne is intended (user decision, 2026-12-22).
+  - Verified in code: the Vermilion and Cerulean triggers also never check the leader, so beating Surge before the S.S. Anne, or Misty before the rival, leaves the gatekeeper stopping you after the win.
+  - Related: AW-6 (gym challenge rules; League Officials added in face3e4).
+- Fix (commit 42d86d0b9, branch `bug/gym-gatekeeper-party-limit`, PR 8 merged into dev at b7115f4e4): all four triggers now use `VAR_TEMP_2 == 0`, as the gym exit blockers do, and each `*_EventScript_GymEntrance` starts with `goto_if_set FLAG_DEFEATED_<LEADER>, EventScript_ReleaseEnd`. No new save data.
+  - Related fix (commit f86f2135a): removed the three remaining Cut trees in Celadon Gym. They walled off Erika while the exit blocker kept the player inside, so entering without Cut trapped the player.
+  - Verified in play: after beating each leader, all four gatekeepers let the player back in without stopping them. With the leader unbeaten, Vermilion refused a party of 4 and admitted 3, and Cerulean admitted 3. Erika can be reached without Cut on a fresh entry.
+  - Verified with a temporary build without the flag check, on saves with the story vars already advanced: all four gatekeepers fired.
+  - Extension (commit b657f42bd): added the missing officials at Fuchsia (Koga) and Saffron (Sabrina), limit 4 each, with the same trigger and flag check. Saffron's official uses `FLAG_HIDE_SAFFRON_CIVILIANS`, so he appears once Silph Co. is cleared and the Rocket grunt leaves the gym door.
+    - Verified in play: both refuse 5, admit 4, and let a party of 5 back in after the leader is beaten. The unbeaten Saffron cases used a temporary build with that gym's exit blocker disabled, to walk out of a save made inside.
+  - Verified in one normal playthrough, all six gyms (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`): Pewter refused 4 and admitted 2; Cerulean refused 4 and admitted 3; Vermilion (after HM01) refused 5 and admitted 3; Celadon, Fuchsia and Saffron refused 5 and admitted 4. After each win a party over the limit walked in.
+- Added: 2026-12-22
+
+## [BG-4] Johto/Hoenn evolutions are always cancelled before the National Dex (incl. Johto/Hoenn starters)
+- Status: Closed (2026-12-22, PR 7 merged into dev at 251c7c03c; fix in c12f89c1d)
+- Severity: High
+- Repro:
+  1. New game. At Oak's lab, pick JOHTO and take Cyndaquil (or any Johto or Hoenn starter).
+  2. Level it past 14.
+  3. Alternatively, level any wild Johto Pokémon past its evolution level: Sentret, Hoppip, Mareep, Marill, Spinarak, Ledyba, Golbat → Crobat, and so on.
+- Expected / Actual: Expected: Cyndaquil evolves into Quilava at 14. Actual: it never evolves. In run 2 it stayed Cyndaquil to L45, which crippled the starter for the whole run.
+- Suspected cause:
+  - Verified: src/evolution_scene.c:641 forces `EVOSTATE_CANCEL` whenever `!IsNationalPokedexEnabled() && tPostEvoSpecies > SPECIES_MEW`. The same check is at src/evolution_scene.c:1099 for the trade scene.
+  - Verified: about 34 evolutions available in the current wild pool hit this check, e.g. Chikorita, Cyndaquil, Totodile, Sentret, Hoppip/Skiploom, Mareep/Flaaffy, Marill, Golbat→Crobat, Eevee→Espeon/Umbreon (now stone evolutions), Onix→Steelix, Scyther→Scizor, Slowpoke→Slowking, Poliwhirl→Politoed.
+  - Related, hypothesis, not tested: `SpeciesToPokedexNum` (src/pokemon.c:5878) returns 0xFFFF for species above `KANTO_SPECIES_END` without the National Dex. Hoenn starters and their evolutions may not register in the Pokédex. src/pokemon.c:5166 has the same kind of gate on trade-item evolutions.
+- Proposed fix:
+  - Remove the auto-cancel blocks at evolution_scene.c:641 and :1099, or replace `> SPECIES_MEW` with a check against the dex that is actually enabled. Commit 123d79ec1 already widened `KANTO_DEX_COUNT` to Celebi.
+  - Because Hoenn starters are offered, gating on Johto alone still leaves Treecko, Torchic and Mudkip broken. Removing the block is the simplest fix.
+  - Review pokemon.c:5166 and :5878 at the same time.
+- Fix (commit c12f89c1d, branch `bug/national-dex-evolutions-broken`, PR 7 merged into dev at 251c7c03c): evolutions no longer check the National Dex. The National Dex itself still unlocks after the League; enabling it from the start was rejected because it blocks the first Elite Four visit (data/maps/IndigoPlateau_PokemonCenter_1F/scripts.inc:8) and opens the Sevii post-game early.
+  - src/evolution_scene.c: removed the auto-cancel blocks from `Task_EvolutionScene` and `Task_TradeEvolutionScene`.
+  - src/party_menu.c: removed `MonCanEvolve`. It let Johto stone evolutions through to the scene, which cancelled them after the stone was spent.
+  - src/pokemon.c:5874: `SpeciesToPokedexNum` always returns the national number, so the summary screen and Hall of Fame no longer show "???" above 151.
+  - Verified, same inputs before and after the fix, without the National Dex: Rare Candy on Cyndaquil L38 (existing run 2 save) and Treecko L17 gave no evolution before, Quilava and Grovyle after. Moon Stone on Eevee was spent with no evolution before, Umbreon after. Cyndaquil's summary number was "???" before, 155 after.
+  - Verified in code: seen/caught flags were never gated, so the "may not register" hypothesis above is wrong. Hoenn species stay hidden in the Pokédex list until the National Dex; accepted for now.
+  - Verified in play after normal battles (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`): Totodile at 18 and 30, Mudkip at 16, wild-caught Sentret at 15, wild-caught Mareep at 15 and 30. Summary numbers 159, 160, 162, 180 and 259 show correctly.
+  - Not tested: the trade scene and the Hall of Fame screen. No evolution uses a trade method since 5bf7cadf8, so the trade scene and the check at src/pokemon.c:5166 (left as is) are unreachable.
+- Added: 2026-12-22
+- Last updated: 2026-12-22
+
+## [BG-3] Game hard-freezes on Unown encounters in Pokémon Tower 3F–6F
+- Status: Closed (2026-12-22, PR 6 merged into dev at 277529dca; fix in c9a6a5cab)
+- Severity: High
+- Repro:
+  1. Load (local, gitignored) `playtests/2026-12-22-run2-cyndaquil/saves/tower2f.sav` (any save that can reach the Tower works).
+  2. Walk to Pokémon Tower 3F, 4F, 5F or 6F without a Repel.
+  3. Walk in the encounter area until a wild battle should start. Unown is in slot 6 (all four floors) and slot 10 (4F–6F), about 6% of encounters.
+- Expected / Actual: Expected: a wild Unown battle starts. Actual: the screen freezes with the map-name popup still up. Start does nothing, and input is no longer read. In one case the game later reset to the copyright screen. It happened three times across runs 2 and 3.
+- Suspected cause:
+  - Verified: `GenerateWildMon` (src/wild_encounter.c:226) handles Unown by computing `chamber = mapNum - MAP_NUM(MAP_SEVEN_ISLAND_TANOBY_RUINS_MONEAN_CHAMBER)` (line 237) and indexing `sUnownLetterSlots[chamber][slot]` (line 238). Outside the Tanoby chambers that index is out of bounds. The value read can be a letter Unown can never have, so the `do/while` in `GenerateUnownPersonalityByLetter` (line 243) never ends.
+  - Verified: sampling the program counter of the frozen game showed the CPU spinning in `GenerateUnownPersonalityByLetter`, `GetUnownLetterByPersonalityLoByte` and `Random`.
+  - Verified: Unown was added to `sPokemonTower3F–6F_FireRed` in src/data/wild_encounters.json by commit ec1051960 ("Revise Pokemon Tower and Power Plant").
+- Proposed fix:
+  - Data: remove Unown from the Tower tables, or move it to the Tanoby chambers.
+  - Code guard, so a future table edit can't reintroduce it: in `GenerateWildMon`, only use `sUnownLetterSlots` when the player is in a Tanoby chamber. Otherwise use `CreateMonWithNature`, or `GenerateUnownPersonalityByLetter(Random() % NUM_UNOWN_FORMS)`. Bounds-check `chamber` either way.
+  - Optional: have the encounter-table tooling (encounter-page.py) flag Unown outside Tanoby.
+- Fix (commit c9a6a5cab, branch `bug/unown-crash-encounter`, PR 6 merged into dev at 277529dca): Unown stays in the Tower. New `ChooseUnownLetter` (src/wild_encounter.c:243) uses `sUnownLetterSlots` only inside the seven Tanoby chambers (map group and number both checked) and returns `Random() % NUM_UNOWN_FORMS` everywhere else. Encounter tables unchanged.
+  - Verified, in temporary builds with every Tower 4F slot set to Unown: the old code froze in 2 of 4 encounters; the fixed code started 25 of 25 battles.
+  - Verified, with a temporary self-test: all 7 chambers x 12 slots still give their table letter, and all 28 letters appear in the Tower.
+  - Verified in play with no Repel (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`): 5 wild Unown in 73 counted encounters and no freeze. 3F 2 of 17, 4F 1 of 6, 5F 1 of 39, 6F 1 of 11. One was caught and shows as No 201 with its letter.
+  - Not done: the optional encounter-page.py check.
+- Added: 2026-12-22
+- Last updated: 2026-12-22
 
 ## [BG-10] Held-item evolutions can't be triggered (King's Rock, Metal Coat, Dragon Scale, Up-Grade, Deep Sea items)
 - Status: Closed (2026-12-22, PR 11 merged into dev at f0f75575b; fix in 6d210f913, 3e7928f66 and 548f9bbb5)

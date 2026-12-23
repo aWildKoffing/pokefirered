@@ -14,26 +14,6 @@ Format per entry:
 
 ---
 
-## [AW-1] Physical/Special split by move
-- Source: PF-4
-- Status: Needs testing (playtest passed 2026-12-22, awaiting approval to close)
-- Context: `u8 split` added to `struct BattleMove` (include/pokemon.h:249) with `MOVE_SPLIT` / `IS_MOVE_PHYSICAL` / `IS_MOVE_SPECIAL` / `IS_MOVE_STATUS` macros (:428-432). Call sites switched from type to split: `CalculateBaseDamage` type-boost items and atk/def selection (src/pokemon.c:2454, 2511, 2602), Hustle (src/battle_script_commands.c:1074), Counter/Mirror Coat damage tracking (:1826, :1841). Hidden Power = special. Commit f603969. Categories for all 356 moves were checked against modern games: all match except the two fixed below.
-  - Branch `battle-damage-split-fixes` (off dev 95f0ff6), 6 commits 9e44353..f3c7fc7, fast-forward merged into dev 2026-12-20. ROM builds with them.
-    1. Water Spout + Psycho Boost `.split = MOVE_SPLIT_SPECIAL` (they were defaulting to physical).
-    2. Thick Fat halves `attack` as well as `spAttack` (src/pokemon.c `CalculateBaseDamage`), so physical Fire/Ice moves are covered.
-    3. `MOVEEND_DEFROST` uses `TARGET_TURN_DAMAGED` instead of `specialDmg`, so physical Fire moves thaw the target.
-    4. Removed `IS_TYPE_PHYSICAL` / `IS_TYPE_SPECIAL` (battle.h) and the now-redundant `MOVE_PAIN_SPLIT` guard in `Cmd_datahpupdate`.
-    5. New AI cmd 0x5E `get_move_split_from_result`. Used by Defense Up, Sp. Def Up, Counter and Mirror Coat on the target's last move.
-    6. New AI cmd 0x5F `if_has_move_with_split` (target side reads BATTLE_HISTORY). Replaces target-type guesses in Attack Down, Sp. Atk Down, Light Screen, Reflect, Counter and Mirror Coat. All AI type lists removed.
-- Remaining:
-  - Decided 2026-12-20: keep commit 6. It accepts that, before the target uses a damaging move (and after each switch-in, since history clears), these checks take the random branch. Possible future tweak: fall back to comparing the target's Atk and Sp. Atk while there's no history.
-  - Playtest: all passed, with controlled stats on the unmodified ROM (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`):
-    - Physical: Bite, Crunch, Fire Punch. Special: Shadow Ball, Hyper Beam, Sludge Bomb, Water Spout, Psycho Boost.
-    - Counter works against Bite and Crunch and fails against Shadow Ball and Sludge Bomb; Mirror Coat is the reverse. Thick Fat halves Fire Punch and Ice Punch. Fire Punch thawed 10 of 10. Reflect and Light Screen follow the split.
-    - AI, 30 samples each. Nothing shown yet: 17/13 for both pairs. After Crunch: Reflect 25, Counter 30. After Shadow Ball: Light Screen 26, Mirror Coat 30.
-  - Move category display split out to PF-16.
-- Last updated: 2026-12-22
-
 ## [AW-2] Friendship bar on summary screen
 - Source: PF-12
 - Status: Needs testing (playtest passed 2026-12-22; one comment to remove)
@@ -117,18 +97,3 @@ Format per entry:
 - Context: `{ ITEM_RARE_CANDY, 99 }` in `gNewGamePCItems` (src/player_pc.c:102, `/*TODO remove after testing*/`, commit e8cac55). Untracked `memoryUsageStats.txt` in the repo root.
 - Remaining: Remove the Rare Candies (or put them behind a debug build flag). Add `memoryUsageStats.txt` to .gitignore or delete it.
 - Last updated: 2026-12-20
-
-## [AW-10] Rival party chosen at runtime (trainer-ID capacity)
-- Source: PF-15
-- Status: Needs testing (playtest passed 2026-12-22, awaiting approval to close)
-- Context (branch `feat/rival-party-by-starter`, commit 5f02b6b29, PR 9 merged into dev at 11dc88553):
-  - Decided 2026-12-22: the rival uses only the vanilla trainer IDs, one per battle and starter type. Scripts pick the ID with `VAR_STARTER_MON`. `GetTrainerParty` (src/battle_setup.c:563) picks the Kanto, Johto or Hoenn party with `VAR_STARTER_SET`. Old saves do not need to stay compatible.
-  - Johto and Hoenn parties are listed in `gRivalPartyVariants` (src/data/rival_parties.h). Each party is separate, so species, levels, moves, held items and party size can all differ by starter. Class, name, picture, trainer items and AI flags come from `gTrainers` and are shared by the three regions.
-  - A battle or party missing from the table falls back to the Kanto party.
-  - The party is read through `GetTrainerParty` for battle creation (src/battle_main.c:1548), battle transition (src/battle_setup.c:598) and prize money (src/battle_script_commands.c:5338). `GetPartySizeLimit` (src/scrcmd.c:2268) still reads `gTrainers`; it is only for gym leaders.
-  - Removed the 24 variant IDs (743-766) and moved Brittany, Nick and Ben to 743-745. `NUM_TRAINERS` is 746 and `MAX_TRAINERS_COUNT` is still 800, so 746-799 (54 IDs) are free. Oak's Lab, Route 22 (early), Cerulean and S.S. Anne scripts are back to the vanilla three-way branch.
-  - Verified: all 36 existing rival parties and the other 746 trainers match the previous build. In the emulator, all 9 starters at Cerulean and 5 each at Route 22 (early) and S.S. Anne sent out the right team, as did three new games at Oak's Lab (one per region). Prize money and party size follow the chosen party. Pokémon Tower falls back to the Kanto team.
-- Remaining:
-  - Playthroughs with new games: passed (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`). On older saves the flags of Brittany, Nick and Ben do not carry over. Totodile: Chikorita's line at Oak's Lab, Route 22 (early), Cerulean and S.S. Anne. Mudkip: Treecko's line at the first three.
-  - Parties for Pokémon Tower, Silph, Route 22 (late), Champion and Champion rematch are tracked in BG-5.
-- Last updated: 2026-12-22

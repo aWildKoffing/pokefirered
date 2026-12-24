@@ -65,7 +65,8 @@ on from the same frame. Quote commands that take an argument ("goto 6,8").
   lead N|NAME         move party member N to the front, swapping places
   shop                what the clerk in this Mart sells (you must be in one)
   buy ITEM[*N] ...    buy from the clerk, with _ for spaces: buy POKé_BALL*5
-  talkto ID           walk up to an object listed by `info` and talk to it
+  talkto ID [NAME]    walk up to an object listed by `info` and talk to it, with party
+                      member NAME first, for a rival or gym leader
   info                map, position, party, battle, last text
   map [R]             ASCII view of radius R around the player
   warps               exits on this map
@@ -116,6 +117,10 @@ KEY_CLASSES = ('LEADER', 'RIVAL_EARLY', 'RIVAL_LATE', 'CHAMPION')
 PLAIN_EFFECTS = {0, 2, 3, 4, 5, 6, 17, 31, 34, 36, 43, *range(68, 74), 76, 125, 138, 139, 140, 146, 149, 150, 200, 202, 209}
 MIN_SWAP_PP = 10  # an attack with fewer PP is a trade-off, so it is never swapped in unasked
 OPPOSITE = {'U': 'D', 'D': 'U', 'L': 'R', 'R': 'L'}
+
+
+class Stop(Exception):
+    """A command that cannot be done: the rest of the line is skipped, but the session is kept."""
 
 
 def die(msg):
@@ -506,7 +511,8 @@ class Game:
                 return self.follow(lambda ids, x, y, _: ids == home and abs(x - ox) + abs(y - oy) <= 3, f'object {local_id}') or None
         return False
 
-    def talkto(self, local_id):
+    def talkto(self, local_id, leader=None):
+        """Walk up to someone and talk; the leader is put first only then, as walking may change the order."""
         near = False
         for _ in range(200):
             spot = next(((x, y) for _, raw, x, y in self.objects()
@@ -524,6 +530,9 @@ class Game:
             paths = []
             for d, (_, dx, dy, _) in DIRS.items():
                 if (x + dx, y + dy) == spot:
+                    if leader and self.slot_of(leader):
+                        self.make_lead(self.slot_of(leader))
+                        self.run(60)  # the map comes back from the party screen
                     if self.face(d):
                         self.talk(200)
                         if self.last_talk:
@@ -803,6 +812,8 @@ class Game:
         low = me['hp'] <= me['top'] * LOW_HP
         active = [self.key_of(self.get('H', 'gBattlerPartyIndexes'))]
         options = self.bench_options(foe, share, active)
+        if wild:  # a benched Pokemon would take experience it should not have, such as past a level cap
+            options = [o for o in options if o[1]['name'] not in self.config['bench']]
         best, other = options[0] if options else (0, None)
         if kill == 1 and rate >= 1 or kill == 1 and not other:
             return 'attack', None
@@ -1330,7 +1341,7 @@ class Game:
         if key in flat:
             return flat[key]
         near = [self.map_name(i) for n, i in flat.items() if key in n]
-        die(f'no map "{name}"' + (f'; did you mean {", ".join(near[:12])}?' if near else ''))
+        raise Stop(f'no map "{name}"' + (f'; did you mean {", ".join(near[:12])}?' if near else ''))
 
     # --- gyms ---
     def leader(self, ids):
@@ -1525,6 +1536,8 @@ class Game:
     def slot_of(self, who):
         """A party slot from its number (from 1) or a species name."""
         names = [m['name'] for m in self.party()]
+        if who.upper() not in names and not who.isdigit():
+            raise Stop(f'no {who} in the party: ' + ', '.join(names))
         return names.index(who.upper()) if who.upper() in names else int(who) - 1
 
     def menu_slot(self, key):
@@ -2415,6 +2428,8 @@ class Game:
         step = min(abs(a[0] - b[0]) + abs(a[1] - b[1]) for a in cans for b in cans if a != b)
         first, todo, tries = None, list(cans), 0
         while tries < 200:
+            if not todo:
+                return print('every can was searched: the switches are already solved')
             at, home = self.player()[:2], self.map_id()
             can = min(todo, key=lambda c: abs(c[0] - at[0]) + abs(c[1] - at[1]))
             beside = {(can[0] - dx, can[1] - dy): d for d, (_, dx, dy, _) in DIRS.items()}
@@ -2575,7 +2590,7 @@ def execute(g, line):
         if not g.face(args[0][0].upper()):
             print('could not turn')
     elif cmd == 'talkto':
-        g.talkto(int(args[0]))
+        g.talkto(int(args[0]), *args[1:])
     elif cmd == 'goto':
         g.goto(tuple(int(v) for v in ' '.join(args).replace(',', ' ').split()))
     elif cmd == 'talk':
@@ -2684,7 +2699,7 @@ def execute(g, line):
         addr = int(args[0], 0) if args[0][0].isdigit() else g.sym.get(args[0]) or die('no symbol ' + args[0])
         print(f'{addr:08x}:', g.mem(addr, int(args[1]) if len(args) > 1 else 4).hex(' '))
     else:
-        die('unknown command ' + cmd)
+        raise Stop('unknown command ' + cmd)
 
 
 def main():
@@ -2711,8 +2726,11 @@ def main():
         g.load(args.session)
     began = time.time()
     try:
-        for line in commands:
-            execute(g, line)
+        try:
+            for line in commands:
+                execute(g, line)
+        except Stop as why:
+            print(f'stopped at "{line}": {why}')
         g.save(args.session)
     finally:
         with open(g.folder('calls.tsv'), 'a') as f:

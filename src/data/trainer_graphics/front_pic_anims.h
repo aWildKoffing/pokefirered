@@ -768,6 +768,11 @@ static const union AnimCmd *const sAnims_BenLate[] =
     sAnim_GeneralFrame0,
 };
 
+static const union AnimCmd *const sAnims_Yang[] =
+{
+    sAnim_GeneralFrame0,
+};
+
 const union AnimCmd *const *const gTrainerFrontAnimsPtrTable[] =
 {
     [TRAINER_PIC_AQUA_LEADER_ARCHIE]    = sAnims_AquaLeaderArchie,
@@ -924,4 +929,5 @@ const union AnimCmd *const *const gTrainerFrontAnimsPtrTable[] =
     [TRAINER_PIC_NICK_CHAMPION]         = sAnims_NickChampion,
     [TRAINER_PIC_BEN]                   = sAnims_Ben,
     [TRAINER_PIC_BEN_LATE]              = sAnims_BenLate,
+    [TRAINER_PIC_YANG]                  = sAnims_Yang,
 };

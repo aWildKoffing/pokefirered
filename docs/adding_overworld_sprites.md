@@ -52,7 +52,7 @@ In each file, copy the `rocket_m` / `RocketM` entry and rename it.
 | `src/data/object_events/object_event_graphics.h:120` | `gObjectEventPic_...`, the image data |
 | `src/data/object_events/object_event_pic_tables.h:946` | `sPicTable_...`, the nine frames |
 | `src/data/object_events/object_event_graphics_info.h:1426` | `gObjectEventGraphicsInfo_...`, the sprite's properties |
-| `src/data/object_events/object_event_graphics_info_pointers.h:153` and `:312` | The declaration, and the ID-to-info entry |
+| `src/data/object_events/object_event_graphics_info_pointers.h:153` and `:313` | The declaration, and the ID-to-info entry |
 | `src/dynamic_placeholder_text_util.c:88` | Dialogue colour: `NPC_TEXT_COLOR_MALE` (blue) or `_FEMALE` (red). Without it, text is black. |
 
 - **Palette:** in `graphics_info.h`, `.paletteTag` and `.paletteSlot` must match the palette you drew with: blue is `PALSLOT_NPC_1`, pink `_2`, green `_3`, white `_4`. Brittany's entry was copied from the Rocket Admin's (white) and changed to blue.
@@ -86,10 +86,10 @@ There is no build rule to add. In each file, copy the last entry and rename it:
 | File | Add |
 |---|---|
 | `include/constants/trainers.h:169` | `TRAINER_PIC_...` with the next number |
-| `include/graphics.h:2594` and `:2753` | `extern` lines for the image and the palette |
+| `include/graphics.h:2594` and `:2754` | `extern` lines for the image and the palette |
 | `src/data/graphics/trainers.h:445` | The image and palette data |
-| `src/data/trainer_graphics/front_pic_tables.h:156`, `:309` and `:467` | One more `{.size = 8, .y_offset = 1}` line at the end of `gTrainerFrontPicCoords`, a `TRAINER_SPRITE` and a `TRAINER_PAL` |
-| `src/data/trainer_graphics/front_pic_anims.h:741` and `:921` | `sAnims_...`, and its table entry |
+| `src/data/trainer_graphics/front_pic_tables.h:157`, `:310` and `:469` | One more `{.size = 8, .y_offset = 1}` line at the end of `gTrainerFrontPicCoords`, a `TRAINER_SPRITE` and a `TRAINER_PAL` |
+| `src/data/trainer_graphics/front_pic_anims.h:741` and `:926` | `sAnims_...`, and its table entry |
 
 The `gTrainerFrontPicCoords` lines have no names, so that one is easy to miss. The table needs one line per portrait.
 
@@ -101,12 +101,21 @@ The class is the title before the trainer's name in battle. Example: `TRAINER_CL
 
 | File | Add |
 |---|---|
-| `include/constants/trainers.h:297` | `TRAINER_CLASS_...` with the next number |
+| `include/constants/trainers.h:298` | `TRAINER_CLASS_...` with the next number |
 | `src/data/text/trainer_class_names.h:110` | The title, 12 characters at most |
 | `src/battle_main.c:469` | Prize money: 4 x the level of the last Pokemon x this number. Without an entry it is 5. |
 
 Use it by setting `.trainerClass` on a trainer in `src/data/trainers.h`.
 
-## Not covered here
+## 7. A palette of its own (optional)
 
-- **A palette of its own:** possible through `PALSLOT_NPC_SPECIAL`, but there is one such slot, so two characters with different custom palettes cannot be on screen together.
+Only when none of the four shared palettes fits. Example: Yang, because none of them has brown skin. The game has one slot for this, so two characters with different palettes of their own cannot share a map. The Seagallop, S.S. Anne and Meteorite use it too: the ferry harbors, Cinnabar Island, S.S. Anne's exterior and Birth Island's exterior.
+
+| File | Add |
+|---|---|
+| `graphics/object_events/palettes/` | `NEW_NAME.pal`, with the colors in the same order as in the PNG, and `NEW_NAME_reflection.pal`, a paler copy for reflections in water |
+| `src/data/object_events/object_event_graphics.h:124` | The two `gObjectEventPal_...` lines |
+| `src/event_object_movement.c:471` | Two `OBJ_EVENT_PAL_TAG_...` values, using the next free numbers |
+| `src/event_object_movement.c:502` | Both palettes in `sObjectEventSpritePalettes` |
+| `src/event_object_movement.c:605` and `:625` | The reflection list, and its entry in `gSpecialObjectReflectionPaletteSets`. Without them, the reflection shows the wrong colors. |
+| `src/data/object_events/object_event_graphics_info.h:1502` | `.paletteTag` set to the new tag, and `.paletteSlot` to `PALSLOT_NPC_SPECIAL` |

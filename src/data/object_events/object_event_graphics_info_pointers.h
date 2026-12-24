@@ -154,6 +154,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RocketAdmin;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Brittany;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nick;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Ben;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Yang;
 
 
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
@@ -313,4 +314,5 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_BRITTANY]                 = &gObjectEventGraphicsInfo_Brittany,
     [OBJ_EVENT_GFX_NICK]                     = &gObjectEventGraphicsInfo_Nick,
     [OBJ_EVENT_GFX_BEN]                      = &gObjectEventGraphicsInfo_Ben,
+    [OBJ_EVENT_GFX_YANG]                     = &gObjectEventGraphicsInfo_Yang,
 };

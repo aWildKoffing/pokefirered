@@ -172,6 +172,7 @@
 #define TRAINER_PIC_NICK_CHAMPION         151
 #define TRAINER_PIC_BEN                   152
 #define TRAINER_PIC_BEN_LATE              153
+#define TRAINER_PIC_YANG                  154
 
 // The player back pics are assumed to alternate according to the gender values (MALE/FEMALE)
 #define TRAINER_BACK_PIC_RED                    0

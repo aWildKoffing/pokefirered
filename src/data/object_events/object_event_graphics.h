@@ -119,6 +119,7 @@ const u16 gObjectEventPic_Cameraman[] = INCBIN_U16("graphics/object_events/pics/
 const u16 gObjectEventPic_RocketM[] = INCBIN_U16("graphics/object_events/pics/people/rocket_m.4bpp");
 const u16 gObjectEventPic_RocketAdmin[] = INCBIN_U16("graphics/object_events/pics/people/rocket_admin.4bpp");
 const u16 gObjectEventPic_Brittany[] = INCBIN_U16("graphics/object_events/pics/people/brittany.4bpp");
+const u16 gObjectEventPic_Nick[] = INCBIN_U16("graphics/object_events/pics/people/nick.4bpp");
 const u16 gObjectEventPic_Celio[] = INCBIN_U16("graphics/object_events/pics/people/celio.4bpp");
 const u16 gObjectEventPic_Lapras[] = INCBIN_U16("graphics/object_events/pics/pokemon/lapras.4bpp");
 const u16 gObjectEventPic_Zapdos[] = INCBIN_U16("graphics/object_events/pics/pokemon/zapdos.4bpp");

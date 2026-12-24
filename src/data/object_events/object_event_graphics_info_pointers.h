@@ -152,6 +152,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_DeoxysN;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SSAnne;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RocketAdmin;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Brittany;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nick;
 
 
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
@@ -309,4 +310,5 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SS_ANNE]                  = &gObjectEventGraphicsInfo_SSAnne,
     [OBJ_EVENT_GFX_ROCKET_ADMIN]             = &gObjectEventGraphicsInfo_RocketAdmin,
     [OBJ_EVENT_GFX_BRITTANY]                 = &gObjectEventGraphicsInfo_Brittany,
+    [OBJ_EVENT_GFX_NICK]                     = &gObjectEventGraphicsInfo_Nick,
 };

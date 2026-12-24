@@ -26,13 +26,18 @@ Format per entry:
 
 ## [AW-4] XP on capture (optional setting)
 - Source: ad-hoc (interacts with PF-6)
-- Status: Needs testing; intro prompt blocked
-- Context: `FLAG_SYS_EXP_ON_CATCH` (include/constants/flags.h:1376), mirrored into `expOnCatch` (include/battle.h:537). The capture script awards XP when the setting is on (data/battle_scripts_2.s:79-82). A GBA Kid NPC in Oak's Lab toggles the setting (data/maps/PalletTown_ProfessorOaksLab/scripts.inc:1459-1484). Default is off. Commits on the experience-on-capture branch were merged, then fixed in 80353df.
+- Status: Needs testing (all known work done and checked in play 2026-12-23; ready to close)
+- Context: `FLAG_SYS_EXP_ON_CATCH` (include/constants/flags.h:1376), mirrored into `expOnCatch` (include/battle.h:537). The capture script awards XP when the setting is on (data/battle_scripts_2.s:79-82). A GBA Kid NPC in Oak's Lab toggles the setting (data/maps/PalletTown_ProfessorOaksLab/scripts.inc:1459-1496). Default is off. Commits on the experience-on-capture branch were merged, then fixed in 80353df.
+- Decided 2026-12-23: no intro prompt; the GBA Kid is the only toggle. The disabled prompt and its text are removed (2115732b1). Verified in code: it could not work there, because `InitEventData` (src/event_data.c:42) clears all flags after the Oak speech.
+- Fixed 2026-12-23 (2115732b1, branch `fix/aw4-exp-on-catch`):
+  - Replacing a move after a level-up from a catch redrew the battle with the caught Pokémon back and the player's gone. The `monCaught` check was in the player's branch of `CreateBattlerSprite`; it is now in the opponent's (src/reshow_battle_screen.c:233).
+  - A level-up from a catch did not trigger evolution. `FreeResetData_ReturnToOvOrDoEvolutions` now accepts `B_OUTCOME_CAUGHT` as well as `B_OUTCOME_WON` (src/battle_main.c:3876).
+- Added 2026-12-23 (aa561bf81): the GBA Kid's greeting says whether the setting is ON or OFF, so it can be checked without changing it. Verified in the emulator: right after every answer, and the Hard Mode refusal is unchanged.
 - Playtest: the catch setting passed (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`): Totodile stayed at 1147 EXP on a catch with it off; Sentret went from 35 to 67 with it on.
-- Remaining:
-  - The intro Yes/No prompt is commented out in src/oak_speech.c:~1600-1655 ("flagset does not work here"). Likely cause: new-game init clears flags after the Oak speech. Either set the flag after save init, or drop the intro prompt and keep the GBA Kid as the only toggle.
-  - Delete the dead commented-out code if the intro option is dropped.
-- Last updated: 2026-12-22
+- Verified in the emulator (2026-12-23, foe levels and the setting written to memory to force the level-ups): both bugs reproduced on dev bb4ca886e. After the fix, Mudkip evolves after a catch and can be stopped with B, the redrawn sprites are right, evolution after a win still works, a catch with the setting off gives no EXP, and the intro plays through with the setting off.
+  - Evolving and then learning a move after a catch also works: Mudkip to L16, Marshtomp, Mud Shot. Checked replacing a move, declining it, and with a free slot.
+- Remaining: Merge into dev, then close.
+- Last updated: 2026-12-23
 
 ## [AW-5] Rival cast: first appearances + canon rival rework
 - Source: SL-1

@@ -27,13 +27,17 @@ PokemonTower_7F_Text_Grunt2PostBattle::
     .string "You stay out of our business!$"
 
 PokemonTower_7F_Text_Grunt3Intro::
-    .string "You're that bastard from earlier!$"
+    .string "You're that bastard from earlier!\p"
+    .string "My HOUNDOUR has evolved since\n"
+    .string "then. Let me show you!$"
 
 PokemonTower_7F_Text_Grunt3Defeat::
-    .string "Don't fight us ROCKETS!$"
+    .string "HOUNDOOM! No!$"
 
 PokemonTower_7F_Text_Grunt3PostBattle::
-    .string "You're not getting away with this!$"
+    .string "You're not getting away with this!\p"
+    .string "We'll be ready for you in\n"
+    .string "SAFFRON CITY!$"
 
 PokemonTower_7F_Text_MrFujiThankYouFollowMe::
     .string "MR. FUJI: Heh?\n"

@@ -33,15 +33,18 @@ RocketHideout_B4F_Text_Grunt2PostBattle::
     .string "ROCKET?$"
 
 RocketHideout_B4F_Text_Grunt3Intro::
-    .string "How can you not see the beauty of\n"
-    .string "our evil?$"
+    .string "So you're the brat wrecking our\n"
+    .string "HIDEOUT.\p"
+    .string "I'm ARCHER, an ADMIN of\n"
+    .string "TEAM ROCKET.\p"
+    .string "No one gets past me to the BOSS!$"
 
 RocketHideout_B4F_Text_Grunt3Defeat::
-    .string "Ayaya!$"
+    .string "Tch… HOUNDOUR wasn't ready!$"
 
 RocketHideout_B4F_Text_Grunt3PostBattle::
-    .string "BOSS!\n"
-    .string "I'm sorry I failed you!$"
+    .string "Laugh while you can, kid.\n"
+    .string "I won't forget your face.$"
 
 RocketHideout_B4F_Text_Grunt1Intro::
     .string "The elevator doesn't work?\n"

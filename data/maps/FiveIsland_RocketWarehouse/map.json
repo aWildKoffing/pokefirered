@@ -63,7 +63,7 @@
     {
       "local_id": "LOCALID_WAREHOUSE_ADMIN2",
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_ADMIN",
       "x": 25,
       "y": 11,
       "elevation": 3,

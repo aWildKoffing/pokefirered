@@ -70,6 +70,8 @@ FiveIsland_RocketWarehouse_Text_MadeItSoYouCanComeBackThrough::
     .string "harsh challenge.$"
 
 FiveIsland_RocketWarehouse_Text_Admin2Intro::
+    .string "You! The HIDEOUT, the TOWER,\n"
+    .string "SILPH CO…\p"
     .string "That's quite enough of you \n"
     .string "playing the hero, kid.\p"
     .string "Spreading lies about how TEAM\n"

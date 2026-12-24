@@ -37,6 +37,8 @@ on from the same frame. Quote commands that take an argument ("goto 6,8").
   trainers MAP ...    list trainers not beaten yet
   gym MAP|none        aim for this gym: shows how far you may grind for its leader
   train LEVEL [N ...] grind party members (default all) up to LEVEL, here
+  avoid MAP ...       do not route through these maps, such as a cave that is a short cut
+                      (no names: none)
   bench NAME ...      keep these out of the lead (no names: nobody)
   teach TM39 N [SLOT] teach a TM or HM to member N, forgetting move 1-4
   flash               light up a dark cave with a Pokemon that knows Flash
@@ -1123,6 +1125,7 @@ class Game:
         world = {}
 
         closed = () if self.flag(0x2A6) else ('SaffronCity',)  # FLAG_GOT_TEA: the first guard drinks it, then all let you by
+        closed += tuple(self.config.get('avoid', ()))
 
         def area(ids):
             if ids not in world:
@@ -1299,7 +1302,12 @@ class Game:
                 if self.get('B', 'gMapHeader', 0x15) == 1 and not self.flag(self.sys_flags + 6) and any(148 in self.mon(i)['moves'] for i in range(len(self.party()))):
                     self.flash()
             elif why and (not self.interrupted() or not self.fought and (self.map_id(), *self.player()[:2]) in scripts):
-                # The same script twice in one place means that it is turning us back.
+                # The same script twice in one place means that it is turning us back. Step around it if that is no detour.
+                rest = None if after[:3] in avoid else self.plan(goal, avoid | {after[:3]}) if self.free() else None
+                if rest and len(rest) <= len(path) + 12:
+                    avoid.add(after[:3])
+                    path = rest
+                    continue
                 print(f'stopped in {self.map_name(self.map_id())} at {self.player()[:2]}')
                 return False
             else:
@@ -2324,7 +2332,10 @@ class Game:
         print('could not leave the PC; take a screenshot')
 
     def deposit(self, slot):
-        """Put party member `slot` (2-6) in the first box, for gyms whose official limits the party."""
+        """Put a party member in the first box, for gyms whose official limits the party."""
+        if not slot and len(self.party()) > 1:
+            self.make_lead(1, quiet=True)  # the first one cannot be stored, but walking may have put anyone there
+            slot = 1
         key = self.key_of(slot)
         if not self.open_storage(1):
             return
@@ -2601,9 +2612,12 @@ def execute(g, line):
     elif cmd == 'gym':
         g.aim(args[0])
     elif cmd == 'train':
-        g.train(int(args[0]), [int(a) - 1 for a in args[1:]])
+        g.train(int(args[0]), [g.slot_of(a) for a in args[1:]])
     elif cmd == 'bench':
         g.config['bench'] = args
+        g.keep_config()
+    elif cmd == 'avoid':
+        g.config['avoid'] = [g.map_name(g.find_map(a)) for a in args]
         g.keep_config()
     elif cmd == 'teach':
         g.teach(args[0].upper(), g.slot_of(args[1]), int(args[2]) - 1 if len(args) > 2 else None)

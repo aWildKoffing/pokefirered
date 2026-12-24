@@ -5,7 +5,12 @@ CeruleanCity_MapScripts::
 CeruleanCity_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_CERULEAN_CITY
 	call_if_unset FLAG_GOT_SS_TICKET, CeruleanCity_EventScript_BlockExits
+	call_if_eq VAR_MAP_SCENE_CERULEAN_CITY_NICK, 3, CeruleanCity_EventScript_HideNick
 	end
+
+CeruleanCity_EventScript_HideNick::
+	setflag FLAG_TEMP_12
+	return
 
 CeruleanCity_EventScript_BlockExits::
 	setobjectxyperm LOCALID_CERULEAN_POLICEMAN, 30, 12
@@ -360,18 +365,61 @@ CeruleanCity_EventScript_GymSign::
 CeruleanCity_EventScript_Nick::
 	lock
 	faceplayer
-	goto_if_eq VAR_CERULEAN_NICK_INTRO_DONE, 1, .NickDoBattle
+	goto_if_defeated TRAINER_NICK_CERULEAN, CeruleanCity_EventScript_NickGiveGift
+	goto_if_eq VAR_MAP_SCENE_CERULEAN_CITY_NICK, 1, CeruleanCity_EventScript_NickAskToBattle
 	msgbox CeruleanCity_Text_NickIntro
-	setvar VAR_CERULEAN_NICK_INTRO_DONE, 1
-	goto .NickEnd
-.NickDoBattle:
-	msgbox CeruleanCity_Text_NickWantToBattle
-	trainerbattle_earlyrival TRAINER_NICK_CERULEAN, 0, CeruleanCity_Text_NickDefeat, CeruleanCity_Text_NickVictory
-	fadescreen FADE_TO_BLACK
+	setvar VAR_MAP_SCENE_CERULEAN_CITY_NICK, 1
+	release
+	end
+
+CeruleanCity_EventScript_NickAskToBattle::
+	msgbox CeruleanCity_Text_NickWantToBattle, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, CeruleanCity_EventScript_NickDeclineBattle
+	msgbox CeruleanCity_Text_NickIfYouInsist
+	trainerbattle_earlyrival TRAINER_NICK_CERULEAN, RIVAL_BATTLE_HEAL_AFTER, CeruleanCity_Text_NickDefeat, CeruleanCity_Text_NickVictory
+	call_if_eq VAR_RESULT, TRUE, CeruleanCity_EventScript_NickPlayerLost
+@ With a full bag he stays, and gives the gift when talked to again.
+CeruleanCity_EventScript_NickGiveGift::
+	goto_if_eq VAR_MAP_SCENE_CERULEAN_CITY_NICK, 2, CeruleanCity_EventScript_NickGiveMachoBrace
+	msgbox CeruleanCity_Text_NickGiveScopeLens
+	checkitemspace ITEM_SCOPE_LENS
+	goto_if_eq VAR_RESULT, FALSE, CeruleanCity_EventScript_NickNoRoom
+	giveitem_msg CeruleanCity_Text_ReceivedScopeLensFromNick, ITEM_SCOPE_LENS
+	msgbox CeruleanCity_Text_NickKeepingAnEyeOnYou
+	goto CeruleanCity_EventScript_NickFlyAway
+	end
+
+CeruleanCity_EventScript_NickGiveMachoBrace::
+	msgbox CeruleanCity_Text_NickGiveMachoBrace
+	checkitemspace ITEM_MACHO_BRACE
+	goto_if_eq VAR_RESULT, FALSE, CeruleanCity_EventScript_NickNoRoom
+	giveitem_msg CeruleanCity_Text_ReceivedMachoBraceFromNick, ITEM_MACHO_BRACE
+	msgbox CeruleanCity_Text_NickSeeYa
+	goto CeruleanCity_EventScript_NickFlyAway
+	end
+
+CeruleanCity_EventScript_NickFlyAway::
+	setvar VAR_MAP_SCENE_CERULEAN_CITY_NICK, 3
+	closemessage
+	@ The bird passes over the player, and so over Nick, about 15 frames in.
+	dofieldeffect FLDEFF_NPCFLY_OUT
+	delay 15
 	removeobject LOCALID_CERULEAN_CHALLENGER_NICK
-	fadescreen FADE_FROM_BLACK
-	goto .NickEnd
-.NickEnd:
+	waitfieldeffect FLDEFF_NPCFLY_OUT
+	release
+	end
+
+CeruleanCity_EventScript_NickPlayerLost::
+	setvar VAR_MAP_SCENE_CERULEAN_CITY_NICK, 2
+	return
+
+CeruleanCity_EventScript_NickDeclineBattle::
+	msgbox CeruleanCity_Text_NickDeclineBattle
+	release
+	end
+
+CeruleanCity_EventScript_NickNoRoom::
+	msgbox CeruleanCity_Text_NickNoRoom
 	release
 	end
 

@@ -194,7 +194,7 @@
 #define VAR_0x408B                                                             0x408B
 
 
-#define VAR_CERULEAN_NICK_INTRO_DONE                 0x408C
+#define VAR_MAP_SCENE_CERULEAN_CITY_NICK             0x408C // 0: not met, 1: met, 2: beat the player and owes the gift for it, 3: gone
 #define VAR_GYM_LEVEL_CAPS         0x408D // array of 8, see sGymLeaders in field_specials.c
 #define VAR_0x4095                 0x4095
 #define VAR_0x4096                 0x4096

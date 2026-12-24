@@ -108,8 +108,10 @@ Format per entry:
   - 251: add rating tiers from 150 to 250 and exclude the unobtainable mythicals.
 - Added: 2026-12-22
 
+## Closed
+
 ## [BG-12] Nick in Cerulean can be battled without limit
-- Status: Open
+- Status: Closed (2026-12-24; fix in c9e6f5295)
 - Severity: Med
 - Repro:
   1. Load (local, gitignored) `playtests/2026-12-22-run4-totodile/saves/nick-returned.sav`. Nick has already been beaten and is back.
@@ -120,10 +122,13 @@ Format per entry:
   - Verified in code: his object has `"flag": "0"` (data/maps/CeruleanCity/map.json:199), so `removeobject` in `CeruleanCity_EventScript_Nick` (data/maps/CeruleanCity/scripts.inc:360) has no flag to set and lasts only until the map reloads.
   - Verified in code: his script never checks whether he was beaten. `trainerbattle_earlyrival` (scripts.inc:369) goes straight to `EventScript_DoNoIntroTrainerBattle` (src/battle_setup.c:854), which does not check the trainer flag.
   - Verified in play: beaten again from the save above.
-- Proposed fix: give him a flag, as Ben has (`FLAG_BEAT_BEN_MT_MOON`: data/maps/MtMoon_B2F/map.json:187, set at data/maps/MtMoon_B2F/scripts.inc:79).
+- Fix (commit c9e6f5295, branch `fix/bg12-nick-single-battle`). No new saved flag, so existing saves where he was beaten are fixed too. The gifts added later the same day (AW-5) changed when he is hidden and what he says; this describes the original fix:
+  - `CeruleanCity_OnTransition` hides him with `FLAG_TEMP_12` once his trainer flag is set (data/maps/CeruleanCity/scripts.inc:8, map.json:199).
+  - He uses `RIVAL_BATTLE_HEAL_AFTER` like Yang (scripts.inc:375): losing heals the party, costs no money and still sets his trainer flag, so he is battled once, win or lose.
+  - After the battle he says the last line of his old in-battle text on the map, then leaves with the engine's unused `FLDEFF_NPCFLY_OUT` bird (scripts.inc:380). He gives no gift.
+  - Verified in the emulator: win and loss (party forced to 1 HP), talking to him from below and from the left; gone after saving and continuing, after re-entering from the Pokémon Center, and from Route 4 (win only); gone from `nick-returned.sav` after one map change.
+  - Known limit, from reading the code: a save made in Cerulean before this fix shows him until the first map change.
 - Added: 2026-12-22
-
-## Closed
 
 ## [BG-13] Friendship bar on the summary screen is labelled "EXP"
 - Status: Closed (2026-12-23; fix in 2c9cbcf19)

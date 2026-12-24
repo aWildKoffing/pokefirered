@@ -18,7 +18,6 @@
 #define MULTICHOICE_EXIT_2                                     11
 #define MULTICHOICE_EXIT_3                                     12
 #define MULTICHOICE_BIKE_SHOP                                  13
-#define MULTICHOICE_GAME_CORNER_POKEMON_PRIZES                 14
 #define MULTICHOICE_TRAINER_SCHOOL_WHITEBOARD                  15
 #define MULTICHOICE_YES_NO_INFO                                16
 #define MULTICHOICE_SINGLE_DOUBLE_MULTI_INFO_EXIT              17
@@ -34,7 +33,6 @@
 #define MULTICHOICE_GAME_CORNER_COIN_PURCHASE_COUNTER          27
 #define MULTICHOICE_EXCELLENT_NOT_SO_BAD                       28
 #define MULTICHOICE_RIGHT_LEFT                                 29
-#define MULTICHOICE_GAME_CORNER_TMPRIZES                       30
 #define MULTICHOICE_DEPT_STORE_ELEVATOR                        31
 #define MULTICHOICE_THIRSTY_GIRL_FRESH_WATER                   32
 #define MULTICHOICE_THIRSTY_GIRL_SODA_POP                      33
@@ -45,7 +43,6 @@
 #define MULTICHOICE_THIRSTY_GIRL_FRESH_WATER_SODA_POP_LEMONADE 38
 #define MULTICHOICE_TRADE_CENTER_COLOSSEUM                     39
 #define MULTICHOICE_LINK_WIRELESS                              40
-#define MULTICHOICE_GAME_CORNER_BATTLE_ITEM_PRIZES             41
 #define MULTICHOICE_ROCKET_HIDEOUT_ELEVATOR                    42
 #define MULTICHOICE_LINKED_DIRECT_UNION                        43
 #define MULTICHOICE_ISLAND_23                                  44
@@ -81,6 +78,9 @@
 #define LISTMENU_WIRELESS_LECTURE_HEADERS  4
 #define LISTMENU_BERRY_POWDER              5
 #define LISTMENU_TRAINER_TOWER_FLOORS      6
+#define LISTMENU_GAME_CORNER_POKEMON_PRIZES      7
+#define LISTMENU_GAME_CORNER_TM_PRIZES           8
+#define LISTMENU_GAME_CORNER_BATTLE_ITEM_PRIZES  9
 
 // Std String Ids
 #define STDSTRING_COOL              0

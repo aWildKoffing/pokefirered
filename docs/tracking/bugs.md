@@ -139,6 +139,7 @@ Format per entry:
   - It appears on the Skills page only (user decision, 2026-12-23). It used to stay visible on the Moves page after closing the move details.
   - `UpdateFriendBarObjs` (src/pokemon_summary_screen.c:4479) maps 0-255 across 8 fill tiles, 4 points per pixel.
   - Verified in play: fill at 0, 32, 64, 100, 128, 192, 254 (one pixel short) and 255 (full); page flips in both directions, move details, switching Pokémon, and no bar on an egg. Screenshots (local, gitignored): `playtests/2026-12-23-bg13-friend-bar/`.
+  - Verified in play, other ways into the summary: from the PC (boxed and party Pokémon), the bar shows each Pokémon's own value, on the Skills page only. Choosing a move to replace (TM, level-up in battle, evolution, move tutor) or to delete (move deleter) shows no bar, and the normal summary is correct afterwards. Not tested: the summary on the trade screen, which needs two linked games.
   - Also closes AW-2 (friendship bar on the summary screen, from PF-12; commits d64fbd5, 2f29d08 and 4e5a1cbbd), whose entry is removed.
 - Added: 2026-12-22
 

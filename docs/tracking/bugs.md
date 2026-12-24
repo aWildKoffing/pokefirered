@@ -63,8 +63,10 @@ Format per entry:
   - 251: add rating tiers from 150 to 250 and exclude the unobtainable mythicals.
 - Added: 2026-12-22
 
+## Closed
+
 ## [BG-15] Celadon Game Corner prize menus don't match the prizes
-- Status: Needs testing (fixed in 83a70bb68, branch `fix/game-corner-prizes`; verified in the emulator)
+- Status: Closed (2026-12-24, PR 28 merged into dev at e9876bb48; fix in 83a70bb68)
 - Severity: Med
 - Repro:
   1. Get the Coin Case and at least 1200 coins, and go to the Game Corner prize room.
@@ -81,8 +83,6 @@ Format per entry:
   - Verified in the emulator: every row bought once, with the right prize and price; NO THANKS and B on each counter; answering NO (items); too few coins (Pokémon and TMs).
   - Not tested: buying with a full party (goes to the PC) or a full bag, and the other menus that share `ListMenu` (Silph Co. elevator, berry powder, badge list), whose settings are unchanged.
 - Added: 2026-12-24
-
-## Closed
 
 ## [BG-8] Game reset to the intro in the middle of a trainer battle (not reproduced)
 - Status: Closed (2026-12-24; playtest tool fault, not a game bug; tool fixed in 852ccbf4d)

@@ -23,6 +23,7 @@
 #include "fieldmap.h"
 #include "event_object_movement.h"
 #include "money.h"
+#include "event_data.h"
 #include "quest_log.h"
 #include "script.h"
 #include "constants/songs.h"
@@ -868,6 +869,12 @@ static void BuyMenuPrintItemQuantityAndPrice(u8 taskId)
     BuyMenuPrint(3, FONT_SMALL, gStringVar4, 2, 0xA, 0, 0, 0, 1);
 }
 
+// Stones that evolve Pokémon too strong for the early game are listed, but not sold until Koga is beaten
+static bool8 IsItemOutOfStock(u16 itemId)
+{
+    return (itemId == ITEM_MOON_STONE || itemId == ITEM_SUN_STONE) && !FlagGet(FLAG_DEFEATED_KOGA);
+}
+
 static void Task_BuyMenu(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
@@ -892,7 +899,11 @@ static void Task_BuyMenu(u8 taskId)
             BuyMenuPrintCursor(tListTaskId, 2);
             RecolorItemDescriptionBox(1);
             sShopData.itemPrice = ItemId_GetPrice(itemId);
-            if (!IsEnoughMoney(&gSaveBlock1Ptr->money, sShopData.itemPrice))
+            if (IsItemOutOfStock(itemId))
+            {
+                BuyMenuDisplayMessage(taskId, gText_OutOfStock, BuyMenuReturnToItemList);
+            }
+            else if (!IsEnoughMoney(&gSaveBlock1Ptr->money, sShopData.itemPrice))
             {
                 BuyMenuDisplayMessage(taskId, gText_YouDontHaveMoney, BuyMenuReturnToItemList);
             }

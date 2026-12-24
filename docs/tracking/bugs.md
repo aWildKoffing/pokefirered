@@ -108,6 +108,25 @@ Format per entry:
   - 251: add rating tiers from 150 to 250 and exclude the unobtainable mythicals.
 - Added: 2026-12-22
 
+## [BG-15] Celadon Game Corner prize menus don't match the prizes
+- Status: Needs testing (fixed in 83a70bb68, branch `fix/game-corner-prizes`; verified in the emulator)
+- Severity: Med
+- Repro:
+  1. Get the Coin Case and at least 1200 coins, and go to the Game Corner prize room.
+  2. At the middle counter, pick "SCYTHER 5,500 COINS" and answer YES.
+- Expected / Actual: Expected: a Scyther at the listed price. Actual: a Pinsir for 1200. Before the fix:
+  - Pokémon: Dratini offered Eevee, Scyther gave Pinsir, Porygon offered Scyther, and NO THANKS offered Heracross. Dratini, Larvitar, Tauros, Kangaskhan, Skarmory and Porygon could not be bought.
+  - Items: Yellow Flute offered Magnet, and NO THANKS offered Yellow Flute.
+  - TMs: prices were the old ones, TM02 was missing, and NO THANKS left the text and coin boxes on screen while the player could walk.
+- Suspected cause: verified: 013ca1453 changed the prizes and prices only in data/maps/CeladonCity_GameCorner_PrizeRoom/scripts.inc. The menu rows and prices in src/script_menu.c and src/strings.c stayed vanilla, and the script only receives the row number. TM02 also reused `case 4`.
+- Fix:
+  - The three counters use the scrolling `ListMenu` special (`LISTMENU_GAME_CORNER_*` in include/constants/menu.h, rows in `sListMenuLabels`, src/field_specials.c), because 13 rows don't fit in a multichoice. The old multichoice lists and strings are removed.
+  - Menu text now has the prizes and prices of 013ca1453: 12 Pokémon, 6 TMs, 6 items. The prices charged are unchanged.
+  - tools/playtest/playtest.py stops at this kind of menu instead of pressing A.
+  - Verified in the emulator: every row bought once, with the right prize and price; NO THANKS and B on each counter; answering NO (items); too few coins (Pokémon and TMs).
+  - Not tested: buying with a full party (goes to the PC) or a full bag, and the other menus that share `ListMenu` (Silph Co. elevator, berry powder, badge list), whose settings are unchanged.
+- Added: 2026-12-24
+
 ## Closed
 
 ## [BG-12] Nick in Cerulean can be battled without limit

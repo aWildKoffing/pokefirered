@@ -74,8 +74,9 @@ Format per entry:
   - Verified in play from three badge 4 saves (Cyndaquil, Squirtle, Bulbasaur): no losses, Koga beaten first try in 10-16 turns at an average of L41. The party's lead over the trainers' aces fell from +8 to +11 levels to about +2 to +4. The final build was replayed on the Hideout (B1F, B2F), Routes 12-18, the gym and Koga.
   - Vs. Seeker rematches unlocked on reaching Fuchsia (19dd6b182): the 11 on Routes 12-18 that had become weaker than the first battle went from L27-33 to L36-41. Each is the trainer's new first party 3-4 levels higher, with most species evolved. Exp for one round of all 11 is about the same as before (27.0k to 27.4k). Verified in play: all 11 fought with the Vs. Seeker after Koga (party L42-45), no losses or faints.
   - Postgame Vs. Seeker rematches (7c4d566e6): the 10 parties of Robert, Susie (two), Lukas, Benny, Grace, Ruben, Camron, Corey and Jacob now use the species of their new first parties, evolved, at their old levels (L47-52). They have fewer Pokémon, so one round of all 10 gives 35.0k exp instead of 51.2k. Each was fought once in play with the champion flag set in the emulator and a L42-45 party (8 won, 2 lost). Difficulty against a real postgame party is not tested.
+  - Game Corner coin prices (2026-12-24, user request, 83a70bb68): 50 for ¥1,000, 500 for ¥9,000 (was ¥10,000) and a new option of 2,500 for ¥40,000. The clerk mentions the bulk discount (`CeladonCity_GameCorner_EventScript_CoinsClerk`, data/maps/CeladonCity_GameCorner/scripts.inc:21; menu in src/script_menu.c:169). Verified in the emulator: each purchase, EXIT and B, exact and short money, the 9,999-coin limit, and no Coin Case. Prize prices are unchanged (BG-15).
 - Remaining: Extend the difficulty curve past Koga: Silph Co. trainers still average an ace of L29 and the Saffron Gym L34. Wild levels on Routes 12-18 (L18-29) are now well below the trainers. Playtest the Mt Moon fossil fix and the level balance of the new Route 12-18 and 21 tables.
-- Last updated: 2026-12-23
+- Last updated: 2026-12-24
 
 ## [AW-8] QoL batch
 - Source: ad-hoc

@@ -64,7 +64,7 @@ When extending `playtest.py`:
    ```
 
    `sav NAME` and `save NAME` use the current run's folder (see Run folder below).
-   Make one with `new "intro NAME RIVAL [GIRL]"`, then `save FILE`.
+   Make one with `new "intro NAME RIVAL [GIRL] [HARD]"`, then `save FILE`.
 
 3. **Play.** Each call resumes where the last one stopped:
 
@@ -96,11 +96,11 @@ When extending `playtest.py`:
 | Heal | `heal`: at a Pokemon Center, or from the bag inside an unbeaten gym |
 | Train | `clear` first; then `gym MAP` for the limit, and `train LEVEL` where wild Pokemon live |
 | Keep someone out of the lead | `bench NAME` (HM users, catches you will not raise) |
-| New game | `new "intro NAME RIVAL [GIRL]"` ends in the bedroom |
+| New game | `new "intro NAME RIVAL [GIRL] [HARD]"` ends in the bedroom |
 | Name something | `type NAME` on the naming screen; `nickname NAME` after a catch |
 | Shop | in a Mart: `shop` lists the stock, `buy POTION*4 ANTIDOTE` |
 | Items | `bag`; `use POTION 1` in the field or in battle |
-| Party order | `lead N` in the field, `switch N` in battle |
+| Party order | `lead N` in the field, `switch N` in battle. Walking puts the weakest member first, so prefer names: `lead`, `deposit`, `use ITEM` and `teach` take a species |
 | Save in-game | `save [FILE]`, which also exports a .sav |
 | Start menu screens | `menu card` (or pokedex, pokemon, bag, option), then `shot` |
 | Selling, held items, PC boxes | `press` and `shot` |
@@ -183,6 +183,11 @@ When extending `playtest.py`:
   `BattlePokemon`, `Pokemon`, `Main`, `Task`, `MapHeader` or tileset structs, update them.
 - If `struct BattleMove` has a `split` member (expected at byte 9), it decides whether a
   move is physical or special. Without one, the type does, as in the original game.
+
+**Hard Mode**
+- The tool sees the flag: it uses no items in battle, and the grind limit stops at the level cap.
+- Losing inside a gym raises that gym's cap to the party's highest level, so the same team can retry.
+  A member that passes the cap anywhere else is refused, so check the levels before entering.
 
 **Host**
 - Needs the `mgba` and `core18` snaps, `gcc` and `arm-none-eabi-nm`. The C shim is

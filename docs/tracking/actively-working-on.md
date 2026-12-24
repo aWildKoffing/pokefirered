@@ -14,16 +14,6 @@ Format per entry:
 
 ---
 
-## [AW-2] Friendship bar on summary screen
-- Source: PF-12
-- Status: Needs testing (playtest passed 2026-12-22; one comment to remove)
-- Context: Friendship bar sprites created beside the EXP bar (`CreateFriendBarObjs`, src/pokemon_summary_screen.c:2346). `UpdateFriendBarObjs` (:4469) maps 0-255 across 6 fill tiles at 43 pts/tile. Max friendship is special-cased to show a full bar (:4492, commit 4e5a1cbbd; verified in code and in play). Commits d64fbd5, 2f29d08 ("Friendship tweaks"), 4e5a1cbbd.
-- Remaining:
-  - Remove the stale `// ADD:` comment at :2345.
-  - Playtest: passed (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`): empty at 0, half at 128, just short at 254, completely full at 255, no bar on an egg.
-  - The bar is labelled "EXP": see BG-13.
-- Last updated: 2026-12-22
-
 ## [AW-3] Level-up learnset revision (original 252)
 - Source: PF-8
 - Status: Needs testing (balance playtest)

@@ -1246,6 +1246,27 @@ void ListMenu(void)
         task->data[6] = 0;
         task->data[15] = taskId;
         break;
+    case LISTMENU_GAME_CORNER_POKEMON_PRIZES:
+        task->data[0] = 7;
+        task->data[1] = 13;
+        task->data[2] = 16;
+        task->data[3] = 1;
+        task->data[4] = 17;
+        task->data[5] = 12;
+        task->data[6] = 0;
+        task->data[15] = taskId;
+        break;
+    case LISTMENU_GAME_CORNER_TM_PRIZES:
+    case LISTMENU_GAME_CORNER_BATTLE_ITEM_PRIZES:
+        task->data[0] = 7;
+        task->data[1] = 7;
+        task->data[2] = 16;
+        task->data[3] = 1;
+        task->data[4] = 17;
+        task->data[5] = 12;
+        task->data[6] = 0;
+        task->data[15] = taskId;
+        break;
     case 99:
         break;
     default:
@@ -1255,7 +1276,7 @@ void ListMenu(void)
     }
 }
 
-static const u8 *const sListMenuLabels[][12] = {
+static const u8 *const sListMenuLabels[][13] = {
     [LISTMENU_BADGES] = 
     {
         gText_BoulderBadge,
@@ -1326,6 +1347,42 @@ static const u8 *const sListMenuLabels[][12] = {
         gText_Rooftop,
         gText_B1F,
         gOtherText_Exit,
+    },
+    [LISTMENU_GAME_CORNER_POKEMON_PRIZES] =
+    {
+        gText_Abra_100Coins,
+        gText_Clefairy_300Coins,
+        gText_Eevee_999Coins,
+        gText_Pinsir_1200Coins,
+        gText_Scyther_1200Coins,
+        gText_Heracross_1500Coins,
+        gText_Dratini_2500Coins,
+        gText_Larvitar_2500Coins,
+        gText_Tauros_3200Coins,
+        gText_Kangaskhan_3200Coins,
+        gText_Skarmory_4500Coins,
+        gText_Porygon_4500Coins,
+        gText_NoThanks_2,
+    },
+    [LISTMENU_GAME_CORNER_TM_PRIZES] =
+    {
+        gText_Tm13_2500Coins,
+        gText_Tm23_1800Coins,
+        gText_Tm24_2500Coins,
+        gText_Tm30_2500Coins,
+        gText_Tm35_2500Coins,
+        gText_Tm02_3500Coins,
+        gText_NoThanks_2,
+    },
+    [LISTMENU_GAME_CORNER_BATTLE_ITEM_PRIZES] =
+    {
+        gText_SmokeBall_800Coins,
+        gText_MiracleSeed_1000Coins,
+        gText_Charcoal_1000Coins,
+        gText_MysticWater_1000Coins,
+        gText_Magnet_1000Coins,
+        gText_YellowFlute_1600Coins,
+        gText_NoThanks_2,
     }
 };
 

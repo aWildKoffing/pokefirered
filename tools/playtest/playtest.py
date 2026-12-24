@@ -309,7 +309,7 @@ class Game:
     def choosing(self):
         """Name of the menu waiting for a decision, if any."""
         menus = {a: n for n in ('Task_YesNoMenu_HandleInput', 'Task_MultichoiceMenu_HandleInput',
-                                'Task_ShopMenu', 'Task_StartMenuHandleInput',
+                                'Task_ShopMenu', 'Task_StartMenuHandleInput', 'Task_ListMenuHandleInput',
                                 'Task_TopMenuHandleInput', 'Task_TopMenu_ItemStorageSubmenu_HandleInput') for a in self.copies[n]}
         for i in range(16):
             func, active = self.get('IB', 'gTasks', i * 40)

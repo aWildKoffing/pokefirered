@@ -47,8 +47,26 @@ Format per entry:
 - Proposed fix: set a price, for example on par with Net Ball at 1000, or remove it from the Mart list if it was added by mistake. If kept, decide how it should behave outside the Safari Zone.
 - Added: 2026-12-22
 
+## [BG-11] Pokédex rewards broken since KANTO_DEX_COUNT became 251 (Oak's rating, diploma, Trainer Card star)
+- Status: Open
+- Severity: Low
+- Repro (from code, not observed in play):
+  1. Catch between 150 and 249 species with national numbers up to 251.
+  2. Ask Prof. Oak to rate the Pokédex.
+- Expected / Actual: Expected: a rating that matches the count. Actual: the "fewer than 10" text.
+- Suspected cause:
+  - Verified in code: commit 123d79ec1 set `KANTO_DEX_COUNT` to `NATIONAL_DEX_CELEBI` (include/constants/pokedex.h:425). `GetProfOaksRatingMessageByCount` (src/prof_pc.c) has tiers only up to 150, then checks for exactly 250 or 251. Everything between falls through to `PokedexRating_Text_LessThan10` (src/prof_pc.c:103).
+  - Verified in code: at exactly 250 it still exempts only Mew.
+  - Verified in code: `HasAllKantoMons` (src/pokedex.c:110) now needs numbers 1-250, including Mew, Lugia and Ho-Oh. It gates the Celadon diploma (data/maps/CeladonCity_Condominiums_3F/scripts.inc:19) and a Trainer Card star (src/trainer_card.c:850).
+- Proposed fix: decide first whether these rewards should cover 151 or 251 species.
+  - 151: use a separate constant for them and leave `KANTO_DEX_COUNT` for the Pokédex display.
+  - 251: add rating tiers from 150 to 250 and exclude the unobtainable mythicals.
+- Added: 2026-12-22
+
+## Closed
+
 ## [BG-8] Game reset to the intro in the middle of a trainer battle (not reproduced)
-- Status: Open (reproduced 2026-12-23; the repro is a playtest tool fault, independently confirmed; the first sighting is unproven)
+- Status: Closed (2026-12-24; playtest tool fault, not a game bug; tool fixed in 852ccbf4d)
 - Severity: High (if real)
 - Repro (only seen once):
   1. Load (local, gitignored) `playtests/2026-12-22-run3-squirtle/saves/cerulean.sav`. This is the run 3 save just before the Cerulean rival, though from the replay rather than the crashing attempt.
@@ -70,11 +88,12 @@ Format per entry:
   - Compared with runs that were never reloaded, the fixed loader matched exactly at 216 of 216 points; the old one differed at 40 of 216.
   - No reset or Bad EGG in 96 battles from the two saved states with the fixed loader, with varied timing and moves (many played out alike).
   - Limits: only mGBA 0.8.4 was used, and the first sighting was not tested.
-- Six full playthroughs with the fixed loader, 2026-12-24 on bbd349437: no reset in about 3,700 battles. Ready to close if you agree.
+- Six full playthroughs with the fixed loader, 2026-12-24 on bbd349437: no reset in about 3,700 battles.
+- Closed 2026-12-24 (user decision) as a playtest tool issue. No game code changed. The first sighting was never tied to the tool fault directly; see Limits above.
 - Last updated: 2026-12-24
 
 ## [BG-9] Foe name shows as "Bad EGG" after a trainer uses a healing item (not reproduced)
-- Status: Open (reproduced 2026-12-23; the repro is a playtest tool fault, independently confirmed; the first sighting is unproven)
+- Status: Closed (2026-12-24; playtest tool fault, not a game bug; tool fixed in 852ccbf4d)
 - Severity: Med
 - Repro (only seen once):
   1. Load (local, gitignored) `playtests/2026-12-21-run1-bulbasaur/saves/before-Surge.sav`.
@@ -92,26 +111,9 @@ Format per entry:
   - Path: the state was saved in `GetMonData3` -> `GetBoxMonData3` -> `CalculateBoxMonChecksum` -> `GetSubstruct` -> `__umodsi3`. The repeated shift makes `personality % 24` return 93404522 instead of 2, so the checksum is computed from the wrong data and no longer matches.
   - Repeating that one instruction by hand after an exact load gives the same Bad EGG; correcting the old load by 2 bytes gives the normal win.
   - Limits: the first sighting (Lt. Surge's Flaaffy) was not tested.
-- Six full playthroughs with the fixed loader, 2026-12-24 on bbd349437: no "Bad EGG" in the logs of about 3,700 battles, 12 of them against Lt. Surge. Ready to close if you agree.
+- Six full playthroughs with the fixed loader, 2026-12-24 on bbd349437: no "Bad EGG" in the logs of about 3,700 battles, 12 of them against Lt. Surge.
+- Closed 2026-12-24 (user decision) as a playtest tool issue. No game code changed. The first sighting was never tied to the tool fault directly; see Limits above.
 - Last updated: 2026-12-24
-
-## [BG-11] Pokédex rewards broken since KANTO_DEX_COUNT became 251 (Oak's rating, diploma, Trainer Card star)
-- Status: Open
-- Severity: Low
-- Repro (from code, not observed in play):
-  1. Catch between 150 and 249 species with national numbers up to 251.
-  2. Ask Prof. Oak to rate the Pokédex.
-- Expected / Actual: Expected: a rating that matches the count. Actual: the "fewer than 10" text.
-- Suspected cause:
-  - Verified in code: commit 123d79ec1 set `KANTO_DEX_COUNT` to `NATIONAL_DEX_CELEBI` (include/constants/pokedex.h:425). `GetProfOaksRatingMessageByCount` (src/prof_pc.c) has tiers only up to 150, then checks for exactly 250 or 251. Everything between falls through to `PokedexRating_Text_LessThan10` (src/prof_pc.c:103).
-  - Verified in code: at exactly 250 it still exempts only Mew.
-  - Verified in code: `HasAllKantoMons` (src/pokedex.c:110) now needs numbers 1-250, including Mew, Lugia and Ho-Oh. It gates the Celadon diploma (data/maps/CeladonCity_Condominiums_3F/scripts.inc:19) and a Trainer Card star (src/trainer_card.c:850).
-- Proposed fix: decide first whether these rewards should cover 151 or 251 species.
-  - 151: use a separate constant for them and leave `KANTO_DEX_COUNT` for the Pokédex display.
-  - 251: add rating tiers from 150 to 250 and exclude the unobtainable mythicals.
-- Added: 2026-12-22
-
-## Closed
 
 ## [BG-14] Koga's last Weezing uses Explosion against the player's last Pokémon, a draw that counts as a loss
 - Status: Closed (2026-12-24; works as intended, no code change)

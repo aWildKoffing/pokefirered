@@ -44,6 +44,7 @@ Format per entry:
   - A level-up from a catch did not trigger evolution. `FreeResetData_ReturnToOvOrDoEvolutions` now accepts `B_OUTCOME_CAUGHT` as well as `B_OUTCOME_WON` (src/battle_main.c:3876).
 - Playtest: the catch setting passed (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`): Totodile stayed at 1147 EXP on a catch with it off; Sentret went from 35 to 67 with it on.
 - Verified in the emulator (2026-12-23, foe levels and the setting written to memory to force the level-ups): both bugs reproduced on dev bb4ca886e. After the fix, Mudkip evolves after a catch and can be stopped with B, the redrawn sprites are right, evolution after a win still works, a catch with the setting off gives no EXP, and the intro plays through with the setting off.
+  - Evolving and then learning a move after a catch also works: Mudkip to L16, Marshtomp, Mud Shot. Checked replacing a move, declining it, and with a free slot.
 - Remaining: Merge into dev, then close.
 - Last updated: 2026-12-23
 

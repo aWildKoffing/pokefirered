@@ -7443,7 +7443,7 @@ const struct Trainer gTrainers[] = {
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
         .party = NO_ITEM_DEFAULT_MOVES(sParty_ChallengerNickCerulean),
     },
-    [TRAINER_MT_MOON_BEN] = {
+    [TRAINER_BEN_MT_MOON] = {
         .trainerClass = TRAINER_CLASS_CHALLENGER,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS,
         .trainerPic = TRAINER_PIC_BEN,

@@ -155,3 +155,17 @@ Format per entry:
 - Remaining:
   - Later battles for the second portraits of Nick and Ben.
 - Last updated: 2026-12-24
+
+## [AW-14] Mart stock and money sinks
+- Source: ad-hoc
+- Status: Needs testing (balance playtest)
+- Context: the 2026-12-24 playtests held ¥43,000-58,000 at Erika and ¥99,000-130,000 at Koga with little to spend it on. Changes (44fc80586, branch `feature/mart-expansion`):
+  - PP items: Ether in every Mart from Cerulean on, Max Ether from Fuchsia on, Elixir from Saffron on, and Max Elixir in Cinnabar, the Sevii Islands, the Indigo Plateau and Trainer Tower. Celadon 3F keeps Ether, Max Ether and Elixir; its Max Elixir is gone, and PP Up moved to the 5F vitamin counter. Viridian, Pewter and the Two Island stall are unchanged.
+  - Celadon 2F TMs grow with the number of badges, whichever they are: 6 TMs, then 12, 18, 23, 31 and 34 at 4, 5, 6, 7 and 8 badges (data/maps/CeladonCity_DepartmentStore_2F/scripts.inc:46). One list, newest tier first; each badge count starts at its own label. Until 8 badges the clerk says that new TMs come in every so often.
+  - TM prices (src/data/items.json): 2000 for TM10, 17, 44, 45; 3000 for TM37; 4000 for TM01, 04, 06, 08, 19, 22, 31, 40, 42, 47; 5500 for TM29, 36; 7500 for TM26, 50. Selling them pays half, so found and gift copies are worth more too.
+  - Not sold on purpose: the six Game Corner TMs (TM02, 13, 23, 24, 30, 35), the three rooftop TMs (TM16, 20, 33), and TM09, 12, 32, 41, 46, 48, 49.
+  - Celadon 4F lists Moon and Sun Stones, but they are out of stock until `FLAG_DEFEATED_KOGA` (`IsItemOutOfStock`, src/shop.c).
+  - Safari Balls removed from Fuchsia (BG-7). Poké Balls stay at ¥150 (user decision).
+  - Verified in the emulator, with badges and money set in memory: TM count, top item and a purchase at 0 and 3-8 badges; Moon and Sun Stones refused before Koga and sold after; Ether in Cerulean, Vermilion, Lavender and Fuchsia; Max Ether and Elixir on 3F; PP Up on 5F. The other Marts were checked in the built ROM only.
+- Remaining: check in a full playthrough that players use the sinks and that the TM tiers don't make Sabrina, Blaine or Giovanni too easy.
+- Last updated: 2026-12-24

@@ -35,7 +35,7 @@ Format per entry:
 - Added: 2026-12-22
 
 ## [BG-7] Fuchsia Mart sells Safari Balls for ₽0
-- Status: Open
+- Status: Needs testing (fixed in 44fc80586, branch `feature/mart-expansion`; stock verified in the emulator)
 - Severity: Low
 - Repro:
   1. Go to the Fuchsia City Mart.
@@ -45,6 +45,7 @@ Format per entry:
   - Verified: data/maps/FuchsiaCity_Mart/scripts.inc:28 adds `ITEM_SAFARI_BALL`. This came in with be89eac6b "Tweak Mart offerings".
   - Verified: src/data/items.json:86 gives Safari Ball `"price": 0`, the vanilla value, because it was never meant to be sold.
 - Proposed fix: set a price, for example on par with Net Ball at 1000, or remove it from the Mart list if it was added by mistake. If kept, decide how it should behave outside the Safari Zone.
+- Fix: Safari Balls removed from the Fuchsia Mart list (user decision, 2026-12-24). Verified: no Mart in the built ROM sells an item priced 0.
 - Added: 2026-12-22
 
 ## [BG-11] Pokédex rewards broken since KANTO_DEX_COUNT became 251 (Oak's rating, diploma, Trainer Card star)

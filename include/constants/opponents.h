@@ -370,11 +370,11 @@
 #define TRAINER_TEAM_ROCKET_GRUNT_14             364
 #define TRAINER_TEAM_ROCKET_GRUNT_15             365
 #define TRAINER_TEAM_ROCKET_GRUNT_16             366
-#define TRAINER_TEAM_ROCKET_GRUNT_17             367
+#define TRAINER_ROCKET_ADMIN_ARCHER_HIDEOUT      367
 #define TRAINER_TEAM_ROCKET_GRUNT_18             368
 #define TRAINER_TEAM_ROCKET_GRUNT_19             369
 #define TRAINER_TEAM_ROCKET_GRUNT_20             370
-#define TRAINER_TEAM_ROCKET_GRUNT_21             371
+#define TRAINER_ROCKET_ADMIN_ARCHER_POKEMON_TOWER 371
 #define TRAINER_TEAM_ROCKET_GRUNT_22             372
 #define TRAINER_TEAM_ROCKET_GRUNT_23             373
 #define TRAINER_TEAM_ROCKET_GRUNT_24             374
@@ -394,7 +394,7 @@
 #define TRAINER_TEAM_ROCKET_GRUNT_38             388
 #define TRAINER_TEAM_ROCKET_GRUNT_39             389
 #define TRAINER_TEAM_ROCKET_GRUNT_40             390
-#define TRAINER_TEAM_ROCKET_GRUNT_41             391
+#define TRAINER_ROCKET_ADMIN_ARCHER_SILPH        391
 #define TRAINER_COOLTRAINER_SAMUEL               392
 #define TRAINER_COOLTRAINER_GEORGE               393
 #define TRAINER_COOLTRAINER_COLBY                394
@@ -547,7 +547,7 @@
 #define TRAINER_TEAM_ROCKET_GRUNT_47             541
 #define TRAINER_TEAM_ROCKET_GRUNT_48             542
 #define TRAINER_TEAM_ROCKET_ADMIN                543
-#define TRAINER_TEAM_ROCKET_ADMIN_2              544
+#define TRAINER_ROCKET_ADMIN_ARCHER_WAREHOUSE    544
 #define TRAINER_SCIENTIST_GIDEON                 545
 #define TRAINER_SWIMMER_FEMALE_AMARA             546
 #define TRAINER_SWIMMER_FEMALE_MARIA             547
@@ -753,9 +753,10 @@
 
 #define TRAINER_BRITTANY_EARLY                   743
 #define TRAINER_NICK_CERULEAN                    744
-#define TRAINER_MT_MOON_BEN                      745
+#define TRAINER_BEN_MT_MOON                      745
+#define TRAINER_YANG_ROUTE19                     746
 
-#define NUM_TRAINERS                             746
+#define NUM_TRAINERS                             747
 #define MAX_TRAINERS_COUNT                       800
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_H

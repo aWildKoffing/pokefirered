@@ -61,9 +61,9 @@
       "flag": "FLAG_HIDE_FIVE_ISLAND_ROCKETS"
     },
     {
-      "local_id": "LOCALID_WAREHOUSE_ADMIN2",
+      "local_id": "LOCALID_WAREHOUSE_ARCHER",
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_ADMIN",
       "x": 25,
       "y": 11,
       "elevation": 3,
@@ -72,7 +72,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
-      "script": "FiveIsland_RocketWarehouse_EventScript_Admin2",
+      "script": "FiveIsland_RocketWarehouse_EventScript_Archer",
       "flag": "FLAG_HIDE_FIVE_ISLAND_ROCKETS"
     },
     {
@@ -177,7 +177,7 @@
       "elevation": 3,
       "var": "VAR_MAP_SCENE_ROCKET_WAREHOUSE",
       "var_value": "0",
-      "script": "FiveIsland_RocketWarehouse_EventScript_Admin2Trigger"
+      "script": "FiveIsland_RocketWarehouse_EventScript_ArcherTrigger"
     },
     {
       "type": "trigger",
@@ -186,7 +186,7 @@
       "elevation": 3,
       "var": "VAR_MAP_SCENE_ROCKET_WAREHOUSE",
       "var_value": "0",
-      "script": "FiveIsland_RocketWarehouse_EventScript_Admin2Trigger"
+      "script": "FiveIsland_RocketWarehouse_EventScript_ArcherTrigger"
     },
     {
       "type": "trigger",
@@ -195,7 +195,7 @@
       "elevation": 3,
       "var": "VAR_MAP_SCENE_ROCKET_WAREHOUSE",
       "var_value": "0",
-      "script": "FiveIsland_RocketWarehouse_EventScript_Admin2Trigger"
+      "script": "FiveIsland_RocketWarehouse_EventScript_ArcherTrigger"
     }
   ],
   "bg_events": [

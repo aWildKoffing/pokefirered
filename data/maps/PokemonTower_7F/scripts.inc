@@ -163,36 +163,36 @@ PokemonTower_7F_Movement_Grunt2ExitRight::
 	walk_down
 	step_end
 
-PokemonTower_7F_EventScript_Grunt3::
-	trainerbattle_single TRAINER_TEAM_ROCKET_GRUNT_21, PokemonTower_7F_Text_Grunt3Intro, PokemonTower_7F_Text_Grunt3Defeat, PokemonTower_7F_EventScript_DefeatedGrunt3
-	msgbox PokemonTower_7F_Text_Grunt3PostBattle, MSGBOX_AUTOCLOSE
+PokemonTower_7F_EventScript_Archer::
+	trainerbattle_single TRAINER_ROCKET_ADMIN_ARCHER_POKEMON_TOWER, PokemonTower_7F_Text_ArcherIntro, PokemonTower_7F_Text_ArcherDefeat, PokemonTower_7F_EventScript_DefeatedArcher
+	msgbox PokemonTower_7F_Text_ArcherPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-PokemonTower_7F_EventScript_DefeatedGrunt3::
-	msgbox PokemonTower_7F_Text_Grunt3PostBattle
+PokemonTower_7F_EventScript_DefeatedArcher::
+	msgbox PokemonTower_7F_Text_ArcherPostBattle
 	closemessage
 	getplayerxy VAR_0x8004, VAR_0x8005
-	goto_if_eq VAR_0x8004, 10, PokemonTower_7F_EventScript_Grunt3ExitRight
-	goto_if_eq VAR_0x8004, 9, PokemonTower_7F_EventScript_Grunt3ExitLeft
-	applymovement LOCALID_POKEMON_TOWER_GRUNT3, PokemonTower_7F_Movement_Grunt3Exit
+	goto_if_eq VAR_0x8004, 10, PokemonTower_7F_EventScript_ArcherExitRight
+	goto_if_eq VAR_0x8004, 9, PokemonTower_7F_EventScript_ArcherExitLeft
+	applymovement LOCALID_POKEMON_TOWER_ARCHER, PokemonTower_7F_Movement_ArcherExit
 	waitmovement 0
-	goto PokemonTower_7F_EventScript_RemoveGrunt3
+	goto PokemonTower_7F_EventScript_RemoveArcher
 	end
 
-PokemonTower_7F_EventScript_Grunt3ExitRight::
-	applymovement LOCALID_POKEMON_TOWER_GRUNT3, PokemonTower_7F_Movement_Grunt3ExitRight
+PokemonTower_7F_EventScript_ArcherExitRight::
+	applymovement LOCALID_POKEMON_TOWER_ARCHER, PokemonTower_7F_Movement_ArcherExitRight
 	waitmovement 0
-	goto PokemonTower_7F_EventScript_RemoveGrunt3
+	goto PokemonTower_7F_EventScript_RemoveArcher
 	end
 
-PokemonTower_7F_EventScript_Grunt3ExitLeft::
-	applymovement LOCALID_POKEMON_TOWER_GRUNT3, PokemonTower_7F_Movement_Grunt3ExitLeft
+PokemonTower_7F_EventScript_ArcherExitLeft::
+	applymovement LOCALID_POKEMON_TOWER_ARCHER, PokemonTower_7F_Movement_ArcherExitLeft
 	waitmovement 0
-	goto PokemonTower_7F_EventScript_RemoveGrunt3
+	goto PokemonTower_7F_EventScript_RemoveArcher
 	end
 
-PokemonTower_7F_EventScript_RemoveGrunt3::
-	removeobject LOCALID_POKEMON_TOWER_GRUNT3
+PokemonTower_7F_EventScript_RemoveArcher::
+	removeobject LOCALID_POKEMON_TOWER_ARCHER
 	release
 	end
 
@@ -200,7 +200,7 @@ PokemonTower_7F_EventScript_Unused::
 	release
 	end
 
-PokemonTower_7F_Movement_Grunt3ExitRight::
+PokemonTower_7F_Movement_ArcherExitRight::
 	walk_down
 	walk_down
 	walk_down
@@ -210,7 +210,7 @@ PokemonTower_7F_Movement_Grunt3ExitRight::
 	walk_down
 	step_end
 
-PokemonTower_7F_Movement_Grunt3Exit::
+PokemonTower_7F_Movement_ArcherExit::
 	walk_down
 	walk_down
 	walk_down
@@ -219,7 +219,7 @@ PokemonTower_7F_Movement_Grunt3Exit::
 	walk_down
 	step_end
 
-PokemonTower_7F_Movement_Grunt3ExitLeft::
+PokemonTower_7F_Movement_ArcherExitLeft::
 	walk_right
 	walk_down
 	walk_down

@@ -166,6 +166,13 @@
 #define TRAINER_PIC_RUIN_MANIAC           145
 #define TRAINER_PIC_LADY                  146
 #define TRAINER_PIC_PAINTER               147
+#define TRAINER_PIC_ROCKET_ADMIN          148
+#define TRAINER_PIC_BRITTANY              149
+#define TRAINER_PIC_NICK                  150
+#define TRAINER_PIC_NICK_CHAMPION         151
+#define TRAINER_PIC_BEN                   152
+#define TRAINER_PIC_BEN_LATE              153
+#define TRAINER_PIC_YANG                  154
 
 // The player back pics are assumed to alternate according to the gender values (MALE/FEMALE)
 #define TRAINER_BACK_PIC_RED                    0
@@ -288,6 +295,7 @@
 #define TRAINER_CLASS_LADY                105
 #define TRAINER_CLASS_PAINTER             106
 #define TRAINER_CLASS_CHALLENGER          107
+#define TRAINER_CLASS_ROCKET_ADMIN        108
 
 #define FACILITY_CLASS_AQUA_LEADER_ARCHIE     0
 #define FACILITY_CLASS_AQUA_GRUNT_M           1

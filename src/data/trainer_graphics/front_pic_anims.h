@@ -738,6 +738,41 @@ static const union AnimCmd *const sAnims_Painter[] =
     sAnim_GeneralFrame0,
 };
 
+static const union AnimCmd *const sAnims_RocketAdmin[] =
+{
+    sAnim_GeneralFrame0,
+};
+
+static const union AnimCmd *const sAnims_Brittany[] =
+{
+    sAnim_GeneralFrame0,
+};
+
+static const union AnimCmd *const sAnims_Nick[] =
+{
+    sAnim_GeneralFrame0,
+};
+
+static const union AnimCmd *const sAnims_NickChampion[] =
+{
+    sAnim_GeneralFrame0,
+};
+
+static const union AnimCmd *const sAnims_Ben[] =
+{
+    sAnim_GeneralFrame0,
+};
+
+static const union AnimCmd *const sAnims_BenLate[] =
+{
+    sAnim_GeneralFrame0,
+};
+
+static const union AnimCmd *const sAnims_Yang[] =
+{
+    sAnim_GeneralFrame0,
+};
+
 const union AnimCmd *const *const gTrainerFrontAnimsPtrTable[] =
 {
     [TRAINER_PIC_AQUA_LEADER_ARCHIE]    = sAnims_AquaLeaderArchie,
@@ -888,4 +923,11 @@ const union AnimCmd *const *const gTrainerFrontAnimsPtrTable[] =
     [TRAINER_PIC_RUIN_MANIAC]           = sAnims_RuinManiac,
     [TRAINER_PIC_LADY]                  = sAnims_Lady,
     [TRAINER_PIC_PAINTER]               = sAnims_Painter,
+    [TRAINER_PIC_ROCKET_ADMIN]          = sAnims_RocketAdmin,
+    [TRAINER_PIC_BRITTANY]              = sAnims_Brittany,
+    [TRAINER_PIC_NICK]                  = sAnims_Nick,
+    [TRAINER_PIC_NICK_CHAMPION]         = sAnims_NickChampion,
+    [TRAINER_PIC_BEN]                   = sAnims_Ben,
+    [TRAINER_PIC_BEN_LATE]              = sAnims_BenLate,
+    [TRAINER_PIC_YANG]                  = sAnims_Yang,
 };

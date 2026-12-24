@@ -62,16 +62,18 @@ SilphCo_11F_Text_GiovanniPostBattle::
     .string "POKéMON exist for TEAM ROCKET!\p"
     .string "I must go, but I shall return!$"
 
-SilphCo_11F_Text_Grunt2Intro::
-    .string "Stop right there!\n"
-    .string "Don't you move!$"
+SilphCo_11F_Text_ArcherIntro::
+    .string "You again. I knew you'd come.\p"
+    .string "This time, I brought a full team.\n"
+    .string "You won't reach the BOSS!$"
 
-SilphCo_11F_Text_Grunt2Defeat::
-    .string "Don't…\n"
-    .string "Please!$"
+SilphCo_11F_Text_ArcherDefeat::
+    .string "Three times…\n"
+    .string "How?!$"
 
-SilphCo_11F_Text_Grunt2PostBattle::
-    .string "So, you want to see my BOSS?$"
+SilphCo_11F_Text_ArcherPostBattle::
+    .string "Go on, then. Face the BOSS.\p"
+    .string "But this isn't over between us.$"
 
 SilphCo_11F_Text_Grunt1Intro::
     .string "Halt! Do you have an appointment\n"

@@ -4352,18 +4352,18 @@ static const struct TrainerMonNoItemDefaultMoves sParty_TeamRocketGrunt16[] = {
     },
 };
 
-static const struct TrainerMonNoItemCustomMoves sParty_TeamRocketGrunt17[] = {
+static const struct TrainerMonNoItemCustomMoves sParty_RocketAdminArcherHideout[] = {
     {
-        .iv = 0,
+        .iv = 100,
         .lvl = 31,
-        .species = SPECIES_HOUNDOUR,
-        .moves = {MOVE_EMBER, MOVE_BITE, MOVE_SMOG, MOVE_ROAR},
+        .species = SPECIES_KOFFING,
+        .moves = {MOVE_SLUDGE, MOVE_SHOCK_WAVE, MOVE_SMOKESCREEN, MOVE_SELF_DESTRUCT},
     },
     {
-        .iv = 0,
+        .iv = 100,
         .lvl = 32,
-        .species = SPECIES_ARBOK,
-        .moves = {MOVE_ACID, MOVE_BITE, MOVE_GLARE, MOVE_SCREECH},
+        .species = SPECIES_HOUNDOUR,
+        .moves = {MOVE_EMBER, MOVE_BITE, MOVE_SMOG, MOVE_ROAR},
     },
 };
 
@@ -4401,8 +4401,13 @@ static const struct TrainerMonNoItemDefaultMoves sParty_TeamRocketGrunt20[] = {
     },
 };
 
-// TODO this coud be an Admin, map to PokemonTower_7F_EventScript_Grunt3
-static const struct TrainerMonNoItemCustomMoves sParty_TeamRocketGrunt21[] = {
+static const struct TrainerMonNoItemCustomMoves sParty_RocketAdminArcherPokemonTower[] = {
+    {
+        .iv = 0,
+        .lvl = 32,
+        .species = SPECIES_GOLBAT,
+        .moves = {MOVE_WING_ATTACK, MOVE_BITE, MOVE_CONFUSE_RAY, MOVE_LEECH_LIFE},
+    },
     {
         .iv = 0,
         .lvl = 33,
@@ -4727,21 +4732,24 @@ static const struct TrainerMonNoItemDefaultMoves sParty_TeamRocketGrunt40[] = {
     },
 };
 
-static const struct TrainerMonNoItemDefaultMoves sParty_TeamRocketGrunt41[] = {
+static const struct TrainerMonNoItemCustomMoves sParty_RocketAdminArcherSilph[] = {
     {
-        .iv = 0,
-        .lvl = 32,
-        .species = SPECIES_CUBONE,
+        .iv = 100,
+        .lvl = 36,
+        .species = SPECIES_GOLBAT,
+        .moves = {MOVE_WING_ATTACK, MOVE_BITE, MOVE_CONFUSE_RAY, MOVE_GIGA_DRAIN},
     },
     {
-        .iv = 0,
-        .lvl = 32,
-        .species = SPECIES_DROWZEE,
+        .iv = 100,
+        .lvl = 36,
+        .species = SPECIES_WEEZING,
+        .moves = {MOVE_SLUDGE, MOVE_SHOCK_WAVE, MOVE_SMOKESCREEN, MOVE_SELF_DESTRUCT},
     },
     {
-        .iv = 0,
-        .lvl = 32,
-        .species = SPECIES_MAROWAK,
+        .iv = 100,
+        .lvl = 38,
+        .species = SPECIES_HOUNDOOM,
+        .moves = {MOVE_FLAMETHROWER, MOVE_BITE, MOVE_SMOG, MOVE_HOWL},
     },
 };
 
@@ -7637,11 +7645,11 @@ static const struct TrainerMonNoItemCustomMoves sParty_TeamRocketAdmin[] = {
     },
 };
 
-static const struct TrainerMonNoItemCustomMoves sParty_TeamRocketAdmin2[] = {
+static const struct TrainerMonNoItemCustomMoves sParty_RocketAdminArcherWarehouse[] = {
     {
         .iv = 200,
         .lvl = 53,
-        .species = SPECIES_GOLBAT,
+        .species = SPECIES_CROBAT,
         .moves = {MOVE_CONFUSE_RAY, MOVE_SLUDGE_BOMB, MOVE_AIR_CUTTER, MOVE_SHADOW_BALL},
     },
     {
@@ -10887,5 +10895,32 @@ static const struct TrainerMonNoItemCustomMoves sParty_ChallengerBenMtMoon[] = {
         .lvl = 15,
         .species = SPECIES_PORYGON,
         .moves = {MOVE_TACKLE, MOVE_CONVERSION, MOVE_AGILITY, MOVE_PSYBEAM},
+    },
+};
+
+static const struct TrainerMonNoItemCustomMoves sParty_ChallengerYangRoute19[] = {
+    {
+        .iv = 80,
+        .lvl = 42,
+        .species = SPECIES_NIDOKING,
+        .moves = {MOVE_EARTHQUAKE, MOVE_SLUDGE_BOMB, MOVE_BRICK_BREAK, MOVE_SHOCK_WAVE},
+    },
+    {
+        .iv = 80,
+        .lvl = 42,
+        .species = SPECIES_LAPRAS,
+        .moves = {MOVE_SURF, MOVE_ICE_BEAM, MOVE_BODY_SLAM, MOVE_CONFUSE_RAY},
+    },
+    {
+        .iv = 80,
+        .lvl = 43,
+        .species = SPECIES_UMBREON,
+        .moves = {MOVE_FAINT_ATTACK, MOVE_DIG, MOVE_QUICK_ATTACK, MOVE_CONFUSE_RAY},
+    },
+    {
+        .iv = 100,
+        .lvl = 45,
+        .species = SPECIES_SCIZOR,
+        .moves = {MOVE_STEEL_WING, MOVE_AERIAL_ACE, MOVE_SLASH, MOVE_SWORDS_DANCE},
     },
 };

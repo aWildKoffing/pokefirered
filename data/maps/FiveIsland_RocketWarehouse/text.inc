@@ -69,7 +69,9 @@ FiveIsland_RocketWarehouse_Text_MadeItSoYouCanComeBackThrough::
     .string "You'd better steel yourself for one\n"
     .string "harsh challenge.$"
 
-FiveIsland_RocketWarehouse_Text_Admin2Intro::
+FiveIsland_RocketWarehouse_Text_ArcherIntro::
+    .string "You! The HIDEOUT, the TOWER,\n"
+    .string "SILPH CO…\p"
     .string "That's quite enough of you \n"
     .string "playing the hero, kid.\p"
     .string "Spreading lies about how TEAM\n"
@@ -81,7 +83,7 @@ FiveIsland_RocketWarehouse_Text_Admin2Intro::
     .string "And now, I'll show you how scary\n"
     .string "an angry adult can be!$"
 
-FiveIsland_RocketWarehouse_Text_Admin2Defeat::
+FiveIsland_RocketWarehouse_Text_ArcherDefeat::
     .string "Urgh…\n"
     .string "You were too strong…\p"
     .string "…\n"
@@ -89,7 +91,7 @@ FiveIsland_RocketWarehouse_Text_Admin2Defeat::
     .string "So it's true?\n"
     .string "TEAM ROCKET really has disbanded?$"
 
-FiveIsland_RocketWarehouse_Text_Admin2PostBattle::
+FiveIsland_RocketWarehouse_Text_ArcherPostBattle::
     .string "We will abandon this WAREHOUSE…\p"
     .string "But don't think this is over.\n"
     .string "I won't let this be the end.\p"

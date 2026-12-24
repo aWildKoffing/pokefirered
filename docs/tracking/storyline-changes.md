@@ -18,7 +18,7 @@ Format per entry:
 - Summary: Introduce recurring challenger characters — Brittany (fun rival), Jer (her younger brother), Nick (mysterious ex-champion, older brother to Jer/Brittany), Ben (competitive second rival), Yang — who reappear as challengers throughout the game.
 - Motivation: Deepen rivalry/narrative beyond the single canon rival; sets up post-game narrative hooks via Nick.
 - Status: In progress
-- Implementation notes: SL-2 is an early breadcrumb for Nick's arc. AW-5 tracks the work: Brittany (Viridian Forest), Nick (Cerulean), and Ben (Mt Moon) have first encounters. Jer and Yang are not yet implemented. Trainer-ID headroom is resolved by AW-10 (54 IDs free).
+- Implementation notes: SL-2 is an early breadcrumb for Nick's arc. AW-5 tracks the work: Brittany (Viridian Forest), Nick (Cerulean), Ben (Mt Moon) and Yang (Route 19, after Koga) have first encounters. Yang then leaves for the Seafoam Islands. Jer is not yet implemented. Trainer-ID headroom is resolved by AW-10 (53 IDs free).
 - Added: 2026-09-11
 
 ## [SL-2] Viridian PC old man hints Nick is a former champion
@@ -27,3 +27,10 @@ Format per entry:
 - Status: Planned
 - Implementation notes: Depends on SL-1 (Nick's backstory needs to be nailed down before writing real dialogue). As of 2026-12-20, data/maps/ViridianCity_PokemonCenter_1F/text.inc is still vanilla. Nick now appears in Cerulean (AW-5), so this hint should land before that encounter.
 - Added: 2026-09-11
+
+## [SL-3] Recurring Rocket Admin: Archer
+- Summary: One Rocket Admin follows the player's fight with Team Rocket. Archer guards Giovanni in the Rocket Hideout with a Koffing and a Houndour, returns in Pokémon Tower with a Golbat and a Houndoom, stands between the player and Giovanni at Silph Co. with a full team, and runs the Five Island warehouse after Giovanni is gone.
+- Motivation: Give Team Rocket a recurring face besides Giovanni, with a team that grows between battles.
+- Status: Implemented
+- Implementation notes: AW-12. The other warehouse Admin (`TRAINER_TEAM_ROCKET_ADMIN`, female) is still unnamed.
+- Added: 2026-12-23

@@ -112,7 +112,7 @@ HEALERS = {*POTIONS, 'MAX POTION', 'FULL RESTORE', 'MOOMOO MILK', 'ENERGYPOWDER'
 # Healing in battle is rationed, so that a stretch that is too hard shows up as losses.
 POTIONS_PER_BATTLE, POTIONS_PER_MON = 3, 1
 # Battles that the player, not the autopilot, fights turn by turn.
-KEY_CLASSES = ('LEADER', 'RIVAL_EARLY', 'RIVAL_LATE', 'CHAMPION')
+KEY_CLASSES = ('LEADER', 'RIVAL_EARLY', 'RIVAL_LATE', 'CHAMPION', 'CHALLENGER')
 # Attacks with at most a side effect. One may replace a weaker one of its type unasked.
 PLAIN_EFFECTS = {0, 2, 3, 4, 5, 6, 17, 31, 34, 36, 43, *range(68, 74), 76, 125, 138, 139, 140, 146, 149, 150, 200, 202, 209}
 MIN_SWAP_PP = 10  # an attack with fewer PP is a trade-off, so it is never swapped in unasked
@@ -1879,7 +1879,7 @@ class Game:
         if not quiet:
             print('party:', ', '.join(f"{m['name']} L{m['level']} {m['hp']}/{m['top']}" for m in self.party()))
 
-    def save_game(self, path=None):
+    def save_game(self, path=None, retry=True):
         if not self.free():
             return print('cannot save now: no control')
         if not self.start_menu(4):
@@ -1891,6 +1891,8 @@ class Game:
             saved |= 'saved the game' in self.text(self.mem('gStringVar4', 200)).replace('\n', ' ')
             if self.free():
                 break
+        if not saved and self.free() and retry:  # a press was lost and the menu closed without saving
+            return self.save_game(path, False)
         if not saved or not self.free():
             return print('saving went wrong; take a screenshot')
         print('saved in-game at', self.map_name(self.map_id()), self.player()[:2], self.clock())

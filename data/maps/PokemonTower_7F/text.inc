@@ -26,15 +26,15 @@ PokemonTower_7F_Text_Grunt2PostBattle::
     .string "money. Why not use them?\p"
     .string "You stay out of our business!$"
 
-PokemonTower_7F_Text_Grunt3Intro::
+PokemonTower_7F_Text_ArcherIntro::
     .string "You're that bastard from earlier!\p"
     .string "My HOUNDOUR has evolved since\n"
     .string "then. Let me show you!$"
 
-PokemonTower_7F_Text_Grunt3Defeat::
+PokemonTower_7F_Text_ArcherDefeat::
     .string "HOUNDOOM! No!$"
 
-PokemonTower_7F_Text_Grunt3PostBattle::
+PokemonTower_7F_Text_ArcherPostBattle::
     .string "You're not getting away with this!\p"
     .string "We'll be ready for you in\n"
     .string "SAFFRON CITY!$"

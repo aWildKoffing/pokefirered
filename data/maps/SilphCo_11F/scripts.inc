@@ -71,7 +71,7 @@ SilphCo_11F_EventScript_BattleGiovanni::
 	fadescreen FADE_TO_BLACK
 	removeobject LOCALID_SILPH_CO_GIOVANNI
 	removeobject LOCALID_SILPH_CO_11F_GRUNT1
-	removeobject LOCALID_SILPH_CO_11F_GRUNT2
+	removeobject LOCALID_SILPH_CO_11F_ARCHER
 	fadescreen FADE_FROM_BLACK
 	setvar VAR_MAP_SCENE_SILPH_CO_11F, 1
 	setflag FLAG_HIDE_SAFFRON_ROCKETS
@@ -127,7 +127,7 @@ SilphCo_11F_EventScript_Grunt1::
 	msgbox SilphCo_11F_Text_Grunt1PostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SilphCo_11F_EventScript_Grunt2::
-	trainerbattle_single TRAINER_ROCKET_ADMIN_ARCHER_SILPH, SilphCo_11F_Text_Grunt2Intro, SilphCo_11F_Text_Grunt2Defeat
-	msgbox SilphCo_11F_Text_Grunt2PostBattle, MSGBOX_AUTOCLOSE
+SilphCo_11F_EventScript_Archer::
+	trainerbattle_single TRAINER_ROCKET_ADMIN_ARCHER_SILPH, SilphCo_11F_Text_ArcherIntro, SilphCo_11F_Text_ArcherDefeat
+	msgbox SilphCo_11F_Text_ArcherPostBattle, MSGBOX_AUTOCLOSE
 	end

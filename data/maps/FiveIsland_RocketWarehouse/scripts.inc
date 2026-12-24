@@ -35,9 +35,9 @@ FiveIsland_RocketWarehouse_EventScript_Computer::
 	msgbox FiveIsland_RocketWarehouse_Text_ReportWithGraphsAndText, MSGBOX_SIGN
 	end
 
-FiveIsland_RocketWarehouse_EventScript_Admin2Trigger::
+FiveIsland_RocketWarehouse_EventScript_ArcherTrigger::
 	lockall
-	applymovement LOCALID_WAREHOUSE_ADMIN2, Common_Movement_WalkInPlaceFasterLeft
+	applymovement LOCALID_WAREHOUSE_ARCHER, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
 	setvar VAR_MAP_SCENE_ROCKET_WAREHOUSE, 1
 	releaseall
@@ -71,20 +71,20 @@ FiveIsland_RocketWarehouse_EventScript_Grunt3::
 	msgbox FiveIsland_RocketWarehouse_Text_Grunt3PostBattle, MSGBOX_AUTOCLOSE
 	end
 
-FiveIsland_RocketWarehouse_EventScript_Admin2::
-	trainerbattle_single TRAINER_ROCKET_ADMIN_ARCHER_WAREHOUSE, FiveIsland_RocketWarehouse_Text_Admin2Intro, FiveIsland_RocketWarehouse_Text_Admin2Defeat, FiveIsland_RocketWarehouse_EventScript_DefeatedAdmin2
-	msgbox FiveIsland_RocketWarehouse_Text_Admin2PostBattle, MSGBOX_AUTOCLOSE
+FiveIsland_RocketWarehouse_EventScript_Archer::
+	trainerbattle_single TRAINER_ROCKET_ADMIN_ARCHER_WAREHOUSE, FiveIsland_RocketWarehouse_Text_ArcherIntro, FiveIsland_RocketWarehouse_Text_ArcherDefeat, FiveIsland_RocketWarehouse_EventScript_DefeatedArcher
+	msgbox FiveIsland_RocketWarehouse_Text_ArcherPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-FiveIsland_RocketWarehouse_EventScript_DefeatedAdmin2::
+FiveIsland_RocketWarehouse_EventScript_DefeatedArcher::
 	getplayerxy PLAYER_X_POS, PLAYER_Y_POS
-	call_if_le PLAYER_X_POS, 24, FiveIsland_RocketWarehouse_EventScript_PlayerFaceAdmin2
-	msgbox FiveIsland_RocketWarehouse_Text_Admin2PostBattle
+	call_if_le PLAYER_X_POS, 24, FiveIsland_RocketWarehouse_EventScript_PlayerFaceArcher
+	msgbox FiveIsland_RocketWarehouse_Text_ArcherPostBattle
 	closemessage
 	fadescreen FADE_TO_BLACK
 	removeobject LOCALID_WAREHOUSE_GRUNT2
 	removeobject LOCALID_WAREHOUSE_GRUNT3
-	removeobject LOCALID_WAREHOUSE_ADMIN2
+	removeobject LOCALID_WAREHOUSE_ARCHER
 	removeobject LOCALID_WAREHOUSE_ADMIN1
 	setflag FLAG_HIDE_FIVE_ISLAND_ROCKETS
 	fadescreen FADE_FROM_BLACK
@@ -93,7 +93,7 @@ FiveIsland_RocketWarehouse_EventScript_DefeatedAdmin2::
 	release
 	end
 
-FiveIsland_RocketWarehouse_EventScript_PlayerFaceAdmin2::
+FiveIsland_RocketWarehouse_EventScript_PlayerFaceArcher::
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
 	return

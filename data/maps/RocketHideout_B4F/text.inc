@@ -32,17 +32,17 @@ RocketHideout_B4F_Text_Grunt2PostBattle::
     .string "Do you have something against TEAM\n"
     .string "ROCKET?$"
 
-RocketHideout_B4F_Text_Grunt3Intro::
+RocketHideout_B4F_Text_ArcherIntro::
     .string "So you're the brat wrecking our\n"
     .string "HIDEOUT.\p"
     .string "I'm ARCHER, an ADMIN of\n"
     .string "TEAM ROCKET.\p"
     .string "No one gets past me to the BOSS!$"
 
-RocketHideout_B4F_Text_Grunt3Defeat::
+RocketHideout_B4F_Text_ArcherDefeat::
     .string "Tch… HOUNDOUR wasn't ready!$"
 
-RocketHideout_B4F_Text_Grunt3PostBattle::
+RocketHideout_B4F_Text_ArcherPostBattle::
     .string "Laugh while you can, kid.\n"
     .string "I won't forget your face.$"
 

@@ -122,7 +122,7 @@ Format per entry:
   - Verified in code: his object has `"flag": "0"` (data/maps/CeruleanCity/map.json:199), so `removeobject` in `CeruleanCity_EventScript_Nick` (data/maps/CeruleanCity/scripts.inc:360) has no flag to set and lasts only until the map reloads.
   - Verified in code: his script never checks whether he was beaten. `trainerbattle_earlyrival` (scripts.inc:369) goes straight to `EventScript_DoNoIntroTrainerBattle` (src/battle_setup.c:854), which does not check the trainer flag.
   - Verified in play: beaten again from the save above.
-- Fix (commit c9e6f5295, branch `fix/bg12-nick-single-battle`). No new saved flag, so existing saves where he was beaten are fixed too:
+- Fix (commit c9e6f5295, branch `fix/bg12-nick-single-battle`). No new saved flag, so existing saves where he was beaten are fixed too. The gifts added later the same day (AW-5) changed when he is hidden and what he says; this describes the original fix:
   - `CeruleanCity_OnTransition` hides him with `FLAG_TEMP_12` once his trainer flag is set (data/maps/CeruleanCity/scripts.inc:8, map.json:199).
   - He uses `RIVAL_BATTLE_HEAL_AFTER` like Yang (scripts.inc:375): losing heals the party, costs no money and still sets his trainer flag, so he is battled once, win or lose.
   - After the battle he says the last line of his old in-battle text on the map, then leaves with the engine's unused `FLDEFF_NPCFLY_OUT` bird (scripts.inc:380). He gives no gift.

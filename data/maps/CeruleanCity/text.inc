@@ -195,6 +195,14 @@ CeruleanCity_Text_NickWantToBattle::
     .string "Haha, no...\p"
     .string "I'm much too strong for you.\p"
     .string "......\p"
+    .string "You still want to try?$"
+
+CeruleanCity_Text_NickDeclineBattle::
+    .string "No hard feelings.\p"
+    .string "I'll be here if you change\n"
+    .string "your mind.$"
+
+CeruleanCity_Text_NickIfYouInsist::
     .string "Well, if you insist. I have\n"
     .string "something I've been training.\p"
     .string "It's not truly battle tested.\n"
@@ -204,17 +212,38 @@ CeruleanCity_Text_NickDefeat::
     .string "Well done. You definitely\n"
     .string "have potential as a trainer.$"
 
+CeruleanCity_Text_NickGiveScopeLens::
+    .string "Here. It'll help you spot an\n"
+    .string "opening.$"
+
+CeruleanCity_Text_ReceivedScopeLensFromNick::
+    .string "{PLAYER} received a SCOPE LENS\n"
+    .string "from NICK.$"
+
 CeruleanCity_Text_NickKeepingAnEyeOnYou::
     .string "I'll be keeping an eye on you!$"
 
 CeruleanCity_Text_NickVictory::
-    .string "Hmph.\p"
+    .string "Ahh, well.\p"
     .string "I can't say I'm surprised.\p"
     .string "Hopefully you learned a\n"
     .string "thing or two!$"
 
+CeruleanCity_Text_NickGiveMachoBrace::
+    .string "Train with this. It's slow\n"
+    .string "going, but it works.$"
+
+CeruleanCity_Text_ReceivedMachoBraceFromNick::
+    .string "{PLAYER} received a MACHO BRACE\n"
+    .string "from NICK.$"
+
 CeruleanCity_Text_NickSeeYa::
     .string "See ya!$"
+
+CeruleanCity_Text_NickNoRoom::
+    .string "Your BAG is full.\p"
+    .string "Make some room. I'm in no\n"
+    .string "hurry.$"
 
 CeruleanCity_Text_GymGateKeeper_Halt::
     .string "OFFICIAL: Halt!\p"

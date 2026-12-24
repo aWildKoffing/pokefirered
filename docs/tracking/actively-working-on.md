@@ -36,6 +36,13 @@ Format per entry:
     - Lowered the Challenger prize rate from 50 to 20 (src/battle_main.c:454) at the user's request 2026-12-23. Yang now pays ¥3,600 (was ¥9,000) and Ben ¥1,200 (was ¥3,000), both checked in battle. Only these two use the class.
     - `StartTrainerBattle` (src/battle_setup.c:931) treated any heal-after battle as Oak's tutorial, so Oak's lines appeared. It now needs the whole tutorial flag.
     - Verified in the emulator with temporary shortcuts, since reverted: not there before Koga; win, loss and full bag; gone after a reload; his colors after the battle; Oak's lab tutorial still works. With a level 42 team of five, the autopilot won one of three battles, all close.
+  - Added gifts and a yes/no prompt to Nick's Cerulean battle, as the user asked 2026-12-24 (data/maps/CeruleanCity/scripts.inc:365):
+    - He asks before the battle, and can be asked again after a no. He gives a Scope Lens if the player wins and a Macho Brace if the player loses, then flies away.
+    - `VAR_CERULEAN_NICK_INTRO_DONE` is now `VAR_MAP_SCENE_CERULEAN_CITY_NICK` (same ID 0x408C, include/constants/vars.h:197) and holds his state, so no new flag was needed. He is hidden once it is 3. With a full bag he stays, and remembers which gift he owes.
+    - Saves where he was beaten before this change see him once more, and he gives the Scope Lens without a battle.
+    - His first line after winning is "Ahh, well." instead of "Hmph."
+    - He wanders up to 3 squares from (39,11), like Ben (data/maps/CeruleanCity/map.json:193). Verified in the emulator: he stays in range, and holds still from the prompt until he flies away.
+    - Verified in the emulator: win; loss (party forced to 1 HP); both with a full bag, a map reload, and then room made; saying no; `nick-returned.sav`. He was gone after a reload in every case where he gave the gift.
 - Playtest: Brittany, Ben and Nick battled and beaten (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`). Nick returned after losing. Fixed 2026-12-24: he is now battled once, win or lose, and flies away afterwards (see BG-12).
 - Remaining:
   - Jer has no trainer yet.

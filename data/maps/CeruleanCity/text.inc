@@ -202,14 +202,18 @@ CeruleanCity_Text_NickWantToBattle::
 
 CeruleanCity_Text_NickDefeat::
     .string "Well done. You definitely\n"
-    .string "have potential as a trainer.\p"
+    .string "have potential as a trainer.$"
+
+CeruleanCity_Text_NickKeepingAnEyeOnYou::
     .string "I'll be keeping an eye on you!$"
 
 CeruleanCity_Text_NickVictory::
     .string "Hmph.\p"
     .string "I can't say I'm surprised.\p"
     .string "Hopefully you learned a\n"
-    .string "thing or two!\p"
+    .string "thing or two!$"
+
+CeruleanCity_Text_NickSeeYa::
     .string "See ya!$"
 
 CeruleanCity_Text_GymGateKeeper_Halt::

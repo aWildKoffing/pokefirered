@@ -196,7 +196,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "CeruleanCity_EventScript_Nick",
-      "flag": "0"
+      "flag": "FLAG_TEMP_12"
     },
     {
       "local_id": "LOCALID_CERULEAN_GYMKEEPER",

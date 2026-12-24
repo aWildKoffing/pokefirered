@@ -5,7 +5,13 @@ CeruleanCity_MapScripts::
 CeruleanCity_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_CERULEAN_CITY
 	call_if_unset FLAG_GOT_SS_TICKET, CeruleanCity_EventScript_BlockExits
+	call_if_defeated TRAINER_NICK_CERULEAN, CeruleanCity_EventScript_HideNick
 	end
+
+@ Nick's trainer flag is set whether the player wins or loses, so he is battled only once.
+CeruleanCity_EventScript_HideNick::
+	setflag FLAG_TEMP_12
+	return
 
 CeruleanCity_EventScript_BlockExits::
 	setobjectxyperm LOCALID_CERULEAN_POLICEMAN, 30, 12
@@ -366,14 +372,26 @@ CeruleanCity_EventScript_Nick::
 	goto .NickEnd
 .NickDoBattle:
 	msgbox CeruleanCity_Text_NickWantToBattle
-	trainerbattle_earlyrival TRAINER_NICK_CERULEAN, 0, CeruleanCity_Text_NickDefeat, CeruleanCity_Text_NickVictory
-	fadescreen FADE_TO_BLACK
+	trainerbattle_earlyrival TRAINER_NICK_CERULEAN, RIVAL_BATTLE_HEAL_AFTER, CeruleanCity_Text_NickDefeat, CeruleanCity_Text_NickVictory
+	call_if_eq VAR_RESULT, FALSE, CeruleanCity_EventScript_NickPlayerWon
+	call_if_eq VAR_RESULT, TRUE, CeruleanCity_EventScript_NickPlayerLost
+	closemessage
+	@ The bird passes over the player, and so over Nick, about 15 frames in.
+	dofieldeffect FLDEFF_NPCFLY_OUT
+	delay 15
 	removeobject LOCALID_CERULEAN_CHALLENGER_NICK
-	fadescreen FADE_FROM_BLACK
-	goto .NickEnd
+	waitfieldeffect FLDEFF_NPCFLY_OUT
 .NickEnd:
 	release
 	end
+
+CeruleanCity_EventScript_NickPlayerWon::
+	msgbox CeruleanCity_Text_NickKeepingAnEyeOnYou
+	return
+
+CeruleanCity_EventScript_NickPlayerLost::
+	msgbox CeruleanCity_Text_NickSeeYa
+	return
 
 CeruleanCity_EventScript_GymEntrance::
 	goto_if_set FLAG_DEFEATED_MISTY, EventScript_ReleaseEnd

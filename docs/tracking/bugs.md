@@ -123,18 +123,24 @@ Format per entry:
 - Proposed fix: give him a flag, as Ben has (`FLAG_BEAT_BEN_MT_MOON`: data/maps/MtMoon_B2F/map.json:187, set at data/maps/MtMoon_B2F/scripts.inc:79).
 - Added: 2026-12-22
 
+## Closed
+
 ## [BG-13] Friendship bar on the summary screen is labelled "EXP"
-- Status: Open
+- Status: Closed (2026-12-23; fix in 2c9cbcf19)
 - Severity: Low (cosmetic)
 - Repro:
   1. Open a Pokémon's summary and go to the Skills page.
   2. Look at the bar under its picture.
 - Expected / Actual: Expected: a bar that reads as friendship. Actual: it has the same "EXP" label and colours as the real EXP bar on the same page, so it looks like a second EXP bar. Screenshot (local, gitignored): `playtests/2026-12-22-partC/friend-128-p2.png`.
 - Suspected cause: verified in code: `CreateFriendBarObjs` (src/pokemon_summary_screen.c:4415) loads `gSummaryScreen_ExpBar_Gfx`, which includes the "EXP" cap tiles.
-- Proposed fix: give the bar its own cap tiles, for example a heart. Related: AW-2.
+- Fix (commit 2c9cbcf19, branch `fix/bg13-friendship-bar-label`):
+  - The bar has its own tiles and palette (graphics/summary_screen/friend_bar.png), with a heart in place of "EXP" and a pink fill. No extra VRAM or palette slot: the bar already had its own tags.
+  - It moved from under the picture to below the EXP bar, at the same width, and slides with it (user decision, 2026-12-23). The sprite window (`REG_OFFSET_WIN1V`, src/pokemon_summary_screen.c:2405) is 8 lines taller, because it clipped sprites below the EXP bar.
+  - It appears on the Skills page only (user decision, 2026-12-23). It used to stay visible on the Moves page after closing the move details.
+  - `UpdateFriendBarObjs` (src/pokemon_summary_screen.c:4479) maps 0-255 across 8 fill tiles, 4 points per pixel.
+  - Verified in play: fill at 0, 32, 64, 100, 128, 192, 254 (one pixel short) and 255 (full); page flips in both directions, move details, switching Pokémon, and no bar on an egg. Screenshots (local, gitignored): `playtests/2026-12-23-bg13-friend-bar/`.
+  - Also closes AW-2 (friendship bar on the summary screen, from PF-12; commits d64fbd5, 2f29d08 and 4e5a1cbbd), whose entry is removed.
 - Added: 2026-12-22
-
-## Closed
 
 ## [BG-6] Gym gatekeeper party limit never triggers at Vermilion and Celadon (and likely Cerulean)
 - Status: Closed (2026-12-22, PR 8 merged into dev at b7115f4e4; fix in 42d86d0b9, f86f2135a and b657f42bd)

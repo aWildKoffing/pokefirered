@@ -27,8 +27,9 @@ on from the same frame. Quote commands that take an argument ("goto 6,8").
                       whose leader is unbeaten, use items from the bag instead
   hunt                walk in the grass here until a wild Pokemon appears
   check X,Y           walk up to a sign, PC or other fixture and press A
-  catch SPECIES [NICKNAME [GRASS_LEVEL]]
-                      hunt here for a species, weaken it and throw balls
+  catch SPECIES|NEW [NICKNAME [GRASS_LEVEL]]
+                      hunt here for a species, or any not caught yet, weaken it and
+                      throw balls
   learn SLOT|none     accept a new move, forgetting move 1-4, or decline it
   throw               throw a ball at a wild Pokemon
   clear MAP ...       fight every trainer on these maps and pick up items in view,
@@ -165,6 +166,7 @@ class Game:
         for fn in (lib.pt_load_sav, lib.pt_write_sav, lib.pt_save_state, lib.pt_load_state):
             fn.restype = ctypes.c_bool
             fn.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
+        lib.pt_skip.argtypes = [ctypes.c_void_p, ctypes.c_int]
         lib.pt_run.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_int]
         lib.pt_read.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_char_p, ctypes.c_int]
         self.session = session
@@ -206,6 +208,11 @@ class Game:
         self.core = self.lib.pt_open(ROM.encode())
         if not self.core:
             die('mGBA could not open ' + ROM)
+        self.draw(False)
+
+    def draw(self, on):
+        """Frames are drawn only for screenshots: it takes most of the time and does not change the game."""
+        self.lib.pt_skip(self.core, 0 if on or os.environ.get('PLAYTEST_DRAW') else 1 << 30)
 
     def path(self, name):
         return os.path.join(OUT, name + '.state')
@@ -239,7 +246,9 @@ class Game:
 
     def shot(self, path=None):
         path = path or os.path.join(OUT, self.session + '.png')
-        self.run(1)
+        self.draw(True)
+        self.run(2)
+        self.draw(False)
         # Hand-rolled PNG: PIL breaks under the snap's library path.
         data, scale, rows = ctypes.string_at(self.lib.pt_pixels(), 240 * 160 * 4), 3, b''
         for y in range(160):
@@ -1959,8 +1968,8 @@ class Game:
         return 'play time %d:%02d:%02d' % self.get('HBB', self.get('I', 'gSaveBlock2Ptr'), 0xE)
 
     def catch(self, species, nickname=None, least=0):
-        """Hunt for a species in this map's grass; other wild Pokemon are fought or fled."""
-        species = species.upper()
+        """Hunt for a species in this map's grass, or for any not caught yet if it is NEW."""
+        wanted = species.upper()
         for _ in range(150):
             if not self.tend():
                 home = self.map_name(self.map_id())
@@ -1976,6 +1985,7 @@ class Game:
             with contextlib.redirect_stdout(io.StringIO()):
                 self.await_turn()
             foe = self.battler(1)
+            species = foe['name'] if wanted == 'NEW' and not self.caught() else wanted
             if foe['name'] != species or foe['level'] < least:
                 if self.fight(quiet=True) not in ('won', 'ran', 'caught'):
                     return print('catch stopped')
@@ -1996,7 +2006,7 @@ class Game:
                     if move and me['pp'][slot] and self.get('B', 'gBattleMoves', move * 12 + 1):
                         only = dict(me, moves=tuple(move if i == slot else 0 for i in range(4)))
                         hits.append((-self.odds(only, foe, foe['hp'] / foe['top'])[1], slot))
-                gentle = [h for h in hits if -h[0] >= 4]  # frail species take twice the estimate
+                gentle = [h for h in hits if 4 <= -h[0] < 40]  # frail species take twice the estimate; more is an immunity
                 with contextlib.redirect_stdout(io.StringIO()):
                     if me['hp'] and foe['hp'] > foe['top'] * 0.4 and gentle:
                         ended = self.fight(max(gentle)[1], 1)
@@ -2013,6 +2023,11 @@ class Game:
                     return print('catch stopped: lost')
             print('  it got away')
             self.settle()
+
+    def caught(self):
+        """Whether the species of the foe is in the Pokedex as caught: its HP box shows a ball."""
+        number = self.get('H', 'sSpeciesToNationalPokedexNum', (self.get('H', 'gBattleMons', 88) - 1) * 2) - 1
+        return self.get('B', self.get('I', 'gSaveBlock2Ptr'), 0x28 + number // 8) >> number % 8 & 1
 
     # --- looking after the party ---
     def fitness(self):

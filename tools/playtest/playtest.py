@@ -531,11 +531,14 @@ class Game:
             for d, (_, dx, dy, _) in DIRS.items():
                 if (x + dx, y + dy) == spot:
                     if leader and self.slot_of(leader):
-                        self.make_lead(self.slot_of(leader))
-                        self.run(60)  # the map comes back from the party screen
+                        for _ in range(3):  # the Start menu may not open right after a step
+                            self.run(60)  # and the map takes a while to come back from the party screen
+                            if self.slot_of(leader):
+                                self.make_lead(self.slot_of(leader))
+                        if self.slot_of(leader):
+                            raise Stop(f'{leader} is not in front, so not talking')
                     if self.face(d):
-                        self.talk(200)
-                        if self.last_talk:
+                        if self.talk(200) == 'battle' or self.last_talk:
                             return
                     break
                 reach = 1

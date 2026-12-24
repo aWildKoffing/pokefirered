@@ -47,12 +47,12 @@ In each file, copy the `rocket_m` / `RocketM` entry and rename it.
 
 | File | Add |
 |---|---|
-| `spritesheet_rules.mk:223` | Build rule with `-mwidth 2 -mheight 4` (the frame size in 8x8 tiles) |
+| `spritesheet_rules.mk:226` | Build rule with `-mwidth 2 -mheight 4` (the frame size in 8x8 tiles) |
 | `include/constants/event_objects.h:158` | `OBJ_EVENT_GFX_...` with the next free ID, and raise `NUM_OBJ_EVENT_GFX` by one. IDs must stay below 240. |
 | `src/data/object_events/object_event_graphics.h:120` | `gObjectEventPic_...`, the image data |
 | `src/data/object_events/object_event_pic_tables.h:946` | `sPicTable_...`, the nine frames |
 | `src/data/object_events/object_event_graphics_info.h:1426` | `gObjectEventGraphicsInfo_...`, the sprite's properties |
-| `src/data/object_events/object_event_graphics_info_pointers.h:153` and `:311` | The declaration, and the ID-to-info entry |
+| `src/data/object_events/object_event_graphics_info_pointers.h:153` and `:312` | The declaration, and the ID-to-info entry |
 | `src/dynamic_placeholder_text_util.c:88` | Dialogue colour: `NPC_TEXT_COLOR_MALE` (blue) or `_FEMALE` (red). Without it, text is black. |
 
 - **Palette:** in `graphics_info.h`, `.paletteTag` and `.paletteSlot` must match the palette you drew with: blue is `PALSLOT_NPC_1`, pink `_2`, green `_3`, white `_4`. Brittany's entry was copied from the Rocket Admin's (white) and changed to blue.
@@ -70,6 +70,8 @@ make -j"$(nproc)"
 
 In the game, look at all four directions, walking and standing, and talk to the character to check the text colour. The Rocket Admin was tested by temporarily giving its `graphics_id` to an NPC in `data/maps/CeruleanCity_PokemonCenter_1F/map.json` with `MOVEMENT_TYPE_WANDER_AROUND`.
 
+If you load a save made on the same map, the character keeps the old sprite, because the save also stores the people on the map (`SaveObjectEvents`, `src/load_save.c:176`). Leave the map and come back to see the new one.
+
 ## 5. Battle portrait (optional)
 
 A portrait is a separate image from the map sprite: one 64x64 indexed PNG with its own 16-color palette, position 0 transparent. Example: `TRAINER_PIC_ROCKET_ADMIN`.
@@ -84,10 +86,10 @@ There is no build rule to add. In each file, copy the last entry and rename it:
 | File | Add |
 |---|---|
 | `include/constants/trainers.h:169` | `TRAINER_PIC_...` with the next number |
-| `include/graphics.h:2594` and `:2751` | `extern` lines for the image and the palette |
+| `include/graphics.h:2594` and `:2753` | `extern` lines for the image and the palette |
 | `src/data/graphics/trainers.h:445` | The image and palette data |
-| `src/data/trainer_graphics/front_pic_tables.h:154`, `:307` and `:463` | One more `{.size = 8, .y_offset = 1}` line at the end of `gTrainerFrontPicCoords`, a `TRAINER_SPRITE` and a `TRAINER_PAL` |
-| `src/data/trainer_graphics/front_pic_anims.h:741` and `:911` | `sAnims_...`, and its table entry |
+| `src/data/trainer_graphics/front_pic_tables.h:156`, `:309` and `:467` | One more `{.size = 8, .y_offset = 1}` line at the end of `gTrainerFrontPicCoords`, a `TRAINER_SPRITE` and a `TRAINER_PAL` |
+| `src/data/trainer_graphics/front_pic_anims.h:741` and `:921` | `sAnims_...`, and its table entry |
 
 The `gTrainerFrontPicCoords` lines have no names, so that one is easy to miss. The table needs one line per portrait.
 
@@ -99,7 +101,7 @@ The class is the title before the trainer's name in battle. Example: `TRAINER_CL
 
 | File | Add |
 |---|---|
-| `include/constants/trainers.h:295` | `TRAINER_CLASS_...` with the next number |
+| `include/constants/trainers.h:297` | `TRAINER_CLASS_...` with the next number |
 | `src/data/text/trainer_class_names.h:110` | The title, 12 characters at most |
 | `src/battle_main.c:469` | Prize money: 4 x the level of the last Pokemon x this number. Without an entry it is 5. |
 

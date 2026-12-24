@@ -61,8 +61,8 @@ Format per entry:
 - Proposed fix: replay the battle several times from the save with mGBA logging on, using the new `pt_pc` probe in tools/playtest/shim.c. Save a state every turn so the frame before the reset can be inspected. Close the ticket if it doesn't reproduce after about 10 tries.
 - Added: 2026-12-22
 - Repro attempts: not reproduced in 10 of 10 replays from the save, with varied timing, 7-10 Aipom turns each and a state saved every turn (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`). Decided 2026-12-22: keep open for at least one more round of testing before closing, even though this round reached the "about 10 tries" above.
-- Root cause of the 2026-12-23 repro (verified): the playtest tool. Right after a reset mGBA restores a THUMB savestate one instruction too early, so one instruction runs twice at the start of a tool call. Against Misty in Hard Mode the state had been saved inside `GetSubstruct` (src/pokemon.c), just before its jump table, so the game jumped to a garbage address and reset. It happened every time from that state, and never with the state loaded twice (tools/playtest/shim.c, `pt_load_state`, cb4a66fea). That the first sighting had the same cause is a hypothesis: that state no longer exists. States and steps: (local, gitignored) `playtests/2026-12-23-bg8-bg9-repro/`.
-- Independent check, 2026-12-23 (verified for the saved Misty battle, on the ROM of cb4a66fea):
+- Root cause of the 2026-12-23 repro (verified): the playtest tool. Right after a reset mGBA restores a THUMB savestate one instruction too early, so one instruction runs twice at the start of a tool call. Against Misty in Hard Mode the state had been saved inside `GetSubstruct` (src/pokemon.c), just before its jump table, so the game jumped to a garbage address and reset. It happened every time from that state, and never with the state loaded twice (tools/playtest/shim.c, `pt_load_state`, 852ccbf4d). That the first sighting had the same cause is a hypothesis: that state no longer exists. States and steps: (local, gitignored) `playtests/2026-12-23-bg8-bg9-repro/`.
+- Independent check, 2026-12-23 (verified for the saved Misty battle, on the ROM of 852ccbf4d):
   - All steps of the repro README gave the expected results. With the old loader the state resets even with no buttons pressed.
   - Cause, both directions: loading exactly and then repeating one instruction by hand brings the reset back; the old load with its program counter corrected by 2 bytes does not reset.
   - More precise than the root cause above: a single load is wrong only when the CPU is in ARM mode and the saved THUMB program counter is not a multiple of 4 (791 of 791 such loads were 2 bytes early, 2026 of 2026 others exact).
@@ -84,8 +84,8 @@ Format per entry:
 - Added: 2026-12-22
 - Repro attempts: not reproduced in 26 battles from the save. In 14 of them Surge healed a Flaaffy that was not poisoned, and the next 4-15 turns were watched (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`). No enemy mon had its Bad EGG flag set.
 - Lead, hypothesis: `GetMonData` / `SetMonData` decrypt the party data in place, so a read from an interrupt at that moment would fail the checksum. No such read was found in `VBlankCB_Battle`; other interrupt handlers were not checked.
-- Root cause of the 2026-12-23 repro (verified): the same playtest tool fault as BG-8. Against Misty, Bellsprout became "Bad EGG" and went from L19 to L27, because its stored checksum no longer matched its data. It happened every time from that state; with the fixed tool (cb4a66fea) the same commands gave a normal win and L20. That the first sighting had the same cause is a hypothesis. States and steps: (local, gitignored) `playtests/2026-12-23-bg8-bg9-repro/`.
-- Independent check, 2026-12-23 (verified for the saved Misty battle, on the ROM of cb4a66fea; the general results are under BG-8):
+- Root cause of the 2026-12-23 repro (verified): the same playtest tool fault as BG-8. Against Misty, Bellsprout became "Bad EGG" and went from L19 to L27, because its stored checksum no longer matched its data. It happened every time from that state; with the fixed tool (852ccbf4d) the same commands gave a normal win and L20. That the first sighting had the same cause is a hypothesis. States and steps: (local, gitignored) `playtests/2026-12-23-bg8-bg9-repro/`.
+- Independent check, 2026-12-23 (verified for the saved Misty battle, on the ROM of 852ccbf4d; the general results are under BG-8):
   - The saved state is healthy: every party checksum is valid. The damage starts after the load.
   - Path: the state was saved in `GetMonData3` -> `GetBoxMonData3` -> `CalculateBoxMonChecksum` -> `GetSubstruct` -> `__umodsi3`. The repeated shift makes `personality % 24` return 93404522 instead of 2, so the checksum is computed from the wrong data and no longer matches.
   - Repeating that one instruction by hand after an exact load gives the same Bad EGG; correcting the old load by 2 bytes gives the normal win.
@@ -123,18 +123,25 @@ Format per entry:
 - Proposed fix: give him a flag, as Ben has (`FLAG_BEAT_BEN_MT_MOON`: data/maps/MtMoon_B2F/map.json:187, set at data/maps/MtMoon_B2F/scripts.inc:79).
 - Added: 2026-12-22
 
+## Closed
+
 ## [BG-13] Friendship bar on the summary screen is labelled "EXP"
-- Status: Open
+- Status: Closed (2026-12-23; fix in 2c9cbcf19)
 - Severity: Low (cosmetic)
 - Repro:
   1. Open a Pokémon's summary and go to the Skills page.
   2. Look at the bar under its picture.
 - Expected / Actual: Expected: a bar that reads as friendship. Actual: it has the same "EXP" label and colours as the real EXP bar on the same page, so it looks like a second EXP bar. Screenshot (local, gitignored): `playtests/2026-12-22-partC/friend-128-p2.png`.
 - Suspected cause: verified in code: `CreateFriendBarObjs` (src/pokemon_summary_screen.c:4415) loads `gSummaryScreen_ExpBar_Gfx`, which includes the "EXP" cap tiles.
-- Proposed fix: give the bar its own cap tiles, for example a heart. Related: AW-2.
+- Fix (commit 2c9cbcf19, branch `fix/bg13-friendship-bar-label`):
+  - The bar has its own tiles and palette (graphics/summary_screen/friend_bar.png), with a heart in place of "EXP" and a pink fill. No extra VRAM or palette slot: the bar already had its own tags.
+  - It moved from under the picture to below the EXP bar, at the same width, and slides with it (user decision, 2026-12-23). The sprite window (`REG_OFFSET_WIN1V`, src/pokemon_summary_screen.c:2405) is 8 lines taller, because it clipped sprites below the EXP bar.
+  - It appears on the Skills page only (user decision, 2026-12-23). It used to stay visible on the Moves page after closing the move details.
+  - `UpdateFriendBarObjs` (src/pokemon_summary_screen.c:4479) maps 0-255 across 8 fill tiles, 4 points per pixel.
+  - Verified in play: fill at 0, 32, 64, 100, 128, 192, 254 (one pixel short) and 255 (full); page flips in both directions, move details, switching Pokémon, and no bar on an egg. Screenshots (local, gitignored): `playtests/2026-12-23-bg13-friend-bar/`.
+  - Verified in play, other ways into the summary: from the PC (boxed and party Pokémon), the bar shows each Pokémon's own value, on the Skills page only. Choosing a move to replace (TM, level-up in battle, evolution, move tutor) or to delete (move deleter) shows no bar, and the normal summary is correct afterwards. Not tested: the summary on the trade screen, which needs two linked games.
+  - Also closes AW-2 (friendship bar on the summary screen, from PF-12; commits d64fbd5, 2f29d08 and 4e5a1cbbd), whose entry is removed.
 - Added: 2026-12-22
-
-## Closed
 
 ## [BG-6] Gym gatekeeper party limit never triggers at Vermilion and Celadon (and likely Cerulean)
 - Status: Closed (2026-12-22, PR 8 merged into dev at b7115f4e4; fix in 42d86d0b9, f86f2135a and b657f42bd)

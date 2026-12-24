@@ -101,6 +101,15 @@ bool pt_load_state(struct mCore *core, const char *path)
 }
 
 #include <mgba/internal/arm/arm.h>
+#include <mgba/internal/gba/gba.h>
+
+// Draw only one frame in n + 1. The game's own timing does not change, so this only saves time.
+void pt_skip(struct mCore *core, int n)
+{
+    struct GBAVideo *video = &((struct GBA *)core->board)->video;
+    video->frameskip = n;
+    video->frameskipCounter = 0;
+}
 
 // The program counter, to see where a hung game is looping.
 uint32_t pt_pc(struct mCore *core)

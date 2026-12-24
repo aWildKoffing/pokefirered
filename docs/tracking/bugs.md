@@ -30,6 +30,7 @@ Format per entry:
   - Verified: trainer_parties.h has Johto/Hoenn variants only for OaksLab, Route22Early, Cerulean and SsAnne. PokemonTower, Silph, Route22Late and Champion have only the Squirtle, Bulbasaur and Charmander parties.
   - Verified: these scripts branch only on `VAR_STARTER_MON` and ignore `VAR_STARTER_SET`: data/maps/PokemonTower_2F/scripts.inc:31-33, data/maps/SilphCo_7F/scripts.inc:45-47, data/maps/Route22/scripts.inc:184-186, data/maps/PokemonLeague_ChampionsRoom/scripts.inc:104-106 (first battle) and :110-112 (rematch).
 - Tracking: this is the open "Remaining" item in AW-5. No longer blocked: AW-10 (commit 5f02b6b29) added the runtime party lookup, so no new trainer IDs or script branches are needed.
+- Seen again 2026-12-24 on bbd349437, at the Tower: Torchic player, Wartortle L33; Treecko and Chikorita players, Charmeleon L33; Mudkip player, Venusaur L33.
 - Proposed fix: add Totodile/Chikorita/Cyndaquil/Mudkip/Treecko/Torchic parties for Tower, Silph, Route 22 (late) and Champion (first fight and rematch) to trainer_parties.h, and one entry per battle and starter type to `gRivalPartyVariants` (src/data/rival_parties.h). The BG-4 evolution fix is merged, so nothing blocks this.
 - Added: 2026-12-22
 
@@ -69,7 +70,8 @@ Format per entry:
   - Compared with runs that were never reloaded, the fixed loader matched exactly at 216 of 216 points; the old one differed at 40 of 216.
   - No reset or Bad EGG in 96 battles from the two saved states with the fixed loader, with varied timing and moves (many played out alike).
   - Limits: only mGBA 0.8.4 was used, and the first sighting was not tested.
-- Last updated: 2026-12-23
+- Six full playthroughs with the fixed loader, 2026-12-24 on bbd349437: no reset in about 3,700 battles. Ready to close if you agree.
+- Last updated: 2026-12-24
 
 ## [BG-9] Foe name shows as "Bad EGG" after a trainer uses a healing item (not reproduced)
 - Status: Open (reproduced 2026-12-23; the repro is a playtest tool fault, independently confirmed; the first sighting is unproven)
@@ -90,7 +92,8 @@ Format per entry:
   - Path: the state was saved in `GetMonData3` -> `GetBoxMonData3` -> `CalculateBoxMonChecksum` -> `GetSubstruct` -> `__umodsi3`. The repeated shift makes `personality % 24` return 93404522 instead of 2, so the checksum is computed from the wrong data and no longer matches.
   - Repeating that one instruction by hand after an exact load gives the same Bad EGG; correcting the old load by 2 bytes gives the normal win.
   - Limits: the first sighting (Lt. Surge's Flaaffy) was not tested.
-- Last updated: 2026-12-23
+- Six full playthroughs with the fixed loader, 2026-12-24 on bbd349437: no "Bad EGG" in the logs of about 3,700 battles, 12 of them against Lt. Surge. Ready to close if you agree.
+- Last updated: 2026-12-24
 
 ## [BG-11] Pokédex rewards broken since KANTO_DEX_COUNT became 251 (Oak's rating, diploma, Trainer Card star)
 - Status: Open
@@ -128,6 +131,21 @@ Format per entry:
 - Added: 2026-12-24
 
 ## Closed
+
+## [BG-14] Koga's last Weezing uses Explosion against the player's last Pokémon, a draw that counts as a loss
+- Status: Closed (2026-12-24; works as intended, no code change)
+- Severity: Low
+- Repro:
+  1. Load (local, gitignored) `playtests/2026-12-24-normal-2-chikorita/saves/before-Koga.sav`.
+  2. Beat Koga's first three Pokémon and reach Weezing with one Pokémon left.
+  3. Bring Weezing to half its HP or less without beating it. It may use Explosion; both faint, and the player whites out.
+- Expected / Actual: First reported as a forced draw, which was wrong. As Koga's last Pokémon, Weezing uses Explosion only if the player is also on the last Pokémon and Weezing is at 50% HP or less. It drew 4 times in 18 battles with Koga on 2026-12-24, with Weezing at 8, 29, 43 and 47% HP. My teams were worn out or short a member each time.
+- Cause (verified in code, vanilla rules):
+  - `AI_CBM_Explosion` (data/battle_ai_scripts.s:224): on the AI's last Pokémon the move scores -10 if the player has others, so it is never chosen, and -1 if not.
+  - `AI_CV_SelfKO` (data/battle_ai_scripts.s:802) can only make up for that -1 at 50% HP or less, and more so at 30% or less.
+  - Chance per turn in a simulation of the script: none above 50% HP, about 20% at 31-50%, about 60% at 30% or less. Lower if the player is badly poisoned by Toxic, and none if Sludge would knock the player out.
+- Decided 2026-12-24: keep it. It only punishes a player who is down to the last Pokémon. All 17 wins against Koga in the playtests so far had at least two Pokémon left.
+- Added: 2026-12-24
 
 ## [BG-12] Nick in Cerulean can be battled without limit
 - Status: Closed (2026-12-24; fix in c9e6f5295)

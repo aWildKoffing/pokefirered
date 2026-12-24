@@ -21,8 +21,13 @@ Format per entry:
 - Playtest notes from one Totodile run to badge 6 (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`):
   - Ampharos learns ThunderPunch at 30, now physical, and Shock Wave only at 38. Flaaffy evolves at 30 and learns Shock Wave at 32, so evolving on time leaves ThunderShock as the only special Electric move for 8 levels. TM34 covers it.
   - Feraligatr has no level-up Water move between Water Gun (17) and Hydro Pump (58), the same gap as vanilla. TM03 covers it.
+- Playtest notes from six runs to badge 5 (2026-12-24 on bbd349437; details in (local, gitignored) `playtests/2026-12-24-REPORT.md`). Levels read from src/data/pokemon/level_up_learnsets.h:
+  - Jumpluff has no attack stronger than Absorb and Tackle until Mega Drain at 44 (Skiploom 36, Hoppip 30).
+  - Houndoom has only Ember for Fire up to at least 46. Houndour learns Flamethrower at 43, so evolving at 24 costs it.
+  - Treecko's line has only Absorb for Grass until Leaf Blade at 29.
+  - Wild Cubone at L6-8 in Mt. Moon know only Growl and Tail Whip; Bone Club comes at 9.
 - Remaining: Balance pass through playtesting. Hoenn species learnsets not yet covered by this pass; decide whether they're in scope. PF-9 (TM learnsets) is still open.
-- Last updated: 2026-12-22
+- Last updated: 2026-12-24
 
 ## [AW-5] Rival cast: first appearances + canon rival rework
 - Source: SL-1
@@ -30,7 +35,7 @@ Format per entry:
 - Context:
   - New trainers (include/constants/opponents.h:754-756, src/data/trainers.h:7426-7455): `TRAINER_BRITTANY_EARLY` (Viridian Forest, commit f33f37b), `TRAINER_NICK_CERULEAN` (suspicious music, Brendan pic, c076161), `TRAINER_BEN_MT_MOON` (Challenger class, custom moves, setup AI, c559f23).
   - Canon rival: victory text added, and battles reworked through SS Anne with per-starter variants for the 6 new starters (commit 9dbedae; since AW-10 these are parties in src/data/rival_parties.h, not trainer IDs).
-  - Added Yang's first battle on Route 19's beach (11,13), after Koga, as the user asked 2026-12-23: `TRAINER_YANG_ROUTE19` (746, include/constants/opponents.h:757), Challenger class, src/data/trainers.h:7456. Team: Nidoking 42, Lapras 42, Umbreon 43, Scizor 45 (src/data/trainer_parties.h:10889), between Koga's ace (44) and Sabrina's (46). He faces the sea and only battles when talked to.
+  - Added Yang's first battle on Route 19's beach (11,13), after Koga, as the user asked 2026-12-23: `TRAINER_YANG_ROUTE19` (746, include/constants/opponents.h:757), Challenger class, src/data/trainers.h:7456. Team: Nidoking 42, Lapras 42, Umbreon 43, Scizor 45 (src/data/trainer_parties.h:10817), between Koga's ace (44) and Sabrina's (46). He faces the sea and only battles when talked to.
     - Win or lose, the scene goes on (`RIVAL_BATTLE_HEAL_AFTER`: no whiteout, no money lost, party healed). He gives a Metal Coat, and then talks about a strong Pokémon in the Seafoam Islands (data/maps/Route19/scripts.inc:14).
     - `Route19_OnTransition` (scripts.inc:6) hides him until `FLAG_DEFEATED_KOGA`, and again once `FLAG_GOT_METAL_COAT_FROM_YANG` (include/constants/flags.h:136) is set, so he is gone after the next map load. With a full bag he stays until the player has room.
     - Lowered the Challenger prize rate from 50 to 20 (src/battle_main.c:454) at the user's request 2026-12-23. Yang now pays ¥3,600 (was ¥9,000) and Ben ¥1,200 (was ¥3,000), both checked in battle. Only these two use the class.
@@ -44,6 +49,7 @@ Format per entry:
     - He wanders up to 3 squares from (39,11), like Ben (data/maps/CeruleanCity/map.json:193). Verified in the emulator: he stays in range, and holds still from the prompt until he flies away.
     - Verified in the emulator: win; loss (party forced to 1 HP); both with a full bag, a map reload, and then room made; saying no; `nick-returned.sav`. He was gone after a reload in every case where he gave the gift.
 - Playtest: Brittany, Ben and Nick battled and beaten (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`). Nick returned after losing. Fixed 2026-12-24: he is now battled once, win or lose, and flies away afterwards (see BG-12).
+- Playtest: Yang met in all six runs right after Koga, without shortcuts (2026-12-24 on bbd349437; details in (local, gitignored) `playtests/2026-12-24-REPORT.md`). Three wins and three losses with main teams of L36-47. Verified in play: Metal Coat after a win and after a loss, party healed and no money lost after a loss, ¥3,600 after a win, and gone after a map reload. Brittany and Ben were each beaten in all six runs. Nick was not battled.
 - Remaining:
   - Jer has no trainer yet.
   - Yang says he may go to the Seafoam Islands. No encounter there exists.
@@ -62,20 +68,26 @@ Format per entry:
 - Remaining:
   - Playtest: passed in all eight gyms (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`): exit blocked before the leader and open after, two copies of the right TM, weather as listed. Cinnabar and Viridian were reached by warp with boosted stats, so their difficulty is untested.
   - Gym weather: the Viridian drought hang (BG-2) is closed with Viridian Gym set to `WEATHER_NONE`, and harsh-sun gyms are PF-17.
-- Last updated: 2026-12-23
+  - Playtest 2026-12-24 (six runs through Koga on bbd349437): two copies of each TM at all five gyms; parties at the limit let in at all five, and a party of 3 refused at Pewter. Koga's draws are BG-14. What is left to test is the difficulty of Cinnabar and Viridian.
+- Last updated: 2026-12-24
 
 ## [AW-7] Early-game progression & content rebalance
 - Source: ad-hoc
 - Status: In progress (early game through Koga)
 - Context: All starters added (Johto + Hoenn, dee3286). Encounter tables revised through Pokémon Tower / Power Plant (encounter-tables branch). Wild held items added to rare encounter slots (333c6c7). Early game reworked through Cerulean (0746497), with XP/difficulty curves (cfd51db41, 8b095e5). Mt Moon Rockets/fossils changed (c559f23, 7b7bb21). Mart offerings, Celadon Dept, and Game Corner tweaked (be89eac, 013ca14). Map collision fixes in Viridian Forest, Mt Moon, and others (0da8512, 3c006ca). Wild grass tables: early routes adjusted (c3f27fec3), Routes 12-18 and 21 reworked (519942484, PR 4). BR-4 has the full inventory.
   - Lt. Surge to Erika (397ceb0b7): trainer levels raised and teams varied. de7747195 switches Surge and Erika to `ITEM_CUSTOM_MOVES` in trainers.h, without which the branch did not build.
+  - Lt. Surge to Erika, second pass (fe0b48ae5, branch `balance/surge-to-erika`): all 48 trainers on Routes 8-10, in Rock Tunnel and in the Celadon Gym changed in src/data/trainer_parties.h. Levels +3 (Route 9, gym) or +4 (Route 10, Rock Tunnel, Route 8), at most L28 outside the gym, and one Pokémon fewer in the 16 teams of three or more. Allen's Geodude and Ariana's Bellsprout evolved; other species, IVs and custom moves are unchanged, and teams still match the dialogue. S.S. Anne rival +4 in all nine starter versions (ace L24). Second Vs. Seeker teams of Chris (L27) and Megan (L25-27) raised to stay above their new first teams. Erika is unchanged.
+  - Average ace went from L20.2 to 23.2 on Route 9, 20.4 to 24.4 on Route 10, 21.7 to 25.6 in Rock Tunnel, 22.6 to 26.4 on Route 8 and 25.0 to 28.0 in the gym. Exp for the segment went from 50.2k to 52.2k (+4%).
   - Erika to Koga (dbe62b6a3 and 41eff4f95, PR 16): all 96 trainers (98 parties) in the Rocket Hideout, Pokémon Tower (Kanto rival parties included), Routes 12-18 and the Fuchsia Gym changed in src/data/trainer_parties.h. Average ace per area went from L21-34 to L31-40, with fewer Pokémon per team and Johto species added. Teams still match the trainers' dialogue. Koga himself is unchanged.
   - Exp for that segment went from 144.6k to 162.9k (+13%). The xp_curve model puts a party of four at L41.7 before Koga (was L40.8).
   - Verified in play from three badge 4 saves (Cyndaquil, Squirtle, Bulbasaur): no losses, Koga beaten first try in 10-16 turns at an average of L41. The party's lead over the trainers' aces fell from +8 to +11 levels to about +2 to +4. The final build was replayed on the Hideout (B1F, B2F), Routes 12-18, the gym and Koga.
   - Vs. Seeker rematches unlocked on reaching Fuchsia (19dd6b182): the 11 on Routes 12-18 that had become weaker than the first battle went from L27-33 to L36-41. Each is the trainer's new first party 3-4 levels higher, with most species evolved. Exp for one round of all 11 is about the same as before (27.0k to 27.4k). Verified in play: all 11 fought with the Vs. Seeker after Koga (party L42-45), no losses or faints.
-  - Postgame Vs. Seeker rematches (7c4d566e6): the 10 parties of Robert, Susie (two), Lukas, Benny, Grace, Ruben, Camron, Corey and Jacob now use the species of their new first parties, evolved, at their old levels (L47-52). They have fewer Pokémon, so one round of all 10 gives 35.0k exp instead of 51.2k. Each was fought once in play with the champion flag set in the emulator and a L42-45 party (8 won, 2 lost). Difficulty against a real postgame party is not tested.
-  - Game Corner coin prices (2026-12-24, user request, 83a70bb68): 50 for ¥1,000, 500 for ¥9,000 (was ¥10,000) and a new option of 2,500 for ¥40,000. The clerk mentions the bulk discount (`CeladonCity_GameCorner_EventScript_CoinsClerk`, data/maps/CeladonCity_GameCorner/scripts.inc:21; menu in src/script_menu.c:169). Verified in the emulator: each purchase, EXIT and B, exact and short money, the 9,999-coin limit, and no Coin Case. Prize prices are unchanged (BG-15).
-- Remaining: Extend the difficulty curve past Koga: Silph Co. trainers still average an ace of L29 and the Saffron Gym L34. Wild levels on Routes 12-18 (L18-29) are now well below the trainers. Playtest the Mt Moon fossil fix and the level balance of the new Route 12-18 and 21 tables.
+  - Played from a new game to Koga six times, three per mode (2026-12-24 on bbd349437; details in (local, gitignored) `playtests/2026-12-24-REPORT.md`). In Normal Mode the party's average lead over the trainers' aces was +5.8 from Surge to Erika, +0.4 in the Hideout and Tower, -0.1 on Routes 12-15 and 18, and -0.8 in the Fuchsia Gym. Its strongest member led by +11 before Erika and +6 after her. Misty took 1, 1 and 5 tries, Koga 1, 7 and 3, every other leader 1 or 2.
+  - Mt. Moon fossils: both taken in five runs; still gone after leaving and coming back (checked once).
+  - Playtest of the second pass (2026-12-24, on the ROM of fe0b48ae5, from saves of the six runs of 2026-12-24; logs in (local, gitignored) `playtests/2026-12-24-surge-erika-check-*`): 215 trainer battles, 7 lost. Verified: all 53 changed trainers and the six Johto/Hoenn rival parties in the ROM match the plan. For the same two teams, the party's average lead over the aces fell from +7.7 to +4.8 on Route 9, +9.0 to +5.3 on Route 10, +6.7 to +3.9 in Rock Tunnel and +7.8 to +4.4 on Route 8. The S.S. Anne rival was fought twice and won twice.
+  - The Celadon Gym got much harder in Hard Mode: its trainers won 4 of 25 battles there (0 of 21 with the old levels), against Mary, Tina and Lisa (twice, the same team). One of the four teams had not bought healing items. In Normal Mode they won 1 of 27 (was 0 of 21), also without healing items. Not tested: Erika after the new gym trainers, and the raised rematches of Chris and Megan.
+  - Decided 2026-12-24: keep the Celadon Gym trainers this hard. An unprepared party is meant to lose, especially in Hard Mode and with the Nuzlocke mode (PF-7) in mind.
+- Remaining: Play Erika after the new gym trainers, and the raised rematches of Chris and Megan. Extend the difficulty curve past Koga: Silph Co. trainers still average an ace of L29 and the Saffron Gym L34. Wild levels on Routes 12-18 (L18-29) are now well below the trainers. Playtest the level balance of the new Route 16, 17 and 21 tables; Routes 12-15 and 18 were played: the wild Pokémon met on 14, 15 and 18 were L24-28, 10 or more below the party.
 - Last updated: 2026-12-24
 
 ## [AW-8] QoL batch
@@ -112,8 +124,10 @@ Format per entry:
 - Remaining:
   - Decide what to do about passing a cap before reaching the gym, which the lockout fix does not change: clearing Mt. Moon puts a team of three at L18-20, against Misty's cap of 20.
   - Consider whether leaders should still heal in Hard Mode: Erika and Koga each won a battle by healing their last or second Pokémon from 2% and 32% to full.
-  - Not tested in play: the Teachy TV and the Berry Pouch in Hard Mode, an Egg in the party at a gym, and anything after Koga.
-- Last updated: 2026-12-23
+  - Decide how a benched Pokémon should be kept under a cap. Played three more times through Koga (2026-12-24 on bbd349437; details in (local, gitignored) `playtests/2026-12-24-REPORT.md`): all three beat him. The starter was over the cap at 8 of 15 gym entries, from trainers and wild hunts before the gym: Viridian Forest and Route 2 for Brock, Mt. Moon and Routes 24-25 for Misty. The raised cap after a loss let the same team back in at Pewter, Vermilion and Celadon. Four other Pokémon passed the cap while benched, by being switched in, and had to stay in the PC: Noctowl L27, Weepinbell L27 and Dugtrio L26 at Vermilion, Fearow L45 at Fuchsia.
+  - Tested 2026-12-24, all as intended: in battle the Berry Pouch and Teachy TV offer only CANCEL; the Teachy TV's catching and status programmes play to the end; a Pokémon over the cap is refused, and let in as an Egg. The pouch, berries and Egg were written to emulated memory.
+  - Not tested in play: anything after Koga.
+- Last updated: 2026-12-24
 
 ## [AW-12] Custom overworld sprites
 - Source: ad-hoc (related to SL-1, AW-5)
@@ -135,8 +149,9 @@ Format per entry:
     - Silph Co. 11F, the last guard before Giovanni: `TRAINER_ROCKET_ADMIN_ARCHER_SILPH` (:3906), Golbat 36, Weezing 36, Houndoom 38, one Hyper Potion (was Cubone, Drowzee and Marowak 32).
     - Five Island warehouse: `TRAINER_ROCKET_ADMIN_ARCHER_WAREHOUSE` (:5436), Crobat 53 (was Golbat), Weezing 54, Houndoom 55. The user asked for Archer here 2026-12-23. His first line now recalls the earlier battles; the rest is vanilla.
     - Verified in the emulator with temporary shortcuts, since reverted: map sprite, portrait, title, lines and battle in all four places; the Hideout door still opens after both guards; he still leaves the Tower. Autopilot results: Hideout, four at L32, three wins in 5-9 turns with a faint in two; Tower, four at L33, three wins in 7-9 turns with a faint in one; Silph, four at L37, won in 11 turns with one fainted; warehouse, six at L55, two wins in 9 and 17 turns with one and two fainted.
+  - Archer was met without shortcuts in all six runs of 2026-12-24 (bbd349437), in the Hideout and the Tower: twelve wins in 5-11 turns, with one faint in six of them. Brittany's, Ben's and Yang's battles were played in all six runs too.
   - Steps for adding more sprites, portraits and classes are in docs/adding_overworld_sprites.md.
   - Verified: builds without warnings. In the emulator, all nine frames and the mirrored right-facing ones match the PNG for all five sprites, and dialogue is blue for the Admin, Nick, Ben and Yang, and red for Brittany. Tested with temporary map edits in the Cerulean Pokémon Center, Viridian Forest, Cerulean City and Viridian City, since reverted. Yang's reflection in Viridian's pond has the right colors, and his colors are kept after closing the bag. Brittany's challenge in Viridian Forest was played from being spotted to the end of the battle, by temporarily clearing her trainer flag. The Admin's portrait, title and prize money were checked in a full battle by temporarily giving them to a Cerulean Gym trainer, since reverted. Nick's Cerulean battle was played to the end, and his second portrait was checked in the same battle. Ben's Mt. Moon battle was played to the end, and his second portrait and Yang's were checked there through temporary swaps, since reverted.
 - Remaining:
   - Later battles for the second portraits of Nick and Ben.
-- Last updated: 2026-12-23
+- Last updated: 2026-12-24

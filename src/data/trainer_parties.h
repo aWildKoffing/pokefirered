@@ -11337,3 +11337,30 @@ static const struct TrainerMonNoItemCustomMoves sParty_ChallengerBenMtMoon[] = {
         .moves = {MOVE_TACKLE, MOVE_CONVERSION, MOVE_AGILITY, MOVE_PSYBEAM},
     },
 };
+
+static const struct TrainerMonNoItemCustomMoves sParty_ChallengerYangRoute19[] = {
+    {
+        .iv = 80,
+        .lvl = 42,
+        .species = SPECIES_NIDOKING,
+        .moves = {MOVE_EARTHQUAKE, MOVE_SLUDGE_BOMB, MOVE_BRICK_BREAK, MOVE_SHOCK_WAVE},
+    },
+    {
+        .iv = 80,
+        .lvl = 42,
+        .species = SPECIES_LAPRAS,
+        .moves = {MOVE_SURF, MOVE_ICE_BEAM, MOVE_BODY_SLAM, MOVE_CONFUSE_RAY},
+    },
+    {
+        .iv = 80,
+        .lvl = 43,
+        .species = SPECIES_UMBREON,
+        .moves = {MOVE_FAINT_ATTACK, MOVE_DIG, MOVE_QUICK_ATTACK, MOVE_CONFUSE_RAY},
+    },
+    {
+        .iv = 100,
+        .lvl = 45,
+        .species = SPECIES_SCIZOR,
+        .moves = {MOVE_STEEL_WING, MOVE_AERIAL_ACE, MOVE_SLASH, MOVE_SWORDS_DANCE},
+    },
+};

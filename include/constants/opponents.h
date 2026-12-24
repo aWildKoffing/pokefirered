@@ -754,8 +754,9 @@
 #define TRAINER_BRITTANY_EARLY                   743
 #define TRAINER_NICK_CERULEAN                    744
 #define TRAINER_MT_MOON_BEN                      745
+#define TRAINER_YANG_ROUTE19                     746
 
-#define NUM_TRAINERS                             746
+#define NUM_TRAINERS                             747
 #define MAX_TRAINERS_COUNT                       800
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_H

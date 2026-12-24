@@ -21,8 +21,13 @@ Format per entry:
 - Playtest notes from one Totodile run to badge 6 (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`):
   - Ampharos learns ThunderPunch at 30, now physical, and Shock Wave only at 38. Flaaffy evolves at 30 and learns Shock Wave at 32, so evolving on time leaves ThunderShock as the only special Electric move for 8 levels. TM34 covers it.
   - Feraligatr has no level-up Water move between Water Gun (17) and Hydro Pump (58), the same gap as vanilla. TM03 covers it.
+- Playtest notes from six runs to badge 5 (2026-12-24 on bbd349437; details in (local, gitignored) `playtests/2026-12-24-REPORT.md`). Levels read from src/data/pokemon/level_up_learnsets.h:
+  - Jumpluff has no attack stronger than Absorb and Tackle until Mega Drain at 44 (Skiploom 36, Hoppip 30).
+  - Houndoom has only Ember for Fire up to at least 46. Houndour learns Flamethrower at 43, so evolving at 24 costs it.
+  - Treecko's line has only Absorb for Grass until Leaf Blade at 29.
+  - Wild Cubone at L6-8 in Mt. Moon know only Growl and Tail Whip; Bone Club comes at 9.
 - Remaining: Balance pass through playtesting. Hoenn species learnsets not yet covered by this pass; decide whether they're in scope. PF-9 (TM learnsets) is still open.
-- Last updated: 2026-12-22
+- Last updated: 2026-12-24
 
 ## [AW-5] Rival cast: first appearances + canon rival rework
 - Source: SL-1
@@ -37,12 +42,13 @@ Format per entry:
     - `StartTrainerBattle` (src/battle_setup.c:931) treated any heal-after battle as Oak's tutorial, so Oak's lines appeared. It now needs the whole tutorial flag.
     - Verified in the emulator with temporary shortcuts, since reverted: not there before Koga; win, loss and full bag; gone after a reload; his colors after the battle; Oak's lab tutorial still works. With a level 42 team of five, the autopilot won one of three battles, all close.
 - Playtest: Brittany, Ben and Nick battled and beaten (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`). Nick returns after losing: see BG-12.
+- Playtest: Yang met in all six runs right after Koga, without shortcuts (2026-12-24 on bbd349437; details in (local, gitignored) `playtests/2026-12-24-REPORT.md`). Three wins and three losses with main teams of L36-47. Verified in play: Metal Coat after a win and after a loss, party healed and no money lost after a loss, ¥3,600 after a win, and gone after a map reload. Brittany and Ben were each beaten in all six runs. Nick was not battled.
 - Remaining:
   - Jer has no trainer yet.
   - Yang says he may go to the Seafoam Islands. No encounter there exists.
   - Canon rival variants for Pokémon Tower, Silph, Route 22 (late), Champion, and Champion rematch are still needed.
   - Trainer-ID capacity is resolved by AW-10: 53 IDs are free (747-799).
-- Last updated: 2026-12-23
+- Last updated: 2026-12-24
 
 ## [AW-6] Gym challenge rules
 - Source: ad-hoc (related to PF-6 level caps)
@@ -55,7 +61,8 @@ Format per entry:
 - Remaining:
   - Playtest: passed in all eight gyms (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`): exit blocked before the leader and open after, two copies of the right TM, weather as listed. Cinnabar and Viridian were reached by warp with boosted stats, so their difficulty is untested.
   - Gym weather: the Viridian drought hang (BG-2) is closed with Viridian Gym set to `WEATHER_NONE`, and harsh-sun gyms are PF-17.
-- Last updated: 2026-12-23
+  - Playtest 2026-12-24 (six runs through Koga on bbd349437): two copies of each TM at all five gyms; parties at the limit let in at all five, and a party of 3 refused at Pewter. Koga's draws are BG-14. What is left to test is the difficulty of Cinnabar and Viridian.
+- Last updated: 2026-12-24
 
 ## [AW-7] Early-game progression & content rebalance
 - Source: ad-hoc
@@ -67,8 +74,10 @@ Format per entry:
   - Verified in play from three badge 4 saves (Cyndaquil, Squirtle, Bulbasaur): no losses, Koga beaten first try in 10-16 turns at an average of L41. The party's lead over the trainers' aces fell from +8 to +11 levels to about +2 to +4. The final build was replayed on the Hideout (B1F, B2F), Routes 12-18, the gym and Koga.
   - Vs. Seeker rematches unlocked on reaching Fuchsia (19dd6b182): the 11 on Routes 12-18 that had become weaker than the first battle went from L27-33 to L36-41. Each is the trainer's new first party 3-4 levels higher, with most species evolved. Exp for one round of all 11 is about the same as before (27.0k to 27.4k). Verified in play: all 11 fought with the Vs. Seeker after Koga (party L42-45), no losses or faints.
   - Postgame Vs. Seeker rematches (7c4d566e6): the 10 parties of Robert, Susie (two), Lukas, Benny, Grace, Ruben, Camron, Corey and Jacob now use the species of their new first parties, evolved, at their old levels (L47-52). They have fewer Pokémon, so one round of all 10 gives 35.0k exp instead of 51.2k. Each was fought once in play with the champion flag set in the emulator and a L42-45 party (8 won, 2 lost). Difficulty against a real postgame party is not tested.
-- Remaining: Extend the difficulty curve past Koga: Silph Co. trainers still average an ace of L29 and the Saffron Gym L34. Wild levels on Routes 12-18 (L18-29) are now well below the trainers. Playtest the Mt Moon fossil fix and the level balance of the new Route 12-18 and 21 tables.
-- Last updated: 2026-12-23
+  - Played from a new game to Koga six times, three per mode (2026-12-24 on bbd349437; details in (local, gitignored) `playtests/2026-12-24-REPORT.md`). In Normal Mode the party's average lead over the trainers' aces was +5.8 from Surge to Erika, +0.4 in the Hideout and Tower, -0.1 on Routes 12-15 and 18, and -0.8 in the Fuchsia Gym. Its strongest member led by +11 before Erika and +6 after her. Misty took 1, 1 and 5 tries, Koga 1, 7 and 3, every other leader 1 or 2.
+  - Mt. Moon fossils: both taken in five runs; still gone after leaving and coming back (checked once).
+- Remaining: Decide whether to raise Routes 9-10, Rock Tunnel and Route 8 (aces L20-23 against a party of 28, then Erika averages 30.5). Extend the difficulty curve past Koga: Silph Co. trainers still average an ace of L29 and the Saffron Gym L34. Wild levels on Routes 12-18 (L18-29) are now well below the trainers. Playtest the level balance of the new Route 16, 17 and 21 tables; Routes 12-15 and 18 were played: the wild Pokémon met on 14, 15 and 18 were L24-28, 10 or more below the party.
+- Last updated: 2026-12-24
 
 ## [AW-8] QoL batch
 - Source: ad-hoc
@@ -104,8 +113,10 @@ Format per entry:
 - Remaining:
   - Decide what to do about passing a cap before reaching the gym, which the lockout fix does not change: clearing Mt. Moon puts a team of three at L18-20, against Misty's cap of 20.
   - Consider whether leaders should still heal in Hard Mode: Erika and Koga each won a battle by healing their last or second Pokémon from 2% and 32% to full.
-  - Not tested in play: the Teachy TV and the Berry Pouch in Hard Mode, an Egg in the party at a gym, and anything after Koga.
-- Last updated: 2026-12-23
+  - Decide how a benched Pokémon should be kept under a cap. Played three more times through Koga (2026-12-24 on bbd349437; details in (local, gitignored) `playtests/2026-12-24-REPORT.md`): all three beat him. The starter was over the cap at 8 of 15 gym entries, from trainers and wild hunts before the gym: Viridian Forest and Route 2 for Brock, Mt. Moon and Routes 24-25 for Misty. The raised cap after a loss let the same team back in at Pewter, Vermilion and Celadon. Four other Pokémon passed the cap while benched, by being switched in, and had to stay in the PC: Noctowl L27, Weepinbell L27 and Dugtrio L26 at Vermilion, Fearow L45 at Fuchsia.
+  - Tested 2026-12-24, all as intended: in battle the Berry Pouch and Teachy TV offer only CANCEL; the Teachy TV's catching and status programmes play to the end; a Pokémon over the cap is refused, and let in as an Egg. The pouch, berries and Egg were written to emulated memory.
+  - Not tested in play: anything after Koga.
+- Last updated: 2026-12-24
 
 ## [AW-12] Custom overworld sprites
 - Source: ad-hoc (related to SL-1, AW-5)
@@ -127,8 +138,9 @@ Format per entry:
     - Silph Co. 11F, the last guard before Giovanni: `TRAINER_ROCKET_ADMIN_ARCHER_SILPH` (:3906), Golbat 36, Weezing 36, Houndoom 38, one Hyper Potion (was Cubone, Drowzee and Marowak 32).
     - Five Island warehouse: `TRAINER_ROCKET_ADMIN_ARCHER_WAREHOUSE` (:5436), Crobat 53 (was Golbat), Weezing 54, Houndoom 55. The user asked for Archer here 2026-12-23. His first line now recalls the earlier battles; the rest is vanilla.
     - Verified in the emulator with temporary shortcuts, since reverted: map sprite, portrait, title, lines and battle in all four places; the Hideout door still opens after both guards; he still leaves the Tower. Autopilot results: Hideout, four at L32, three wins in 5-9 turns with a faint in two; Tower, four at L33, three wins in 7-9 turns with a faint in one; Silph, four at L37, won in 11 turns with one fainted; warehouse, six at L55, two wins in 9 and 17 turns with one and two fainted.
+  - Archer was met without shortcuts in all six runs of 2026-12-24 (bbd349437), in the Hideout and the Tower: twelve wins in 5-11 turns, with one faint in six of them. Brittany's, Ben's and Yang's battles were played in all six runs too.
   - Steps for adding more sprites, portraits and classes are in docs/adding_overworld_sprites.md.
   - Verified: builds without warnings. In the emulator, all nine frames and the mirrored right-facing ones match the PNG for all five sprites, and dialogue is blue for the Admin, Nick, Ben and Yang, and red for Brittany. Tested with temporary map edits in the Cerulean Pokémon Center, Viridian Forest, Cerulean City and Viridian City, since reverted. Yang's reflection in Viridian's pond has the right colors, and his colors are kept after closing the bag. Brittany's challenge in Viridian Forest was played from being spotted to the end of the battle, by temporarily clearing her trainer flag. The Admin's portrait, title and prize money were checked in a full battle by temporarily giving them to a Cerulean Gym trainer, since reverted. Nick's Cerulean battle was played to the end, and his second portrait was checked in the same battle. Ben's Mt. Moon battle was played to the end, and his second portrait and Yang's were checked there through temporary swaps, since reverted.
 - Remaining:
   - Later battles for the second portraits of Nick and Ben.
-- Last updated: 2026-12-23
+- Last updated: 2026-12-24

@@ -31,7 +31,6 @@ Format per entry:
 - Dependencies: PF-2 (must decide interaction with Cerulean Cave's Flash-gated floors)
 - Added: 2026-09-11
 
-
 ## [PF-5] Character customization + female protagonist option
 - Objective: Add character customization at new game start, including a female player character option.
 - Priority: Med
@@ -43,7 +42,6 @@ Format per entry:
 - Priority: Low
 - Dependencies: PF-6
 - Added: 2026-09-11
-
 
 ## [PF-9] Review/tweak TM learnsets
 - Objective: Review and adjust which Pokémon learn which TMs.
@@ -62,7 +60,6 @@ Format per entry:
 - Priority: Low
 - Dependencies: None
 - Added: 2026-09-11
-
 
 ## [PF-13] Review/tweak/add abilities
 - Objective: Audit current abilities, tweak as needed, add new ones.

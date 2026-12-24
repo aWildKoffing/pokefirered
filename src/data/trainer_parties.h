@@ -4352,7 +4352,7 @@ static const struct TrainerMonNoItemDefaultMoves sParty_TeamRocketGrunt16[] = {
     },
 };
 
-static const struct TrainerMonNoItemCustomMoves sParty_TeamRocketGrunt17[] = {
+static const struct TrainerMonNoItemCustomMoves sParty_RocketAdminArcherHideout[] = {
     {
         .iv = 100,
         .lvl = 31,
@@ -4401,7 +4401,7 @@ static const struct TrainerMonNoItemDefaultMoves sParty_TeamRocketGrunt20[] = {
     },
 };
 
-static const struct TrainerMonNoItemCustomMoves sParty_TeamRocketGrunt21[] = {
+static const struct TrainerMonNoItemCustomMoves sParty_RocketAdminArcherPokemonTower[] = {
     {
         .iv = 0,
         .lvl = 32,
@@ -4732,7 +4732,7 @@ static const struct TrainerMonNoItemDefaultMoves sParty_TeamRocketGrunt40[] = {
     },
 };
 
-static const struct TrainerMonNoItemCustomMoves sParty_TeamRocketGrunt41[] = {
+static const struct TrainerMonNoItemCustomMoves sParty_RocketAdminArcherSilph[] = {
     {
         .iv = 100,
         .lvl = 36,
@@ -7645,7 +7645,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_TeamRocketAdmin[] = {
     },
 };
 
-static const struct TrainerMonNoItemCustomMoves sParty_TeamRocketAdmin2[] = {
+static const struct TrainerMonNoItemCustomMoves sParty_RocketAdminArcherWarehouse[] = {
     {
         .iv = 200,
         .lvl = 53,

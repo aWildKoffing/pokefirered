@@ -3663,7 +3663,7 @@ const struct Trainer gTrainers[] = {
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
         .party = NO_ITEM_DEFAULT_MOVES(sParty_TeamRocketGrunt16),
     },
-    [TRAINER_TEAM_ROCKET_GRUNT_17] = {
+    [TRAINER_ROCKET_ADMIN_ARCHER_HIDEOUT] = {
         .trainerClass = TRAINER_CLASS_ROCKET_ADMIN,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_AQUA,
         .trainerPic = TRAINER_PIC_ROCKET_ADMIN,
@@ -3671,7 +3671,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_SUPER_POTION},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY,
-        .party = NO_ITEM_CUSTOM_MOVES(sParty_TeamRocketGrunt17),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_RocketAdminArcherHideout),
     },
     [TRAINER_TEAM_ROCKET_GRUNT_18] = {
         .trainerClass = TRAINER_CLASS_TEAM_ROCKET,
@@ -3703,7 +3703,7 @@ const struct Trainer gTrainers[] = {
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
         .party = NO_ITEM_DEFAULT_MOVES(sParty_TeamRocketGrunt20),
     },
-    [TRAINER_TEAM_ROCKET_GRUNT_21] = {
+    [TRAINER_ROCKET_ADMIN_ARCHER_POKEMON_TOWER] = {
         .trainerClass = TRAINER_CLASS_ROCKET_ADMIN,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_AQUA,
         .trainerPic = TRAINER_PIC_ROCKET_ADMIN,
@@ -3711,7 +3711,7 @@ const struct Trainer gTrainers[] = {
         .items = {},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY,
-        .party = NO_ITEM_CUSTOM_MOVES(sParty_TeamRocketGrunt21),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_RocketAdminArcherPokemonTower),
     },
     [TRAINER_TEAM_ROCKET_GRUNT_22] = {
         .trainerClass = TRAINER_CLASS_TEAM_ROCKET,
@@ -3903,7 +3903,7 @@ const struct Trainer gTrainers[] = {
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
         .party = NO_ITEM_DEFAULT_MOVES(sParty_TeamRocketGrunt40),
     },
-    [TRAINER_TEAM_ROCKET_GRUNT_41] = {
+    [TRAINER_ROCKET_ADMIN_ARCHER_SILPH] = {
         .trainerClass = TRAINER_CLASS_ROCKET_ADMIN,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_AQUA,
         .trainerPic = TRAINER_PIC_ROCKET_ADMIN,
@@ -3911,7 +3911,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_HYPER_POTION},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY,
-        .party = NO_ITEM_CUSTOM_MOVES(sParty_TeamRocketGrunt41),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_RocketAdminArcherSilph),
     },
     [TRAINER_COOLTRAINER_SAMUEL] = {
         .trainerClass = TRAINER_CLASS_COOLTRAINER,
@@ -5433,7 +5433,7 @@ const struct Trainer gTrainers[] = {
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY,
         .party = NO_ITEM_CUSTOM_MOVES(sParty_TeamRocketAdmin),
     },
-    [TRAINER_TEAM_ROCKET_ADMIN_2] = {
+    [TRAINER_ROCKET_ADMIN_ARCHER_WAREHOUSE] = {
         .trainerClass = TRAINER_CLASS_ROCKET_ADMIN,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_AQUA,
         .trainerPic = TRAINER_PIC_ROCKET_ADMIN,
@@ -5441,7 +5441,7 @@ const struct Trainer gTrainers[] = {
         .items = {ITEM_HYPER_POTION},
         .doubleBattle = FALSE,
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY,
-        .party = NO_ITEM_CUSTOM_MOVES(sParty_TeamRocketAdmin2),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_RocketAdminArcherWarehouse),
     },
     [TRAINER_SCIENTIST_GIDEON] = {
         .trainerClass = TRAINER_CLASS_SCIENTIST,

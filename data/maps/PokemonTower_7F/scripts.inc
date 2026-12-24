@@ -164,7 +164,7 @@ PokemonTower_7F_Movement_Grunt2ExitRight::
 	step_end
 
 PokemonTower_7F_EventScript_Grunt3::
-	trainerbattle_single TRAINER_TEAM_ROCKET_GRUNT_21, PokemonTower_7F_Text_Grunt3Intro, PokemonTower_7F_Text_Grunt3Defeat, PokemonTower_7F_EventScript_DefeatedGrunt3
+	trainerbattle_single TRAINER_ROCKET_ADMIN_ARCHER_POKEMON_TOWER, PokemonTower_7F_Text_Grunt3Intro, PokemonTower_7F_Text_Grunt3Defeat, PokemonTower_7F_EventScript_DefeatedGrunt3
 	msgbox PokemonTower_7F_Text_Grunt3PostBattle, MSGBOX_AUTOCLOSE
 	end
 

@@ -27,8 +27,9 @@ on from the same frame. Quote commands that take an argument ("goto 6,8").
                       whose leader is unbeaten, use items from the bag instead
   hunt                walk in the grass here until a wild Pokemon appears
   check X,Y           walk up to a sign, PC or other fixture and press A
-  catch SPECIES [NICKNAME [GRASS_LEVEL]]
-                      hunt here for a species, weaken it and throw balls
+  catch SPECIES|NEW [NICKNAME [GRASS_LEVEL]]
+                      hunt here for a species, or any not caught yet, weaken it and
+                      throw balls
   learn SLOT|none     accept a new move, forgetting move 1-4, or decline it
   throw               throw a ball at a wild Pokemon
   clear MAP ...       fight every trainer on these maps and pick up items in view,
@@ -36,6 +37,8 @@ on from the same frame. Quote commands that take an argument ("goto 6,8").
   trainers MAP ...    list trainers not beaten yet
   gym MAP|none        aim for this gym: shows how far you may grind for its leader
   train LEVEL [N ...] grind party members (default all) up to LEVEL, here
+  avoid MAP ...       do not route through these maps, such as a cave that is a short cut
+                      (no names: none)
   bench NAME ...      keep these out of the lead (no names: nobody)
   teach TM39 N [SLOT] teach a TM or HM to member N, forgetting move 1-4
   flash               light up a dark cave with a Pokemon that knows Flash
@@ -62,7 +65,8 @@ on from the same frame. Quote commands that take an argument ("goto 6,8").
   lead N|NAME         move party member N to the front, swapping places
   shop                what the clerk in this Mart sells (you must be in one)
   buy ITEM[*N] ...    buy from the clerk, with _ for spaces: buy POKé_BALL*5
-  talkto ID           walk up to an object listed by `info` and talk to it
+  talkto ID [NAME]    walk up to an object listed by `info` and talk to it, with party
+                      member NAME first, for a rival or gym leader
   info                map, position, party, battle, last text
   map [R]             ASCII view of radius R around the player
   warps               exits on this map
@@ -108,11 +112,15 @@ HEALERS = {*POTIONS, 'MAX POTION', 'FULL RESTORE', 'MOOMOO MILK', 'ENERGYPOWDER'
 # Healing in battle is rationed, so that a stretch that is too hard shows up as losses.
 POTIONS_PER_BATTLE, POTIONS_PER_MON = 3, 1
 # Battles that the player, not the autopilot, fights turn by turn.
-KEY_CLASSES = ('LEADER', 'RIVAL_EARLY', 'RIVAL_LATE', 'CHAMPION')
+KEY_CLASSES = ('LEADER', 'RIVAL_EARLY', 'RIVAL_LATE', 'CHAMPION', 'CHALLENGER')
 # Attacks with at most a side effect. One may replace a weaker one of its type unasked.
 PLAIN_EFFECTS = {0, 2, 3, 4, 5, 6, 17, 31, 34, 36, 43, *range(68, 74), 76, 125, 138, 139, 140, 146, 149, 150, 200, 202, 209}
 MIN_SWAP_PP = 10  # an attack with fewer PP is a trade-off, so it is never swapped in unasked
 OPPOSITE = {'U': 'D', 'D': 'U', 'L': 'R', 'R': 'L'}
+
+
+class Stop(Exception):
+    """A command that cannot be done: the rest of the line is skipped, but the session is kept."""
 
 
 def die(msg):
@@ -165,6 +173,7 @@ class Game:
         for fn in (lib.pt_load_sav, lib.pt_write_sav, lib.pt_save_state, lib.pt_load_state):
             fn.restype = ctypes.c_bool
             fn.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
+        lib.pt_skip.argtypes = [ctypes.c_void_p, ctypes.c_int]
         lib.pt_run.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_int]
         lib.pt_read.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_char_p, ctypes.c_int]
         self.session = session
@@ -206,6 +215,11 @@ class Game:
         self.core = self.lib.pt_open(ROM.encode())
         if not self.core:
             die('mGBA could not open ' + ROM)
+        self.draw(False)
+
+    def draw(self, on):
+        """Frames are drawn only for screenshots: it takes most of the time and does not change the game."""
+        self.lib.pt_skip(self.core, 0 if on or os.environ.get('PLAYTEST_DRAW') else 1 << 30)
 
     def path(self, name):
         return os.path.join(OUT, name + '.state')
@@ -239,7 +253,9 @@ class Game:
 
     def shot(self, path=None):
         path = path or os.path.join(OUT, self.session + '.png')
-        self.run(1)
+        self.draw(True)
+        self.run(2)
+        self.draw(False)
         # Hand-rolled PNG: PIL breaks under the snap's library path.
         data, scale, rows = ctypes.string_at(self.lib.pt_pixels(), 240 * 160 * 4), 3, b''
         for y in range(160):
@@ -495,7 +511,8 @@ class Game:
                 return self.follow(lambda ids, x, y, _: ids == home and abs(x - ox) + abs(y - oy) <= 3, f'object {local_id}') or None
         return False
 
-    def talkto(self, local_id):
+    def talkto(self, local_id, leader=None):
+        """Walk up to someone and talk; the leader is put first only then, as walking may change the order."""
         near = False
         for _ in range(200):
             spot = next(((x, y) for _, raw, x, y in self.objects()
@@ -513,9 +530,15 @@ class Game:
             paths = []
             for d, (_, dx, dy, _) in DIRS.items():
                 if (x + dx, y + dy) == spot:
+                    if leader and self.slot_of(leader):
+                        for _ in range(3):  # the Start menu may not open right after a step
+                            self.run(60)  # and the map takes a while to come back from the party screen
+                            if self.slot_of(leader):
+                                self.make_lead(self.slot_of(leader))
+                        if self.slot_of(leader):
+                            raise Stop(f'{leader} is not in front, so not talking')
                     if self.face(d):
-                        self.talk(200)
-                        if self.last_talk:
+                        if self.talk(200) == 'battle' or self.last_talk:
                             return
                     break
                 reach = 1
@@ -792,6 +815,8 @@ class Game:
         low = me['hp'] <= me['top'] * LOW_HP
         active = [self.key_of(self.get('H', 'gBattlerPartyIndexes'))]
         options = self.bench_options(foe, share, active)
+        if wild:  # a benched Pokemon would take experience it should not have, such as past a level cap
+            options = [o for o in options if o[1]['name'] not in self.config['bench']]
         best, other = options[0] if options else (0, None)
         if kill == 1 and rate >= 1 or kill == 1 and not other:
             return 'attack', None
@@ -1114,6 +1139,7 @@ class Game:
         world = {}
 
         closed = () if self.flag(0x2A6) else ('SaffronCity',)  # FLAG_GOT_TEA: the first guard drinks it, then all let you by
+        closed += tuple(self.config.get('avoid', ()))
 
         def area(ids):
             if ids not in world:
@@ -1290,7 +1316,12 @@ class Game:
                 if self.get('B', 'gMapHeader', 0x15) == 1 and not self.flag(self.sys_flags + 6) and any(148 in self.mon(i)['moves'] for i in range(len(self.party()))):
                     self.flash()
             elif why and (not self.interrupted() or not self.fought and (self.map_id(), *self.player()[:2]) in scripts):
-                # The same script twice in one place means that it is turning us back.
+                # The same script twice in one place means that it is turning us back. Step around it if that is no detour.
+                rest = None if after[:3] in avoid else self.plan(goal, avoid | {after[:3]}) if self.free() else None
+                if rest and len(rest) <= len(path) + 12:
+                    avoid.add(after[:3])
+                    path = rest
+                    continue
                 print(f'stopped in {self.map_name(self.map_id())} at {self.player()[:2]}')
                 return False
             else:
@@ -1313,7 +1344,7 @@ class Game:
         if key in flat:
             return flat[key]
         near = [self.map_name(i) for n, i in flat.items() if key in n]
-        die(f'no map "{name}"' + (f'; did you mean {", ".join(near[:12])}?' if near else ''))
+        raise Stop(f'no map "{name}"' + (f'; did you mean {", ".join(near[:12])}?' if near else ''))
 
     # --- gyms ---
     def leader(self, ids):
@@ -1508,6 +1539,8 @@ class Game:
     def slot_of(self, who):
         """A party slot from its number (from 1) or a species name."""
         names = [m['name'] for m in self.party()]
+        if who.upper() not in names and not who.isdigit():
+            raise Stop(f'no {who} in the party: ' + ', '.join(names))
         return names.index(who.upper()) if who.upper() in names else int(who) - 1
 
     def menu_slot(self, key):
@@ -1846,7 +1879,7 @@ class Game:
         if not quiet:
             print('party:', ', '.join(f"{m['name']} L{m['level']} {m['hp']}/{m['top']}" for m in self.party()))
 
-    def save_game(self, path=None):
+    def save_game(self, path=None, retry=True):
         if not self.free():
             return print('cannot save now: no control')
         if not self.start_menu(4):
@@ -1858,6 +1891,8 @@ class Game:
             saved |= 'saved the game' in self.text(self.mem('gStringVar4', 200)).replace('\n', ' ')
             if self.free():
                 break
+        if not saved and self.free() and retry:  # a press was lost and the menu closed without saving
+            return self.save_game(path, False)
         if not saved or not self.free():
             return print('saving went wrong; take a screenshot')
         print('saved in-game at', self.map_name(self.map_id()), self.player()[:2], self.clock())
@@ -1959,8 +1994,8 @@ class Game:
         return 'play time %d:%02d:%02d' % self.get('HBB', self.get('I', 'gSaveBlock2Ptr'), 0xE)
 
     def catch(self, species, nickname=None, least=0):
-        """Hunt for a species in this map's grass; other wild Pokemon are fought or fled."""
-        species = species.upper()
+        """Hunt for a species in this map's grass, or for any not caught yet if it is NEW."""
+        wanted = species.upper()
         for _ in range(150):
             if not self.tend():
                 home = self.map_name(self.map_id())
@@ -1976,6 +2011,7 @@ class Game:
             with contextlib.redirect_stdout(io.StringIO()):
                 self.await_turn()
             foe = self.battler(1)
+            species = foe['name'] if wanted == 'NEW' and not self.caught() else wanted
             if foe['name'] != species or foe['level'] < least:
                 if self.fight(quiet=True) not in ('won', 'ran', 'caught'):
                     return print('catch stopped')
@@ -1996,7 +2032,7 @@ class Game:
                     if move and me['pp'][slot] and self.get('B', 'gBattleMoves', move * 12 + 1):
                         only = dict(me, moves=tuple(move if i == slot else 0 for i in range(4)))
                         hits.append((-self.odds(only, foe, foe['hp'] / foe['top'])[1], slot))
-                gentle = [h for h in hits if -h[0] >= 4]  # frail species take twice the estimate
+                gentle = [h for h in hits if 4 <= -h[0] < 40]  # frail species take twice the estimate; more is an immunity
                 with contextlib.redirect_stdout(io.StringIO()):
                     if me['hp'] and foe['hp'] > foe['top'] * 0.4 and gentle:
                         ended = self.fight(max(gentle)[1], 1)
@@ -2013,6 +2049,11 @@ class Game:
                     return print('catch stopped: lost')
             print('  it got away')
             self.settle()
+
+    def caught(self):
+        """Whether the species of the foe is in the Pokedex as caught: its HP box shows a ball."""
+        number = self.get('H', 'sSpeciesToNationalPokedexNum', (self.get('H', 'gBattleMons', 88) - 1) * 2) - 1
+        return self.get('B', self.get('I', 'gSaveBlock2Ptr'), 0x28 + number // 8) >> number % 8 & 1
 
     # --- looking after the party ---
     def fitness(self):
@@ -2309,7 +2350,10 @@ class Game:
         print('could not leave the PC; take a screenshot')
 
     def deposit(self, slot):
-        """Put party member `slot` (2-6) in the first box, for gyms whose official limits the party."""
+        """Put a party member in the first box, for gyms whose official limits the party."""
+        if not slot and len(self.party()) > 1:
+            self.make_lead(1, quiet=True)  # the first one cannot be stored, but walking may have put anyone there
+            slot = 1
         key = self.key_of(slot)
         if not self.open_storage(1):
             return
@@ -2389,6 +2433,8 @@ class Game:
         step = min(abs(a[0] - b[0]) + abs(a[1] - b[1]) for a in cans for b in cans if a != b)
         first, todo, tries = None, list(cans), 0
         while tries < 200:
+            if not todo:
+                return print('every can was searched: the switches are already solved')
             at, home = self.player()[:2], self.map_id()
             can = min(todo, key=lambda c: abs(c[0] - at[0]) + abs(c[1] - at[1]))
             beside = {(can[0] - dx, can[1] - dy): d for d, (_, dx, dy, _) in DIRS.items()}
@@ -2549,7 +2595,7 @@ def execute(g, line):
         if not g.face(args[0][0].upper()):
             print('could not turn')
     elif cmd == 'talkto':
-        g.talkto(int(args[0]))
+        g.talkto(int(args[0]), *args[1:])
     elif cmd == 'goto':
         g.goto(tuple(int(v) for v in ' '.join(args).replace(',', ' ').split()))
     elif cmd == 'talk':
@@ -2586,9 +2632,12 @@ def execute(g, line):
     elif cmd == 'gym':
         g.aim(args[0])
     elif cmd == 'train':
-        g.train(int(args[0]), [int(a) - 1 for a in args[1:]])
+        g.train(int(args[0]), [g.slot_of(a) for a in args[1:]])
     elif cmd == 'bench':
         g.config['bench'] = args
+        g.keep_config()
+    elif cmd == 'avoid':
+        g.config['avoid'] = [g.map_name(g.find_map(a)) for a in args]
         g.keep_config()
     elif cmd == 'teach':
         g.teach(args[0].upper(), g.slot_of(args[1]), int(args[2]) - 1 if len(args) > 2 else None)
@@ -2655,7 +2704,7 @@ def execute(g, line):
         addr = int(args[0], 0) if args[0][0].isdigit() else g.sym.get(args[0]) or die('no symbol ' + args[0])
         print(f'{addr:08x}:', g.mem(addr, int(args[1]) if len(args) > 1 else 4).hex(' '))
     else:
-        die('unknown command ' + cmd)
+        raise Stop('unknown command ' + cmd)
 
 
 def main():
@@ -2682,8 +2731,11 @@ def main():
         g.load(args.session)
     began = time.time()
     try:
-        for line in commands:
-            execute(g, line)
+        try:
+            for line in commands:
+                execute(g, line)
+        except Stop as why:
+            print(f'stopped at "{line}": {why}')
         g.save(args.session)
     finally:
         with open(g.folder('calls.tsv'), 'a') as f:

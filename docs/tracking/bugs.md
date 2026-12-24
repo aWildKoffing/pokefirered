@@ -111,19 +111,22 @@ Format per entry:
   - 251: add rating tiers from 150 to 250 and exclude the unobtainable mythicals.
 - Added: 2026-12-22
 
-## [BG-14] Koga's last Weezing only uses Explosion when it forces a draw, which counts as a loss
-- Status: Open
-- Severity: Med
+## Closed
+
+## [BG-14] Koga's last Weezing uses Explosion against the player's last Pokémon, a draw that counts as a loss
+- Status: Closed (2026-12-24; works as intended, no code change)
+- Severity: Low
 - Repro:
   1. Load (local, gitignored) `playtests/2026-12-24-normal-2-chikorita/saves/before-Koga.sav`.
   2. Beat Koga's first three Pokémon and reach Weezing with one Pokémon left.
-  3. Fight on. Weezing uses Explosion, both faint, and the player whites out.
-- Expected / Actual: Expected: Explosion is a risk throughout the battle, or not used at all by the last Pokémon. Actual: with a spare Pokémon it is almost never chosen; with none it takes the battle from the player. It drew 4 times in 18 battles with Koga on 2026-12-24, with Weezing at 8, 29, 43 and 47% HP, once against a Jumpluff at full HP. Both 2026-12-22 reports had a draw as well.
-- Suspected cause: verified in code: `AI_CBM_Explosion` (data/battle_ai_scripts.s:224). When the AI is on its last Pokémon, the move scores -10 if the player has others, but only -1 if the player does not. This is the vanilla rule. It matters here because Weezing is Koga's ace and usually comes out last (src/data/trainer_parties.h:5563).
-- Proposed fix: the simplest is to give Weezing another move than Explosion. Otherwise put it earlier in the party, or always score Explosion -10 for the AI's last Pokémon, which affects every trainer.
+  3. Bring Weezing to half its HP or less without beating it. It may use Explosion; both faint, and the player whites out.
+- Expected / Actual: First reported as a forced draw, which was wrong. As Koga's last Pokémon, Weezing uses Explosion only if the player is also on the last Pokémon and Weezing is at 50% HP or less. It drew 4 times in 18 battles with Koga on 2026-12-24, with Weezing at 8, 29, 43 and 47% HP. My teams were worn out or short a member each time.
+- Cause (verified in code, vanilla rules):
+  - `AI_CBM_Explosion` (data/battle_ai_scripts.s:224): on the AI's last Pokémon the move scores -10 if the player has others, so it is never chosen, and -1 if not.
+  - `AI_CV_SelfKO` (data/battle_ai_scripts.s:802) can only make up for that -1 at 50% HP or less, and more so at 30% or less.
+  - Chance per turn in a simulation of the script: none above 50% HP, about 20% at 31-50%, about 60% at 30% or less. Lower if the player is badly poisoned by Toxic, and none if Sludge would knock the player out.
+- Decided 2026-12-24: keep it. It only punishes a player who is down to the last Pokémon. All 17 wins against Koga in the playtests so far had at least two Pokémon left.
 - Added: 2026-12-24
-
-## Closed
 
 ## [BG-12] Nick in Cerulean can be battled without limit
 - Status: Closed (2026-12-24; fix in c9e6f5295)

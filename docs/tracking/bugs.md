@@ -34,20 +34,6 @@ Format per entry:
 - Proposed fix: add Totodile/Chikorita/Cyndaquil/Mudkip/Treecko/Torchic parties for Tower, Silph, Route 22 (late) and Champion (first fight and rematch) to trainer_parties.h, and one entry per battle and starter type to `gRivalPartyVariants` (src/data/rival_parties.h). The BG-4 evolution fix is merged, so nothing blocks this.
 - Added: 2026-12-22
 
-## [BG-7] Fuchsia Mart sells Safari Balls for ₽0
-- Status: Needs testing (fixed in 44fc80586, branch `feature/mart-expansion`; stock verified in the emulator)
-- Severity: Low
-- Repro:
-  1. Go to the Fuchsia City Mart.
-  2. Talk to the clerk and choose BUY.
-- Expected / Actual: Expected: Safari Ball with a non-zero price, or not stocked. Actual: the list shows "SAFARI BALL 0". I didn't buy any; whether they work at 1.5x outside the Safari Zone is a hypothesis.
-- Suspected cause:
-  - Verified: data/maps/FuchsiaCity_Mart/scripts.inc:28 adds `ITEM_SAFARI_BALL`. This came in with be89eac6b "Tweak Mart offerings".
-  - Verified: src/data/items.json:86 gives Safari Ball `"price": 0`, the vanilla value, because it was never meant to be sold.
-- Proposed fix: set a price, for example on par with Net Ball at 1000, or remove it from the Mart list if it was added by mistake. If kept, decide how it should behave outside the Safari Zone.
-- Fix: Safari Balls removed from the Fuchsia Mart list (user decision, 2026-12-24). Verified: no Mart in the built ROM sells an item priced 0.
-- Added: 2026-12-22
-
 ## [BG-11] Pokédex rewards broken since KANTO_DEX_COUNT became 251 (Oak's rating, diploma, Trainer Card star)
 - Status: Open
 - Severity: Low
@@ -65,6 +51,20 @@ Format per entry:
 - Added: 2026-12-22
 
 ## Closed
+
+## [BG-7] Fuchsia Mart sells Safari Balls for ₽0
+- Status: Closed (2026-12-24, PR 30 merged into dev at 051a392d0; fix in 44fc80586)
+- Severity: Low
+- Repro:
+  1. Go to the Fuchsia City Mart.
+  2. Talk to the clerk and choose BUY.
+- Expected / Actual: Expected: Safari Ball with a non-zero price, or not stocked. Actual: the list shows "SAFARI BALL 0". I didn't buy any; whether they work at 1.5x outside the Safari Zone is a hypothesis.
+- Suspected cause:
+  - Verified: data/maps/FuchsiaCity_Mart/scripts.inc:28 adds `ITEM_SAFARI_BALL`. This came in with be89eac6b "Tweak Mart offerings".
+  - Verified: src/data/items.json:86 gives Safari Ball `"price": 0`, the vanilla value, because it was never meant to be sold.
+- Proposed fix: set a price, for example on par with Net Ball at 1000, or remove it from the Mart list if it was added by mistake. If kept, decide how it should behave outside the Safari Zone.
+- Fix: Safari Balls removed from the Fuchsia Mart list (user decision, 2026-12-24). Verified: no Mart in the built ROM sells an item priced 0.
+- Added: 2026-12-22
 
 ## [BG-15] Celadon Game Corner prize menus don't match the prizes
 - Status: Closed (2026-12-24, PR 28 merged into dev at e9876bb48; fix in 83a70bb68)

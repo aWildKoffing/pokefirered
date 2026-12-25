@@ -53,7 +53,7 @@ Format per entry:
 - Remaining:
   - Jer has no trainer yet.
   - Yang says he may go to the Seafoam Islands. No encounter there exists.
-  - Canon rival variants for Pokémon Tower, Silph, Route 22 (late), Champion, and Champion rematch are still needed.
+  - Canon rival variants for Pokémon Tower, Silph, Route 22 (late), Champion and Champion rematch were added in e84cfc3cf (BG-5). Their difficulty is untested.
   - Trainer-ID capacity is resolved by AW-10: 53 IDs are free (747-799).
 - Last updated: 2026-12-24
 

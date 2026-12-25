@@ -302,3 +302,17 @@ Format per entry:
 - Remaining:
   - Not tested: the credits settings with a new head, and using the tool for a character that goes into the game.
 - Last updated: 2026-12-25
+
+## [AW-21] Tools and a skill for NPC characters
+- Source: ad-hoc (user request, 2026-12-25), follow-up of AW-12
+- Status: Needs testing
+- Context (branch feature/npc-character-tool, off dev fed8dab44):
+  - `tools/npc_characters/npc_characters.py` turns the local scripts of AW-12 into one tool. `add` makes the code changes for a map sprite, a portrait and a palette of its own; `gallery` and `look` compare and read official art; `check` finds mistakes in the art, the code and the ROM; `frames` finds the walking frames in screenshots. It uses the drawing functions of tools/player_characters.
+  - `tools/npc_characters/teams.py` designs a trainer's team from the game's own data: levels on a map, moves of a species, coverage and weaknesses, balanced suggestions. Usage of both: tools/npc_characters/README.md.
+  - `.claude/skills/npc-characters/SKILL.md`: the workflow, what the user's reviews of five characters taught, script examples to copy, and how to test.
+  - docs/adding_overworld_sprites.md points to the tool, and its line numbers are up to date.
+  - No game code or art changed.
+  - Verified: `check --rom` finds no problems in the five characters and their seven portraits. Two throwaway characters, one with a palette of its own, were drawn with the tool's functions, added, built without warnings, and seen in the emulator: all 12 walking frames each from 90 screenshots, text color, reflection, and a portrait in battle. They are removed again. Six planted mistakes were all reported. `teams.py check` gives the same coverage and weaknesses for Yang's team as the analysis made when it was designed.
+- Remaining:
+  - Not tested: using the skill for a character that goes into the game.
+- Last updated: 2026-12-25

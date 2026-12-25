@@ -1192,6 +1192,10 @@ extern const u8 CableClub_Text_PleaseWaitBCancel[];
 // fldeff_flash
 extern const u8 EventScript_FldEffFlash[];
 
+// overworld
+extern const u8 EventScript_OilRanOut[];
+extern const u8 EventScript_OilRanOutInDarkCave[];
+
 // field_control_avatar
 extern const u8 EventScript_CancelMessageBox[];
 extern const u8 PalletTown_PlayersHouse_2F_EventScript_PC[];

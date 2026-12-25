@@ -88,7 +88,7 @@
 #define ITEM_MAX_REPEL 84
 #define ITEM_ESCAPE_ROPE 85
 #define ITEM_REPEL 86
-#define ITEM_057 87
+#define ITEM_OIL 87
 #define ITEM_058 88
 #define ITEM_059 89
 #define ITEM_05A 90
@@ -356,7 +356,7 @@
 #define ITEM_HM06 344
 #define ITEM_HM07 345
 #define ITEM_HM08 346
-#define ITEM_15B 347
+#define ITEM_LANTERN 347
 #define ITEM_15C 348
 
 #define ITEM_TM01_FOCUS_PUNCH ITEM_TM01

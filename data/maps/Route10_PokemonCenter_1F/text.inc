@@ -4,6 +4,14 @@ Route10_PokemonCenter_1F_Text_EveryTypeStrongerThanOthers::
     .string "Every type is stronger than some\n"
     .string "types and weaker than others.$"
 
+Route10_PokemonCenter_1F_Text_HikerHasLantern::
+    .string "ROCK TUNNEL is pitch-black.\n"
+    .string "I wouldn't go in without a light.\p"
+    .string "A HIKER I know gave up on it.\n"
+    .string "He might part with his LANTERN.\p"
+    .string "He's probably exploring a different\n"
+    .string "cave by now…$"
+
 Route10_PokemonCenter_1F_Text_NuggetUselessSoldFor5000::
     .string "A NUGGET is totally useless.\n"
     .string "So I sold it for ¥5000.$"

@@ -5,6 +5,8 @@ CeladonCity_GameCorner_Text_CanExchangeCoinsNextDoor::
 
 CeladonCity_GameCorner_Text_WelcomeBuySomeCoins::
     .string "Welcome to ROCKET GAME CORNER!\p"
+    .string "We offer a discount if you buy\n"
+    .string "in bulk!\p"
     .string "Do you need some game COINS?\n"
     .string "Would you like to buy some?$"
 

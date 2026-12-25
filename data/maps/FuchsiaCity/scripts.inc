@@ -137,3 +137,57 @@ FuchsiaCity_EventScript_OmanyteSign::
 	hidemonpic
 	releaseall
 	end
+
+FuchsiaCity_EventScript_GymEntrance::
+	goto_if_set FLAG_DEFEATED_KOGA, EventScript_ReleaseEnd
+	lock
+	applymovement LOCALID_FUCHSIA_GYMKEEPER, FuchsiaCity_Mov_GuardHalt
+	applymovement LOCALID_PLAYER, FuchsiaCity_Mov_PlayerStepBack
+	checkgympartylimit TRAINER_LEADER_KOGA
+	buffernumberstring STR_VAR_1, VAR_0x8001
+	msgbox FuchsiaCity_Text_GymGateKeeper_Halt, MSGBOX_DEFAULT
+	delay 20
+	checkgymlevelcap TRAINER_LEADER_KOGA
+	goto_if_eq VAR_RESULT, FALSE, FuchsiaCity_EventScript_GymGateKeeperDenyLevel
+	checkgympartylimit TRAINER_LEADER_KOGA
+	goto_if_eq VAR_RESULT, TRUE, FuchsiaCity_EventScript_GymGateKeeperAllowEntry
+	msgbox FuchsiaCity_Text_GymGateKeeper_Deny, MSGBOX_DEFAULT
+FuchsiaCity_EventScript_GymGateKeeperTurnAway::
+	applymovement LOCALID_FUCHSIA_GYMKEEPER, FuchsiaCity_Mov_GuardReset
+	waitmovement LOCALID_FUCHSIA_GYMKEEPER
+	release
+	end
+
+FuchsiaCity_EventScript_GymGateKeeperDenyLevel::
+	call EventScript_GymLevelCapDeny
+	goto FuchsiaCity_EventScript_GymGateKeeperTurnAway
+
+FuchsiaCity_EventScript_GymGateKeeperAllowEntry::
+	msgbox FuchsiaCity_Text_GymGateKeeper_Allow, MSGBOX_DEFAULT
+	applymovement LOCALID_FUCHSIA_GYMKEEPER, FuchsiaCity_Mov_GuardReset
+	waitmovement LOCALID_FUCHSIA_GYMKEEPER
+	applymovement LOCALID_PLAYER, FuchsiaCity_Mov_PlayerEnterGym
+	waitmovement LOCALID_PLAYER
+	release
+	end
+
+FuchsiaCity_Mov_GuardHalt:
+	face_left
+	walk_left
+	face_down
+	step_end
+
+FuchsiaCity_Mov_PlayerStepBack:
+	walk_down
+	face_up
+	step_end
+
+FuchsiaCity_Mov_GuardReset:
+	face_right
+	walk_right
+	face_down
+	step_end
+
+FuchsiaCity_Mov_PlayerEnterGym:
+	walk_up
+	step_end

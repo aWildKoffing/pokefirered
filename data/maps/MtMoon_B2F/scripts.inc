@@ -69,7 +69,7 @@ MtMoon_B2F_EventScript_Grunt4::
 	end
 
 MtMoon_B2F_EventScript_Ben::
-	trainerbattle_single TRAINER_MT_MOON_BEN, MtMoon_B2F_Text_BenIntro, MtMoon_B2F_Text_BenDefeat
+	trainerbattle_single TRAINER_BEN_MT_MOON, MtMoon_B2F_Text_BenIntro, MtMoon_B2F_Text_BenDefeat
 	waitbuttonpress
 	giveitem_msg MtMoon_B2F_Text_BenGiveSunStone, ITEM_SUN_STONE
 	msgbox MtMoon_B2F_Text_BenAfterGift, MSGBOX_AUTOCLOSE

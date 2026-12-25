@@ -17,3 +17,7 @@ CeladonCity_DepartmentStore_2F_Text_LanceComesToBuyCapes::
     .string "He always buys capes.\p"
     .string "I wonder… Does he have many\n"
     .string "identical capes at home?$"
+
+CeladonCity_DepartmentStore_2F_Text_GetNewTMsEverySoOften::
+    .string "We get new TMs in every so often.\n"
+    .string "Please check back!$"

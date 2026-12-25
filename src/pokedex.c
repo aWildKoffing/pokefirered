@@ -112,7 +112,14 @@ bool16 HasAllKantoMons(void)
     u16 i;
 
     // -1 excludes Mew
-    for (i = 0; i < KANTO_DEX_COUNT - 1; i++)
+    for (i = 0; i < NATIONAL_DEX_MEW - 1; i++)
+    {
+        if (!GetSetPokedexFlag(i + 1, FLAG_GET_CAUGHT))
+            return FALSE;
+    }
+
+    // -3 excludes Lugia, Ho-Oh, and Celebi
+    for (i = NATIONAL_DEX_MEW; i < KANTO_DEX_COUNT - 3; i++)
     {
         if (!GetSetPokedexFlag(i + 1, FLAG_GET_CAUGHT))
             return FALSE;
@@ -124,19 +131,8 @@ bool16 HasAllMons(void)
 {
     u16 i;
 
-    // -1 excludes 
-    for (i = 0; i < NATIONAL_DEX_MEW - 1; i++)
-    {
-        if (!GetSetPokedexFlag(i + 1, FLAG_GET_CAUGHT))
-            return FALSE;
-    }
-
-    // -3 excludes Lugia, Ho-Oh, and Celebi
-    for (i = NATIONAL_DEX_MEW; i < NATIONAL_DEX_CELEBI - 3; i++)
-    {
-        if (!GetSetPokedexFlag(i + 1, FLAG_GET_CAUGHT))
-            return FALSE;
-    }
+    if (!HasAllKantoMons())
+        return FALSE;
 
     // -2 excludes Jirachi and Deoxys
     for (i = NATIONAL_DEX_CELEBI; i < NATIONAL_DEX_COUNT - 2; i++)

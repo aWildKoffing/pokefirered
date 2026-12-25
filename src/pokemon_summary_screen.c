@@ -283,8 +283,8 @@ struct HpBarObjs
 
 struct FriendBarObjs
 {
-    struct Sprite *sprites[9]; // [0],[1]=left caps, [2..7]=fill, [8]=right cap
-    u16 xpos[9];
+    struct Sprite *sprites[11]; // [0],[1]=left caps, [2..9]=fill, [10]=right cap
+    u16 xpos[11];
     u16 tileTag;
     u16 palTag;
 };
@@ -351,6 +351,8 @@ extern const u32 gSummaryScreen_StatusAilmentIcon_Gfx[];
 extern const u16 gSummaryScreen_StatusAilmentIcon_Pal[];
 extern const u32 gSummaryScreen_HpBar_Gfx[];
 extern const u32 gSummaryScreen_ExpBar_Gfx[];
+extern const u32 gSummaryScreen_FriendBar_Gfx[];
+extern const u16 gSummaryScreen_FriendBar_Pal[];
 
 static const u32 sTextHeaderPalette[] = INCBIN_U32("graphics/summary_screen/text_header.gbapal");
 static const u16 sMonMarkingSpritePalette[] = INCBIN_U16("graphics/summary_screen/marking.gbapal");
@@ -1545,6 +1547,8 @@ static void PokeSum_SetHpExpBarCoordsFullRight(void)
     {
         sExpBarObjs->xpos[i] = (8 * i) + 396;
         sExpBarObjs->sprites[i]->x = sExpBarObjs->xpos[i];
+        sFriendBarObjs->xpos[i] = sExpBarObjs->xpos[i];
+        sFriendBarObjs->sprites[i]->x = sFriendBarObjs->xpos[i];
         if (i >= 9)
             continue;
 
@@ -1560,6 +1564,8 @@ static void PokeSum_SetHpExpBarCoordsFullLeft(void)
     {
         sExpBarObjs->xpos[i] = (8 * i) + 156;
         sExpBarObjs->sprites[i]->x = sExpBarObjs->xpos[i];
+        sFriendBarObjs->xpos[i] = sExpBarObjs->xpos[i];
+        sFriendBarObjs->sprites[i]->x = sFriendBarObjs->xpos[i];
         if (i >= 9)
             continue;
         sHpBarObjs->xpos[i] = (8 * i) + 172;
@@ -1691,7 +1697,6 @@ static void PokeSum_ShowSpritesBeforePageFlip(void)
         }
         else
         {
-            ShowOrHideFriendBarObjs(FALSE);
             ShoworHideMoveSelectionCursor(FALSE);
             HideShowPokerusIcon(FALSE);
             PokeSum_ShowOrHideMonIconSprite(FALSE);
@@ -1826,6 +1831,8 @@ static void PokeSum_UpdateBgPriorityForPageFlip(u8 setBg0Priority, u8 keepBg1Bg2
             sExpBarObjs->sprites[i]->oam.priority = bg0Priority;
         else
             sExpBarObjs->sprites[i]->oam.priority = bg1Priority;
+
+        sFriendBarObjs->sprites[i]->oam.priority = sExpBarObjs->sprites[i]->oam.priority;
 
         if (i >= 9)
             continue;
@@ -2342,7 +2349,6 @@ static u8 PokeSum_HandleCreateSprites(void)
         break;
     case 6:
         CreateExpBarObjs(TAG_PSS_UNK_82, TAG_PSS_UNK_82);
-        // ADD: create friendship bar assets here as well
         CreateFriendBarObjs(TAG_PSS_FRIEND_BAR, TAG_PSS_FRIEND_BAR);
         break;
     case 7:
@@ -2396,7 +2402,7 @@ static void PokeSum_Setup_InitGpu(void)
 
     SetGpuReg(REG_OFFSET_WININ, (WININ_WIN0_OBJ | WININ_WIN0_BG0 | WININ_WIN0_BG1 | WININ_WIN0_BG2 | WININ_WIN0_BG3) << 8);
     SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_BG1 | WINOUT_WIN01_BG2 | WINOUT_WIN01_BG3);
-    SetGpuReg(REG_OFFSET_WIN1V, 32 << 8 | 135);
+    SetGpuReg(REG_OFFSET_WIN1V, 32 << 8 | 143);
     SetGpuReg(REG_OFFSET_WIN1H, 2 << 8 | 240);
 
     SetBgTilemapBuffer(1, sMonSummaryScreen->bg1TilemapBuffer);
@@ -3029,6 +3035,8 @@ static void PokeSum_FlipPages_SlideHpExpBarsOut(void)
         {
             sExpBarObjs->xpos[i] += 60;
             sExpBarObjs->sprites[i]->x = sExpBarObjs->xpos[i] + 60;
+            sFriendBarObjs->xpos[i] = sExpBarObjs->xpos[i];
+            sFriendBarObjs->sprites[i]->x = sExpBarObjs->sprites[i]->x;
         }
 
         if (i >= 9)
@@ -3056,6 +3064,8 @@ static void PokeSum_FlipPages_SlideHpExpBarsIn(void)
                 sExpBarObjs->xpos[i] = 156 + (8 * i);
 
             sExpBarObjs->sprites[i]->x = sExpBarObjs->xpos[i];
+            sFriendBarObjs->xpos[i] = sExpBarObjs->xpos[i];
+            sFriendBarObjs->sprites[i]->x = sFriendBarObjs->xpos[i];
         }
 
         if (i >= 9)
@@ -4407,10 +4417,10 @@ static void ShowOrHideStatusIcon(u8 invisible)
     }
 }
 
-// Position under the mon picture on the MOVES page.
-// Tweak these two to nudge where you want the strip to sit.
-#define FRIEND_BAR_X_START  7   // pixels (left cap x)
-#define FRIEND_BAR_Y        94   // pixels (vertical location)
+// Position below the EXP bar on the SKILLS page. The x position matches
+// the EXP bar, as both are 11 tiles wide and slide together on page flips.
+#define FRIEND_BAR_X_START  156  // pixels (left cap x)
+#define FRIEND_BAR_Y        140  // pixels (vertical location)
 
 static void CreateFriendBarObjs(u16 tileTag, u16 palTag)
 {
@@ -4421,8 +4431,8 @@ static void CreateFriendBarObjs(u16 tileTag, u16 palTag)
     sFriendBarObjs = AllocZeroed(sizeof(struct FriendBarObjs));
     gfxBufferPtr   = AllocZeroed(0x20 * 12);
 
-    // Use the same tiles as EXP bar (neutral look) & same shared palette
-    LZ77UnCompWram(gSummaryScreen_ExpBar_Gfx, gfxBufferPtr);
+    // Same tile layout as the EXP bar, with a heart in place of the "EXP" label
+    LZ77UnCompWram(gSummaryScreen_FriendBar_Gfx, gfxBufferPtr);
     if (gfxBufferPtr != NULL)
     {
         struct SpriteSheet sheet = {
@@ -4430,12 +4440,12 @@ static void CreateFriendBarObjs(u16 tileTag, u16 palTag)
             .size = 0x20 * 12,
             .tag  = tileTag
         };
-        struct SpritePalette palette = {.data = gSummaryScreen_HpExpBar_Pal, .tag = palTag};
+        struct SpritePalette palette = {.data = gSummaryScreen_FriendBar_Pal, .tag = palTag};
         LoadSpriteSheet(&sheet);
         LoadSpritePalette(&palette);
     }
 
-    for (i = 0; i < 9; i++)
+    for (i = 0; i < 11; i++)
     {
         struct SpriteTemplate template = {
             .tileTag      = tileTag,
@@ -4460,7 +4470,7 @@ static void CreateFriendBarObjs(u16 tileTag, u16 palTag)
     }
 
     UpdateFriendBarObjs();
-    // Hidden by default on non-Moves pages; we’ll toggle it during page flips
+    // Only shown on the Skills page; toggled during page flips
     ShowOrHideFriendBarObjs(TRUE);
 
     FREE_AND_SET_NULL_IF_SET(gfxBufferPtr);
@@ -4468,12 +4478,12 @@ static void CreateFriendBarObjs(u16 tileTag, u16 palTag)
 
 static void UpdateFriendBarObjs(void)
 {
-    // Bar layout mirrors the HP bar:
-    // [0]=left-end cap (9), [1]=left cap (10), [2..7]=6 fill tiles, [8]=right cap (11)
-    // We map friendship 0..255 across those 6 fill tiles.
+    // Bar layout mirrors the EXP bar:
+    // [0]=left-end cap (9), [1]=left cap (10), [2..9]=8 fill tiles, [10]=right cap (11)
+    // We map friendship 0..255 across those 8 fill tiles.
     const s32 pointsMax      = 255;
-    const s32 tilesFillCount = 6;                 // indices 2..7
-    const s32 pointsPerTile  = (pointsMax + tilesFillCount - 1) / tilesFillCount; // ceil(255/6)=43
+    const s32 tilesFillCount = 8;                 // indices 2..9
+    const s32 pointsPerTile  = (pointsMax + tilesFillCount - 1) / tilesFillCount; // ceil(255/8)=32
 
     u8  i;
     s32 friendship;
@@ -4487,8 +4497,8 @@ static void UpdateFriendBarObjs(void)
     if (friendship < 0) friendship = 0;
     if (friendship > 255) friendship = 255;
 
-    // pointsPerTile is rounded up (6 * 43 = 258), so max friendship would otherwise
-    // never reach 6 whole tiles. Treat max as full, like UpdateHpBarObjs does for full HP.
+    // pointsPerTile is rounded up (8 * 32 = 256), so max friendship would otherwise
+    // never reach 8 whole tiles. Treat max as full, like UpdateHpBarObjs does for full HP.
     if (friendship == pointsMax)
     {
         numWholeTiles = tilesFillCount;
@@ -4496,12 +4506,12 @@ static void UpdateFriendBarObjs(void)
     }
     else
     {
-        numWholeTiles = friendship / pointsPerTile;     // 0..5 whole filled tiles
+        numWholeTiles = friendship / pointsPerTile;     // 0..7 whole filled tiles
         remainder     = friendship % pointsPerTile;     // remainder within current tile
     }
 
     // 1) Set all fill tiles empty first
-    for (i = 2; i <= 7; i++)
+    for (i = 2; i <= 9; i++)
         StartSpriteAnim(sFriendBarObjs->sprites[i], 0); // 0 = empty
 
     // 2) Whole tiles -> anim 8 (full)
@@ -4511,10 +4521,8 @@ static void UpdateFriendBarObjs(void)
     // 3) Partial tile (if not perfectly aligned)
     if (numWholeTiles < tilesFillCount && remainder > 0)
     {
-        // Map remainder 0..(pointsPerTile-1) into 1..6 partial fill frames
-        // The HP/EXP bar uses 6 partial frames; 8 is "full".
-        u8 animNum = (remainder * 6) / pointsPerTile; // 0..5
-        if (animNum > 6) animNum = 6;
+        // Map remainder 0..(pointsPerTile-1) into the 7 partial fill frames; 8 is "full".
+        u8 animNum = (remainder * 8) / pointsPerTile; // 0..7
         if (animNum > 0)
             StartSpriteAnim(sFriendBarObjs->sprites[2 + numWholeTiles], animNum);
         // if animNum == 0 we keep it empty, which looks fine at tiny remainders
@@ -4523,7 +4531,7 @@ static void UpdateFriendBarObjs(void)
     // 4) Caps
     StartSpriteAnim(sFriendBarObjs->sprites[0], 9);
     StartSpriteAnim(sFriendBarObjs->sprites[1], 10);
-    StartSpriteAnim(sFriendBarObjs->sprites[8], 11);
+    StartSpriteAnim(sFriendBarObjs->sprites[10], 11);
 }
 
 static void DestroyFriendBarObjs(void)
@@ -4532,7 +4540,7 @@ static void DestroyFriendBarObjs(void)
     if (sFriendBarObjs == NULL)
         return;
 
-    for (i = 0; i < 9; i++)
+    for (i = 0; i < 11; i++)
         if (sFriendBarObjs->sprites[i] != NULL)
             DestroySpriteAndFreeResources(sFriendBarObjs->sprites[i]);
 
@@ -4545,7 +4553,7 @@ static void ShowOrHideFriendBarObjs(u8 invisible)
     if (sFriendBarObjs == NULL)
         return;
 
-    for (i = 0; i < 9; i++)
+    for (i = 0; i < 11; i++)
         sFriendBarObjs->sprites[i]->invisible = invisible;
 }
 

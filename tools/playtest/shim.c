@@ -92,7 +92,27 @@ bool pt_load_state(struct mCore *core, const char *path)
 {
     struct VFile *vf = VFileOpen(path, O_RDONLY);
     bool ok = vf && mCoreLoadStateNamed(core, vf, STATE_FLAGS);
+    // Right after a reset the CPU is in ARM mode, and mGBA restores a THUMB state one instruction too early,
+    // so that instruction runs twice. The first load sets the mode, the second one restores the state exactly.
+    ok = ok && vf->seek(vf, 0, SEEK_SET) == 0 && mCoreLoadStateNamed(core, vf, STATE_FLAGS);
     if (vf)
         vf->close(vf);
     return ok;
+}
+
+#include <mgba/internal/arm/arm.h>
+#include <mgba/internal/gba/gba.h>
+
+// Draw only one frame in n + 1. The game's own timing does not change, so this only saves time.
+void pt_skip(struct mCore *core, int n)
+{
+    struct GBAVideo *video = &((struct GBA *)core->board)->video;
+    video->frameskip = n;
+    video->frameskipCounter = 0;
+}
+
+// The program counter, to see where a hung game is looping.
+uint32_t pt_pc(struct mCore *core)
+{
+    return ((struct ARMCore *)core->cpu)->gprs[ARM_PC];
 }

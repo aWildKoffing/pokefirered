@@ -370,11 +370,11 @@
 #define TRAINER_TEAM_ROCKET_GRUNT_14             364
 #define TRAINER_TEAM_ROCKET_GRUNT_15             365
 #define TRAINER_TEAM_ROCKET_GRUNT_16             366
-#define TRAINER_TEAM_ROCKET_GRUNT_17             367
+#define TRAINER_ROCKET_ADMIN_ARCHER_HIDEOUT      367
 #define TRAINER_TEAM_ROCKET_GRUNT_18             368
 #define TRAINER_TEAM_ROCKET_GRUNT_19             369
 #define TRAINER_TEAM_ROCKET_GRUNT_20             370
-#define TRAINER_TEAM_ROCKET_GRUNT_21             371
+#define TRAINER_ROCKET_ADMIN_ARCHER_POKEMON_TOWER 371
 #define TRAINER_TEAM_ROCKET_GRUNT_22             372
 #define TRAINER_TEAM_ROCKET_GRUNT_23             373
 #define TRAINER_TEAM_ROCKET_GRUNT_24             374
@@ -394,7 +394,7 @@
 #define TRAINER_TEAM_ROCKET_GRUNT_38             388
 #define TRAINER_TEAM_ROCKET_GRUNT_39             389
 #define TRAINER_TEAM_ROCKET_GRUNT_40             390
-#define TRAINER_TEAM_ROCKET_GRUNT_41             391
+#define TRAINER_ROCKET_ADMIN_ARCHER_SILPH        391
 #define TRAINER_COOLTRAINER_SAMUEL               392
 #define TRAINER_COOLTRAINER_GEORGE               393
 #define TRAINER_COOLTRAINER_COLBY                394
@@ -547,7 +547,7 @@
 #define TRAINER_TEAM_ROCKET_GRUNT_47             541
 #define TRAINER_TEAM_ROCKET_GRUNT_48             542
 #define TRAINER_TEAM_ROCKET_ADMIN                543
-#define TRAINER_TEAM_ROCKET_ADMIN_2              544
+#define TRAINER_ROCKET_ADMIN_ARCHER_WAREHOUSE    544
 #define TRAINER_SCIENTIST_GIDEON                 545
 #define TRAINER_SWIMMER_FEMALE_AMARA             546
 #define TRAINER_SWIMMER_FEMALE_MARIA             547
@@ -748,40 +748,15 @@
 #define TRAINER_CUE_BALL_PAXTON                  742
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is 
-//       only space for 25 additional trainers before trainer flag space overflows.
+//       only space for 54 additional trainers before trainer flag space overflows.
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-// additional rival trainer definitions for johto and hoenn starters
-#define TRAINER_RIVAL_OAKS_LAB_TOTODILE          743
-#define TRAINER_RIVAL_OAKS_LAB_CHIKORITA         744
-#define TRAINER_RIVAL_OAKS_LAB_CYNDAQUIL         745
-#define TRAINER_RIVAL_OAKS_LAB_MUDKIP            746
-#define TRAINER_RIVAL_OAKS_LAB_TREECKO           747
-#define TRAINER_RIVAL_OAKS_LAB_TORCHIC           748
-#define TRAINER_RIVAL_ROUTE22_EARLY_TOTODILE     749
-#define TRAINER_RIVAL_ROUTE22_EARLY_CHIKORITA    750
-#define TRAINER_RIVAL_ROUTE22_EARLY_CYNDAQUIL    751
-#define TRAINER_RIVAL_ROUTE22_EARLY_MUDKIP       752
-#define TRAINER_RIVAL_ROUTE22_EARLY_TREECKO      753
-#define TRAINER_RIVAL_ROUTE22_EARLY_TORCHIC      754
-#define TRAINER_RIVAL_CERULEAN_TOTODILE          755
-#define TRAINER_RIVAL_CERULEAN_CHIKORITA         756
-#define TRAINER_RIVAL_CERULEAN_CYNDAQUIL         757
-#define TRAINER_RIVAL_CERULEAN_MUDKIP            758
-#define TRAINER_RIVAL_CERULEAN_TREECKO           759
-#define TRAINER_RIVAL_CERULEAN_TORCHIC           760
-#define TRAINER_RIVAL_SS_ANNE_TOTODILE           761
-#define TRAINER_RIVAL_SS_ANNE_CHIKORITA          762
-#define TRAINER_RIVAL_SS_ANNE_CYNDAQUIL          763
-#define TRAINER_RIVAL_SS_ANNE_MUDKIP             764
-#define TRAINER_RIVAL_SS_ANNE_TREECKO            765
-#define TRAINER_RIVAL_SS_ANNE_TORCHIC            766
+#define TRAINER_BRITTANY_EARLY                   743
+#define TRAINER_NICK_CERULEAN                    744
+#define TRAINER_BEN_MT_MOON                      745
+#define TRAINER_YANG_ROUTE19                     746
 
-#define TRAINER_BRITTANY_EARLY                   767
-#define TRAINER_NICK_CERULEAN                    768
-#define TRAINER_MT_MOON_BEN                      769
-
-#define NUM_TRAINERS                             770
+#define NUM_TRAINERS                             747
 #define MAX_TRAINERS_COUNT                       800
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_H

@@ -399,7 +399,15 @@ PalletTown_ProfessorOaksLab_Text_AskStarterRegion::
 
 PalletTown_ProfessorOaksLab_Text_GBAKidChangeSetting::
     .string "Sup {PLAYER}! I can help you\n"
-    .string "modify some in-game settings.$"
+    .string "modify some in-game settings.\p"
+    .string "XP-on-capture is {STR_VAR_1} right now.\n"
+    .string "Want to change it?$"
+
+PalletTown_ProfessorOaksLab_Text_GBAKidOn::
+    .string "ON$"
+
+PalletTown_ProfessorOaksLab_Text_GBAKidOff::
+    .string "OFF$"
 
 PalletTown_ProfessorOaksLab_Text_GBAKidChangeExpSetting::
     .string "All I can do right now is toggle\n"
@@ -412,6 +420,10 @@ PalletTown_ProfessorOaksLab_Text_GBAKidConfirmSettingOff::
 
 PalletTown_ProfessorOaksLab_Text_GBAKidConfirmSettingOn::
     .string "OK I've turned the setting on!$"
+
+PalletTown_ProfessorOaksLab_Text_GBAKidHardMode::
+    .string "Sup {PLAYER}! You're in HARD MODE,\n"
+    .string "so there's nothing I can change.$"
 
 PalletTown_ProfessorOaksLab_Text_GBAKidEnd::
     .string "Alright, go get 'em!$"

@@ -152,3 +152,45 @@ Route19_Text_LucNotEnoughMons::
     .string "LUC: I don't want to if I can't\n"
     .string "battle you with my big sis.\p"
     .string "Don't you have two POKéMON?$"
+
+Route19_Text_YangIntro::
+    .string "Anyone can raise one strong\n"
+    .string "POKéMON.\p"
+    .string "A team is harder.\n"
+    .string "Let me see yours.$"
+
+Route19_Text_YangDefeat::
+    .string "Hm. No weak links.\n"
+    .string "Well done.$"
+
+Route19_Text_YangVictory::
+    .string "Your team isn't one yet.\n"
+    .string "Keep working at it.$"
+
+Route19_Text_YangPostBattle::
+    .string "Each one covers for the others.\n"
+    .string "That's all a team is.$"
+
+Route19_Text_YangTakeThis::
+    .string "Take this. It made my SCIZOR\n"
+    .string "what it is.$"
+
+Route19_Text_ReceivedMetalCoatFromYang::
+    .string "{PLAYER} received a METAL COAT\n"
+    .string "from YANG.$"
+
+Route19_Text_YangGoodbye::
+    .string "We'll meet again.$"
+
+Route19_Text_YangNoRoom::
+    .string "Your BAG is full.\n"
+    .string "Make room. I'll wait.$"
+
+Route19_Text_YangRumor::
+    .string "I've been hearing rumors of a\n"
+    .string "strong POKéMON in the SEAFOAM\l"
+    .string "ISLANDS.\p"
+    .string "I'm thinking of going to see for\n"
+    .string "myself.\p"
+    .string "It would be a good test for\n"
+    .string "my team.$"

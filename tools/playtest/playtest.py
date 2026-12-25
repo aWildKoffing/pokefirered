@@ -681,6 +681,8 @@ class Game:
         """Healthy party members other than the active ones, best matchup first."""
         mons = [self.mon(i) for i in range(len(self.party()))]
         fit = [m for m in mons if m['hp'] and m['key'] not in active]
+        if self.nuzlocke():  # a much weaker member would only die
+            fit = [m for m in fit if m['level'] >= foe['level'] - 4 and m['name'] not in self.config['bench']]
         rated = []
         for m in fit:
             rate, kill = self.odds(m, foe, share)
@@ -732,6 +734,8 @@ class Game:
         fit = [i for i, m in enumerate(mons) if m['hp'] and i >= in_play]
         if not fit:
             return False
+        if self.nuzlocke() and foe and not key:
+            fit = [i for i in fit if mons[i]['level'] >= foe['level'] - 4 and mons[i]['name'] not in self.config['bench']] or fit
         want = self.menu_slot(key) if key else max(fit, key=lambda i: self.odds(self.mon(i), foe)[0] if foe else mons[i]['level'])
         if want not in fit:
             return False
@@ -821,7 +825,7 @@ class Game:
     def new_encounter(self):
         """Nuzlocke Mode: whether this wild Pokemon is the one that may be caught in this area."""
         flags = self.get('I', 'gBattleTypeFlags')
-        return self.nuzlocke() and not flags & (8 | 1 << 15) and self.get('B', 'gBattleScripting', 0x26) == 0 and not self.caught()
+        return self.nuzlocke() and not flags & (8 | 1 << 9 | 1 << 15 | 1 << 16) and self.get('B', 'gBattleScripting', 0x26) == 0 and not self.caught()
 
     def first_encounter(self):
         """Nuzlocke Mode: try to catch an area's one encounter, as any player would. Whom to raise is not decided here."""
@@ -869,6 +873,7 @@ class Game:
             if ended in ('won', 'lost', 'drew', 'ran'):
                 self.note(f'encounter for {where}: {foe["name"]} L{foe["level"]} not caught ({ended})')
                 return ended
+        self.note(f'encounter for {where}: {foe["name"]} L{foe["level"]} not caught')
         return self.fight(quiet=True)
 
     def area_used(self):
@@ -913,7 +918,12 @@ class Game:
         best, other = options[0] if options else (0, None)
         if self.nuzlocke():  # a faint is for good, so leave before it is likely
             lasts = rate * kill if kill < 99 else self.endures(me, foe, share)
-            if lasts < 2 and not (kill == 1 and lasts >= 1.2) and not state.get('trapped'):
+            # The estimate is too high for the weak moves of the first levels.
+            if lasts < (1.6 if foe['level'] < 7 else 2) and not (kill == 1 and lasts >= 1.2) and not state.get('trapped'):
+                # In training, a strong partner takes over, and both share the experience.
+                partner = next((m for _, m in options if m['level'] > me['level'] + 3 and self.endures(m, foe, share) >= 4), None)
+                if self.resting and partner and state['switches'] < 2:
+                    return 'switch', partner
                 if wild and not self.get('I', 'gBattleTypeFlags') & 1 << 15:
                     return 'run', None
                 safer = [m for _, m in options if m['hp'] > m['top'] * 0.4 and self.endures(m, foe, share) >= 2.5]
@@ -1084,7 +1094,10 @@ class Game:
                     print('  |', text.replace('\n', ' / '))
                 if ' used' in text.replace('\n', ' ') or 'sent out' in text.replace('\n', ' '):
                     state.update(tried=None, refused=set())
-                if 'prevents' in text or 'can’t escape' in text.replace('\n', ' ').lower():
+                if text.lower().startswith('can’t escape'):  # usually just a failed attempt
+                    state['failed'] = state.get('failed', 0) + 1
+                    state['trapped'] = state['failed'] > 3
+                elif 'prevents' in text or 'can’t escape' in text.replace('\n', ' ').lower():
                     state['trapped'] = True
                 if 'would like' in text:
                     record['who'] = text.split('would like')[0].replace('\n', ' ').strip()
@@ -1375,6 +1388,9 @@ class Game:
         for _ in range(8):
             if self.in_battle():
                 self.run(60)
+                if self.nuzlocke() and not self.get('I', 'gBattleTypeFlags') & 8:
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        self.await_turn()  # until then, the game's verdict is the last battle's
                 result = self.first_encounter() if self.new_encounter() else self.fight(quiet=True)
                 if result not in ('won', 'ran', 'caught'):
                     return False
@@ -2683,6 +2699,8 @@ class Game:
         for _ in range(4000):
             slot = self.menu_slot(key)
             mon = self.party()[slot]
+            if self.dead(slot):
+                return print(f"grind stopped: {mon['name']} is dead")
             if mon['level'] >= level:
                 return print(f"grind done: {mon['name']} L{mon['level']} HP {mon['hp']}/{mon['top']}")
             if spent or mon['hp'] <= mon['top'] * (0.5 if self.nuzlocke() else LOW_HP) or mon['status'] == 'poisoned':

@@ -77,7 +77,7 @@ on from the same frame. Quote commands that take an argument ("goto 6,8").
   read SYMBOL [N]     hex dump N bytes at a symbol or address
 """
 import faulthandler; faulthandler.register(10)  # kill -USR1 shows where it is stuck
-import argparse, collections, contextlib, ctypes, hashlib, io, json, os, re, struct, subprocess, sys, time, zlib
+import argparse, collections, contextlib, ctypes, hashlib, io, json, os, re, resource, struct, subprocess, sys, time, zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -88,6 +88,7 @@ ELF = os.path.join(ROOT, 'pokefirered.elf')
 SNAP = '/snap/mgba/current/usr'
 SNAP_LIB = SNAP + '/lib/x86_64-linux-gnu'
 CORE18 = '/snap/core18/current/lib/x86_64-linux-gnu'
+MEMORY_LIMIT = 1 << 30  # address space; about 0.5 GB is normal, so more is a bug and must not take the machine down
 
 KEYS = {k: 1 << i for i, k in enumerate('A B SELECT START RIGHT LEFT UP DOWN R L'.split())}
 DIRS = {'D': ('DOWN', 0, 1, 1), 'U': ('UP', 0, -1, 2), 'L': ('LEFT', -1, 0, 3), 'R': ('RIGHT', 1, 0, 4)}
@@ -208,6 +209,7 @@ class Game:
         self.last_mon, self.spotted, self.items_seen = None, set(), {}
         self.resting = False  # `grind` and `heal` choose the lead themselves
         self.useless = set()  # (move, foe) pairs seen to have no effect
+        self.floors = {}  # maps walked through in this call, as they looked: (story flags at the time, rows)
         self.config = {'bench': []}
         with contextlib.suppress(OSError, ValueError):
             self.config = json.load(open(os.path.join(OUT, session + '.json')))
@@ -1112,6 +1114,13 @@ class Game:
         else:
             rows = [self.get(f'{w}H', grid, 2 * w * y) for y in range(h)]
         rows = [r if isinstance(r, tuple) else (r,) for r in rows]
+        # Scripts shut doors only when a map loads, so the ROM shows them open. Remember what we saw there,
+        # or a route would lead back to the same shut door for ever. Another story flag may mean another door.
+        story = self.mem(self.get('I', 'gSaveBlock1Ptr'), 0x9C, 0xEE0 + 4)  # flags 0x20-0x4FF
+        if live:
+            self.floors[ids] = story, rows
+        elif self.floors.get(ids, (None,))[0] == story:
+            rows = self.floors[ids][1]
         attrs = self.get('640I', self.get('I', first, 0x14)) + self.get('384I', self.get('I', second, 0x14))
         count, objects, warp_count = self.get('B', events), self.get('I', events, 4), self.get('B', events, 1)
         warps = [self.get('hhBBBB', self.get('I', events, 8), i * 8) for i in range(warp_count)]
@@ -1144,6 +1153,8 @@ class Game:
 
     def search(self, goal, avoid, water):
         """Shortest route from here, over any number of maps, to a tile where goal(ids, x, y, tile)."""
+        if not self.get('I', 'gMapHeader'):  # its size would be read from address 0, as billions of tiles
+            raise Stop('the game is not on a map (title screen, or it was reset after a lost run)')
         world = {}
 
         closed = () if self.flag(0x2A6) else ('SaffronCity',)  # FLAG_GOT_TEA: the first guard drinks it, then all let you by
@@ -2761,6 +2772,8 @@ def main():
     ap.add_argument('-s', '--session', default='main')
     ap.add_argument('commands', nargs='+')
     args = ap.parse_args()
+    with contextlib.suppress(ValueError):  # the shell already set a lower limit
+        resource.setrlimit(resource.RLIMIT_AS, (MEMORY_LIMIT, resource.getrlimit(resource.RLIMIT_AS)[1]))
     g = Game(args.session)
     commands = list(args.commands)
     first = commands[0].split()

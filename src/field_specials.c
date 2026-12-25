@@ -2612,7 +2612,7 @@ static void Task_WingFlapSound(u8 taskId)
         DestroyTask(taskId);
 }
 
-// The position in this list is the offset from VAR_GYM_LEVEL_CAPS and FLAG_DEFEATED_BROCK
+// The position in this list is the offset from VAR_GYM_LEVEL_CAPS, FLAG_DEFEATED_BROCK and FLAG_BADGE01_GET
 static const u16 sGymLeaders[][2] =
 {
     {MAP_PEWTER_CITY_GYM,     TRAINER_LEADER_BROCK},
@@ -2668,6 +2668,12 @@ u8 GetNextGymLevelCap(void)
             cap = level;
     }
     return cap;
+}
+
+// badge is the offset from FLAG_BADGE01_GET
+u8 GetGymLevelCapForBadge(u8 badge)
+{
+    return GetGymLevelCap(sGymLeaders[badge][1]);
 }
 
 // Returns 0 if the player has not lost in this leader's Gym

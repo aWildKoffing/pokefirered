@@ -16,6 +16,7 @@
 #include "trainer_pokemon_sprites.h"
 #include "scanline_effect.h"
 #include "event_object_movement.h"
+#include "player_character.h"
 #include "player_color.h"
 #include "constants/songs.h"
 
@@ -2158,7 +2159,7 @@ static void Mugshots_CreateTrainerPics(struct Task *task)
                                                   sMugshotsOpponentCoords[mugshotId][0] - 32,
                                                   sMugshotsOpponentCoords[mugshotId][1] + 42,
                                                   0, gDecompressionBuffer);
-    task->tPlayerSpriteId = CreateTrainerSprite(PlayerGenderToFrontTrainerPicId(gSaveBlock2Ptr->playerGender, TRUE),
+    task->tPlayerSpriteId = CreateTrainerSprite(GetPlayerFrontPicId(),
                                                 DISPLAY_WIDTH + 32,
                                                 106,
                                                 0, gDecompressionBuffer);

@@ -3,6 +3,7 @@
 #include "credits.h"
 #include "task.h"
 #include "overworld.h"
+#include "player_character.h"
 #include "player_color.h"
 #include "event_data.h"
 #include "new_menu_helpers.h"
@@ -509,6 +510,18 @@ const union AnimCmd sAnimCmds_PlayerOrRival[] = {
 
 const union AnimCmd *const sAnimCmdTable_PlayerOrRival[] = {
     sAnimCmds_PlayerOrRival
+};
+
+static const union AnimCmd sAnimCmds_PlayerOnBike[] = {
+    ANIMCMD_FRAME(0x000, 8),
+    ANIMCMD_FRAME(0x040, 8),
+    ANIMCMD_FRAME(0x080, 8),
+    ANIMCMD_FRAME(0x0C0, 8),
+    ANIMCMD_JUMP(0)
+};
+
+static const union AnimCmd *const sAnimCmdTable_PlayerOnBike[] = {
+    sAnimCmds_PlayerOnBike
 };
 
 static const struct SpriteTemplate sPlayerOrRivalSpriteTemplate = {
@@ -1370,7 +1383,16 @@ static void LoadPlayerOrRivalSprite(u8 whichScene)
         {
         case 0:
             // Player
-            if (gSaveBlock2Ptr->playerGender == MALE)
+            if (IsPlayerExtraCharacter())
+            {
+                sprSheet.data = GetPlayerCharacter()->creditsTiles;
+                sprSheet.size = GetPlayerCharacter()->creditsFrames * 0x800;
+                sprSheet.tag = data->characterTilesTag;
+                LoadCompressedSpriteSheet(&sprSheet);
+                LoadPalette(GetPlayerCharacter()->creditsPalette, OBJ_PLTT_ID(15), PLTT_SIZE_4BPP);
+                RecolorPlayerSpritePalette(OBJ_PLTT_ID(15));
+            }
+            else if (gSaveBlock2Ptr->playerGender == MALE)
             {
                 sprSheet.data = sPlayerMale_Tiles;
                 sprSheet.size = 0x3000;
@@ -1400,6 +1422,8 @@ static void LoadPlayerOrRivalSprite(u8 whichScene)
         }
         sprTemplate = sPlayerOrRivalSpriteTemplate;
         sprTemplate.tileTag = data->characterTilesTag;
+        if (sPlayerRivalSpriteParams[whichScene][0] == 0 && GetPlayerCharacter()->creditsFrames == 4)
+            sprTemplate.anims = sAnimCmdTable_PlayerOnBike;
         data->characterSpriteId = CreateSprite(&sprTemplate, x, y, 0);
         gSprites[data->characterSpriteId].oam.paletteNum = 15;
         gSprites[data->characterSpriteId].subpriority = 0;

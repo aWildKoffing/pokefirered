@@ -92,6 +92,86 @@ const struct SpriteFrameImage gTrainerBackPicTable_RSMay[] =
     gTrainerBackPic_RSMay + 0x1800, 0x0800,
 };
 
+const struct SpriteFrameImage gTrainerBackPicTable_Brendan[] =
+{
+    gTrainerBackPic_Brendan, 0x0800,
+    gTrainerBackPic_Brendan + 0x0800, 0x0800,
+    gTrainerBackPic_Brendan + 0x1000, 0x0800,
+    gTrainerBackPic_Brendan + 0x1800, 0x0800,
+};
+
+const struct SpriteFrameImage gTrainerBackPicTable_May[] =
+{
+    gTrainerBackPic_May, 0x0800,
+    gTrainerBackPic_May + 0x0800, 0x0800,
+    gTrainerBackPic_May + 0x1000, 0x0800,
+    gTrainerBackPic_May + 0x1800, 0x0800,
+};
+
+const struct SpriteFrameImage gTrainerBackPicTable_PlayerCooltrainerM[] =
+{
+    gTrainerBackPic_PlayerCooltrainerM, 0x0800,
+    gTrainerBackPic_PlayerCooltrainerM + 0x0800, 0x0800,
+    gTrainerBackPic_PlayerCooltrainerM + 0x1000, 0x0800,
+    gTrainerBackPic_PlayerCooltrainerM + 0x1800, 0x0800,
+};
+
+const struct SpriteFrameImage gTrainerBackPicTable_PlayerYoungster[] =
+{
+    gTrainerBackPic_PlayerYoungster, 0x0800,
+    gTrainerBackPic_PlayerYoungster + 0x0800, 0x0800,
+    gTrainerBackPic_PlayerYoungster + 0x1000, 0x0800,
+    gTrainerBackPic_PlayerYoungster + 0x1800, 0x0800,
+};
+
+const struct SpriteFrameImage gTrainerBackPicTable_PlayerScientist[] =
+{
+    gTrainerBackPic_PlayerScientist, 0x0800,
+    gTrainerBackPic_PlayerScientist + 0x0800, 0x0800,
+    gTrainerBackPic_PlayerScientist + 0x1000, 0x0800,
+    gTrainerBackPic_PlayerScientist + 0x1800, 0x0800,
+};
+
+const struct SpriteFrameImage gTrainerBackPicTable_PlayerHiker[] =
+{
+    gTrainerBackPic_PlayerHiker, 0x0800,
+    gTrainerBackPic_PlayerHiker + 0x0800, 0x0800,
+    gTrainerBackPic_PlayerHiker + 0x1000, 0x0800,
+    gTrainerBackPic_PlayerHiker + 0x1800, 0x0800,
+};
+
+const struct SpriteFrameImage gTrainerBackPicTable_PlayerLass[] =
+{
+    gTrainerBackPic_PlayerLass, 0x0800,
+    gTrainerBackPic_PlayerLass + 0x0800, 0x0800,
+    gTrainerBackPic_PlayerLass + 0x1000, 0x0800,
+    gTrainerBackPic_PlayerLass + 0x1800, 0x0800,
+};
+
+const struct SpriteFrameImage gTrainerBackPicTable_PlayerCooltrainerF[] =
+{
+    gTrainerBackPic_PlayerCooltrainerF, 0x0800,
+    gTrainerBackPic_PlayerCooltrainerF + 0x0800, 0x0800,
+    gTrainerBackPic_PlayerCooltrainerF + 0x1000, 0x0800,
+    gTrainerBackPic_PlayerCooltrainerF + 0x1800, 0x0800,
+};
+
+const struct SpriteFrameImage gTrainerBackPicTable_PlayerBeauty[] =
+{
+    gTrainerBackPic_PlayerBeauty, 0x0800,
+    gTrainerBackPic_PlayerBeauty + 0x0800, 0x0800,
+    gTrainerBackPic_PlayerBeauty + 0x1000, 0x0800,
+    gTrainerBackPic_PlayerBeauty + 0x1800, 0x0800,
+};
+
+const struct SpriteFrameImage gTrainerBackPicTable_PlayerBattleGirl[] =
+{
+    gTrainerBackPic_PlayerBattleGirl, 0x0800,
+    gTrainerBackPic_PlayerBattleGirl + 0x0800, 0x0800,
+    gTrainerBackPic_PlayerBattleGirl + 0x1000, 0x0800,
+    gTrainerBackPic_PlayerBattleGirl + 0x1800, 0x0800,
+};
+
 static const union AnimCmd sAnim_GeneralFrame0[] =
 {
     ANIMCMD_FRAME(0, 0),

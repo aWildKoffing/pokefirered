@@ -173,6 +173,16 @@
 #define TRAINER_PIC_BEN                   152
 #define TRAINER_PIC_BEN_LATE              153
 #define TRAINER_PIC_YANG                  154
+#define TRAINER_PIC_BRENDAN               155
+#define TRAINER_PIC_MAY                   156
+#define TRAINER_PIC_PLAYER_COOLTRAINER_M  157
+#define TRAINER_PIC_PLAYER_YOUNGSTER      158
+#define TRAINER_PIC_PLAYER_SCIENTIST      159
+#define TRAINER_PIC_PLAYER_HIKER          160
+#define TRAINER_PIC_PLAYER_LASS           161
+#define TRAINER_PIC_PLAYER_COOLTRAINER_F  162
+#define TRAINER_PIC_PLAYER_BEAUTY         163
+#define TRAINER_PIC_PLAYER_BATTLE_GIRL    164
 
 // The player back pics are assumed to alternate according to the gender values (MALE/FEMALE)
 #define TRAINER_BACK_PIC_RED                    0
@@ -181,6 +191,16 @@
 #define TRAINER_BACK_PIC_RUBY_SAPPHIRE_MAY      3
 #define TRAINER_BACK_PIC_POKEDUDE               4
 #define TRAINER_BACK_PIC_OLD_MAN                5
+#define TRAINER_BACK_PIC_BRENDAN                6
+#define TRAINER_BACK_PIC_MAY                    7
+#define TRAINER_BACK_PIC_COOLTRAINER_M          8
+#define TRAINER_BACK_PIC_YOUNGSTER              9
+#define TRAINER_BACK_PIC_SCIENTIST              10
+#define TRAINER_BACK_PIC_HIKER                  11
+#define TRAINER_BACK_PIC_LASS                   12
+#define TRAINER_BACK_PIC_COOLTRAINER_F          13
+#define TRAINER_BACK_PIC_BEAUTY                 14
+#define TRAINER_BACK_PIC_BATTLE_GIRL            15
 
 // Special Trainer Ids.
 #define TRAINER_UNION_ROOM          0xC00

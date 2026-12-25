@@ -13,6 +13,7 @@
 #include "naming_screen.h"
 #include "math_util.h"
 #include "overworld.h"
+#include "player_character.h"
 #include "player_color.h"
 #include "random.h"
 #include "data.h"
@@ -26,7 +27,7 @@ enum
     WIN_INTRO_BOYGIRL,
     WIN_INTRO_YESNO,
     WIN_INTRO_NAMES,
-    WIN_INTRO_COLORS,
+    WIN_INTRO_PLAYER_OPTIONS,
     NUM_INTRO_WINDOWS,
 };
 
@@ -73,8 +74,12 @@ static void Task_OakSpeech_ShowGenderOptions(u8);
 static void Task_OakSpeech_HandleGenderInput(u8);
 static void Task_OakSpeech_ClearGenderWindows(u8);
 static void Task_OakSpeech_LoadPlayerPic(u8);
+static void SetPlayerCharacter(u8);
+static void Task_OakSpeech_AskPlayerCharacter(u8);
+static void Task_OakSpeech_MovePlayerDisplayCharacterOptions(u8);
+static void Task_OakSpeech_HandleCharacterInput(u8);
 static void Task_OakSpeech_AskPlayerColor(u8);
-static void Task_OakSpeech_MovePlayerDisplayColorOptions(u8);
+static void Task_OakSpeech_DisplayColorOptions(u8);
 static void Task_OakSpeech_HandleColorInput(u8);
 static void Task_OakSpeech_YourNameWhatIsIt(u8);
 static void Task_OakSpeech_FadeOutForPlayerNamingScreen(u8);
@@ -105,7 +110,11 @@ static void CB2_ReturnFromNamingScreen(void);
 static void CreateNidoranFSprite(u8);
 static void CreatePikachuOrPlatformSprites(u8, u8);
 static void DestroyPikachuOrPlatformSprites(u8, u8);
+static void PrintPlayerOptions(u8, const u8 *const *, u8, u8);
+static void ClosePlayerOptions(u8);
+static void LoadPlayerPic(void);
 static void LoadPlayerPicPalette(void);
+static void LoadExtraCharacterTiles(void *);
 static void LoadTrainerPic(u16, u16);
 static void ClearTrainerPic(void);
 static void CreateFadeInTask(u8, u8);
@@ -337,13 +346,13 @@ static const struct WindowTemplate sIntro_WindowTemplates[NUM_INTRO_WINDOWS + 1]
         .paletteNum = 15,
         .baseBlock = 1
     },
-    [WIN_INTRO_COLORS] =
+    [WIN_INTRO_PLAYER_OPTIONS] =
     {
         .bg = 0,
         .tilemapLeft = 2,
         .tilemapTop = 2,
-        .width = 8,
-        .height = 10,
+        .width = 10,
+        .height = 0, // set to fit the options
         .paletteNum = 15,
         .baseBlock = 1
     },
@@ -646,6 +655,7 @@ enum
 {
     MALE_PLAYER_PIC,
     FEMALE_PLAYER_PIC,
+    EXTRA_PLAYER_PIC,
     RIVAL_PIC,
     OAK_PIC
 };
@@ -1322,17 +1332,20 @@ static void Task_OakSpeech_ClearGenderWindows(u8 taskId)
 
 static void Task_OakSpeech_LoadPlayerPic(u8 taskId)
 {
-    gSaveBlock2Ptr->playerColor = PLAYER_COLOR_RED;
-    if (gSaveBlock2Ptr->playerGender == MALE)
-        LoadTrainerPic(MALE_PLAYER_PIC, 0);
-    else
-        LoadTrainerPic(FEMALE_PLAYER_PIC, 0);
+    SetPlayerCharacter(gSaveBlock2Ptr->playerGender);
+    LoadPlayerPic();
     CreateFadeOutTask(taskId, 2);
     gTasks[taskId].tTimer = 32;
-    gTasks[taskId].func = Task_OakSpeech_AskPlayerColor;
+    gTasks[taskId].func = Task_OakSpeech_AskPlayerCharacter;
 }
 
-static void Task_OakSpeech_AskPlayerColor(u8 taskId)
+static void SetPlayerCharacter(u8 character)
+{
+    gSaveBlock2Ptr->playerCharacter = character;
+    gSaveBlock2Ptr->playerColor = GetPlayerCharacter()->originalColor;
+}
+
+static void Task_OakSpeech_AskPlayerCharacter(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
 
@@ -1345,16 +1358,18 @@ static void Task_OakSpeech_AskPlayerColor(u8 taskId)
         else
         {
             tTrainerPicPosX = 0;
-            OakSpeechPrintMessage(gOakSpeech_Text_AskPlayerColor, sOakSpeechResources->textSpeed);
-            gTasks[taskId].func = Task_OakSpeech_MovePlayerDisplayColorOptions;
+            OakSpeechPrintMessage(gOakSpeech_Text_AskPlayerCharacter, sOakSpeechResources->textSpeed);
+            gTasks[taskId].func = Task_OakSpeech_MovePlayerDisplayCharacterOptions;
         }
     }
 }
 
-static void Task_OakSpeech_MovePlayerDisplayColorOptions(u8 taskId)
+static void Task_OakSpeech_MovePlayerDisplayCharacterOptions(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
-    u8 i;
+    u8 characters[PLAYER_CHARACTER_COUNT];
+    const u8 *names[PLAYER_CHARACTER_COUNT];
+    u8 i, count;
 
     if (!IsTextPrinterActive(WIN_INTRO_TEXTBOX))
     {
@@ -1366,22 +1381,52 @@ static void Task_OakSpeech_MovePlayerDisplayColorOptions(u8 taskId)
         }
         else
         {
-            tMenuWindowId = AddWindow(&sIntro_WindowTemplates[WIN_INTRO_COLORS]);
-            PutWindowTilemap(tMenuWindowId);
-            DrawStdFrameWithCustomTileAndPalette(tMenuWindowId, TRUE, GetStdWindowBaseTileNum(), 14);
-            FillWindowPixelBuffer(tMenuWindowId, PIXEL_FILL(1));
-            for (i = 0; i < PLAYER_COLOR_COUNT; i++)
-                AddTextPrinterParameterized(tMenuWindowId, FONT_NORMAL, sPlayerColorNames[i], 8, 16 * i + 1, 0, NULL);
-            Menu_InitCursor(tMenuWindowId, FONT_NORMAL, 0, 1, 16, PLAYER_COLOR_COUNT, PLAYER_COLOR_RED);
-            CopyWindowToVram(tMenuWindowId, COPYWIN_FULL);
-            gTasks[taskId].func = Task_OakSpeech_HandleColorInput;
+            count = GetPlayerCharactersOfGender(gSaveBlock2Ptr->playerGender, characters);
+            for (i = 0; i < count; i++)
+                names[i] = GetPlayerCharacterName(characters[i]);
+            PrintPlayerOptions(taskId, names, count, 0);
+            gTasks[taskId].func = Task_OakSpeech_HandleCharacterInput;
         }
+    }
+}
+
+static void Task_OakSpeech_HandleCharacterInput(u8 taskId)
+{
+    u8 characters[PLAYER_CHARACTER_COUNT];
+    s8 input = Menu_ProcessInput();
+
+    // Show the character under the cursor
+    GetPlayerCharactersOfGender(gSaveBlock2Ptr->playerGender, characters);
+    if (gSaveBlock2Ptr->playerCharacter != characters[Menu_GetCursorPos()])
+    {
+        SetPlayerCharacter(characters[Menu_GetCursorPos()]);
+        LoadPlayerPic();
+    }
+
+    if (input != MENU_NOTHING_CHOSEN && input != MENU_B_PRESSED)
+    {
+        ClosePlayerOptions(taskId);
+        gTasks[taskId].func = Task_OakSpeech_AskPlayerColor;
+    }
+}
+
+static void Task_OakSpeech_AskPlayerColor(u8 taskId)
+{
+    OakSpeechPrintMessage(gOakSpeech_Text_AskPlayerColor, sOakSpeechResources->textSpeed);
+    gTasks[taskId].func = Task_OakSpeech_DisplayColorOptions;
+}
+
+static void Task_OakSpeech_DisplayColorOptions(u8 taskId)
+{
+    if (!IsTextPrinterActive(WIN_INTRO_TEXTBOX))
+    {
+        PrintPlayerOptions(taskId, sPlayerColorNames, PLAYER_COLOR_COUNT, gSaveBlock2Ptr->playerColor);
+        gTasks[taskId].func = Task_OakSpeech_HandleColorInput;
     }
 }
 
 static void Task_OakSpeech_HandleColorInput(u8 taskId)
 {
-    s16 *data = gTasks[taskId].data;
     s8 input = Menu_ProcessInput();
 
     // Show the color under the cursor
@@ -1393,11 +1438,37 @@ static void Task_OakSpeech_HandleColorInput(u8 taskId)
 
     if (input != MENU_NOTHING_CHOSEN && input != MENU_B_PRESSED)
     {
-        PlaySE(SE_SELECT);
-        ClearStdWindowAndFrameToTransparent(tMenuWindowId, TRUE);
-        RemoveWindow(tMenuWindowId);
+        ClosePlayerOptions(taskId);
         gTasks[taskId].func = Task_OakSpeech_YourNameWhatIsIt;
     }
+}
+
+static void PrintPlayerOptions(u8 taskId, const u8 *const *names, u8 count, u8 cursorPos)
+{
+    s16 *data = gTasks[taskId].data;
+    struct WindowTemplate template = sIntro_WindowTemplates[WIN_INTRO_PLAYER_OPTIONS];
+    u8 i;
+
+    template.height = count * 2;
+    if (count > 5)
+        template.tilemapTop--; // to stay clear of the text box
+    tMenuWindowId = AddWindow(&template);
+    PutWindowTilemap(tMenuWindowId);
+    DrawStdFrameWithCustomTileAndPalette(tMenuWindowId, TRUE, GetStdWindowBaseTileNum(), 14);
+    FillWindowPixelBuffer(tMenuWindowId, PIXEL_FILL(1));
+    for (i = 0; i < count; i++)
+        AddTextPrinterParameterized(tMenuWindowId, FONT_NORMAL, names[i], 8, 16 * i + 1, 0, NULL);
+    Menu_InitCursor(tMenuWindowId, FONT_NORMAL, 0, 1, 16, count, cursorPos);
+    CopyWindowToVram(tMenuWindowId, COPYWIN_FULL);
+}
+
+static void ClosePlayerOptions(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    PlaySE(SE_SELECT);
+    ClearStdWindowAndFrameToTransparent(tMenuWindowId, TRUE);
+    RemoveWindow(tMenuWindowId);
 }
 
 #define tNameNotConfirmed data[15]
@@ -1669,10 +1740,7 @@ static void Task_OakSpeech_ReshowPlayersPic(u8 taskId)
         }
         else
         {
-            if (gSaveBlock2Ptr->playerGender == MALE)
-                LoadTrainerPic(MALE_PLAYER_PIC, 0);
-            else
-                LoadTrainerPic(FEMALE_PLAYER_PIC, 0);
+            LoadPlayerPic();
             gTasks[taskId].tTrainerPicPosX = 0;
             gSpriteCoordOffsetX = 0;
             ChangeBgX(2, 0, BG_COORD_SET);
@@ -1940,10 +2008,7 @@ static void CB2_ReturnFromNamingScreen(void)
         taskId = CreateTask(Task_OakSpeech_ConfirmName, 0);
         if (sOakSpeechResources->hasPlayerBeenNamed == FALSE)
         {
-            if (gSaveBlock2Ptr->playerGender == MALE)
-                LoadTrainerPic(MALE_PLAYER_PIC, 0);
-            else
-                LoadTrainerPic(FEMALE_PLAYER_PIC, 0);
+            LoadPlayerPic();
         }
         else
         {
@@ -2054,13 +2119,54 @@ static void DestroyPikachuOrPlatformSprites(u8 taskId, u8 spriteType)
     }
 }
 
+static void LoadPlayerPic(void)
+{
+    if (IsPlayerExtraCharacter())
+        LoadTrainerPic(EXTRA_PLAYER_PIC, 0);
+    else if (gSaveBlock2Ptr->playerGender == MALE)
+        LoadTrainerPic(MALE_PLAYER_PIC, 0);
+    else
+        LoadTrainerPic(FEMALE_PLAYER_PIC, 0);
+}
+
 static void LoadPlayerPicPalette(void)
 {
+    if (IsPlayerExtraCharacter())
+    {
+        LoadCompressedPalette(gTrainerFrontPicPaletteTable[GetPlayerFrontPicId()].data, BG_PLTT_ID(4), PLTT_SIZE_4BPP);
+        RecolorPlayerFrontPicPalette(BG_PLTT_ID(4));
+        return;
+    }
     if (gSaveBlock2Ptr->playerGender == MALE)
         LoadPalette(sOakSpeech_Red_Pal, BG_PLTT_ID(4), sizeof(sOakSpeech_Red_Pal));
     else
         LoadPalette(sOakSpeech_Leaf_Pal, BG_PLTT_ID(4), sizeof(sOakSpeech_Leaf_Pal));
     RecolorPlayerIntroPicPalette(BG_PLTT_ID(4));
+}
+
+// The extra characters have no picture of their own for this scene. Their battle portrait is used,
+// which is 4bpp and 8x8 tiles, and is converted to 8bpp and placed at the bottom of the 8x12 tiles.
+#define PORTRAIT_SIZE (8 * 8 * TILE_SIZE_4BPP)
+#define INTRO_PIC_SIZE (8 * 12 * TILE_SIZE_8BPP)
+
+static void LoadExtraCharacterTiles(void *dest)
+{
+    u8 *portrait = Alloc(PORTRAIT_SIZE);
+    u8 *pic = AllocZeroed(INTRO_PIC_SIZE);
+    u8 *pixels = pic + INTRO_PIC_SIZE - 2 * PORTRAIT_SIZE;
+    u32 i;
+
+    LZ77UnCompWram(gTrainerFrontPicTable[GetPlayerFrontPicId()].data, portrait);
+    for (i = 0; i < PORTRAIT_SIZE; i++)
+    {
+        if (portrait[i] & 0xF)
+            pixels[2 * i] = BG_PLTT_ID(4) + (portrait[i] & 0xF);
+        if (portrait[i] >> 4)
+            pixels[2 * i + 1] = BG_PLTT_ID(4) + (portrait[i] >> 4);
+    }
+    CpuFastCopy(pic, dest, INTRO_PIC_SIZE);
+    Free(pic);
+    Free(portrait);
 }
 
 static void LoadTrainerPic(u16 whichPic, u16 tileOffset)
@@ -2076,6 +2182,10 @@ static void LoadTrainerPic(u16 whichPic, u16 tileOffset)
     case FEMALE_PLAYER_PIC:
         LoadPlayerPicPalette();
         LZ77UnCompVram(sOakSpeech_Leaf_Tiles, (void *)VRAM + 0x600 + tileOffset);
+        break;
+    case EXTRA_PLAYER_PIC:
+        LoadPlayerPicPalette();
+        LoadExtraCharacterTiles((void *)VRAM + 0x600 + tileOffset);
         break;
     case RIVAL_PIC:
         LoadPalette(sOakSpeech_Rival_Pal, BG_PLTT_ID(6), sizeof(sOakSpeech_Rival_Pal));

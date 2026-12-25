@@ -7,6 +7,7 @@
 #include "m4a.h"
 #include "party_menu.h"
 #include "pokeball.h"
+#include "player_character.h"
 #include "player_color.h"
 #include "strings.h"
 #include "pokemon_special_anim.h"
@@ -2184,7 +2185,7 @@ static void PlayerHandleDrawTrainerPic(void)
     }
     else
     {
-        trainerPicId = gSaveBlock2Ptr->playerGender;
+        trainerPicId = GetPlayerBackPicId();
     }
     DecompressTrainerBackPalette(trainerPicId, gActiveBattler);
     RecolorPlayerSpritePalette(OBJ_PLTT_ID(gActiveBattler));
@@ -2215,7 +2216,7 @@ static void PlayerHandleTrainerSlide(void)
     }
     else
     {
-        trainerPicId = gSaveBlock2Ptr->playerGender + 0;
+        trainerPicId = GetPlayerBackPicId();
     }
     DecompressTrainerBackPalette(trainerPicId, gActiveBattler);
     RecolorPlayerSpritePalette(OBJ_PLTT_ID(gActiveBattler));
@@ -2717,7 +2718,7 @@ static void PlayerHandleIntroTrainerBallThrow(void)
     StoreSpriteCallbackInData6(&gSprites[gBattlerSpriteIds[gActiveBattler]], SpriteCB_FreePlayerSpriteLoadMonSprite);
     StartSpriteAnim(&gSprites[gBattlerSpriteIds[gActiveBattler]], 1);
     paletteNum = AllocSpritePalette(0xD6F8);
-    LoadCompressedPalette(gTrainerBackPicPaletteTable[gSaveBlock2Ptr->playerGender].data, OBJ_PLTT_ID(paletteNum), PLTT_SIZE_4BPP);
+    LoadCompressedPalette(gTrainerBackPicPaletteTable[GetPlayerBackPicId()].data, OBJ_PLTT_ID(paletteNum), PLTT_SIZE_4BPP);
     RecolorPlayerSpritePalette(OBJ_PLTT_ID(paletteNum));
     gSprites[gBattlerSpriteIds[gActiveBattler]].oam.paletteNum = paletteNum;
     taskId = CreateTask(Task_StartSendOutAnim, 5);

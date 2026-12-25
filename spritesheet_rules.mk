@@ -411,3 +411,23 @@ $(OBJEVENTGFXDIR)/pokemon/voltorb.4bpp: %.4bpp: %.png
 
 $(OBJEVENTGFXDIR)/pokemon/wigglytuff.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 2 -mheight 2
+
+PLAYERCHARGFXDIR := graphics/player_characters
+
+$(PLAYERCHARGFXDIR)/%/normal.4bpp: $(PLAYERCHARGFXDIR)/%/normal.png
+	$(GFX) $< $@ -mwidth 2 -mheight 4
+
+$(PLAYERCHARGFXDIR)/%/surf_run.4bpp: $(PLAYERCHARGFXDIR)/%/surf_run.png
+	$(GFX) $< $@ -mwidth 2 -mheight 4
+
+$(PLAYERCHARGFXDIR)/%/bike.4bpp: $(PLAYERCHARGFXDIR)/%/bike.png
+	$(GFX) $< $@ -mwidth 4 -mheight 4
+
+$(PLAYERCHARGFXDIR)/%/item.4bpp: $(PLAYERCHARGFXDIR)/%/item.png
+	$(GFX) $< $@ -mwidth 4 -mheight 4
+
+$(PLAYERCHARGFXDIR)/%/fish.4bpp: $(PLAYERCHARGFXDIR)/%/fish.png
+	$(GFX) $< $@ -mwidth 4 -mheight 4
+
+$(PLAYERCHARGFXDIR)/%/vs_seeker_bike.4bpp: $(PLAYERCHARGFXDIR)/%/vs_seeker_bike.png
+	$(GFX) $< $@ -mwidth 4 -mheight 4

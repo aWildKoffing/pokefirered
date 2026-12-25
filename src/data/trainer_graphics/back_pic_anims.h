@@ -86,5 +86,15 @@ const union AnimCmd *const *const gTrainerBackAnimsPtrTable[] = {
     sBackAnims_RSBrendan,
     sBackAnims_RSMay,
     sBackAnims_Pokedude,
-    sBackAnims_OldMan
+    sBackAnims_OldMan,
+    sBackAnims_RSBrendan, // Brendan
+    sBackAnims_RSMay, // May
+    sBackAnims_RSBrendan, // Cooltrainer
+    sBackAnims_RSBrendan, // Youngster
+    sBackAnims_RSBrendan, // Scientist
+    sBackAnims_Pokedude, // Hiker
+    sBackAnims_RSBrendan, // Lass
+    sBackAnims_RSBrendan, // CooltrainerF
+    sBackAnims_RSBrendan, // Beauty
+    sBackAnims_RSBrendan, // BattleGirl
 };

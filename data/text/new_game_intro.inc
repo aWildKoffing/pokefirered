@@ -158,6 +158,10 @@ gOakSpeech_Text_AskPlayerGender::
     .string "Now tell me. Are you a boy?\n"
     .string "Or are you a girl?$"
 
+gOakSpeech_Text_AskPlayerCharacter::
+    .string "Which one of these looks\n"
+    .string "like you?$"
+
 gOakSpeech_Text_AskPlayerColor::
     .string "And which color do you like\n"
     .string "to wear?$"

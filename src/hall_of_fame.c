@@ -15,6 +15,7 @@
 #include "credits.h"
 #include "event_data.h"
 #include "overworld.h"
+#include "player_character.h"
 #include "player_color.h"
 #include "trainer_pokemon_sprites.h"
 #include "text_window.h"
@@ -619,7 +620,7 @@ static void Task_Hof_SpawnPlayerPic(u8 taskId)
     ShowBg(0);
     ShowBg(1);
     ShowBg(3);
-    gTasks[taskId].data[4] = CreateTrainerPicSprite(PlayerGenderToFrontTrainerPicId(gSaveBlock2Ptr->playerGender, TRUE), TRUE, 0x78, 0x48, 6, 0xFFFF);
+    gTasks[taskId].data[4] = CreateTrainerPicSprite(GetPlayerFrontPicId(), TRUE, 0x78, 0x48, 6, 0xFFFF);
     RecolorPlayerFrontPicPalette(OBJ_PLTT_ID(6));
     AddWindow(&sWindowTemplate);
     LoadStdWindowGfx(1, 0x21D, BG_PLTT_ID(13));

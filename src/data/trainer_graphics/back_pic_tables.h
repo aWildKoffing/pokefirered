@@ -4,7 +4,17 @@ const struct MonCoords gTrainerBackPicCoords[] = {
     [TRAINER_BACK_PIC_RUBY_SAPPHIRE_BRENDAN] = {.size = 8, .y_offset = 4},
     [TRAINER_BACK_PIC_RUBY_SAPPHIRE_MAY] = {.size = 8, .y_offset = 4},
     [TRAINER_BACK_PIC_POKEDUDE] = {.size = 8, .y_offset = 4},
-    [TRAINER_BACK_PIC_OLD_MAN] = {.size = 8, .y_offset = 4}
+    [TRAINER_BACK_PIC_OLD_MAN] = {.size = 8, .y_offset = 4},
+    [TRAINER_BACK_PIC_BRENDAN] = {.size = 8, .y_offset = 4},
+    [TRAINER_BACK_PIC_MAY] = {.size = 8, .y_offset = 4},
+    [TRAINER_BACK_PIC_COOLTRAINER_M] = {.size = 8, .y_offset = 4},
+    [TRAINER_BACK_PIC_YOUNGSTER] = {.size = 8, .y_offset = 4},
+    [TRAINER_BACK_PIC_SCIENTIST] = {.size = 8, .y_offset = 4},
+    [TRAINER_BACK_PIC_HIKER] = {.size = 8, .y_offset = 4},
+    [TRAINER_BACK_PIC_LASS] = {.size = 8, .y_offset = 4},
+    [TRAINER_BACK_PIC_COOLTRAINER_F] = {.size = 8, .y_offset = 4},
+    [TRAINER_BACK_PIC_BEAUTY] = {.size = 8, .y_offset = 4},
+    [TRAINER_BACK_PIC_BATTLE_GIRL] = {.size = 8, .y_offset = 4},
 };
 
 const struct CompressedSpriteSheet gTrainerBackPicTable[] = {
@@ -13,7 +23,17 @@ const struct CompressedSpriteSheet gTrainerBackPicTable[] = {
     { (const u32 *)gTrainerBackPic_RSBrendan, 0x2000, 2 },
     { (const u32 *)gTrainerBackPic_RSMay, 0x2000, 3 },
     { (const u32 *)gTrainerBackPic_Pokedude, 0x2000, 4 },
-    { (const u32 *)gTrainerBackPic_OldMan, 0x2000, 5 }
+    { (const u32 *)gTrainerBackPic_OldMan, 0x2000, 5 },
+    { (const u32 *)gTrainerBackPic_Brendan, 0x2000, 6 },
+    { (const u32 *)gTrainerBackPic_May, 0x2000, 7 },
+    { (const u32 *)gTrainerBackPic_PlayerCooltrainerM, 0x2000, 8 },
+    { (const u32 *)gTrainerBackPic_PlayerYoungster, 0x2000, 9 },
+    { (const u32 *)gTrainerBackPic_PlayerScientist, 0x2000, 10 },
+    { (const u32 *)gTrainerBackPic_PlayerHiker, 0x2000, 11 },
+    { (const u32 *)gTrainerBackPic_PlayerLass, 0x2000, 12 },
+    { (const u32 *)gTrainerBackPic_PlayerCooltrainerF, 0x2000, 13 },
+    { (const u32 *)gTrainerBackPic_PlayerBeauty, 0x2000, 14 },
+    { (const u32 *)gTrainerBackPic_PlayerBattleGirl, 0x2000, 15 },
 };
 
 const struct CompressedSpritePalette gTrainerBackPicPaletteTable[] = {
@@ -22,5 +42,15 @@ const struct CompressedSpritePalette gTrainerBackPicPaletteTable[] = {
     { gTrainerPalette_RSBrendan1, 2 },
     { gTrainerPalette_RSMay1, 3 },
     { gTrainerPalette_PokedudeBackPic, 4 },
-    { gTrainerPalette_OldManBackPic, 5 }
+    { gTrainerPalette_OldManBackPic, 5 },
+    { gTrainerPalette_BrendanBackPic, 6 },
+    { gTrainerPalette_MayBackPic, 7 },
+    { gTrainerPalette_PlayerCooltrainerMBackPic, 8 },
+    { gTrainerPalette_PlayerYoungsterBackPic, 9 },
+    { gTrainerPalette_PlayerScientistBackPic, 10 },
+    { gTrainerPalette_PlayerHikerBackPic, 11 },
+    { gTrainerPalette_PlayerLassBackPic, 12 },
+    { gTrainerPalette_PlayerCooltrainerFBackPic, 13 },
+    { gTrainerPalette_PlayerBeautyBackPic, 14 },
+    { gTrainerPalette_PlayerBattleGirlBackPic, 15 },
 };

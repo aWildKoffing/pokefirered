@@ -2,7 +2,7 @@
 #define GUARD_PLAYER_COLOR_H
 
 // Chosen in Oak's speech and stored in gSaveBlock2Ptr->playerColor.
-// Must stay 0 for the original colors, which is what older saves hold.
+// Red must stay 0, which is what older saves hold: Red and Leaf's original color.
 enum {
     PLAYER_COLOR_RED,
     PLAYER_COLOR_BLUE,

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "palette.h"
+#include "player_character.h"
 #include "player_color.h"
 
 // The player's palettes keep the colors of the clothes that can be recolored in the same
@@ -14,12 +15,16 @@ struct PlayerColor
 {
     u16 clothes[2];
     u16 reflection[2];
-    u16 introPic[5];
+    u16 introPic[5]; // Red and Leaf only
 };
 
 static const struct PlayerColor sPlayerColors[PLAYER_COLOR_COUNT] =
 {
-    // PLAYER_COLOR_RED is in the palettes themselves
+    // Red and Leaf's palettes have this one, so it is only for characters with another original color
+    [PLAYER_COLOR_RED] = {
+        .clothes = {RGB(31, 13, 9), RGB(24, 7, 7)},
+        .reflection = {RGB(31, 21, 17), RGB(31, 15, 15)},
+    },
     [PLAYER_COLOR_BLUE] = {
         .clothes = {RGB(11, 19, 31), RGB(6, 11, 25)},
         .reflection = {RGB(19, 27, 31), RGB(14, 19, 31)},
@@ -44,24 +49,24 @@ static const struct PlayerColor sPlayerColors[PLAYER_COLOR_COUNT] =
 
 void RecolorPlayerSpritePalette(u16 palOffset)
 {
-    if (gSaveBlock2Ptr->playerColor != PLAYER_COLOR_RED)
+    if (gSaveBlock2Ptr->playerColor != GetPlayerCharacter()->originalColor)
         LoadPalette(sPlayerColors[gSaveBlock2Ptr->playerColor].clothes, palOffset + SPRITE_COLORS_START, sizeof(sPlayerColors[0].clothes));
 }
 
 void RecolorPlayerReflectionPalette(u16 palOffset)
 {
-    if (gSaveBlock2Ptr->playerColor != PLAYER_COLOR_RED)
+    if (gSaveBlock2Ptr->playerColor != GetPlayerCharacter()->originalColor)
         LoadPalette(sPlayerColors[gSaveBlock2Ptr->playerColor].reflection, palOffset + SPRITE_COLORS_START, sizeof(sPlayerColors[0].reflection));
 }
 
 void RecolorPlayerFrontPicPalette(u16 palOffset)
 {
-    if (gSaveBlock2Ptr->playerColor != PLAYER_COLOR_RED)
+    if (gSaveBlock2Ptr->playerColor != GetPlayerCharacter()->originalColor)
         LoadPalette(sPlayerColors[gSaveBlock2Ptr->playerColor].clothes, palOffset + FRONT_PIC_COLORS_START, sizeof(sPlayerColors[0].clothes));
 }
 
 void RecolorPlayerIntroPicPalette(u16 palOffset)
 {
-    if (gSaveBlock2Ptr->playerColor != PLAYER_COLOR_RED)
+    if (gSaveBlock2Ptr->playerColor != GetPlayerCharacter()->originalColor)
         LoadPalette(sPlayerColors[gSaveBlock2Ptr->playerColor].introPic, palOffset + INTRO_PIC_COLORS_START, sizeof(sPlayerColors[0].introPic));
 }

@@ -10,6 +10,7 @@
 #include "fieldmap.h"
 #include "metatile_behavior.h"
 #include "overworld.h"
+#include "player_character.h"
 #include "player_color.h"
 #include "quest_log.h"
 #include "random.h"
@@ -480,6 +481,7 @@ static const u8 gInitialMovementTypeFacingDirections[MOVEMENT_TYPES_COUNT] = {
 #include "data/object_events/base_oam.h"
 #include "data/object_events/object_event_subsprites.h"
 #include "data/object_events/object_event_graphics_info.h"
+#include "data/object_events/player_characters.h"
 
 static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_NpcBlue,                 OBJ_EVENT_PAL_TAG_NPC_BLUE},
@@ -2060,7 +2062,11 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u8 graphicsId)
     
     if (graphicsId >= NUM_OBJ_EVENT_GFX)
         graphicsId = OBJ_EVENT_GFX_LITTLE_BOY;
-    
+
+    // The extra characters use Red and Leaf's IDs, which come first
+    if (graphicsId <= OBJ_EVENT_GFX_GREEN_VS_SEEKER_BIKE && IsPlayerExtraCharacter())
+        return gPlayerCharacterGraphicsInfo[GetPlayerCharacterId() - FIRST_EXTRA_PLAYER_CHARACTER][graphicsId % OBJ_EVENT_GFX_GREEN_NORMAL];
+
     return gObjectEventGraphicsInfoPointers[graphicsId];
 }
 
@@ -2149,16 +2155,21 @@ void FreeAndReserveObjectSpritePalettes(void)
     gReservedSpritePaletteCount = OBJ_PALSLOT_COUNT;
 }
 
-static void RecolorPlayerObjectPalette(u16 paletteTag, u16 palOffset)
+// The player tags load Red and Leaf's palette, which this adjusts to the character and color chosen
+static void LoadPlayerObjectPalette(u16 paletteTag, u16 palOffset)
 {
     switch (paletteTag)
     {
     case OBJ_EVENT_PAL_TAG_PLAYER_RED:
     case OBJ_EVENT_PAL_TAG_PLAYER_GREEN:
+        if (IsPlayerExtraCharacter())
+            LoadPalette(gPlayerCharacterMapPalettes[GetPlayerCharacterId() - FIRST_EXTRA_PLAYER_CHARACTER], palOffset, PLTT_SIZE_4BPP);
         RecolorPlayerSpritePalette(palOffset);
         break;
     case OBJ_EVENT_PAL_TAG_PLAYER_RED_REFLECTION:
     case OBJ_EVENT_PAL_TAG_PLAYER_GREEN_REFLECTION:
+        if (IsPlayerExtraCharacter())
+            LoadPalette(gPlayerCharacterReflectionPalettes[GetPlayerCharacterId() - FIRST_EXTRA_PLAYER_CHARACTER], palOffset, PLTT_SIZE_4BPP);
         RecolorPlayerReflectionPalette(palOffset);
         break;
     }
@@ -2175,7 +2186,7 @@ static void LoadObjectEventPalette(u16 paletteTag)
 #endif
     {
         TryLoadObjectPalette(&sObjectEventSpritePalettes[i]);
-        RecolorPlayerObjectPalette(paletteTag, OBJ_PLTT_ID(IndexOfSpritePaletteTag(paletteTag)));
+        LoadPlayerObjectPalette(paletteTag, OBJ_PLTT_ID(IndexOfSpritePaletteTag(paletteTag)));
     }
 }
 
@@ -2205,7 +2216,7 @@ void PatchObjectPalette(u16 paletteTag, u8 paletteSlot)
     u8 paletteIndex = FindObjectEventPaletteIndexByTag(paletteTag);
 
     LoadPalette(sObjectEventSpritePalettes[paletteIndex].data, OBJ_PLTT_ID(paletteSlot), PLTT_SIZE_4BPP);
-    RecolorPlayerObjectPalette(paletteTag, OBJ_PLTT_ID(paletteSlot));
+    LoadPlayerObjectPalette(paletteTag, OBJ_PLTT_ID(paletteSlot));
     ApplyGlobalFieldPaletteTint(paletteSlot);
 }
 

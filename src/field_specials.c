@@ -2612,7 +2612,7 @@ static void Task_WingFlapSound(u8 taskId)
         DestroyTask(taskId);
 }
 
-// The position in this list is the offset from VAR_GYM_LEVEL_CAPS
+// The position in this list is the offset from VAR_GYM_LEVEL_CAPS, FLAG_DEFEATED_BROCK and FLAG_BADGE01_GET
 static const u16 sGymLeaders[][2] =
 {
     {MAP_PEWTER_CITY_GYM,     TRAINER_LEADER_BROCK},
@@ -2646,6 +2646,34 @@ void RaiseGymLevelCapAfterWhiteOut(void)
             return;
         }
     }
+}
+
+// The lowest level cap among the Gym Leaders who are not beaten yet, so that every Gym left can be entered.
+// MAX_LEVEL inside the Gym of such a leader, and once all of them are beaten.
+u8 GetNextGymLevelCap(void)
+{
+    u8 i;
+    u8 level;
+    u8 cap = MAX_LEVEL;
+
+    for (i = 0; i < NELEMS(sGymLeaders); i++)
+    {
+        if (FlagGet(FLAG_DEFEATED_BROCK + i))
+            continue;
+        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(sGymLeaders[i][0])
+         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(sGymLeaders[i][0]))
+            return MAX_LEVEL;
+        level = GetGymLevelCap(sGymLeaders[i][1]);
+        if (level < cap)
+            cap = level;
+    }
+    return cap;
+}
+
+// badge is the offset from FLAG_BADGE01_GET
+u8 GetGymLevelCapForBadge(u8 badge)
+{
+    return GetGymLevelCap(sGymLeaders[badge][1]);
 }
 
 // Returns 0 if the player has not lost in this leader's Gym

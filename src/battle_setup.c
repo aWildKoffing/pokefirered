@@ -15,6 +15,7 @@
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "metatile_behavior.h"
+#include "nuzlocke.h"
 #include "event_scripts.h"
 #include "fldeff.h"
 #include "fieldmap.h"
@@ -942,7 +943,8 @@ static void CB2_EndTrainerBattle(void)
         if (IsPlayerDefeated(gBattleOutcome) == TRUE)
         {
             gSpecialVar_Result = TRUE;
-            if (sRivalBattleFlags & RIVAL_BATTLE_HEAL_AFTER)
+            // In Nuzlocke Mode the party is dead and can't be healed, so this is a loss like any other.
+            if (sRivalBattleFlags & RIVAL_BATTLE_HEAL_AFTER && !IsNuzlockeActive())
             {
                 HealPlayerParty();
             }

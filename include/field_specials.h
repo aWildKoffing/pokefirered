@@ -28,6 +28,9 @@ bool8 UsedPokemonCenterWarp(void);
 void QuestLog_CheckDepartingIndoorsMap(void);
 void QuestLog_TryRecordDepartedLocation(void);
 void RaiseGymLevelCapAfterWhiteOut(void);
+u8 GetGymLevelCap(u16 trainerId); // scrcmd.c
 u8 GetRaisedGymLevelCap(u16 trainerId);
+u8 GetNextGymLevelCap(void);
+u8 GetGymLevelCapForBadge(u8 badge);
 
 #endif // GUARD_FIELD_SPECIALS_H

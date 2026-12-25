@@ -25,12 +25,6 @@ Format per entry:
 - Dependencies: AW-16 (Lantern and Oil, was PF-3). Decided 2026-12-24: Oil lights the Flash-gated floors just as Flash does.
 - Added: 2026-09-11
 
-## [PF-7] Nuzlocke Mode
-- Objective: Superset of Hard Mode (PF-6) — fainted Pokémon can't be healed/revived and must be released/boxed.
-- Priority: Low
-- Dependencies: PF-6
-- Added: 2026-09-11
-
 ## [PF-9] Review/tweak TM learnsets
 - Objective: Review and adjust which Pokémon learn which TMs.
 - Priority: Med

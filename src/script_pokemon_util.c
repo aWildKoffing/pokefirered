@@ -4,6 +4,7 @@
 #include "daycare.h"
 #include "event_data.h"
 #include "load_save.h"
+#include "nuzlocke.h"
 #include "overworld.h"
 #include "party_menu.h"
 #include "pokedex.h"
@@ -24,6 +25,8 @@ void HealPlayerParty(void)
     for(i = 0; i < gPlayerPartyCount; i++)
     {
         u16 maxHP = GetMonData(&gPlayerParty[i], MON_DATA_MAX_HP);
+        if (IsMonDead(&gPlayerParty[i]))
+            continue;
         arg[0] = maxHP;
         arg[1] = maxHP >> 8;
         SetMonData(&gPlayerParty[i], MON_DATA_HP, arg);

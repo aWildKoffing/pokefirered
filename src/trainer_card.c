@@ -6,6 +6,7 @@
 #include "overworld.h"
 #include "menu.h"
 #include "event_data.h"
+#include "field_specials.h"
 #include "easy_chat.h"
 #include "money.h"
 #include "player_character.h"
@@ -117,6 +118,8 @@ static u16 GetCaughtMonsCount(void);
 static void PrintPokedexOnCard(void);
 static void PrintTimeOnCard(void);
 static void PrintProfilePhraseOnCard(void);
+static bool8 ShouldShowGymLevelCap(u8 badge);
+static void PrintGymLevelCapsOnCard(void);
 static void BufferNameForCardBack(void);
 static void PrintNameOnCardBack(void);
 static void BufferHofDebutTime(void);
@@ -275,6 +278,7 @@ static const u16 *const sKantoTrainerCardPals[] =
 
 static const u8 sTrainerCardTextColors[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
 static const u8 sTrainerCardStatColors[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_RED, TEXT_COLOR_LIGHT_RED};
+static const u8 sTrainerCardLevelCapColors[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY};
 static const u8 sTimeColonInvisibleTextColors[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_TRANSPARENT, TEXT_COLOR_TRANSPARENT};
 static const u8 sTrainerCardFontIds[] = {FONT_SMALL, FONT_NORMAL, FONT_SMALL};
 
@@ -1067,6 +1071,9 @@ static bool8 PrintAllOnCardFront(void)
     case 5:
         PrintProfilePhraseOnCard();
         break;
+    case 6:
+        PrintGymLevelCapsOnCard();
+        break;
     default:
         sTrainerCardDataPtr->printState = 0;
         return TRUE;
@@ -1250,6 +1257,29 @@ static void PrintProfilePhraseOnCard(void)
 
         AddTextPrinterParameterized3(1, FONT_NORMAL, GetStringWidth(FONT_NORMAL, sTrainerCardDataPtr->easyChatProfile[2], 0) + 16, sTrainerCardProfilePhraseYPositions[sTrainerCardDataPtr->cardType],
             sTrainerCardTextColors, TEXT_SKIP_DRAW, sTrainerCardDataPtr->easyChatProfile[3]);    
+    }
+}
+
+// Hard Mode and Nuzlocke Mode: the level cap of each Gym is in the slot of its badge until the badge is won
+static bool8 ShouldShowGymLevelCap(u8 badge)
+{
+    return FlagGet(FLAG_SYS_HARD_MODE) && !sTrainerCardDataPtr->isLink && !sTrainerCardDataPtr->hasBadge[badge];
+}
+
+static void PrintGymLevelCapsOnCard(void)
+{
+    u8 buffer[4];
+    u8 i;
+    u8 x;
+
+    for (i = 0; i < NUM_BADGES; i++)
+    {
+        if (ShouldShowGymLevelCap(i))
+        {
+            ConvertIntToDecimalStringN(buffer, GetGymLevelCapForBadge(i), STR_CONV_MODE_LEFT_ALIGN, 3);
+            x = 24 + 24 * i + (16 - GetStringWidth(FONT_SMALL, buffer, 0)) / 2;
+            AddTextPrinterParameterized3(1, FONT_SMALL, x, 121, sTrainerCardLevelCapColors, TEXT_SKIP_DRAW, buffer);
+        }
     }
 }
 
@@ -1571,6 +1601,11 @@ static void DrawStarsAndBadgesOnCard(void)
                 FillBgTilemapBufferRect(3, tileNum + 1, x + 1, 16, 1, 1, palNum);
                 FillBgTilemapBufferRect(3, tileNum + 16, x, 17, 1, 1, palNum);
                 FillBgTilemapBufferRect(3, tileNum + 17, x + 1, 17, 1, 1, palNum);
+            }
+            else if (ShouldShowGymLevelCap(i))
+            {
+                // Cover the slot's number with a plain corner
+                FillBgTilemapBufferRect(3, BG_TILE_H_FLIP(BG_TILE_V_FLIP(42)), x + 1, 17, 1, 1, 0);
             }
         }
     }

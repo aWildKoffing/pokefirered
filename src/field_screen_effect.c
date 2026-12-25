@@ -2,13 +2,16 @@
 #include "gflib.h"
 #include "field_screen_effect.h"
 #include "overworld.h"
+#include "save.h"
 #include "scanline_effect.h"
 #include "script.h"
 #include "task.h"
 #include "strings.h"
 #include "menu.h"
 #include "heal_location.h"
+#include "new_game.h"
 #include "new_menu_helpers.h"
+#include "nuzlocke.h"
 #include "event_object_movement.h"
 #include "field_fadetransition.h"
 #include "event_scripts.h"
@@ -412,7 +415,15 @@ static void Task_RushInjuredPokemonToCenter(u8 taskId)
 
         // Scene changes if last heal location was the player's house
         loc = GetHealLocation(HEAL_LOCATION_PALLET_TOWN);
-        if (gSaveBlock1Ptr->lastHealLocation.mapGroup == loc->mapGroup
+        if (IsNuzlockeRunOver())
+        {
+            // Erase the save before the message, so that a reset can't prevent it.
+            // If this run was never saved, the save belongs to another game.
+            if (!gDifferentSaveFile)
+                ClearSaveData();
+            gTasks[taskId].tState = 7;
+        }
+        else if (gSaveBlock1Ptr->lastHealLocation.mapGroup == loc->mapGroup
          && gSaveBlock1Ptr->lastHealLocation.mapNum == loc->mapNum
          && gSaveBlock1Ptr->lastHealLocation.warpId == WARP_ID_NONE
          && gSaveBlock1Ptr->lastHealLocation.x == loc->x
@@ -449,15 +460,19 @@ static void Task_RushInjuredPokemonToCenter(u8 taskId)
         if (FieldFadeTransitionBackgroundEffectIsFinished() == TRUE)
         {
             DestroyTask(taskId);
-            ScriptContext_SetupScript(EventScript_AfterWhiteOutHeal);
+            ScriptContext_SetupScript(IsNuzlockeActive() ? EventScript_AfterWhiteOutNuzlocke : EventScript_AfterWhiteOutHeal);
         }
         break;
     case 6:
         if (FieldFadeTransitionBackgroundEffectIsFinished() == TRUE)
         {
             DestroyTask(taskId);
-            ScriptContext_SetupScript(EventScript_AfterWhiteOutMomHeal);
+            ScriptContext_SetupScript(IsNuzlockeActive() ? EventScript_AfterWhiteOutNuzlocke : EventScript_AfterWhiteOutMomHeal);
         }
+        break;
+    case 7:
+        if (PrintWhiteOutRecoveryMessage(taskId, gDifferentSaveFile ? gText_NuzlockeRunOver : gText_NuzlockeRunOverSaveErased, 2, 8))
+            DoSoftReset();
         break;
     }
 }

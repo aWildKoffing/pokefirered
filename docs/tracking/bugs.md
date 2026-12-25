@@ -18,6 +18,19 @@ Format per entry:
 
 ## Open
 
+## [BG-16] Pallet Town parcel NPC never moves to the town exit if START was opened first
+- Status: Needs testing
+- Severity: Med (the parcel shortcut is silently lost; the Viridian Mart delivery still works)
+- Repro:
+  1. New game. Press START once (or read the Trainer Tips sign in Pallet Town) before taking a starter.
+  2. Take a starter, beat the rival and leave Oak's Lab.
+- Expected / Actual: She waits at the Route 1 exit and hands over Oak's Parcel. / She stays by the sign and no parcel is offered.
+- Suspected cause (verified, reproduced in Hard Mode): vanilla skips her START-menu tutorial for players who already know it, by setting `VAR_MAP_SCENE_PALLET_TOWN_SIGN_LADY = 1`, which also stops `PalletTown_EventScript_SetSignLadyPos` from moving her. Not specific to Hard Mode: no step on this path reads `FLAG_SYS_HARD_MODE`.
+- Fix: removed all three places that set the var early: `PalletTown_EventScript_TryReadySignLady` and the Trainer Tips `setvar` (data/maps/PalletTown/scripts.inc), and `ReadyEndSignLadyScene` (data/maps/PalletTown_ProfessorOaksLab/scripts.inc). The var is now set only by the parcel handoff.
+  - Tested: new Hard Mode game with START opened and the sign read. She waited at (12,2), and Oak accepted the parcel without a Mart visit.
+  - Saves already past the lab with the var set keep the old behavior and use the Mart delivery.
+- Added: 2026-12-25
+
 ## [BG-5] Rival uses Kanto-starter teams from Pokémon Tower onward when the player chose Johto/Hoenn
 - Status: Needs testing
 - Severity: Med

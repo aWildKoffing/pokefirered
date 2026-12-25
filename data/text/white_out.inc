@@ -51,3 +51,9 @@ Text_WhitedOut::
 	.string "{PLAYER} is out of usable\n"
 	.string "POKéMON!\p"
 	.string "{PLAYER} whited out!$"
+
+Text_NuzlockePartyLost::
+    .string "The POKéMON in your party are gone\n"
+    .string "for good. They can't be healed.\p"
+    .string "{STR_VAR_1} came out of the PC\n"
+    .string "to go on with you.$"

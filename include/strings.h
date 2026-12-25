@@ -176,6 +176,7 @@ extern const u8 gText_LanternLit[];
 extern const u8 gText_NoLanternForOil[];
 extern const u8 gText_AlreadyBrightHere[];
 extern const u8 gText_BoxFull[];
+extern const u8 gText_NuzlockeAreaUsed[];
 extern const u8 gText_PowderQty[];
 extern const u8 gText_PlayedPokeFluteCatchy[];
 extern const u8 gText_PlayedPokeFlute[];
@@ -754,6 +755,7 @@ extern const u8 gText_4F_2[];
 extern const u8 gText_5F_2[];
 extern const u8 gText_Normal[];
 extern const u8 gText_Hard[];
+extern const u8 gText_Nuzlocke[];
 extern const u8 gText_Black[];
 extern const u8 gText_Pink[];
 extern const u8 gText_Sepia[];
@@ -1079,6 +1081,8 @@ extern const u8 gText_RegionMap_AreaDesc_DottedHole[];
 // field_screen_effect
 extern const u8 gText_PlayerScurriedToCenter[];
 extern const u8 gText_PlayerScurriedBackHome[];
+extern const u8 gText_NuzlockeRunOver[];
+extern const u8 gText_NuzlockeRunOverSaveErased[];
 
 // save_failed_screen
 extern const u8 gText_SaveFailedCheckingBackup[];

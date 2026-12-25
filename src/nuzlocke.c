@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle.h"
 #include "event_data.h"
+#include "field_specials.h"
 #include "mail_data.h"
 #include "nuzlocke.h"
 #include "overworld.h"
@@ -153,4 +154,26 @@ bool8 IsNuzlockeRunOver(void)
             return FALSE;
     }
     return TRUE;
+}
+
+// Outside the Gyms, Pokémon stop gaining experience at the next Gym's level cap. Otherwise the few
+// that are left would soon be too strong to be let in, with nothing else to raise (see ScrCmd_checkgymlevelcap).
+bool8 IsMonAtNuzlockeLevelCap(struct Pokemon *mon)
+{
+    return IsNuzlockeActive() && GetMonData(mon, MON_DATA_LEVEL, NULL) >= GetNextGymLevelCap();
+}
+
+// Cuts a gain of experience down to what is missing to reach the level cap.
+u32 NuzlockeLimitExpGain(struct BoxPokemon *boxMon, u32 exp)
+{
+    u32 current, limit;
+
+    if (!IsNuzlockeActive())
+        return exp;
+
+    current = GetBoxMonData(boxMon, MON_DATA_EXP, NULL);
+    limit = gExperienceTables[gSpeciesInfo[GetBoxMonData(boxMon, MON_DATA_SPECIES, NULL)].growthRate][GetNextGymLevelCap()];
+    if (current >= limit)
+        return 0;
+    return min(exp, limit - current);
 }

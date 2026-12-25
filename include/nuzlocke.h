@@ -16,5 +16,7 @@ void NuzlockeKillFaintedMons(void);
 void NuzlockeKillFaintedMonsAfterBattle(void);
 void NuzlockeReplaceLostParty(void);
 bool8 IsNuzlockeRunOver(void);
+bool8 IsMonAtNuzlockeLevelCap(struct Pokemon *mon);
+u32 NuzlockeLimitExpGain(struct BoxPokemon *boxMon, u32 exp);
 
 #endif // GUARD_NUZLOCKE_H

@@ -36,6 +36,8 @@ PalletTown_PlayersHouse_2F_Text_ConfirmNuzlockeMode::
     .string "can always be caught.\p"
     .string "A POKéMON that faints is gone for\n"
     .string "good. It can't be healed.\p"
+    .string "EXP. Points stop at the level\n"
+    .string "limit of the next GYM.\p"
     .string "The run ends when none are left,\n"
     .string "and its save file is erased.\p"
     .string "Is this OK?$"

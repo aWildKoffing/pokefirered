@@ -2289,7 +2289,7 @@ bool8 ScrCmd_checkgympartylimit(struct ScriptContext * ctx)
 }
 
 // One below the level of the gym leader's strongest Pokemon, or more after a loss in the gym
-static u8 GetGymLevelCap(u16 trainerId)
+u8 GetGymLevelCap(u16 trainerId)
 {
     struct TrainerParty trainerParty;
     u8 level;

@@ -72,8 +72,9 @@ Format per entry:
 - Remaining:
   - Playtest: passed in all eight gyms (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`): exit blocked before the leader and open after, two copies of the right TM, weather as listed. Cinnabar and Viridian were reached by warp with boosted stats, so their difficulty is untested.
   - Gym weather: the Viridian drought hang (BG-2) is closed with Viridian Gym set to `WEATHER_NONE`, and harsh-sun gyms are PF-17.
-  - Playtest 2026-12-24 (six runs through Koga on bbd349437): two copies of each TM at all five gyms; parties at the limit let in at all five, and a party of 3 refused at Pewter. Koga's draws are BG-14. What is left to test is the difficulty of Cinnabar and Viridian.
-- Last updated: 2026-12-24
+  - Playtest 2026-12-24 (six runs through Koga on bbd349437): two copies of each TM at all five gyms; parties at the limit let in at all five, and a party of 3 refused at Pewter. Koga's draws are BG-14.
+  - Difficulty of Cinnabar and Viridian (played, 2026-12-25 on b5e66a4f6): in Normal Mode the L39-53 team beat Giovanni in 2 of 3 tries, see AW-7. In Hard Mode, Blaine was won 2 of 6 and Giovanni 2 of 3, see AW-11. Exit blocked before the leader, cap and party limit enforced, two copies of TM04, TM38 and TM26. Nothing left to test here.
+- Last updated: 2026-12-25
 
 ## [AW-7] Early-game progression & content rebalance
 - Source: ad-hoc
@@ -111,6 +112,7 @@ Format per entry:
   - Giovanni after the raised gym trainers (played, 2026-12-25 on b5e66a4f6; run folders (local, gitignored) `playtests/2026-12-25-c3-giovanni` and `-c3-giovanni-2`): the lower team of the last pass (L39-42 and a Blaziken L52, average 42) went in twice from `before-ViridianGym.sav`, with 9 Hyper and 7 Super Potions. Two copies of one team, so a small sample.
     - The eight gym trainers won 1 of 17 battles (Samuel, the last one) and used up every healing item in both copies.
     - Giovanni won 1 of 3. The loss came at 24% party health with an empty bag. Both wins (23 and 25 turns, three of five fainted, all three Potions of the ration and 2 and 4 Revives in battle) followed a trip to Cinnabar for 15 Hyper Potions and 5-6 Revives.
+  - Hard Mode after Koga on the raised levels (played, 2026-12-25, details under AW-11): all trainers on Routes 19-21 except the one on Route 21 South that the tool could not reach, one Mansion trainer and the gyms of Sabrina, Blaine and Giovanni. The party of L43-50 lost none of its 27 route battles. Seafoam Islands B1F was entered: one encounter, Psyduck L37, in the new range.
 - Remaining: Play Erika after the new gym trainers, and the raised rematches of Chris and Megan. Playtest the balance of the raised wild levels, and of the new Route 16, 17 and 21 tables. Sevii Islands 1-3 trainers average L36-38. Beyond Giovanni see BR-6.
 - Last updated: 2026-12-25
 
@@ -131,7 +133,7 @@ Format per entry:
 
 ## [AW-11] Hard Mode option
 - Source: PF-6
-- Status: Needs testing (played through Koga 2026-12-23; lockout fixed)
+- Status: Needs testing (played to eight badges 2026-12-25; decisions left)
 - Context (3baba2de6, PR 14):
   - Chosen in the bedroom at the start of a new game, before the player can move, and confirmed with Yes/No (data/maps/PalletTown_PlayersHouse_2F/scripts.inc:28). Stored in `FLAG_SYS_HARD_MODE` (include/constants/flags.h:1377). Nothing changes it afterwards. Saves made before this are in Normal Mode.
   - No items in battle: trainer battles refuse the bag (src/battle_main.c:3189). In wild battles only Poké Balls can be used (`OpenContextMenu`, src/item_menu.c:1347). Opponents still use their items, and held items still work.
@@ -146,12 +148,16 @@ Format per entry:
   - Verified in play: a loss can lock the team out. The official checks the level cap on every entry until the leader is beaten, but the gym's trainers and the leader's own Pokémon give experience, so a Pokémon that entered at the cap is refused on the retry (Misty twice, Lt. Surge, Koga). Levels cannot go down, so the player has to raise others.
   - Lockout fixed (bb4ca886e, PR 18). Decided 2026-12-23: a loss raises that gym's cap to the highest level in the party that lost, never below the normal cap. `RaiseGymLevelCapAfterWhiteOut` (src/field_specials.c:2573) runs on every whiteout on a gym's map in Hard Mode (src/overworld.c:250) and stores the level in `VAR_GYM_LEVEL_CAPS` (0x408D, 8 variables that were unused, so the save layout is the same). `GetGymLevelCap` (src/scrcmd.c:2292) uses it, and the official states the raised cap. Rejected: no experience at the cap (feels bad to play), leaving the gym at will (does not cover the leader's own experience), a flat +1 (too little at Erika and Koga by estimate).
   - Verified in the emulator, some cases with levels, HP or map set in memory: after a real loss to Koga a party with a L44 is let in again, and once trained to L45 on Route 18 it is refused with "Lv. 44". Losing to a gym trainer (Misty's) and fainting from poison count too. A party that lost below the cap keeps the normal cap. A later loss never lowers it. Each of the eight gyms has its own value. Losses outside gyms and in Normal Mode change nothing. The value survives saving.
+- Playtest from Sabrina to Giovanni (played, 2026-12-25 on b5e66a4f6; run folders (local, gitignored) `playtests/2026-12-25-c4-hard` and `-c4-hard-2`, two copies of one team from `before-SaffronGym.sav`, so small samples):
+  - Sabrina: won 2 of 2 at L41-45, 9 turns, no faint. Persian's Faint Attack beat all four of hers. Her gym trainers won 1 of 15 battles (ghosts against a Normal and Ground team).
+  - Blaine: won 0 of 4 at L46-50 with Marowak, Weepinbell, Persian and Charizard, and 2 of 2 after adding a Water type (Golduck L44 caught at L37 in Seafoam, or the gift Lapras trained to L40). His gym trainers won 0 of 14.
+  - Giovanni: won 2 of 3 at L44-52. His gym trainers won 0 of 16.
+  - Levels at gym entry: nobody was refused. The one member over a cap was Charizard, L47 against Sabrina's 45, from Silph Co. in the earlier run; it waited in the PC. At Blaine (cap 51) it reached L51 by being switched in for weaker members during 78 and 149 wild battles, exactly at the cap.
 - Remaining:
   - Decide what to do about passing a cap before reaching the gym, which the lockout fix does not change: clearing Mt. Moon puts a team of three at L18-20, against Misty's cap of 20.
-  - Consider whether leaders should still heal in Hard Mode: Erika and Koga each won a battle by healing their last or second Pokémon from 2% and 32% to full.
+  - Consider whether leaders should still heal in Hard Mode: Erika and Koga each won a battle by healing their last or second Pokémon from 2% and 32% to full. Seen again 2026-12-25: Blaine healed Rapidash to full from 1-7% HP in three of his four wins; Sabrina and Giovanni healed too, and lost anyway.
   - Decide how a benched Pokémon should be kept under a cap. Played three more times through Koga (2026-12-24 on bbd349437; details in (local, gitignored) `playtests/2026-12-24-REPORT.md`): all three beat him. The starter was over the cap at 8 of 15 gym entries, from trainers and wild hunts before the gym: Viridian Forest and Route 2 for Brock, Mt. Moon and Routes 24-25 for Misty. The raised cap after a loss let the same team back in at Pewter, Vermilion and Celadon. Four other Pokémon passed the cap while benched, by being switched in, and had to stay in the PC: Noctowl L27, Weepinbell L27 and Dugtrio L26 at Vermilion, Fearow L45 at Fuchsia.
   - Tested 2026-12-24, all as intended: in battle the Berry Pouch and Teachy TV offer only CANCEL; the Teachy TV's catching and status programmes play to the end; a Pokémon over the cap is refused, and let in as an Egg. The pouch, berries and Egg were written to emulated memory.
-  - Played after Koga once (2026-12-24, AW-7): Silph Co. and the Saffron Gym trainers. Not tested in play: Sabrina and everything after her.
 - Last updated: 2026-12-25
 
 ## [AW-12] Custom overworld sprites

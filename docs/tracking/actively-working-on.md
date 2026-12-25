@@ -50,12 +50,16 @@ Format per entry:
     - Verified in the emulator: win; loss (party forced to 1 HP); both with a full bag, a map reload, and then room made; saying no; `nick-returned.sav`. He was gone after a reload in every case where he gave the gift.
 - Playtest: Brittany, Ben and Nick battled and beaten (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`). Nick returned after losing. Fixed 2026-12-24: he is now battled once, win or lose, and flies away afterwards (see BG-12).
 - Playtest: Yang met in all six runs right after Koga, without shortcuts (2026-12-24 on bbd349437; details in (local, gitignored) `playtests/2026-12-24-REPORT.md`). Three wins and three losses with main teams of L36-47. Verified in play: Metal Coat after a win and after a loss, party healed and no money lost after a loss, ¥3,600 after a win, and gone after a map reload. Brittany and Ben were each beaten in all six runs. Nick was not battled.
+- Playtest: late canon rival (played, 2026-12-25 on b5e66a4f6; run folders (local, gitignored) `playtests/2026-12-25-c2-A-totodile`, `-c2-B-torchic-late` and `-bg5-silph`). Provisional: two teams, both raised before the Koga to Giovanni level pass, and one try per battle.
+  - Silph Co. (ace 43): won first try by a team at L43-50 (8 turns, no faint).
+  - Route 22, late (ace 53): won first try by both, at L52-54 (16 turns) and L44-52 (12 turns), no faints.
+  - Champion (ace 63): won first try by both, at L56-61 (25 turns) and by L52-56 with two of its five already fainted (28 turns). He used Full Restore three times in a row on Alakazam at 2-8% HP.
 - Remaining:
   - Jer has no trainer yet.
   - Yang says he may go to the Seafoam Islands. No encounter there exists.
-  - Canon rival variants for Pokémon Tower, Silph, Route 22 (late), Champion and Champion rematch were added in e84cfc3cf (BG-5). Their difficulty is untested.
+  - Canon rival variants for Pokémon Tower, Silph, Route 22 (late), Champion and Champion rematch were added in e84cfc3cf (BG-5). Difficulty of the Champion rematch is untested; Silph, Route 22 and the Champion are in the playtest below.
   - Trainer-ID capacity is resolved by AW-10: 53 IDs are free (747-799).
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
 ## [AW-6] Gym challenge rules
 - Source: ad-hoc (related to PF-6 level caps)
@@ -193,11 +197,12 @@ Format per entry:
   - PP items: PP was restored before six leader fights, twice with key moves at 0 PP.
   - The Game Corner mattered more than the shelf. Each run spent ¥80,000 on coins. Thunderbolt (then 2,500 coins) beat three of Koga's four Pokémon with one Ampharos; Koga had taken 18 battles for 6 wins before.
   - The 2,500-coin pack stays as it is. It is a convenience: the same coins cost ¥45,000 in 500 packs, so it saves ¥5,000 and unlocks nothing. What made Thunderbolt cheap was its prize cost, 2,500 coins against 4,000 in vanilla, so that was raised instead.
-  - Not tested: Elite Four, Sevii Islands, Hard Mode, the 7-badge shelf in play. Vitamins, PP Up, stones and Max Elixir were not bought.
+  - Not tested: Sevii Islands, Hard Mode, the 7-badge shelf in play. Vitamins, PP Up and stones were not bought.
+- Playtest of the Elite Four (played, 2026-12-25 on b5e66a4f6; run folders (local, gitignored) `playtests/2026-12-25-c2-A-totodile` and `-c2-B-torchic-late`, the same two teams): the Indigo Plateau shop is a sink. Run A arrived with ¥105,376 and spent ¥103,000 there over two attempts, run B arrived with ¥80,826, spent ¥66,000 and then lost half of the rest twice. Both had ¥1,700-53,000 left between attempts. Bought: Full Restores, Max Potions, Revives, and 5 and 3 Max Elixirs. PP was restored 5 times in A's winning attempt and 6 times in B's, between battles.
 - Remaining:
   - Check in a playthrough that a 3,500-coin TM is a real choice before Erika: run A reached Celadon with ¥58,944, and the older runs held ¥43,000-58,000 at Erika.
-  - Decide whether money needs a sink after Koga.
-- Last updated: 2026-12-24
+  - Decide whether money needs a sink after Koga. Evidence so far: it piles up from Koga to 8 badges, and the Elite Four then uses it up.
+- Last updated: 2026-12-25
 
 ## [AW-15] Nuzlocke Mode
 - Source: PF-7

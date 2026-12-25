@@ -54,7 +54,8 @@ Format per entry:
   - Verified in the emulator on e84cfc3cf: all 45 battles (5 battles, 9 rival starters) load the species, levels and moves in the source. They were started from their battle scripts on a badge 5 save with the starter variables set, not reached in play.
   - Verified in play, on the same parties before the branch was moved to the current dev: a Mudkip save beat the rival at the Tower through the normal trigger. He used Grovyle L33, and the prize money and the scene after the battle worked.
   - Playtest (played, 2026-12-25 on b5e66a4f6, run folder (local, gitignored) `playtests/2026-12-25-bg5-silph`, from `silph-rival.sav`): a Totodile player reached the Silph Co. 7F rival through the normal trigger. He used Pidgeot 40, Gyarados 41, Growlithe 38, Alakazam 38 and Meganium 43, and left as usual after the battle.
-  - Not tested: reaching Route 22 (late) and the Champion in play, and the difficulty of the new teams.
+  - Playtest (played, 2026-12-25 on b5e66a4f6, run folders (local, gitignored) `playtests/2026-12-25-c2-A-totodile` and `-c2-B-torchic-late`, from the two `shop-8-badges.sav`): reached through the normal triggers, the Route 22 rival had Meganium 53 (Totodile player) and Swampert 53 (Torchic player), and the Champion Meganium 63 and Swampert 63. Screenshots checked. Difficulty is under AW-5.
+  - Not tested in play: the Champion rematch, and the late battles of the other four starters (verified by script above).
 - Added: 2026-12-22
 
 ## [BG-11] Pokédex rewards broken since KANTO_DEX_COUNT became 251 (Oak's rating, diploma, Trainer Card star)

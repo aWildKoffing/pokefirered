@@ -121,29 +121,30 @@ CeladonCity_DepartmentStore_2F_TMs_7Badges::
 CeladonCity_DepartmentStore_2F_TMs_6Badges::
 	.2byte ITEM_TM29
 	.2byte ITEM_TM36
+	.2byte ITEM_TM06
 	.2byte ITEM_TM04
 	.2byte ITEM_TM08
-	.2byte ITEM_TM42
 CeladonCity_DepartmentStore_2F_TMs_5Badges::
 	.2byte ITEM_TM19
-	.2byte ITEM_TM06
+	.2byte ITEM_TM40
 	.2byte ITEM_TM47
 	.2byte ITEM_TM17
 	.2byte ITEM_TM27
 	.2byte ITEM_TM21
 CeladonCity_DepartmentStore_2F_TMs_4Badges::
-	.2byte ITEM_TM40
+	.2byte ITEM_TM42
 	.2byte ITEM_TM34
 	.2byte ITEM_TM03
 	.2byte ITEM_TM39
 	.2byte ITEM_TM10
-	.2byte ITEM_TM44
+	.2byte ITEM_TM46
 CeladonCity_DepartmentStore_2F_TMs_Initial::
 	.2byte ITEM_TM05
 	.2byte ITEM_TM15
 	.2byte ITEM_TM28
 	.2byte ITEM_TM31
 	.2byte ITEM_TM43
+	.2byte ITEM_TM44
 	.2byte ITEM_TM45
 	.2byte ITEM_NONE
 	release

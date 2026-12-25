@@ -5392,7 +5392,7 @@
     {
       "english": "TM46",
       "itemId": "ITEM_TM46",
-      "price": 3000,
+      "price": 2000,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "An attack that gives the user an\\nopportunity to steal the foe's hold\\nitem.",

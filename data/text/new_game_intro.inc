@@ -158,6 +158,10 @@ gOakSpeech_Text_AskPlayerGender::
     .string "Now tell me. Are you a boy?\n"
     .string "Or are you a girl?$"
 
+gOakSpeech_Text_AskPlayerColor::
+    .string "And which color do you like\n"
+    .string "to wear?$"
+
 gPikachuIntro_Text_Page1::
     .string "In the world which you are about to\n"
     .string "enter, you will embark on a grand\n"

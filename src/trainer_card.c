@@ -8,6 +8,7 @@
 #include "event_data.h"
 #include "easy_chat.h"
 #include "money.h"
+#include "player_color.h"
 #include "strings.h"
 #include "trainer_card.h"
 #include "pokedex.h"
@@ -1931,6 +1932,8 @@ static void CreateTrainerCardTrainerPic(void)
                     sTrainerPicOffsets[sTrainerCardDataPtr->cardType][sTrainerCardDataPtr->trainerCard.rse.gender][0],
                     sTrainerPicOffsets[sTrainerCardDataPtr->cardType][sTrainerCardDataPtr->trainerCard.rse.gender][1],
                     8, 2);
+            if (!sTrainerCardDataPtr->isLink)
+                RecolorPlayerFrontPicPalette(BG_PLTT_ID(8));
         }
     }
 }

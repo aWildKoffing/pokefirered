@@ -52,7 +52,7 @@ on from the same frame. Quote commands that take an argument ("goto 6,8").
   milestone NAME      party and Trainer Card screenshots, in-game save and .sav
   log TEXT            add a line to the run's LOG.md
   grind LEVEL         battle wild Pokemon here until the lead reaches LEVEL
-  intro NAME RIVAL [GIRL] [HARD]
+  intro NAME RIVAL [GIRL] [HARD] [BLUE|GREEN|PURPLE|BLACK]
                       after `new`: play Oak's introduction up to the bedroom, in Normal Mode or Hard Mode
   type NAME           enter a name on the naming screen and confirm it
   nickname NAME       accept an offer to nickname a Pokemon (`fight` or B declines)
@@ -1828,6 +1828,7 @@ class Game:
         """From power-on to the bedroom. Every default answer is the one we want, except for the options."""
         options = [o.upper() for o in options]
         names, girl, hard = [name, rival], 'GIRL' in options, 'HARD' in options
+        colors = [c for c in ('BLUE', 'GREEN', 'PURPLE', 'BLACK') if c in options]
         for _ in range(600):
             if self.free():
                 return print('in the bedroom')
@@ -1839,6 +1840,11 @@ class Game:
                 self.run(20)
                 self.tap('DOWN')
                 girl = False
+            if colors and any(self.get('IB', 'gTasks', i * 40) == (self.sym['Task_OakSpeech_HandleColorInput'] | 1, 1) for i in range(16)):
+                for _ in range(('RED', 'BLUE', 'GREEN', 'PURPLE', 'BLACK').index(colors.pop())):
+                    self.run(20)
+                    self.tap('DOWN')
+                self.run(20)
             if hard and self.in_overworld() and self.choosing() == 'Task_MultichoiceMenu_HandleInput':
                 self.run(20)
                 self.tap('DOWN')

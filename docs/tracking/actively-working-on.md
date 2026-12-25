@@ -216,3 +216,19 @@ Format per entry:
 - Remaining:
   - Check in a playthrough that players find the Lantern: Diglett's Cave is off the way from Vermilion to Rock Tunnel, and the only hint is on Route 10, just before the tunnel, and does not name the cave.
 - Last updated: 2026-12-24
+
+## [AW-17] Colour choice for Red and Leaf
+- Source: PF-5
+- Status: Needs testing (implemented and checked in the emulator; no playthrough yet)
+- Context (branch feature/player-colours, off dev eb719f67c):
+  - After boy or girl, Oak asks for a colour: red (the original), blue, green, purple or black (four extra colours chosen by the user 2026-12-25). The picture changes with the cursor (`Task_OakSpeech_AskPlayerColor`, src/oak_speech.c:1335). It recolours Red's cap and vest, and Leaf's skirt and hat trim.
+  - Saved in `playerColor` (include/global.h:345), a byte that was unused, so the save layout is the same. Older saves have 0 there and stay red.
+  - The colours are in one table (src/player_color.c). They replace two entries (five in Oak's speech) after each player palette is loaded, so there are no new palette files. The surf blob and Fly bird share the map palette but do not use those entries.
+  - Applied on the map, in reflections and on the naming screen (`RecolorPlayerObjectPalette`, src/event_object_movement.c:2152), and in battle, the pre-battle mugshot, Trainer Card, Hall of Fame, credits and town map. The Pokédex size comparison shows a black silhouette and needs nothing.
+  - In both portraits, the Poké Ball, and in Leaf's portrait and intro picture her mouth, moved to colours of their own, so they stay red. The ball is now one shade of red instead of two.
+  - Link partners see the original colours (user decision, 2026-12-25). On this side, other players in link rooms are drawn with your colour.
+  - The playtest tool's `intro` takes `BLUE`, `GREEN`, `PURPLE` or `BLACK`.
+  - Verified in the emulator, with colours, items and moves set in memory for the later screens: the menu for both characters (all colours, wrap-around, B does nothing) and the naming screen; walking, reflection, bike, fishing, surfing, Itemfinder, VS Seeker on foot, Fly out and in, town map; Trainer Card, also with the original colours; lab battle, trainer battle and throw, Safari battle, mugshot, Hall of Fame, credits; Quest Log scenes stay grey; saving and reloading; saves from before this change load. Each screen was seen in one or two colours, not all four.
+- Remaining:
+  - Not tested: a playthrough, link play, the VS Seeker on the bike, returning to a Safari battle from another screen (src/reshow_battle_screen.c:208).
+- Last updated: 2026-12-25

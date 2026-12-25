@@ -1,6 +1,7 @@
 #include "global.h"
 #include "gflib.h"
 #include "link.h"
+#include "player_color.h"
 #include "data.h"
 #include "scanline_effect.h"
 #include "help_system.h"
@@ -202,7 +203,10 @@ static bool8 LoadBattlerSpriteGfx(u8 battler)
                 BattleLoadSubstituteOrMonSpriteGfx(battler, FALSE);
         }
         else if (gBattleTypeFlags & BATTLE_TYPE_SAFARI && battler == B_POSITION_PLAYER_LEFT) // Should be checking position, not battler.
+        {
             DecompressTrainerBackPalette(gSaveBlock2Ptr->playerGender, battler);
+            RecolorPlayerSpritePalette(OBJ_PLTT_ID(battler));
+        }
         else if (gBattleTypeFlags & BATTLE_TYPE_OLD_MAN_TUTORIAL && battler == B_POSITION_PLAYER_LEFT) // Should be checking position, not battler.
             DecompressTrainerBackPalette(TRAINER_BACK_PIC_OLD_MAN, battler);
         else if (!gBattleSpritesDataPtr->battlerData[battler].behindSubstitute)

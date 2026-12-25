@@ -1260,6 +1260,9 @@ class Game:
                         self.tap('A')
                         self.run(30)  # a stray B while the move menu opens would cancel it
                 elif func in move_menus:
+                    if slot == 'run' or slot is None and turns == 0:  # opened by hand: back to the action menu
+                        self.tap('B')
+                        break
                     me = self.battler(i)
                     foe = next((f for f in map(self.battler, (1, 3)[:len(ours)]) if f['hp']), self.battler(1))
                     if state.get('tried') is not None:  # still asked: that one is disabled or blocked

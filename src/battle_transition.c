@@ -16,6 +16,7 @@
 #include "trainer_pokemon_sprites.h"
 #include "scanline_effect.h"
 #include "event_object_movement.h"
+#include "player_color.h"
 #include "constants/songs.h"
 
 #define PALTAG_UNUSED_MUGSHOT 0x100A
@@ -2161,6 +2162,7 @@ static void Mugshots_CreateTrainerPics(struct Task *task)
                                                 DISPLAY_WIDTH + 32,
                                                 106,
                                                 0, gDecompressionBuffer);
+    RecolorPlayerFrontPicPalette(OBJ_PLTT_ID(gSprites[task->tPlayerSpriteId].oam.paletteNum));
     gReservedSpritePaletteCount = 12;
 
     opponentSprite = &gSprites[task->tOpponentSpriteId];

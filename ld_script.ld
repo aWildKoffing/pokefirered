@@ -94,6 +94,7 @@ SECTIONS {
         src/trade_scene.o(.text);
         src/play_time.o(.text);
         src/new_game.o(.text);
+        src/player_color.o(.text);
         src/overworld.o(.text);
         src/fieldmap.o(.text);
         src/metatile_behavior.o(.text);

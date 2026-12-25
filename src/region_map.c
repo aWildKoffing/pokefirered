@@ -7,6 +7,7 @@
 #include "event_data.h"
 #include "region_map.h"
 #include "party_menu.h"
+#include "player_color.h"
 #include "field_effect.h"
 #include "new_menu_helpers.h"
 #include "menu.h"
@@ -3409,6 +3410,7 @@ static void CreatePlayerIconSprite(void)
 
     LoadSpriteSheet(&spriteSheet);
     LoadSpritePalette(&spritePalette);
+    RecolorPlayerSpritePalette(OBJ_PLTT_ID(IndexOfSpritePaletteTag(sPlayerIcon->palTag)));
     spriteId = CreateSprite(&template, 8 * sPlayerIcon->x + 36, 8 * sPlayerIcon->y + 36, 2);
     sPlayerIcon->sprite = &gSprites[spriteId];
     SetPlayerIconInvisibility(TRUE);

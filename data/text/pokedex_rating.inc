@@ -78,18 +78,42 @@ PokedexRating_Text_LessThan140::
 	.string "Outstanding!\n"
 	.string "You've become a real pro at this!$"
 
-PokedexRating_Text_LessThan150::
+PokedexRating_Text_LessThan160::
+	.string "Splendid! There's hardly a patch of\n"
+	.string "grass you haven't searched!$"
+
+PokedexRating_Text_LessThan180::
+	.string "What a collection!\n"
+	.string "My AIDES talk of little else!$"
+
+PokedexRating_Text_LessThan200::
+	.string "You're closing in on 200 species!\n"
+	.string "Keep up that momentum!$"
+
+PokedexRating_Text_LessThan225::
+	.string "You've topped 200 species!\p"
+	.string "I couldn't have done this even in\n"
+	.string "my younger days!$"
+
+PokedexRating_Text_LessThan250::
+	.string "Marvelous! Over half of all known\n"
+	.string "POKéMON are in your POKéDEX!$"
+
+PokedexRating_Text_LessThan275::
+	.string "You've reached 250 species!\n"
+	.string "Your dedication is astounding!$"
+
+PokedexRating_Text_LessThan300::
+	.string "Incredible! Even I'm learning new\n"
+	.string "things from your POKéDEX!$"
+
+PokedexRating_Text_NearlyComplete::
 	.string "I have nothing left to say!\n"
 	.string "You're the POKéMON PROFESSOR now!$"
 
 PokedexRating_Text_Complete::
 	.string "Your POKéDEX is entirely complete!\n"
 	.string "Congratulations!!$"
-
-PokedexRating_Text_NationalDexSeenXOwnedY::
-	.string "And your NATIONAL POKéDEX is:\p"
-	.string "{STR_VAR_1} POKéMON seen and\n"
-	.string "{STR_VAR_2} POKéMON owned.$"
 
 PokedexRating_Text_LookForwardToFilledNationalDex::
 	.string "I'll be looking forward to seeing\n"

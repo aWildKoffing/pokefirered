@@ -55,7 +55,8 @@ Format per entry:
   - Verified in play, on the same parties before the branch was moved to the current dev: a Mudkip save beat the rival at the Tower through the normal trigger. He used Grovyle L33, and the prize money and the scene after the battle worked.
   - Playtest (played, 2026-12-25 on b5e66a4f6, run folder (local, gitignored) `playtests/2026-12-25-bg5-silph`, from `silph-rival.sav`): a Totodile player reached the Silph Co. 7F rival through the normal trigger. He used Pidgeot 40, Gyarados 41, Growlithe 38, Alakazam 38 and Meganium 43, and left as usual after the battle.
   - Playtest (played, 2026-12-25 on b5e66a4f6, run folders (local, gitignored) `playtests/2026-12-25-c2-A-totodile` and `-c2-B-torchic-late`, from the two `shop-8-badges.sav`): reached through the normal triggers, the Route 22 rival had Meganium 53 (Totodile player) and Swampert 53 (Torchic player), and the Champion Meganium 63 and Swampert 63. Screenshots checked. Difficulty is under AW-5.
-  - Not tested in play: the Champion rematch, and the late battles of the other four starters (verified by script above).
+  - Playtest (played, 2026-12-25 on b5e66a4f6, run folder (local, gitignored) `playtests/2026-12-25-c5-normal-treecko`): a Treecko player met Torchic L18 in Cerulean, Combusken L24 on the S.S. Anne and Combusken L33 at the Tower, all through the normal triggers. Screenshot checked.
+  - Not tested in play: the Champion rematch, and the late battles of the other three starters (verified by script above).
 - Added: 2026-12-22
 
 ## [BG-11] Pokédex rewards broken since KANTO_DEX_COUNT became 251 (Oak's rating, diploma, Trainer Card star)
@@ -82,6 +83,11 @@ Format per entry:
   - Spare Poké Balls: given with only a Hoenn starter caught; normal rating with two species.
   - All five aides: item given at exactly the required count with 3 Hoenn species included, refused at one fewer.
   - Diploma and Trainer Card star: given at 247 (all but the four exempt), refused with one other species missing.
+- Playtest (played, 2026-12-25 on b5e66a4f6, run folder (local, gitignored) `playtests/2026-12-25-c5-normal-treecko`), with naturally caught species, two of them Hoenn (Treecko, Grovyle):
+  - The Route 2 aide (10 species) gave HM05. The Route 10 aide gave the Everstone at exactly 20, and the Route 11 aide the Itemfinder at exactly 30. Without the Hoenn species both would have been two short.
+  - Prof. Oak in his lab: "118 seen and 30 owned", with the rating text for 30.
+  - Seen on the way, by design: the Pokédex screen itself says 18 and 28 owned at those points, because it hides Hoenn species until the National Dex (BG-4). A player can see two different numbers.
+  - Not tested in play: the aides at 40 and 50, the National Dex unlock, the diploma, the tiers above 30.
 - Added: 2026-12-22
 
 ## Closed

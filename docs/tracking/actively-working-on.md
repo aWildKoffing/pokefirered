@@ -26,8 +26,13 @@ Format per entry:
   - Houndoom has only Ember for Fire up to at least 46. Houndour learns Flamethrower at 43, so evolving at 24 costs it.
   - Treecko's line has only Absorb for Grass until Leaf Blade at 29.
   - Wild Cubone at L6-8 in Mt. Moon know only Growl and Tail Whip; Bone Club comes at 9.
+- Playtest notes from one Treecko run to badge 5 (played, 2026-12-25 on b5e66a4f6; run folder (local, gitignored) `playtests/2026-12-25-c5-normal-treecko`):
+  - Grovyle fought from L16 to L28 with Absorb as its only Grass attack; Leaf Blade came at 29. TM09 Bullet Seed, a visible item in Mt. Moon 1F, covers the gap (not used in this run).
+  - Flareon from an Eevee caught at L14 and given a Fire Stone on the first visit to Celadon (L23) has no Fire attack: Ember was at 16, Flame Wheel comes at 36.
+  - Wild Vulpix at L20 on Route 8 knows Tail Whip, Roar, Quick Attack and Will-O-Wisp. Ember (L1) has been pushed out, so it has no Fire attack until Flamethrower at 29.
+  - So neither early Fire type could attack with Fire before Erika. Growlithe, met on Route 7 at L21, keeps Ember (read from the table, not caught).
 - Remaining: Balance pass through playtesting. Hoenn species learnsets not yet covered by this pass; decide whether they're in scope. PF-9 (TM learnsets) is still open.
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
 ## [AW-5] Rival cast: first appearances + canon rival rework
 - Source: SL-1
@@ -55,6 +60,7 @@ Format per entry:
   - Route 22, late (ace 53): won first try by both, at L52-54 (16 turns) and L44-52 (12 turns), no faints.
   - Champion (ace 63): won first try by both, at L56-61 (25 turns) and by L52-56 with two of its five already fainted (28 turns). He used Full Restore three times in a row on Alakazam at 2-8% HP.
 - Playtest: Nick (played, 2026-12-25 on b5e66a4f6, run folder (local, gitignored) `playtests/2026-12-25-c5-normal-treecko`): asked first, then battled with a Nidorino L24 in the lead. His Beldum L20 lost in 5 turns, and he gave the Scope Lens. One win; the loss gift was not seen in play. Brittany and Ben were beaten in the same game.
+  - Cerulean, S.S. Anne and Pokémon Tower (played, 2026-12-25; run folder (local, gitignored) `playtests/2026-12-25-c5-normal-treecko`, Treecko player): each won first try, at party averages of L18, L25 and L34 against aces of L18, L24 and L33, with no, one and no faint.
 - Remaining:
   - Jer has no trainer yet.
   - Yang says he may go to the Seafoam Islands. No encounter there exists.
@@ -114,7 +120,12 @@ Format per entry:
     - The eight gym trainers won 1 of 17 battles (Samuel, the last one) and used up every healing item in both copies.
     - Giovanni won 1 of 3. The loss came at 24% party health with an empty bag. Both wins (23 and 25 turns, three of five fainted, all three Potions of the ration and 2 and 4 Revives in battle) followed a trip to Cinnabar for 15 Hyper Potions and 5-6 Revives.
   - Hard Mode after Koga on the raised levels (played, 2026-12-25, details under AW-11): all trainers on Routes 19-21 except the one on Route 21 South that the tool could not reach, one Mansion trainer and the gyms of Sabrina, Blaine and Giovanni. The party of L43-50 lost none of its 27 route battles. Seafoam Islands B1F was entered: one encounter, Psyduck L37, in the new range.
-- Remaining: Play Erika after the new gym trainers, and the raised rematches of Chris and Megan. Playtest the balance of the raised wild levels, and of the new Route 16, 17 and 21 tables. Sevii Islands 1-3 trainers average L36-38. Beyond Giovanni see BR-6.
+  - New Normal Mode game to Koga (played, 2026-12-25 on b5e66a4f6; run folder (local, gitignored) `playtests/2026-12-25-c5-normal-treecko`; Treecko, party of four): 238 trainer battles, 3 lost (the lab rival, Lt. Surge, one in Rock Tunnel). Leaders: Brock, Misty, Erika and Koga first try, Lt. Surge second try. One run, so a hint, not a rate.
+    - Erika after the new gym trainers: her eight trainers won 0 of 8 against a party averaging +4 over their aces, one Nidoking L40-42 doing most of the work. Erika was won first try in 10 turns, no faint. The other member of the party of four was a L23 Vulpix, so in effect three did it.
+    - Raised Vs. Seeker rematches, both won: Megan (Pidgeotto 26, Raticate 26, Nidoran♂ 27, Meowth 25, Pikachu 26) in 14 turns and Chris (Growlithe 27, Charmander 27) in 3.
+    - Party average minus trainers' ace: +0.8 on Route 9, +2.6 on Route 10, -0.4 in Rock Tunnel, +3.0 on Route 8, +1.7 to +2.5 on Routes 12-14, +0.8 on Route 15, +3.9 and +3.3 on Routes 16 and 17, +1.8 in the Fuchsia Gym.
+    - Wild levels: 478 wild Pokémon in the grass and caves of 32 maps, all inside the tables, including Routes 9 (5, L17-18), 12 (L28-32), 13 (L30-34) and 17 (22, L32-36), which had not been met before. Super Rod: Route 12 L28-32 (4), Route 13 L29-33 (3), Fuchsia L32-33 (2), all in range.
+- Remaining: Not met in play: the Good Rod, surfing on Route 12, in Fuchsia and in the Safari Zone, most of the Seafoam Islands, the Power Plant. Playtest the balance of the new Route 21 table. Sevii Islands 1-3 trainers average L36-38. Beyond Giovanni see BR-6.
 - Last updated: 2026-12-25
 
 ## [AW-8] QoL batch
@@ -210,7 +221,7 @@ Format per entry:
   - Not tested: Sevii Islands, Hard Mode, the 7-badge shelf in play. Vitamins, PP Up and stones were not bought.
 - Playtest of the Elite Four (played, 2026-12-25 on b5e66a4f6; run folders (local, gitignored) `playtests/2026-12-25-c2-A-totodile` and `-c2-B-torchic-late`, the same two teams): the Indigo Plateau shop is a sink. Run A arrived with ¥105,376 and spent ¥103,000 there over two attempts, run B arrived with ¥80,826, spent ¥66,000 and then lost half of the rest twice. Both had ¥1,700-53,000 left between attempts. Bought: Full Restores, Max Potions, Revives, and 5 and 3 Max Elixirs. PP was restored 4 times in A's winning attempt and 6 times in B's, between battles.
 - Remaining:
-  - Check in a playthrough that a 3,500-coin TM is a real choice before Erika: run A reached Celadon with ¥58,944, and the older runs held ¥43,000-58,000 at Erika.
+  - Checked in a playthrough (played, 2026-12-25; run folder (local, gitignored) `playtests/2026-12-25-c5-normal-treecko`): is a 3,500-coin TM (¥58,000) a real choice before Erika? On reaching Celadon the run held ¥48,014, or ¥59,614 with its four valuables sold, so the TM would have left ¥1,614. After the Rocket Hideout it held ¥52,206, or ¥63,806, which would have left ¥5,806. Affordable, but only by giving up everything else. It was not bought, and Erika was beaten without it. Before Koga the run held about ¥100,000. Decide whether that is the wanted price.
   - Decide whether money needs a sink after Koga. Evidence so far: it piles up from Koga to 8 badges, and the Elite Four then uses it up.
 - Last updated: 2026-12-25
 
@@ -260,9 +271,9 @@ Format per entry:
   - Verified before the Lantern was added, at 300 steps: bought in both Marts; burning out outside and under Flash (which stays lit); refused outside caves and under Flash; both floors; Escape Rope; saving and loading while lit; Repel running out on the same step; Flash alone as before.
   - Rock Tunnel needs two Oil. Crossed on two from Route 10 to Lavender with the tunnel's trainers already beaten: 260 steps inside, the second Oil lit after 208, 117 steps of light left on reaching Lavender.
   - Quest Log playback verified with a scene of using Oil and one in which it burns out, on a save with `FLAG_SYS_CAN_LINK_WITH_RS` set by hand (before that flag, using an item does not start a scene). Playback burns no steps, shows no burn-out message, and the real step count and light are back afterwards. The scene of using Oil was dark at first; fixed in 7c2f6f4d6 by recording the event after the light is on.
-- Playtest, first half (played, 2026-12-25 on b5e66a4f6, run folder (local, gitignored) `playtests/2026-12-25-c5-normal-treecko`, stopped in Cerulean before Misty): the Cerulean Mart is an earlier hint than the one on Route 10. It sells Oil for ¥250 with the description "Fuel for the LANTERN. It lights up a dark cave for 200 steps." (screenshot 10 checked). It does not say where the Lantern is. Not reached: Diglett's Cave, Route 10, Rock Tunnel.
+- Playtest (played, 2026-12-25 on b5e66a4f6, run folder (local, gitignored) `playtests/2026-12-25-c5-normal-treecko`): the Cerulean Mart is an earlier hint than the one on Route 10. It sells Oil for ¥250 with the description "Fuel for the LANTERN. It lights up a dark cave for 200 steps." (screenshot 10 checked). It does not say where the Lantern is. Rock Tunnel is dark without a light and fully lit with Oil (screenshots checked). Six Oil were bought, three were enough to beat every trainer in the tunnel over three visits and cross to Lavender; one Oil (200 steps) ran out before the south exit with one trainer on the way.
 - Remaining:
-  - Check in a playthrough that players find the Lantern: Diglett's Cave is off the way from Vermilion to Rock Tunnel, and the only hint is on Route 10, just before the tunnel, and does not name the cave.
+  - Hints met on the natural route (played, 2026-12-25; run folder (local, gitignored) `playtests/2026-12-25-c5-normal-treecko`), in order: (1) the Cerulean Mart sells Oil, "Fuel for the LANTERN"; (2) the Gentleman in the Route 10 Pokémon Center, right before the tunnel; (3) the Hiker himself, who says that Oil is sold in Cerulean (Lavender sells it too). Nothing between Cerulean and Route 10 points to Diglett's Cave, so a player who does not go there for Flash turns back from Route 10. Whether players find it cannot be judged by a tester who knows where it is: that needs someone new to the game.
 - Last updated: 2026-12-25
 
 ## [AW-17] Colour choice for Red and Leaf
@@ -278,7 +289,7 @@ Format per entry:
   - The playtest tool's `intro` takes `BLUE`, `GREEN`, `PURPLE` or `BLACK`.
   - Verified in the emulator, with colours, items and moves set in memory for the later screens: the menu for both characters (all colours, wrap-around, B does nothing) and the naming screen; walking, reflection, bike, fishing, surfing, Itemfinder, VS Seeker on foot, Fly out and in, town map; Trainer Card, also with the original colours; lab battle, trainer battle and throw, Safari battle, mugshot, Hall of Fame, credits; Quest Log scenes stay grey; saving and reloading; saves from before this change load. Each screen was seen in one or two colours, not all four.
 - Remaining:
-  - Not tested: a playthrough, link play.
+  - Not tested: link play. Played with a non-red colour from a new game to the fifth badge (2026-12-25, AW-18's Battle Girl in purple); the colour held in every screenshot.
 - Playtest (2026-12-25 on b5e66a4f6; run folder (local, gitignored) `playtests/2026-12-25-aw17-colour`; the colour was set in memory, because both saves are older than the choice):
   - VS Seeker on the bike, Red in blue (rigged colour, otherwise played): blue in every frame, and still blue on the bike afterwards.
   - Returning to a Safari battle from another screen, Leaf in green (rigged): the back sprite is pixel-identical before and after. Code only: this cannot happen in normal play, because the Safari menu has only Ball, Bait, Rock and Run, and nothing there calls `ReshowBattleScreenAfterMenu`. The bag was opened by writing the player's bag step into the Safari battle.
@@ -305,7 +316,7 @@ Format per entry:
   - Verified in the emulator for all ten, with items, moves and the character set in memory for the later screens: both menus and all five colours, naming screen, walking, running, reflection, bike, fishing, surfing, Itemfinder, VS Seeker on foot and on the bike, Fly, Trainer Card, trainer battle with its mugshot and throw, Safari Ball throw, Hall of Fame, credits. Quest Log scenes were checked with Brendan, May and Battle Girl. Each screen was seen in one or two colours; every colour was checked on the art itself. New games started normally, saved and reloaded. Red and Leaf look as before in the menu, a battle, and (Leaf) the credits. Frames were also scanned for holes and palette mismatches, and all 770 map frames of the ten characters were read back from the built ROM and match the PNGs.
   - After merging dev with Nuzlocke Mode and the Trainer Card level caps (2026-12-25), rechecked in the emulator for all twelve: bike, surfing, fishing, Trainer Card, Fly, VS Seeker, trainer battle intro and throw, Safari Ball throw, Hall of Fame, credits. New games in Normal, Hard and Nuzlocke Mode with a new character show the right picture, colour and level caps on the Trainer Card.
   - Review images for the seven are in (local, gitignored) `playtests/2026-12-25-player-character-art/review/`.
-- Playtest (played, 2026-12-25 on b5e66a4f6, run folder (local, gitignored) `playtests/2026-12-25-c5-normal-treecko`): Battle Girl in purple from a new Normal Mode game to Cerulean, one badge. Right in the bedroom, in Pallet Town and in the Cerulean Mart (screenshots checked).
+- Playtest (played, 2026-12-25 on b5e66a4f6, run folder (local, gitignored) `playtests/2026-12-25-c5-normal-treecko`): Battle Girl in purple from a new Normal Mode game to Koga, five badges, about 19 hours of play time. Right in every screenshot opened: indoors, outside, in the dark and lit Rock Tunnel, with the Vs. Seeker and while fishing.
 - Remaining:
-  - Not tested: a playthrough past Cerulean, or with the other nine. Link play is out of scope (user decision, 2026-12-25): partners see Red or Leaf, and in link rooms other players are drawn as your character.
+  - Not tested: a playthrough past Koga, or with the other nine. Link play is out of scope (user decision, 2026-12-25): partners see Red or Leaf, and in link rooms other players are drawn as your character.
 - Last updated: 2026-12-25

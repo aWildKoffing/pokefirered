@@ -131,6 +131,7 @@ Format per entry:
   - Battle style: always Set in battle (src/battle_main.c:2263), and locked in the option menu (src/option_menu.c:421).
   - No XP from captures: forced off in battle (src/battle_main.c:2283), and the GBA Kid refuses to change it (AW-4).
   - Level caps: new script command `checkgymlevelcap` (`ScrCmd_checkgymlevelcap`, src/scrcmd.c:2323). The cap is the level of the leader's strongest Pokémon minus 1, read from the trainer data, so it follows any rebalance. Currently Brock 13, Misty 20, Lt. Surge 25, Erika 31, Koga 43, Sabrina 45, Blaine 51, Giovanni 54 (the last two since the AW-7 pass of 2026-12-24). The official checks the party on entry, before the party limit (AW-6), until the leader is beaten. Eggs are ignored.
+  - The Trainer Card shows each gym's cap in its empty badge slot, in Hard Mode and Nuzlocke Mode (requested by the user 2026-12-25; `PrintGymLevelCapsOnCard`, src/trainer_card.c:1268). The badge replaces it once won. It is the number the official says, so it includes a cap raised by a loss. It takes the place of the slot's small number, which Normal Mode still shows. Verified in the emulator with flags and caps set in memory: both modes and Normal Mode; no, some and all badges; raised caps, also 100; turning the card over and back. Not tested: the card in the Union Room, which shows no badges or caps.
   - Cinnabar and Viridian had no official. Decided 2026-12-23: they get one in every mode, like the other gyms, with the party limit (AW-6) and the Hard Mode level cap (3baba2de6).
   - The playtest tool's `intro` takes `HARD`.
   - Verified in the emulator: the choice (both modes, declining, B does nothing). All eight gyms let a party in at the cap and refuse one level above it, and let it in again in Normal Mode or once the leader is beaten. Bag, switch prompt and capture XP compared between the modes. Misty still uses her Super Potion. Bag refused in the first rival battle. GBA Kid. Party limit in Hard Mode. Cinnabar and Viridian in both modes: party at and over the limit, and leader beaten; in Normal Mode, gym still locked.
@@ -144,7 +145,7 @@ Format per entry:
   - Decide how a benched Pokémon should be kept under a cap. Played three more times through Koga (2026-12-24 on bbd349437; details in (local, gitignored) `playtests/2026-12-24-REPORT.md`): all three beat him. The starter was over the cap at 8 of 15 gym entries, from trainers and wild hunts before the gym: Viridian Forest and Route 2 for Brock, Mt. Moon and Routes 24-25 for Misty. The raised cap after a loss let the same team back in at Pewter, Vermilion and Celadon. Four other Pokémon passed the cap while benched, by being switched in, and had to stay in the PC: Noctowl L27, Weepinbell L27 and Dugtrio L26 at Vermilion, Fearow L45 at Fuchsia.
   - Tested 2026-12-24, all as intended: in battle the Berry Pouch and Teachy TV offer only CANCEL; the Teachy TV's catching and status programmes play to the end; a Pokémon over the cap is refused, and let in as an Egg. The pouch, berries and Egg were written to emulated memory.
   - Played after Koga once (2026-12-24, AW-7): Silph Co. and the Saffron Gym trainers. Not tested in play: Sabrina and everything after her.
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
 ## [AW-12] Custom overworld sprites
 - Source: ad-hoc (related to SL-1, AW-5)

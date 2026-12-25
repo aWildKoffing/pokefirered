@@ -35,7 +35,7 @@ Format per entry:
 - Added: 2026-12-22
 
 ## [BG-11] Pokédex rewards broken since KANTO_DEX_COUNT became 251 (Oak's rating, diploma, Trainer Card star)
-- Status: Open
+- Status: Needs testing (fixed in cdaaa479f on branch `fix/oak-dex-rating`; verified in the emulator)
 - Severity: Low
 - Repro (from code, not observed in play):
   1. Catch between 150 and 249 species with national numbers up to 251.
@@ -45,9 +45,18 @@ Format per entry:
   - Verified in code: commit 123d79ec1 set `KANTO_DEX_COUNT` to `NATIONAL_DEX_CELEBI` (include/constants/pokedex.h:425). `GetProfOaksRatingMessageByCount` (src/prof_pc.c) has tiers only up to 150, then checks for exactly 250 or 251. Everything between falls through to `PokedexRating_Text_LessThan10` (src/prof_pc.c:103).
   - Verified in code: at exactly 250 it still exempts only Mew.
   - Verified in code: `HasAllKantoMons` (src/pokedex.c:110) now needs numbers 1-250, including Mew, Lugia and Ho-Oh. It gates the Celadon diploma (data/maps/CeladonCity_Condominiums_3F/scripts.inc:19) and a Trainer Card star (src/trainer_card.c:850).
-- Proposed fix: decide first whether these rewards should cover 151 or 251 species.
-  - 151: use a separate constant for them and leave `KANTO_DEX_COUNT` for the Pokédex display.
-  - 251: add rating tiers from 150 to 250 and exclude the unobtainable mythicals.
+- Decision (2026-12-24): Oak's rating, his aides, the National Dex unlock and the spare Poké Balls check all count every species (national numbers 1-386), not only the first 151 or 251.
+- Fix:
+  - data/scripts/pokedex_rating.inc:39: Oak shows and rates the national count, with or without the National Dex. His second "NATIONAL POKéDEX" count showed the same numbers, so it is removed.
+  - src/prof_pc.c:84: 140 or more gives the top rating, and the "entirely complete" text needs `HasAllMons` (everything except Mew, Lugia, Ho-Oh, Celebi, Jirachi and Deoxys).
+  - src/pokedex.c:110: `HasAllKantoMons` (diploma, Trainer Card star) still covers 1-251 but now exempts Mew, Lugia, Ho-Oh and Celebi. `HasAllMons` reuses it and behaves as before.
+  - `VAR_0x8004` = 1 (national count) for every other `GetPokedexCount` caller: the National Dex unlock (data/maps/PalletTown/scripts.inc:52; the lab reuses the rating's count), the spare Poké Balls check (data/maps/PalletTown_ProfessorOaksLab/scripts.inc:869) and the five aides (Route2_EastBuilding:13, Route10_PokemonCenter_1F:39, Route11_EastEntrance_2F:63, Route15_WestEntrance_2F:29, Route16_NorthEntrance_2F:29). Before, a Hoenn starter alone counted as 0, so Oak never gave those players the spare balls.
+- Verified in the emulator with caught flags set in memory:
+  - Oak's PC, old build (d8dc6a4f9) and fix: 150, 200 and 380 caught gave the "lots to do" text before and the right text after. 49 plus 5 Hoenn species is now rated as 54.
+  - Oak's lab: rating and completion scene. National Dex unlock from Pallet Town and from the lab, played to the end at 55 plus 10 Hoenn species; refused in Pallet Town at 49 plus 10.
+  - Spare Poké Balls: given with only a Hoenn starter caught; normal rating with two species.
+  - All five aides: item given at exactly the required count with 3 Hoenn species included, refused at one fewer.
+  - Diploma and Trainer Card star: given at 247 (all but the four exempt), refused with one other species missing.
 - Added: 2026-12-22
 
 ## Closed

@@ -29,6 +29,8 @@ Format per entry:
 - Fix: removed all three places that set the var early: `PalletTown_EventScript_TryReadySignLady` and the Trainer Tips `setvar` (data/maps/PalletTown/scripts.inc), and `ReadyEndSignLadyScene` (data/maps/PalletTown_ProfessorOaksLab/scripts.inc). The var is now set only by the parcel handoff.
   - Tested: new Hard Mode game with START opened and the sign read. She waited at (12,2), and Oak accepted the parcel without a Mart visit.
   - Saves already past the lab with the var set keep the old behavior and use the Mart delivery.
+  - Playtest (played, 2026-12-25 on b5e66a4f6; four new Normal Mode games, run folders (local, gitignored) `playtests/2026-12-25-bg16-START-only`, `-sign-only`, `-both` and `-neither`): in all four she waited at (12,2) and gave the parcel once, both when walking into the trigger at (13,2) and when talking to her first (BG-1). Walking through the trigger again, talking to her again and coming back from Route 1 gave no second parcel. Oak took it in all four games. In one game the Viridian Mart was entered with the parcel in the bag and gave no second one.
+  - Left: nothing found.
 - Added: 2026-12-25
 
 ## [BG-5] Rival uses Kanto-starter teams from Pokémon Tower onward when the player chose Johto/Hoenn
@@ -51,7 +53,8 @@ Format per entry:
   - The user approved the 18 movesets for Route 22 (late), Champion and rematch on 2026-12-24. All moves are legal by level-up, TM or tutor.
   - Verified in the emulator on e84cfc3cf: all 45 battles (5 battles, 9 rival starters) load the species, levels and moves in the source. They were started from their battle scripts on a badge 5 save with the starter variables set, not reached in play.
   - Verified in play, on the same parties before the branch was moved to the current dev: a Mudkip save beat the rival at the Tower through the normal trigger. He used Grovyle L33, and the prize money and the scene after the battle worked.
-  - Not tested: reaching Silph, Route 22 (late) and the Champion in play, and the difficulty of the new teams.
+  - Playtest (played, 2026-12-25 on b5e66a4f6, run folder (local, gitignored) `playtests/2026-12-25-bg5-silph`, from `silph-rival.sav`): a Totodile player reached the Silph Co. 7F rival through the normal trigger. He used Pidgeot 40, Gyarados 41, Growlithe 38, Alakazam 38 and Meganium 43, and left as usual after the battle.
+  - Not tested: reaching Route 22 (late) and the Champion in play, and the difficulty of the new teams.
 - Added: 2026-12-22
 
 ## [BG-11] Pokédex rewards broken since KANTO_DEX_COUNT became 251 (Oak's rating, diploma, Trainer Card star)

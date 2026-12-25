@@ -262,7 +262,10 @@ Format per entry:
   - The playtest tool's `intro` takes `BLUE`, `GREEN`, `PURPLE` or `BLACK`.
   - Verified in the emulator, with colours, items and moves set in memory for the later screens: the menu for both characters (all colours, wrap-around, B does nothing) and the naming screen; walking, reflection, bike, fishing, surfing, Itemfinder, VS Seeker on foot, Fly out and in, town map; Trainer Card, also with the original colours; lab battle, trainer battle and throw, Safari battle, mugshot, Hall of Fame, credits; Quest Log scenes stay grey; saving and reloading; saves from before this change load. Each screen was seen in one or two colours, not all four.
 - Remaining:
-  - Not tested: a playthrough, link play, the VS Seeker on the bike, returning to a Safari battle from another screen (src/reshow_battle_screen.c:208).
+  - Not tested: a playthrough, link play.
+- Playtest (2026-12-25 on b5e66a4f6; run folder (local, gitignored) `playtests/2026-12-25-aw17-colour`; the colour was set in memory, because both saves are older than the choice):
+  - VS Seeker on the bike, Red in blue (rigged colour, otherwise played): blue in every frame, and still blue on the bike afterwards.
+  - Returning to a Safari battle from another screen, Leaf in green (rigged): the back sprite is pixel-identical before and after. Code only: this cannot happen in normal play, because the Safari menu has only Ball, Bait, Rock and Run, and nothing there calls `ReshowBattleScreenAfterMenu`. The bag was opened by writing the player's bag step into the Safari battle.
 - Last updated: 2026-12-25
 
 ## [AW-18] More playable characters

@@ -9,6 +9,7 @@
 #include "item_menu.h"
 #include "link.h"
 #include "main.h"
+#include "player_color.h"
 #include "pokeball.h"
 #include "util.h"
 #include "strings.h"
@@ -340,6 +341,7 @@ static void SafariHandleReturnMonToBall(void)
 static void SafariHandleDrawTrainerPic(void)
 {
     DecompressTrainerBackPalette(gSaveBlock2Ptr->playerGender, gActiveBattler);
+    RecolorPlayerSpritePalette(OBJ_PLTT_ID(gActiveBattler));
     SetMultiuseSpriteTemplateToTrainerBack(gSaveBlock2Ptr->playerGender, GetBattlerPosition(gActiveBattler));
     gBattlerSpriteIds[gActiveBattler] = CreateSprite(&gMultiuseSpriteTemplate,
                                                      80,

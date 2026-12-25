@@ -3,6 +3,7 @@
 #include "credits.h"
 #include "task.h"
 #include "overworld.h"
+#include "player_color.h"
 #include "event_data.h"
 #include "new_menu_helpers.h"
 #include "decompress.h"
@@ -1376,6 +1377,7 @@ static void LoadPlayerOrRivalSprite(u8 whichScene)
                 sprSheet.tag = data->characterTilesTag;
                 LoadCompressedSpriteSheet(&sprSheet);
                 LoadPalette(sPlayerMale_Pal, OBJ_PLTT_ID(15), sizeof(sPlayerMale_Pal));
+                RecolorPlayerSpritePalette(OBJ_PLTT_ID(15));
             }
             else
             {
@@ -1384,6 +1386,7 @@ static void LoadPlayerOrRivalSprite(u8 whichScene)
                 sprSheet.tag = data->characterTilesTag;
                 LoadCompressedSpriteSheet(&sprSheet);
                 LoadPalette(sPlayerFemale_Pal, OBJ_PLTT_ID(15), sizeof(sPlayerFemale_Pal));
+                RecolorPlayerSpritePalette(OBJ_PLTT_ID(15));
             }
             break;
         case 1:

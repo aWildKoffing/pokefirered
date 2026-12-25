@@ -6,6 +6,7 @@
 #include "util.h"
 #include "m4a.h"
 #include "link.h"
+#include "player_color.h"
 #include "item.h"
 #include "item_menu.h"
 #include "strings.h"
@@ -1575,6 +1576,7 @@ static void OakOldManHandleDrawTrainerPic(void)
     if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)
     {
         DecompressTrainerBackPalette(gSaveBlock2Ptr->playerGender, gActiveBattler);
+        RecolorPlayerSpritePalette(OBJ_PLTT_ID(gActiveBattler));
         SetMultiuseSpriteTemplateToTrainerBack(gSaveBlock2Ptr->playerGender, GetBattlerPosition(gActiveBattler));
         gBattlerSpriteIds[gActiveBattler] = CreateSprite(&gMultiuseSpriteTemplate,
                                                          80,
@@ -1602,6 +1604,7 @@ static void OakOldManHandleTrainerSlide(void)
     if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)
     {
         DecompressTrainerBackPalette(gSaveBlock2Ptr->playerGender, gActiveBattler);
+        RecolorPlayerSpritePalette(OBJ_PLTT_ID(gActiveBattler));
         SetMultiuseSpriteTemplateToTrainerBack(gSaveBlock2Ptr->playerGender, GetBattlerPosition(gActiveBattler));
         gBattlerSpriteIds[gActiveBattler] = CreateSprite(&gMultiuseSpriteTemplate,
                                                          80,
@@ -2087,6 +2090,7 @@ static void OakOldManHandleIntroTrainerBallThrow(void)
         StartSpriteAnim(&gSprites[gBattlerSpriteIds[gActiveBattler]], 1);
         paletteNum = AllocSpritePalette(0xD6F8);
         LoadCompressedPalette(gTrainerBackPicPaletteTable[gSaveBlock2Ptr->playerGender].data, OBJ_PLTT_ID(paletteNum), PLTT_SIZE_4BPP);
+        RecolorPlayerSpritePalette(OBJ_PLTT_ID(paletteNum));
         gSprites[gBattlerSpriteIds[gActiveBattler]].oam.paletteNum = paletteNum;
         taskId = CreateTask(Task_StartSendOutAnim, 5);
         gTasks[taskId].data[0] = gActiveBattler;

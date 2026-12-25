@@ -25,12 +25,6 @@ Format per entry:
 - Dependencies: AW-16 (Lantern and Oil, was PF-3). Decided 2026-12-24: Oil lights the Flash-gated floors just as Flash does.
 - Added: 2026-09-11
 
-## [PF-5] Character customization + female protagonist option
-- Objective: Add character customization at new game start, including a female player character option.
-- Priority: Med
-- Dependencies: Overworld/battle sprite sets, intro sequence
-- Added: 2026-09-11
-
 ## [PF-9] Review/tweak TM learnsets
 - Objective: Review and adjust which Pokémon learn which TMs.
 - Priority: Med
@@ -118,3 +112,22 @@ Format per entry:
   - Which Silph Co. floor gets the Up-Grade.
 - Not covered: Deep Sea Tooth and Deep Sea Scale, because Clamperl cannot be obtained either.
 - Added: 2026-12-22
+
+## [PF-19] More playable characters
+- Objective: After choosing boy or girl, the player can also pick another character instead of Red or Leaf, with the same colour choice as AW-17.
+- Characters (chosen by the user 2026-12-25):
+  - Boy: Brendan, Youngster, Cooltrainer, Scientist, Hiker.
+  - Girl: May, Lass, Cooltrainer, Beauty, Battle Girl.
+- Priority: Med
+- Dependencies: AW-17 (colour menu and recolouring). New art for every character.
+- Findings (2026-12-24, from the repo's files):
+  - All ten have the nine standing and walking frames and a front portrait. Each lacks about 50 map frames (running, bike, surfing, fishing, item use, VS Seeker on the bike), two Fly frames (the player is drawn on the bird) and a town map icon.
+  - Only Brendan and May have a battle back sprite, with four frames against Red's and Leaf's five.
+  - Hypothesis, not checked: the Ruby/Emerald decompilations have Brendan's and May's missing map frames, which would make them the cheapest to do first.
+  - The surf blob and the Fly bird use colours 6, 7, 9, 10 and 15 of the player's map palette, so a new character must keep those. That leaves six positions beside skin, white and black. Both Cooltrainers and Scientist fit; colours to merge: Youngster 1; Lass, Beauty and Battle Girl 2; Hiker, Brendan and May 3.
+  - For the colour choice to work (src/player_color.c), clothes must use positions 11-12 on the map and back sprites, and 12-13 in the portrait.
+  - The character can be saved in a second byte beside `playerColor` (include/global.h:345); older saves read 0 there.
+  - Swapping the art in `GetObjectEventGraphicsInfo` for the player's IDs avoids about seven new sprite IDs per character.
+- Open decisions: which character first; whether missing frames may reuse the walking ones at first; what the credits and Oak's speech show, since both use larger art of Red and Leaf.
+- Out of scope: showing the character to link partners (user decision for colours, 2026-12-25).
+- Added: 2026-12-25

@@ -10,6 +10,7 @@
 #include "fieldmap.h"
 #include "metatile_behavior.h"
 #include "overworld.h"
+#include "player_color.h"
 #include "quest_log.h"
 #include "random.h"
 #include "script.h"
@@ -2148,6 +2149,21 @@ void FreeAndReserveObjectSpritePalettes(void)
     gReservedSpritePaletteCount = OBJ_PALSLOT_COUNT;
 }
 
+static void RecolorPlayerObjectPalette(u16 paletteTag, u16 palOffset)
+{
+    switch (paletteTag)
+    {
+    case OBJ_EVENT_PAL_TAG_PLAYER_RED:
+    case OBJ_EVENT_PAL_TAG_PLAYER_GREEN:
+        RecolorPlayerSpritePalette(palOffset);
+        break;
+    case OBJ_EVENT_PAL_TAG_PLAYER_RED_REFLECTION:
+    case OBJ_EVENT_PAL_TAG_PLAYER_GREEN_REFLECTION:
+        RecolorPlayerReflectionPalette(palOffset);
+        break;
+    }
+}
+
 static void LoadObjectEventPalette(u16 paletteTag)
 {
     u16 i = FindObjectEventPaletteIndexByTag(paletteTag);
@@ -2159,6 +2175,7 @@ static void LoadObjectEventPalette(u16 paletteTag)
 #endif
     {
         TryLoadObjectPalette(&sObjectEventSpritePalettes[i]);
+        RecolorPlayerObjectPalette(paletteTag, OBJ_PLTT_ID(IndexOfSpritePaletteTag(paletteTag)));
     }
 }
 
@@ -2188,6 +2205,7 @@ void PatchObjectPalette(u16 paletteTag, u8 paletteSlot)
     u8 paletteIndex = FindObjectEventPaletteIndexByTag(paletteTag);
 
     LoadPalette(sObjectEventSpritePalettes[paletteIndex].data, OBJ_PLTT_ID(paletteSlot), PLTT_SIZE_4BPP);
+    RecolorPlayerObjectPalette(paletteTag, OBJ_PLTT_ID(paletteSlot));
     ApplyGlobalFieldPaletteTint(paletteSlot);
 }
 

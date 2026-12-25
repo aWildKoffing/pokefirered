@@ -306,7 +306,7 @@ Format per entry:
 ## [AW-20] Show move category (physical/special/status) in UI
 - Source: PF-16
 - Status: Needs testing
-- Context (branch feature/move-split-ui, off dev fed8dab44; commit 00f66b3e7):
+- Context (branch feature/move-split-ui, off dev fed8dab44; commit 00f66b3e7, PR https://github.com/aWildKoffing/pokefirered/pull/48):
   - Three 24x12 badges, in the free space of graphics/interface/menu_info.png and the type badges' palette: burst on red = physical, rings on blue = special, two-tone circle on grey = status. `MENU_INFO_ICON_SPLIT + MOVE_SPLIT(move)` (include/menu.h:17, src/list_menu.c:79) draws them with `BlitMenuInfoIcon`.
   - Summary screen: the badge is to the right of POWER on the move details page (src/pokemon_summary_screen.c:2897), so it also shows when choosing a move to forget.
   - Battle: the badge replaces the "TYPE/" label in front of the type name (src/battle_controller_player.c:1422). It uses the former zero-size `B_WIN_DUMMY` window, now `B_WIN_MOVE_SPLIT`, and 3 tiles taken from `B_WIN_MOVE_TYPE` (src/battle_bg.c:216, 234). The palette goes in BG slot 12, which no battle code loads (src/battle_bg.c:702).

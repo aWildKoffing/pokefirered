@@ -108,8 +108,11 @@ Format per entry:
   - 34 wild Pokémon met on Routes 19-21 and in the Mansion were all in the new ranges. Not met in play: Seafoam Islands, Power Plant, fishing, Pallet and Cinnabar surfing. Not fought: Sabrina after the new gym trainers, four trainers on Route 20 and part of Route 21 and the Mansion, and Blaine or Giovanni in Hard Mode.
   - Viridian Gym trainers raised to L49-51 (decided 2026-12-24), the first pass left them at an average ace of 39.9: all eight parties in src/data/trainer_parties.h, average ace now 50.3, team size 3.0 to 2.1, exp 28.0k to 31.1k. Rhydon, Machamp, Steelix, Golem and Donphan replace duplicates and unevolved Pokémon.
   - Played with the same two teams: 16 battles, none lost. The L51-53 team needed 7 Hyper or Super Potions between battles, the L42-43 team 15 and a Revive, with one faint.
-- Remaining: Play Erika after the new gym trainers, and the raised rematches of Chris and Megan. Playtest the balance of the raised wild levels, and of the new Route 16, 17 and 21 tables. The team at L43-44 has not met Giovanni since the Viridian Gym trainers were raised. Sevii Islands 1-3 trainers average L36-38. Beyond Giovanni see BR-6.
-- Last updated: 2026-12-24
+  - Giovanni after the raised gym trainers (played, 2026-12-25 on b5e66a4f6; run folders (local, gitignored) `playtests/2026-12-25-c3-giovanni` and `-c3-giovanni-2`): the lower team of the last pass (L39-42 and a Blaziken L52, average 42) went in twice from `before-ViridianGym.sav`, with 9 Hyper and 7 Super Potions. Two copies of one team, so a small sample.
+    - The eight gym trainers won 1 of 17 battles (Samuel, the last one) and used up every healing item in both copies.
+    - Giovanni won 1 of 3. The loss came at 24% party health with an empty bag. Both wins (23 and 25 turns, three of five fainted, all three Potions of the ration and 2-5 Revives in battle) followed a trip to Cinnabar for 15 Hyper Potions and 5-6 Revives.
+- Remaining: Play Erika after the new gym trainers, and the raised rematches of Chris and Megan. Playtest the balance of the raised wild levels, and of the new Route 16, 17 and 21 tables. Sevii Islands 1-3 trainers average L36-38. Beyond Giovanni see BR-6.
+- Last updated: 2026-12-25
 
 ## [AW-8] QoL batch
 - Source: ad-hoc

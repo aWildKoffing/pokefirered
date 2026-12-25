@@ -7,6 +7,7 @@
 #include "event_data.h"
 #include "region_map.h"
 #include "party_menu.h"
+#include "player_character.h"
 #include "player_color.h"
 #include "field_effect.h"
 #include "new_menu_helpers.h"
@@ -3372,7 +3373,9 @@ static u8 GetSelectedMapSection(u8 whichMap, u8 layer, s16 y, s16 x)
 static void CreatePlayerIcon(u16 tileTag, u16 palTag)
 {
     sPlayerIcon = AllocZeroed(sizeof(struct PlayerIcon));
-    if (gSaveBlock2Ptr->playerGender == FEMALE)
+    if (IsPlayerExtraCharacter())
+        LZ77UnCompWram(GetPlayerCharacter()->mapIcon, sPlayerIcon->tiles);
+    else if (gSaveBlock2Ptr->playerGender == FEMALE)
         LZ77UnCompWram(sPlayerIcon_Leaf, sPlayerIcon->tiles);
     else
         LZ77UnCompWram(sPlayerIcon_Red, sPlayerIcon->tiles);
@@ -3405,7 +3408,9 @@ static void CreatePlayerIconSprite(void)
         .callback = SpriteCallbackDummy
     };
 
-    if (gSaveBlock2Ptr->playerGender == FEMALE)
+    if (IsPlayerExtraCharacter())
+        spritePalette.data = gPlayerCharacterMapPalettes[GetPlayerCharacterId() - FIRST_EXTRA_PLAYER_CHARACTER];
+    else if (gSaveBlock2Ptr->playerGender == FEMALE)
         spritePalette.data = sPlayerIcon_LeafPal;
 
     LoadSpriteSheet(&spriteSheet);

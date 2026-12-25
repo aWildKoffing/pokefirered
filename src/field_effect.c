@@ -16,6 +16,7 @@
 #include "metatile_behavior.h"
 #include "new_menu_helpers.h"
 #include "overworld.h"
+#include "player_character.h"
 #include "party_menu.h"
 #include "quest_log.h"
 #include "script.h"
@@ -3309,6 +3310,8 @@ static void FlyOutFieldEffect_FlyOffWithBird(struct Task *task)
         objectEvent->inanimate = FALSE;
         objectEvent->hasShadow = FALSE;
         SetFlyBirdPlayerSpriteId(task->tBirdSpriteId, objectEvent->spriteId);
+        if (IsPlayerExtraCharacter())
+            gSprites[task->tBirdSpriteId].images = GetPlayerCharacter()->flyPics;
         StartSpriteAnim(&gSprites[task->tBirdSpriteId], gSaveBlock2Ptr->playerGender * 2 + 1);
         DoBirdSpriteWithPlayerAffineAnim(&gSprites[task->tBirdSpriteId], 0);
         gSprites[task->tBirdSpriteId].callback = SpriteCB_FlyBirdWithPlayer;
@@ -3547,6 +3550,8 @@ static void FlyInFieldEffect_BirdSwoopDown(struct Task *task)
         task->tBirdSpriteId = CreateFlyBirdSprite();
         StartFlyBirdSwoopDown(task->tBirdSpriteId);
         SetFlyBirdPlayerSpriteId(task->tBirdSpriteId, playerObj->spriteId);
+        if (IsPlayerExtraCharacter())
+            gSprites[task->tBirdSpriteId].images = GetPlayerCharacter()->flyPics;
         StartSpriteAnim(&gSprites[task->tBirdSpriteId], gSaveBlock2Ptr->playerGender * 2 + 2);
         DoBirdSpriteWithPlayerAffineAnim(&gSprites[task->tBirdSpriteId], 1);
         gSprites[task->tBirdSpriteId].callback = SpriteCB_FlyBirdWithPlayer;

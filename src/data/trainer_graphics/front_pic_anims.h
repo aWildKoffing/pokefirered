@@ -773,6 +773,56 @@ static const union AnimCmd *const sAnims_Yang[] =
     sAnim_GeneralFrame0,
 };
 
+static const union AnimCmd *const sAnims_Brendan[] =
+{
+    sAnim_GeneralFrame0,
+};
+
+static const union AnimCmd *const sAnims_May[] =
+{
+    sAnim_GeneralFrame0,
+};
+
+static const union AnimCmd *const sAnims_PlayerCooltrainerM[] =
+{
+    sAnim_GeneralFrame0,
+};
+
+static const union AnimCmd *const sAnims_PlayerYoungster[] =
+{
+    sAnim_GeneralFrame0,
+};
+
+static const union AnimCmd *const sAnims_PlayerScientist[] =
+{
+    sAnim_GeneralFrame0,
+};
+
+static const union AnimCmd *const sAnims_PlayerHiker[] =
+{
+    sAnim_GeneralFrame0,
+};
+
+static const union AnimCmd *const sAnims_PlayerLass[] =
+{
+    sAnim_GeneralFrame0,
+};
+
+static const union AnimCmd *const sAnims_PlayerCooltrainerF[] =
+{
+    sAnim_GeneralFrame0,
+};
+
+static const union AnimCmd *const sAnims_PlayerBeauty[] =
+{
+    sAnim_GeneralFrame0,
+};
+
+static const union AnimCmd *const sAnims_PlayerBattleGirl[] =
+{
+    sAnim_GeneralFrame0,
+};
+
 const union AnimCmd *const *const gTrainerFrontAnimsPtrTable[] =
 {
     [TRAINER_PIC_AQUA_LEADER_ARCHIE]    = sAnims_AquaLeaderArchie,
@@ -930,4 +980,14 @@ const union AnimCmd *const *const gTrainerFrontAnimsPtrTable[] =
     [TRAINER_PIC_BEN]                   = sAnims_Ben,
     [TRAINER_PIC_BEN_LATE]              = sAnims_BenLate,
     [TRAINER_PIC_YANG]                  = sAnims_Yang,
+    [TRAINER_PIC_BRENDAN]               = sAnims_Brendan,
+    [TRAINER_PIC_MAY]                   = sAnims_May,
+    [TRAINER_PIC_PLAYER_COOLTRAINER_M]  = sAnims_PlayerCooltrainerM,
+    [TRAINER_PIC_PLAYER_YOUNGSTER]      = sAnims_PlayerYoungster,
+    [TRAINER_PIC_PLAYER_SCIENTIST]      = sAnims_PlayerScientist,
+    [TRAINER_PIC_PLAYER_HIKER]          = sAnims_PlayerHiker,
+    [TRAINER_PIC_PLAYER_LASS]           = sAnims_PlayerLass,
+    [TRAINER_PIC_PLAYER_COOLTRAINER_F]  = sAnims_PlayerCooltrainerF,
+    [TRAINER_PIC_PLAYER_BEAUTY]         = sAnims_PlayerBeauty,
+    [TRAINER_PIC_PLAYER_BATTLE_GIRL]    = sAnims_PlayerBattleGirl,
 };

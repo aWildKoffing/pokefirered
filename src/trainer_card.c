@@ -9,6 +9,7 @@
 #include "field_specials.h"
 #include "easy_chat.h"
 #include "money.h"
+#include "player_character.h"
 #include "player_color.h"
 #include "strings.h"
 #include "trainer_card.h"
@@ -1963,7 +1964,13 @@ static void CreateTrainerCardTrainerPic(void)
         }
         else
         {
-            CreateTrainerCardTrainerPicSprite(PlayerGenderToFrontTrainerPicId(sTrainerCardDataPtr->trainerCard.rse.gender, TRUE), TRUE,
+            u16 frontPicId;
+
+            if (sTrainerCardDataPtr->isLink)
+                frontPicId = PlayerGenderToFrontTrainerPicId(sTrainerCardDataPtr->trainerCard.rse.gender, TRUE);
+            else
+                frontPicId = GetPlayerFrontPicId();
+            CreateTrainerCardTrainerPicSprite(frontPicId, TRUE,
                     sTrainerPicOffsets[sTrainerCardDataPtr->cardType][sTrainerCardDataPtr->trainerCard.rse.gender][0],
                     sTrainerPicOffsets[sTrainerCardDataPtr->cardType][sTrainerCardDataPtr->trainerCard.rse.gender][1],
                     8, 2);

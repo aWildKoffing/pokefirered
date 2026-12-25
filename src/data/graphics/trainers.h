@@ -463,6 +463,36 @@ const u32 gTrainerPalette_BenLate[] = INCBIN_U32("graphics/trainers/palettes/ben
 const u32 gTrainerFrontPic_Yang[] = INCBIN_U32("graphics/trainers/front_pics/yang_front_pic.4bpp.lz");
 const u32 gTrainerPalette_Yang[] = INCBIN_U32("graphics/trainers/palettes/yang.gbapal.lz");
 
+const u32 gTrainerFrontPic_Brendan[] = INCBIN_U32("graphics/player_characters/brendan/front.4bpp.lz");
+const u32 gTrainerPalette_Brendan[] = INCBIN_U32("graphics/player_characters/brendan/front.gbapal.lz");
+
+const u32 gTrainerFrontPic_May[] = INCBIN_U32("graphics/player_characters/may/front.4bpp.lz");
+const u32 gTrainerPalette_May[] = INCBIN_U32("graphics/player_characters/may/front.gbapal.lz");
+
+const u32 gTrainerFrontPic_PlayerCooltrainerM[] = INCBIN_U32("graphics/player_characters/cooltrainer_m/front.4bpp.lz");
+const u32 gTrainerPalette_PlayerCooltrainerM[] = INCBIN_U32("graphics/player_characters/cooltrainer_m/front.gbapal.lz");
+
+const u32 gTrainerFrontPic_PlayerYoungster[] = INCBIN_U32("graphics/player_characters/youngster/front.4bpp.lz");
+const u32 gTrainerPalette_PlayerYoungster[] = INCBIN_U32("graphics/player_characters/youngster/front.gbapal.lz");
+
+const u32 gTrainerFrontPic_PlayerScientist[] = INCBIN_U32("graphics/player_characters/scientist/front.4bpp.lz");
+const u32 gTrainerPalette_PlayerScientist[] = INCBIN_U32("graphics/player_characters/scientist/front.gbapal.lz");
+
+const u32 gTrainerFrontPic_PlayerHiker[] = INCBIN_U32("graphics/player_characters/hiker/front.4bpp.lz");
+const u32 gTrainerPalette_PlayerHiker[] = INCBIN_U32("graphics/player_characters/hiker/front.gbapal.lz");
+
+const u32 gTrainerFrontPic_PlayerLass[] = INCBIN_U32("graphics/player_characters/lass/front.4bpp.lz");
+const u32 gTrainerPalette_PlayerLass[] = INCBIN_U32("graphics/player_characters/lass/front.gbapal.lz");
+
+const u32 gTrainerFrontPic_PlayerCooltrainerF[] = INCBIN_U32("graphics/player_characters/cooltrainer_f/front.4bpp.lz");
+const u32 gTrainerPalette_PlayerCooltrainerF[] = INCBIN_U32("graphics/player_characters/cooltrainer_f/front.gbapal.lz");
+
+const u32 gTrainerFrontPic_PlayerBeauty[] = INCBIN_U32("graphics/player_characters/beauty/front.4bpp.lz");
+const u32 gTrainerPalette_PlayerBeauty[] = INCBIN_U32("graphics/player_characters/beauty/front.gbapal.lz");
+
+const u32 gTrainerFrontPic_PlayerBattleGirl[] = INCBIN_U32("graphics/player_characters/battle_girl/front.4bpp.lz");
+const u32 gTrainerPalette_PlayerBattleGirl[] = INCBIN_U32("graphics/player_characters/battle_girl/front.gbapal.lz");
+
 const u8 gTrainerBackPic_Red[] = INCBIN_U8("graphics/trainers/back_pics/red_back_pic.4bpp");
 const u8 gTrainerBackPic_Leaf[] = INCBIN_U8("graphics/trainers/back_pics/leaf_back_pic.4bpp");
 const u8 gTrainerBackPic_Pokedude[] = INCBIN_U8("graphics/trainers/back_pics/pokedude_back_pic.4bpp");
@@ -470,8 +500,28 @@ const u8 gTrainerBackPic_OldMan[] = INCBIN_U8("graphics/trainers/back_pics/old_m
 
 const u8 gTrainerBackPic_RSBrendan[] = INCBIN_U8("graphics/trainers/back_pics/ruby_sapphire_brendan_back_pic.4bpp");
 const u8 gTrainerBackPic_RSMay[] = INCBIN_U8("graphics/trainers/back_pics/ruby_sapphire_may_back_pic.4bpp");
+const u8 gTrainerBackPic_Brendan[] = INCBIN_U8("graphics/player_characters/brendan/back.4bpp");
+const u8 gTrainerBackPic_May[] = INCBIN_U8("graphics/player_characters/may/back.4bpp");
+const u8 gTrainerBackPic_PlayerCooltrainerM[] = INCBIN_U8("graphics/player_characters/cooltrainer_m/back.4bpp");
+const u8 gTrainerBackPic_PlayerYoungster[] = INCBIN_U8("graphics/player_characters/youngster/back.4bpp");
+const u8 gTrainerBackPic_PlayerScientist[] = INCBIN_U8("graphics/player_characters/scientist/back.4bpp");
+const u8 gTrainerBackPic_PlayerHiker[] = INCBIN_U8("graphics/player_characters/hiker/back.4bpp");
+const u8 gTrainerBackPic_PlayerLass[] = INCBIN_U8("graphics/player_characters/lass/back.4bpp");
+const u8 gTrainerBackPic_PlayerCooltrainerF[] = INCBIN_U8("graphics/player_characters/cooltrainer_f/back.4bpp");
+const u8 gTrainerBackPic_PlayerBeauty[] = INCBIN_U8("graphics/player_characters/beauty/back.4bpp");
+const u8 gTrainerBackPic_PlayerBattleGirl[] = INCBIN_U8("graphics/player_characters/battle_girl/back.4bpp");
 
 const u32 gTrainerPalette_RedBackPic[] = INCBIN_U32("graphics/trainers/palettes/red_back_pic.gbapal.lz");
 const u32 gTrainerPalette_LeafBackPic[] = INCBIN_U32("graphics/trainers/palettes/leaf_back_pic.gbapal.lz");
+const u32 gTrainerPalette_BrendanBackPic[] = INCBIN_U32("graphics/player_characters/brendan/back.gbapal.lz");
+const u32 gTrainerPalette_MayBackPic[] = INCBIN_U32("graphics/player_characters/may/back.gbapal.lz");
+const u32 gTrainerPalette_PlayerCooltrainerMBackPic[] = INCBIN_U32("graphics/player_characters/cooltrainer_m/back.gbapal.lz");
+const u32 gTrainerPalette_PlayerYoungsterBackPic[] = INCBIN_U32("graphics/player_characters/youngster/back.gbapal.lz");
+const u32 gTrainerPalette_PlayerScientistBackPic[] = INCBIN_U32("graphics/player_characters/scientist/back.gbapal.lz");
+const u32 gTrainerPalette_PlayerHikerBackPic[] = INCBIN_U32("graphics/player_characters/hiker/back.gbapal.lz");
+const u32 gTrainerPalette_PlayerLassBackPic[] = INCBIN_U32("graphics/player_characters/lass/back.gbapal.lz");
+const u32 gTrainerPalette_PlayerCooltrainerFBackPic[] = INCBIN_U32("graphics/player_characters/cooltrainer_f/back.gbapal.lz");
+const u32 gTrainerPalette_PlayerBeautyBackPic[] = INCBIN_U32("graphics/player_characters/beauty/back.gbapal.lz");
+const u32 gTrainerPalette_PlayerBattleGirlBackPic[] = INCBIN_U32("graphics/player_characters/battle_girl/back.gbapal.lz");
 const u32 gTrainerPalette_PokedudeBackPic[] = INCBIN_U32("graphics/trainers/palettes/pokedude_back_pic.gbapal.lz");
 const u32 gTrainerPalette_OldManBackPic[] = INCBIN_U32("graphics/trainers/palettes/old_man_back_pic.gbapal.lz");

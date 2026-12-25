@@ -59,5 +59,15 @@ extern const struct SpriteFrameImage gTrainerBackPicTable_Pokedude[];
 extern const struct SpriteFrameImage gTrainerBackPicTable_OldMan[];
 extern const struct SpriteFrameImage gTrainerBackPicTable_RSBrendan[];
 extern const struct SpriteFrameImage gTrainerBackPicTable_RSMay[];
+extern const struct SpriteFrameImage gTrainerBackPicTable_Brendan[];
+extern const struct SpriteFrameImage gTrainerBackPicTable_May[];
+extern const struct SpriteFrameImage gTrainerBackPicTable_PlayerCooltrainerM[];
+extern const struct SpriteFrameImage gTrainerBackPicTable_PlayerYoungster[];
+extern const struct SpriteFrameImage gTrainerBackPicTable_PlayerScientist[];
+extern const struct SpriteFrameImage gTrainerBackPicTable_PlayerHiker[];
+extern const struct SpriteFrameImage gTrainerBackPicTable_PlayerLass[];
+extern const struct SpriteFrameImage gTrainerBackPicTable_PlayerCooltrainerF[];
+extern const struct SpriteFrameImage gTrainerBackPicTable_PlayerBeauty[];
+extern const struct SpriteFrameImage gTrainerBackPicTable_PlayerBattleGirl[];
 
 #endif // GUARD_DATA_H

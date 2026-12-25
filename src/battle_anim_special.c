@@ -8,6 +8,7 @@
 #include "battle_interface.h"
 #include "decompress.h"
 #include "graphics.h"
+#include "player_character.h"
 #include "m4a.h"
 #include "pokeball.h"
 #include "task.h"
@@ -769,10 +770,8 @@ void AnimTask_ThrowBallSpecial(u8 taskId)
     }
     else
     {
-        x = 23;
-        y = 11;
-        if (gSaveBlock2Ptr->playerGender == FEMALE)
-            y = 13;
+        x = GetPlayerCharacter()->heldBallX;
+        y = GetPlayerCharacter()->heldBallY;
     }
 
     ballId = ItemIdToBallId(gLastUsedItem);

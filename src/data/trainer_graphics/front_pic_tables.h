@@ -155,6 +155,16 @@ const struct MonCoords gTrainerFrontPicCoords[] =
     {.size = 8, .y_offset = 1},
     {.size = 8, .y_offset = 1},
     {.size = 8, .y_offset = 1},
+    {.size = 8, .y_offset = 1},
+    {.size = 8, .y_offset = 1},
+    {.size = 8, .y_offset = 1},
+    {.size = 8, .y_offset = 1},
+    {.size = 8, .y_offset = 1},
+    {.size = 8, .y_offset = 1},
+    {.size = 8, .y_offset = 1},
+    {.size = 8, .y_offset = 1},
+    {.size = 8, .y_offset = 1},
+    {.size = 8, .y_offset = 1},
 };
 
 const struct CompressedSpriteSheet gTrainerFrontPicTable[] =
@@ -314,6 +324,16 @@ const struct CompressedSpriteSheet gTrainerFrontPicTable[] =
     TRAINER_SPRITE(BEN, gTrainerFrontPic_Ben, 0x800),
     TRAINER_SPRITE(BEN_LATE, gTrainerFrontPic_BenLate, 0x800),
     TRAINER_SPRITE(YANG, gTrainerFrontPic_Yang, 0x800),
+    TRAINER_SPRITE(BRENDAN, gTrainerFrontPic_Brendan, 0x800),
+    TRAINER_SPRITE(MAY, gTrainerFrontPic_May, 0x800),
+    TRAINER_SPRITE(PLAYER_COOLTRAINER_M, gTrainerFrontPic_PlayerCooltrainerM, 0x800),
+    TRAINER_SPRITE(PLAYER_YOUNGSTER, gTrainerFrontPic_PlayerYoungster, 0x800),
+    TRAINER_SPRITE(PLAYER_SCIENTIST, gTrainerFrontPic_PlayerScientist, 0x800),
+    TRAINER_SPRITE(PLAYER_HIKER, gTrainerFrontPic_PlayerHiker, 0x800),
+    TRAINER_SPRITE(PLAYER_LASS, gTrainerFrontPic_PlayerLass, 0x800),
+    TRAINER_SPRITE(PLAYER_COOLTRAINER_F, gTrainerFrontPic_PlayerCooltrainerF, 0x800),
+    TRAINER_SPRITE(PLAYER_BEAUTY, gTrainerFrontPic_PlayerBeauty, 0x800),
+    TRAINER_SPRITE(PLAYER_BATTLE_GIRL, gTrainerFrontPic_PlayerBattleGirl, 0x800),
 };
 
 const struct CompressedSpritePalette gTrainerFrontPicPaletteTable[] =
@@ -473,4 +493,14 @@ const struct CompressedSpritePalette gTrainerFrontPicPaletteTable[] =
     TRAINER_PAL(BEN, gTrainerPalette_Ben),
     TRAINER_PAL(BEN_LATE, gTrainerPalette_BenLate),
     TRAINER_PAL(YANG, gTrainerPalette_Yang),
+    TRAINER_PAL(BRENDAN, gTrainerPalette_Brendan),
+    TRAINER_PAL(MAY, gTrainerPalette_May),
+    TRAINER_PAL(PLAYER_COOLTRAINER_M, gTrainerPalette_PlayerCooltrainerM),
+    TRAINER_PAL(PLAYER_YOUNGSTER, gTrainerPalette_PlayerYoungster),
+    TRAINER_PAL(PLAYER_SCIENTIST, gTrainerPalette_PlayerScientist),
+    TRAINER_PAL(PLAYER_HIKER, gTrainerPalette_PlayerHiker),
+    TRAINER_PAL(PLAYER_LASS, gTrainerPalette_PlayerLass),
+    TRAINER_PAL(PLAYER_COOLTRAINER_F, gTrainerPalette_PlayerCooltrainerF),
+    TRAINER_PAL(PLAYER_BEAUTY, gTrainerPalette_PlayerBeauty),
+    TRAINER_PAL(PLAYER_BATTLE_GIRL, gTrainerPalette_PlayerBattleGirl),
 };

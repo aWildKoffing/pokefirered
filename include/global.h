@@ -343,7 +343,8 @@ struct SaveBlock2
               u16 regionMapZoom:1; // whether the map is zoomed in
     /*0x018*/ struct Pokedex pokedex;
     /*0x090*/ u8 playerColor; // PLAYER_COLOR_*
-    /*0x091*/ u8 filler_91[0x7];
+    /*0x091*/ u8 playerCharacter; // PLAYER_CHARACTER_*
+    /*0x092*/ u8 filler_92[0x6];
     /*0x098*/ struct Time localTimeOffset;
     /*0x0A0*/ struct Time lastBerryTreeUpdate;
     /*0x0A8*/ u32 gcnLinkFlags; // Read by Pokemon Colosseum/XD

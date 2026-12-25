@@ -54,7 +54,7 @@ on from the same frame. Quote commands that take an argument ("goto 6,8").
   milestone NAME      party and Trainer Card screenshots, in-game save and .sav
   log TEXT            add a line to the run's LOG.md
   grind LEVEL         battle wild Pokemon here until the lead reaches LEVEL
-  intro NAME RIVAL [GIRL] [HARD|NUZLOCKE] [BLUE|GREEN|PURPLE|BLACK]
+  intro NAME RIVAL [GIRL] [HARD|NUZLOCKE] [BRENDAN|MAY|COOLTRAINER|...] [RED|BLUE|GREEN|PURPLE|BLACK]
                       after `new`: play Oak's introduction up to the bedroom, in Normal Mode or Hard Mode
   type NAME           enter a name on the naming screen and confirm it
   nickname NAME       accept an offer to nickname a Pokemon (`fight` or B declines)
@@ -122,6 +122,9 @@ KEY_CLASSES = ('LEADER', 'RIVAL_EARLY', 'RIVAL_LATE', 'CHAMPION', 'CHALLENGER')
 # Attacks with at most a side effect. One may replace a weaker one of its type unasked.
 PLAIN_EFFECTS = {0, 2, 3, 4, 5, 6, 17, 31, 34, 36, 43, *range(68, 74), 76, 125, 138, 139, 140, 146, 149, 150, 200, 202, 209}
 MIN_SWAP_PP = 10  # an attack with fewer PP is a trade-off, so it is never swapped in unasked
+PLAYER_CHARACTERS = {'BRENDAN': 2, 'MAY': 3, 'COOLTRAINER': (4, 9), 'YOUNGSTER': 5, 'SCIENTIST': 6, 'HIKER': 7,
+                     'LASS': 8, 'BEAUTY': 10, 'BATTLE_GIRL': 11}  # PLAYER_CHARACTER_*
+PLAYER_COLORS = ('RED', 'BLUE', 'GREEN', 'PURPLE', 'BLACK')
 OPPOSITE = {'U': 'D', 'D': 'U', 'L': 'R', 'R': 'L'}
 
 
@@ -1947,7 +1950,9 @@ class Game:
         options = [o.upper() for o in options]
         names, girl = [name, rival], 'GIRL' in options
         mode = 2 if 'NUZLOCKE' in options else 1 if 'HARD' in options else 0  # position in the menu
-        colors = [c for c in ('BLUE', 'GREEN', 'PURPLE', 'BLACK') if c in options]
+        # Choices in Oak's speech: menu, offset of its value in the save, value to pick
+        picks = [('Task_OakSpeech_HandleCharacterInput', 0x91, i if isinstance(i, int) else i[girl]) for c, i in PLAYER_CHARACTERS.items() if c in options]
+        picks += [('Task_OakSpeech_HandleColorInput', 0x90, i) for i, c in enumerate(PLAYER_COLORS) if c in options]
         for _ in range(600):
             if self.free():
                 return print('in the bedroom')
@@ -1959,11 +1964,14 @@ class Game:
                 self.run(20)
                 self.tap('DOWN')
                 girl = False
-            if colors and any(self.get('IB', 'gTasks', i * 40) == (self.sym['Task_OakSpeech_HandleColorInput'] | 1, 1) for i in range(16)):
-                for _ in range(('RED', 'BLUE', 'GREEN', 'PURPLE', 'BLACK').index(colors.pop())):
+            for menu, offset, value in picks:
+                if self.task(menu) is not None:
                     self.run(20)
-                    self.tap('DOWN')
-                self.run(20)
+                    for _ in range(10):
+                        if self.get('B', self.get('I', 'gSaveBlock2Ptr') + offset) == value:
+                            break
+                        self.tap('DOWN')
+                        self.run(20)
             if mode and self.in_overworld() and self.choosing() == 'Task_MultichoiceMenu_HandleInput':
                 self.run(20)
                 for _ in range(mode):

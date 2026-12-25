@@ -49,12 +49,6 @@ Format per entry:
 - Dependencies: None
 - Added: 2026-09-11
 
-## [PF-14] Review items, add new hold items from later gens
-- Objective: Audit item list; add newer-gen hold items (e.g. Black Sludge).
-- Priority: Med
-- Dependencies: None. Note: wild held items in rare encounter slots (AW-7) use existing items only; that is not this work.
-- Added: 2026-09-11
-
 ## [PF-16] Show move category (physical/special/status) in UI
 - Objective: Show each move's split, as modern games do, on the summary screen move details and in the battle move-selection window. Today no UI reads `.split` (pokemon_summary_screen.c, battle_controller_player.c).
 - Priority: Low

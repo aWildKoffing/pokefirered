@@ -302,3 +302,18 @@ Format per entry:
 - Remaining:
   - Not tested: the credits settings with a new head, and using the tool for a character that goes into the game.
 - Last updated: 2026-12-25
+
+## [AW-20] Review items, add new hold items from later gens
+- Source: PF-14
+- Status: In progress
+- Objective (from PF-14): Audit item list; add newer-gen hold items (e.g. Black Sludge). Priority: Med. Wild held items in rare encounter slots are AW-7.
+- Context (branch feature/black-sludge, off dev fed8dab44; not committed yet):
+  - Black Sludge (`ITEM_BLACK_SLUDGE`, 226) was half finished since 333c6c7f8: it showed the Leftovers icon, and its effect on other types was wrong (from reading the code, not reproduced: it ran a move's Toxic script after every move and never set the status).
+  - Effect (src/battle_util.c:2626): at the end of each turn, Poison types regain 1/16 of their max HP, sharing the Leftovers code. Every other type except Steel loses 1/8 (`BattleScript_ItemHurtTurnDmg`, data/battle_scripts_1.s:4331). These are the numbers of the later games. Steel types are immune, unlike in the later games (user decision, 2026-12-25). The first version also exempted the Immunity ability; that is gone, as in the later games.
+  - Icon: graphics/items/icons/black_sludge.png is now 24x24 with 16 colors, cut from the 32x32 sprite without changing its colors, and has its own palette (graphics/items/icon_palettes/black_sludge.pal). The description says it damages other types but Steel.
+  - Unchanged: wild Muk and Weezing hold it in their rare slot (src/data/pokemon/species_info.h:2608 and :3221). It is not sold or placed anywhere.
+  - Verified in the emulator: icon and text in the bag, giving it from the bag, summary screen; healing (also with Poison as second type, capped at full HP, nothing at full HP); damage once per turn to a Normal type and an Immunity holder, at least 1 HP; none to Steel as first or second type, on either side; Steel/Poison heals; a foe holding it, both sides holding it, a holder and a foe fainting from it (EXP is given); Leftovers as before. HP, types and items were set in memory for most of these.
+- Remaining:
+  - Audit the item list and choose the next hold items.
+  - Not tested: double battles, link battles, catching a wild Muk or Weezing that holds it.
+- Last updated: 2026-12-25

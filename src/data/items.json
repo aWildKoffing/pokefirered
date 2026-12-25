@@ -3622,7 +3622,7 @@
       "price": 200,
       "holdEffect": "HOLD_EFFECT_BLACK_SLUDGE",
       "holdEffectParam": 10,
-      "description_english": "An item to be held by a poison POKéMON.\\nThe holding POKéMON gradually\\nregains HP during battle.",
+      "description_english": "A held item that gradually restores\\nthe HP of a POISON-type POKéMON.\\nIt damages all others but STEEL.",
       "importance": 0,
       "registrability": 0,
       "pocket": "POCKET_ITEMS",

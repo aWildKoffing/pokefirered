@@ -65,16 +65,17 @@ Format per entry:
 - Maturity: Forming (in progress)
 - Code state (dev at 8f19d8e36 vs vanilla `src/data/wild_encounters.json` at origin/master 4f5fe2a, FireRed tables):
   - Touched (land only), 36 tables, typically 3-6 → 8-12 species including 1-7 Johto: Route 1-11, 22, 24, 25, Viridian Forest, Mt Moon 1F/B1F/B2F, Diglett's Cave B1F, Rock Tunnel 1F/B1F, Power Plant, Pokémon Tower 3F-7F, and since 519942484 (PR 4) Route 12-18 and 21 North/South.
-  - Levels of the newest tables: Route 12 L19-26, Route 13 L23-27, Route 14-15 L24-28, Route 16 L18-22, Route 17 L23-27, Route 18 L24-29, Route 21 L28-31 (vanilla: L22-30 on 12-15, L18-25 on 16, L20-29 on 17-18, L17-28 on 21). Not balance-tested.
+  - Levels of the newest tables, raised on 2026-12-24 (AW-7): Route 12 L25-32, Route 13 L30-34, Route 14 L31-35, Route 15 L32-36, Route 16 L25-29, Route 17 L32-36, Route 18 L32-37; Route 21 still L28-31 (vanilla: L22-30 on 12-15, L18-25 on 16, L20-29 on 17-18, L17-28 on 21). Not balance-tested.
   - Light pass only: Pokémon Tower 3F-7F went 3 → 5 species each (+2 Johto ghosts/darks). Power Plant species expanded but levels left at vanilla 22-35.
   - Untouched — land: Route 23, Safari Zone (all 4), Seafoam Islands, Pokémon Mansion, Victory Road, Cerulean Cave, Mt Ember, all Sevii Islands.
   - Untouched — water / fishing / rock smash: every table on dev, including already-revised areas. A surfing pass over 20 Kanto tables is in progress, uncommitted, in the `encounter-tables-phase2` worktree.
   - LeafGreen: only `sRoute5_LeafGreen` differs from vanilla. Every other LG table is vanilla.
 - Concrete starting point: finish the surfing pass on `encounter-tables-phase2`, then the remaining land tables in story order: Safari Zone → Seafoam Islands → Pokémon Mansion → Route 23 → Victory Road. Then a separate fishing/rock smash pass starting at Vermilion (Old Rod), since early-game fishing is still vanilla.
-- Open questions: Are the new Route 12-18 levels right for the revised curve, given that Koga averages L40? Use BR-5 data. Do LeafGreen tables matter (FR-only build?), and if not, should the stray LG Route 5 edit be reverted? Is the Pokémon Tower's narrow pool intentional (theme) or unfinished?
+- Open questions: Do LeafGreen tables matter (FR-only build?), and if not, should the stray LG Route 5 edit be reverted? Is the Pokémon Tower's narrow pool intentional (theme) or unfinished?
 - Refinement log:
   - 2026-12-20: Captured; touched/untouched inventory derived from the vanilla vs current JSON diff.
   - 2026-12-22: Inventory refreshed after the phase 1 grass rework (519942484).
+  - 2026-12-24: Route 12-18 levels settled: raised to keep vanilla's gap below the route trainers (AW-7).
 - Added: 2026-12-20
 
 ## [BR-5] Trainer battle revision + level/XP curve analysis

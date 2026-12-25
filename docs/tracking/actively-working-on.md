@@ -293,7 +293,7 @@ Format per entry:
 ## [AW-19] Tool for player character art
 - Source: ad-hoc (user request, 2026-12-25), follow-up of AW-18
 - Status: Needs testing
-- Context (branch feature/player-character-tool, off dev b5e66a4f6):
+- Context (branch feature/player-character-tool, off dev b5e66a4f6; commit c006a16c1, PR https://github.com/aWildKoffing/pokefirered/pull/46):
   - `tools/player_characters/player_characters.py` turns the local scripts that made AW-18's map art into one tool. `make` builds a character's map sprites, palettes and credits run from settings in `characters.py`; `look`, `check` and `sheet` help to write the settings and review the result, and `save` puts a character into a copy of a .sav for testing. Usage: tools/player_characters/README.md.
   - `.claude/skills/player-characters/SKILL.md`: the workflow, what the user's reviews of AW-18 taught about back sprites, and how to check a throw in the game.
   - Has settings for the seven characters made that way. Brendan, May and the boy Cooltrainer were made differently, so they only have `check` and `sheet`. Portraits and back sprites stay hand-drawn.

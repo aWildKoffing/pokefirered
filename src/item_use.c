@@ -21,6 +21,7 @@
 #include "event_object_lock.h"
 #include "metatile_behavior.h"
 #include "new_menu_helpers.h"
+#include "nuzlocke.h"
 #include "overworld.h"
 #include "party_menu.h"
 #include "quest_log.h"
@@ -736,7 +737,9 @@ void Task_ItemUse_CloseMessageBoxAndReturnToField_VsSeeker(u8 taskId)
 
 void BattleUseFunc_PokeBallEtc(u8 taskId)
 {
-    if (!IsPlayerPartyAndPokemonStorageFull())
+    if (gBattleScripting.nuzlockeCatch == NUZLOCKE_CATCH_AREA_USED)
+        DisplayItemMessageInBag(taskId, FONT_NORMAL, gText_NuzlockeAreaUsed, Task_ReturnToBagFromContextMenu);
+    else if (!IsPlayerPartyAndPokemonStorageFull())
     {
         RemoveBagItem(gSpecialVar_ItemId, 1);
         Bag_BeginCloseWin0Animation();

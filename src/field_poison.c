@@ -6,6 +6,7 @@
 #include "script.h"
 #include "event_data.h"
 #include "fldeff.h"
+#include "nuzlocke.h"
 #include "party_menu.h"
 #include "field_poison.h"
 #include "constants/battle.h"
@@ -37,6 +38,7 @@ static void FaintFromFieldPoison(u8 partyIdx)
     SetMonData(pokemon, MON_DATA_STATUS, &status);
     GetMonData(pokemon, MON_DATA_NICKNAME, gStringVar1);
     StringGet_Nickname(gStringVar1);
+    NuzlockeKillFaintedMons();
 }
 
 static bool32 MonFaintedFromPoison(u8 partyIdx)

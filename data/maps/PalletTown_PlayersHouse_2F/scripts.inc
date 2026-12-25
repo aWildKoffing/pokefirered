@@ -31,6 +31,7 @@ PalletTown_PlayersHouse_2F_EventScript_ChooseGameMode::
 	waitmessage
 	multichoice 0, 0, MULTICHOICE_GAME_MODE, TRUE
 	goto_if_eq VAR_RESULT, 1, PalletTown_PlayersHouse_2F_EventScript_ConfirmHardMode
+	goto_if_eq VAR_RESULT, 2, PalletTown_PlayersHouse_2F_EventScript_ConfirmNuzlockeMode
 	msgbox PalletTown_PlayersHouse_2F_Text_ConfirmNormalMode, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, PalletTown_PlayersHouse_2F_EventScript_ChooseGameMode
 	goto PalletTown_PlayersHouse_2F_EventScript_GameModeChosen
@@ -39,6 +40,14 @@ PalletTown_PlayersHouse_2F_EventScript_ConfirmHardMode::
 	msgbox PalletTown_PlayersHouse_2F_Text_ConfirmHardMode, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, PalletTown_PlayersHouse_2F_EventScript_ChooseGameMode
 	setflag FLAG_SYS_HARD_MODE
+	goto PalletTown_PlayersHouse_2F_EventScript_GameModeChosen
+
+@ Nuzlocke Mode is Hard Mode with more rules (src/nuzlocke.c)
+PalletTown_PlayersHouse_2F_EventScript_ConfirmNuzlockeMode::
+	msgbox PalletTown_PlayersHouse_2F_Text_ConfirmNuzlockeMode, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PalletTown_PlayersHouse_2F_EventScript_ChooseGameMode
+	setflag FLAG_SYS_HARD_MODE
+	setflag FLAG_SYS_NUZLOCKE_MODE
 PalletTown_PlayersHouse_2F_EventScript_GameModeChosen::
 	setvar VAR_MAP_SCENE_PALLET_TOWN_PLAYERS_HOUSE_2F, 1
 	releaseall

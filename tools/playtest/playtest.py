@@ -52,7 +52,7 @@ on from the same frame. Quote commands that take an argument ("goto 6,8").
   milestone NAME      party and Trainer Card screenshots, in-game save and .sav
   log TEXT            add a line to the run's LOG.md
   grind LEVEL         battle wild Pokemon here until the lead reaches LEVEL
-  intro NAME RIVAL [GIRL] [HARD]
+  intro NAME RIVAL [GIRL] [HARD|NUZLOCKE]
                       after `new`: play Oak's introduction up to the bedroom, in Normal Mode or Hard Mode
   type NAME           enter a name on the naming screen and confirm it
   nickname NAME       accept an offer to nickname a Pokemon (`fight` or B declines)
@@ -1472,7 +1472,8 @@ class Game:
                 ok = ok and self.talk(200) == 'free'
                 if not self.locked():
                     break
-        healed = all(m['hp'] == m['top'] for m in self.party())
+        # In Nuzlocke Mode a fainted Pokemon is dead (BoxPokemon.isDead) and stays at 0 HP
+        healed = all(m['hp'] == m['top'] or self.get('B', 'gPlayerParty', i * 100 + 19) & 16 for i, m in enumerate(self.party()))
         print('healed at' if ok and healed else 'healing went wrong at', self.map_name(ids))
         if not (ok and healed):
             print(said.getvalue())
@@ -1816,7 +1817,8 @@ class Game:
     def intro(self, name, rival, *options):
         """From power-on to the bedroom. Every default answer is the one we want, except for the options."""
         options = [o.upper() for o in options]
-        names, girl, hard = [name, rival], 'GIRL' in options, 'HARD' in options
+        names, girl = [name, rival], 'GIRL' in options
+        mode = 2 if 'NUZLOCKE' in options else 1 if 'HARD' in options else 0  # position in the menu
         for _ in range(600):
             if self.free():
                 return print('in the bedroom')
@@ -1828,10 +1830,12 @@ class Game:
                 self.run(20)
                 self.tap('DOWN')
                 girl = False
-            if hard and self.in_overworld() and self.choosing() == 'Task_MultichoiceMenu_HandleInput':
+            if mode and self.in_overworld() and self.choosing() == 'Task_MultichoiceMenu_HandleInput':
                 self.run(20)
-                self.tap('DOWN')
-                hard = False
+                for _ in range(mode):
+                    self.tap('DOWN')
+                    self.run(8)
+                mode = 0
             self.tap('A')
             self.run(30)
         print('the intro did not finish; take a screenshot')

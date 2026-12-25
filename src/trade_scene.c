@@ -23,6 +23,7 @@
 #include "quest_log.h"
 #include "help_system.h"
 #include "new_menu_helpers.h"
+#include "nuzlocke.h"
 #include "pokedex.h"
 #include "save.h"
 #include "load_save.h"
@@ -2512,7 +2513,7 @@ static void GetInGameTradeMail(struct Mail * mail, const struct InGameTrade * in
 
 u16 GetTradeSpecies(void)
 {
-    if (GetMonData(&gPlayerParty[gSpecialVar_0x8005], MON_DATA_IS_EGG))
+    if (GetMonData(&gPlayerParty[gSpecialVar_0x8005], MON_DATA_IS_EGG) || IsMonDead(&gPlayerParty[gSpecialVar_0x8005]))
         return SPECIES_NONE;
     else
         return GetMonData(&gPlayerParty[gSpecialVar_0x8005], MON_DATA_SPECIES);

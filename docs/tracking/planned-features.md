@@ -37,12 +37,6 @@ Format per entry:
 - Dependencies: Overworld/battle sprite sets, intro sequence
 - Added: 2026-09-11
 
-## [PF-7] Nuzlocke Mode
-- Objective: Superset of Hard Mode (PF-6) — fainted Pokémon can't be healed/revived and must be released/boxed.
-- Priority: Low
-- Dependencies: PF-6
-- Added: 2026-09-11
-
 ## [PF-9] Review/tweak TM learnsets
 - Objective: Review and adjust which Pokémon learn which TMs.
 - Priority: Med

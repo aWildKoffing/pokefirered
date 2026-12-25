@@ -1377,7 +1377,7 @@
 #define FLAG_SYS_HARD_MODE                                          (SYS_FLAGS + 0x2B) // chosen at the start of a new game, never changed after
 #define FLAG_SYS_GAME_CLEAR                                         (SYS_FLAGS + 0x2C)
 #define FLAG_SYS_SET_TRAINER_CARD_PROFILE                           (SYS_FLAGS + 0x2D)
-#define FLAG_0x82E                                                  (SYS_FLAGS + 0x2E)
+#define FLAG_SYS_NUZLOCKE_MODE                                      (SYS_FLAGS + 0x2E) // chosen at the start of a new game, never changed after. Always set together with FLAG_SYS_HARD_MODE
 #define FLAG_SYS_B_DASH                                             (SYS_FLAGS + 0x2F)
 #define FLAG_SYS_ON_CYCLING_ROAD                                    (SYS_FLAGS + 0x30)
 #define FLAG_0x831                                                  (SYS_FLAGS + 0x31)

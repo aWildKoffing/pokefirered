@@ -816,7 +816,7 @@ struct SaveBlock1
     /*0x3AE8*/ u8 registeredTexts[UNION_ROOM_KB_ROW_COUNT][21];
     /*0x3BBC*/ struct TrainerNameRecord trainerNameRecords[20];
     /*0x3CAC*/ struct DaycareMon route5DayCareMon;
-    /*0x3D38*/ u8 unused_3D24[16];
+    /*0x3D38*/ u8 nuzlockeAreasUsed[16]; // one bit per map section, from KANTO_MAPSEC_START
     /*0x3D48*/ u32 towerChallengeId;
     /*0x3D4C*/ struct TrainerTower trainerTower[NUM_TOWER_CHALLENGE_TYPES];
 }; // size: 0x3D7C

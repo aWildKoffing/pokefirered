@@ -38,6 +38,7 @@ extern const u8 BattleScript_PrintCantRunFromTrainer[];
 extern const u8 BattleScript_PrintFailedToRunString[];
 extern const u8 BattleScript_PrintCantEscapeFromBattle[];
 extern const u8 BattleScript_PrintFullBox[];
+extern const u8 BattleScript_PrintNuzlockeCantCatch[];
 extern const u8 BattleScript_ActionSwitch[];
 extern const u8 BattleScript_Pausex20[];
 extern const u8 BattleScript_LevelUp[];

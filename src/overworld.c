@@ -30,6 +30,7 @@
 #include "money.h"
 #include "new_game.h"
 #include "new_menu_helpers.h"
+#include "nuzlocke.h"
 #include "overworld.h"
 #include "play_time.h"
 #include "quest_log.h"
@@ -248,6 +249,7 @@ static void DoWhiteOut(void)
     RemoveMoney(&gSaveBlock1Ptr->money, ComputeWhiteOutMoneyLoss());
     HealPlayerParty();
     RaiseGymLevelCapAfterWhiteOut();
+    NuzlockeReplaceLostParty();
     Overworld_ResetStateAfterWhitingOut();
     Overworld_SetWhiteoutRespawnPoint();
     WarpIntoMap();

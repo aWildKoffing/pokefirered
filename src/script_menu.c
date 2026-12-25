@@ -182,6 +182,7 @@ static const struct MenuAction sMultichoiceList_StarterRegion[] = {
 static const struct MenuAction sMultichoiceList_GameMode[] = {
     { gText_Normal },
     { gText_Hard },
+    { gText_Nuzlocke },
 };
 
 static const struct MenuAction sMultichoiceList_Excellent_NotSoBad[] = {

@@ -54,6 +54,7 @@ Format per entry:
   - Silph Co. (ace 43): won first try by a team at L43-50 (8 turns, no faint).
   - Route 22, late (ace 53): won first try by both, at L52-54 (16 turns) and L44-52 (12 turns), no faints.
   - Champion (ace 63): won first try by both, at L56-61 (25 turns) and by L52-56 with two of its five already fainted (28 turns). He used Full Restore three times in a row on Alakazam at 2-8% HP.
+- Playtest: Nick (played, 2026-12-25 on b5e66a4f6, run folder (local, gitignored) `playtests/2026-12-25-c5-normal-treecko`): asked first, then battled with a Nidorino L24 in the lead. His Beldum L20 lost in 5 turns, and he gave the Scope Lens. One win; the loss gift was not seen in play. Brittany and Ben were beaten in the same game.
 - Remaining:
   - Jer has no trainer yet.
   - Yang says he may go to the Seafoam Islands. No encounter there exists.
@@ -259,9 +260,10 @@ Format per entry:
   - Verified before the Lantern was added, at 300 steps: bought in both Marts; burning out outside and under Flash (which stays lit); refused outside caves and under Flash; both floors; Escape Rope; saving and loading while lit; Repel running out on the same step; Flash alone as before.
   - Rock Tunnel needs two Oil. Crossed on two from Route 10 to Lavender with the tunnel's trainers already beaten: 260 steps inside, the second Oil lit after 208, 117 steps of light left on reaching Lavender.
   - Quest Log playback verified with a scene of using Oil and one in which it burns out, on a save with `FLAG_SYS_CAN_LINK_WITH_RS` set by hand (before that flag, using an item does not start a scene). Playback burns no steps, shows no burn-out message, and the real step count and light are back afterwards. The scene of using Oil was dark at first; fixed in 7c2f6f4d6 by recording the event after the light is on.
+- Playtest, first half (played, 2026-12-25 on b5e66a4f6, run folder (local, gitignored) `playtests/2026-12-25-c5-normal-treecko`, stopped in Cerulean before Misty): the Cerulean Mart is an earlier hint than the one on Route 10. It sells Oil for ¥250 with the description "Fuel for the LANTERN. It lights up a dark cave for 200 steps." (screenshot 10 checked). It does not say where the Lantern is. Not reached: Diglett's Cave, Route 10, Rock Tunnel.
 - Remaining:
   - Check in a playthrough that players find the Lantern: Diglett's Cave is off the way from Vermilion to Rock Tunnel, and the only hint is on Route 10, just before the tunnel, and does not name the cave.
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
 ## [AW-17] Colour choice for Red and Leaf
 - Source: PF-5
@@ -303,6 +305,7 @@ Format per entry:
   - Verified in the emulator for all ten, with items, moves and the character set in memory for the later screens: both menus and all five colours, naming screen, walking, running, reflection, bike, fishing, surfing, Itemfinder, VS Seeker on foot and on the bike, Fly, Trainer Card, trainer battle with its mugshot and throw, Safari Ball throw, Hall of Fame, credits. Quest Log scenes were checked with Brendan, May and Battle Girl. Each screen was seen in one or two colours; every colour was checked on the art itself. New games started normally, saved and reloaded. Red and Leaf look as before in the menu, a battle, and (Leaf) the credits. Frames were also scanned for holes and palette mismatches, and all 770 map frames of the ten characters were read back from the built ROM and match the PNGs.
   - After merging dev with Nuzlocke Mode and the Trainer Card level caps (2026-12-25), rechecked in the emulator for all twelve: bike, surfing, fishing, Trainer Card, Fly, VS Seeker, trainer battle intro and throw, Safari Ball throw, Hall of Fame, credits. New games in Normal, Hard and Nuzlocke Mode with a new character show the right picture, colour and level caps on the Trainer Card.
   - Review images for the seven are in (local, gitignored) `playtests/2026-12-25-player-character-art/review/`.
+- Playtest (played, 2026-12-25 on b5e66a4f6, run folder (local, gitignored) `playtests/2026-12-25-c5-normal-treecko`): Battle Girl in purple from a new Normal Mode game to Cerulean, one badge. Right in the bedroom, in Pallet Town and in the Cerulean Mart (screenshots checked).
 - Remaining:
-  - Not tested: a playthrough. Link play is out of scope (user decision, 2026-12-25): partners see Red or Leaf, and in link rooms other players are drawn as your character.
+  - Not tested: a playthrough past Cerulean, or with the other nine. Link play is out of scope (user decision, 2026-12-25): partners see Red or Leaf, and in link rooms other players are drawn as your character.
 - Last updated: 2026-12-25

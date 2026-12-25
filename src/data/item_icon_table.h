@@ -97,7 +97,7 @@ static const u32 *const sItemIconTable[ITEMS_COUNT + 1][2] =
     [ITEM_ESCAPE_ROPE]    = {gItemIcon_EscapeRope, gItemIconPalette_EscapeRope},
     [ITEM_REPEL]          = {gItemIcon_Repel, gItemIconPalette_Repel},
     // ????????
-    [ITEM_057]            = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
+    [ITEM_OIL]            = {gItemIcon_PowderJar, gItemIconPalette_Oil},
     [ITEM_058]            = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
     [ITEM_059]            = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
     [ITEM_05A]            = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
@@ -369,7 +369,7 @@ static const u32 *const sItemIconTable[ITEMS_COUNT + 1][2] =
     [ITEM_HM07]           = {gItemIcon_TMHM, gItemIconPalette_WaterTMHM},
     [ITEM_HM08]           = {gItemIcon_TMHM, gItemIconPalette_WaterTMHM},
     // ????????
-    [ITEM_15B]            = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
+    [ITEM_LANTERN]        = {gItemIcon_Lantern, gItemIconPalette_Lantern},
     [ITEM_15C]            = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
     // FireRed/LeafGreen key items
     [ITEM_OAKS_PARCEL]    = {gItemIcon_OaksParcel, gItemIconPalette_OaksParcel},

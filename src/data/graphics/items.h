@@ -180,6 +180,11 @@ const u32 gItemIconPalette_EscapeRope[] = INCBIN_U32("graphics/items/icon_palett
 
 const u32 gItemIconPalette_Repel[] = INCBIN_U32("graphics/items/icon_palettes/repel.gbapal.lz");
 
+const u32 gItemIconPalette_Oil[] = INCBIN_U32("graphics/items/icon_palettes/oil.gbapal.lz");
+
+const u32 gItemIcon_Lantern[] = INCBIN_U32("graphics/items/icons/lantern.4bpp.lz");
+const u32 gItemIconPalette_Lantern[] = INCBIN_U32("graphics/items/icon_palettes/lantern.gbapal.lz");
+
 // Evolution stones
 
 const u32 gItemIcon_SunStone[] = INCBIN_U32("graphics/items/icons/sun_stone.4bpp.lz");

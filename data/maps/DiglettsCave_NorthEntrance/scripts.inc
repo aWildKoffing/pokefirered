@@ -2,5 +2,14 @@ DiglettsCave_NorthEntrance_MapScripts::
 	.byte 0
 
 DiglettsCave_NorthEntrance_EventScript_Hiker::
-	msgbox DiglettsCave_NorthEntrance_RockTunnelPitchBlack, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_LANTERN, DiglettsCave_NorthEntrance_EventScript_AlreadyGotLantern
+	msgbox DiglettsCave_NorthEntrance_RockTunnelPitchBlack
+	giveitem ITEM_LANTERN
+	goto_if_eq VAR_RESULT, FALSE, EventScript_BagIsFull
+	setflag FLAG_GOT_LANTERN
+DiglettsCave_NorthEntrance_EventScript_AlreadyGotLantern::
+	msgbox DiglettsCave_NorthEntrance_LanternBurnsOil
+	release
 	end

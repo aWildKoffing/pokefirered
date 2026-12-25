@@ -268,7 +268,7 @@ Format per entry:
 ## [AW-18] More playable characters
 - Source: PF-19
 - Status: Needs testing (all ten implemented and checked in the emulator; the user approved the back sprites on 2026-12-25; no playthrough yet)
-- Context (branch feature/playable-characters, off dev 0889c6ec6):
+- Context (branch feature/playable-characters, off dev 0889c6ec6; commit d1fd4ae17, PR https://github.com/aWildKoffing/pokefirered/pull/45):
   - After boy or girl, Oak asks which character the player is, then which colour (AW-17). The picture follows the cursor (`Task_OakSpeech_AskPlayerCharacter`, src/oak_speech.c:1348).
   - Characters chosen by the user 2026-12-25. Boy: Brendan, Youngster, Cooltrainer, Scientist, Hiker. Girl: May, Lass, Cooltrainer, Beauty, Battle Girl.
   - Saved in `playerCharacter` (include/global.h:346), a byte that was unused, so the save layout is the same. Older saves have 0 there and stay Red or Leaf.

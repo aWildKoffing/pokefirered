@@ -303,6 +303,21 @@ Format per entry:
   - Not tested: the credits settings with a new head, and using the tool for a character that goes into the game.
 - Last updated: 2026-12-25
 
+## [AW-20] Show move category (physical/special/status) in UI
+- Source: PF-16
+- Status: Needs testing
+- Context (branch feature/move-split-ui, off dev fed8dab44; commits 00f66b3e7 and 8f4b0683e, PR https://github.com/aWildKoffing/pokefirered/pull/48):
+  - Three 24x12 badges, in the free space of graphics/interface/menu_info.png and the type badges' palette: burst on red = physical, rings on blue = special, two-tone circle on grey = status. `MENU_INFO_ICON_SPLIT + MOVE_SPLIT(move)` (include/menu.h:17, src/list_menu.c:79) draws them with `BlitMenuInfoIcon`.
+  - Summary screen: the badge is to the right of POWER on the move details page (src/pokemon_summary_screen.c:2897), so it also shows when choosing a move to forget.
+  - Battle: the badge replaces the "TYPE/" label in front of the type name (src/battle_controller_player.c:1422). It uses the former zero-size `B_WIN_DUMMY` window, now `B_WIN_MOVE_SPLIT`, and 3 tiles taken from `B_WIN_MOVE_TYPE` (src/battle_bg.c:216, 234). The palette goes in BG slot 12, which no battle code loads (src/battle_bg.c:702).
+  - TM Case and move relearner (added at the user's request, 2026-12-25): the badge replaces the TYPE label, which the user chose from a mockup (src/tm_case.c:1558, src/learn_move.c:819). The label comes back on CLOSE and CANCEL.
+  - Verified by screenshot (saves/surf.sav of the local run 2026-12-25-c4-hard, and a new game): all three badges on both screens, no badge on CANCEL, the fifth move when learning a TM. In battle: moving the cursor, cancelling a move swap, after a move animation, after returning from the bag, the first rival battle (its own controller), and both Pokémon of a double battle.
+  - Verified by screenshot: all three badges in the TM Case, CLOSE, and the badge with the USE/GIVE/EXIT menu open. In the relearner, physical and status badges, CANCEL, and the way through the move replacement screen, using the Two Island script from a temporary NPC edit that is removed again.
+- Remaining:
+  - User review of the badge art, and of dropping the "TYPE/" label in battle.
+  - Not tested: link battles, the old man's and the Poké Dude's battles, Transform, and a special move in the relearner's list.
+- Last updated: 2026-12-25
+
 ## [AW-21] Tools and a skill for NPC characters
 - Source: ad-hoc (user request, 2026-12-25), follow-up of AW-12
 - Status: Needs testing

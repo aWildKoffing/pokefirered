@@ -197,8 +197,8 @@ Format per entry:
   - The Flash animation could only grow the light. It can now shrink it too, and Flash can be used while Oil burns (src/field_screen_effect.c:119, 198).
   - Verified in the emulator with the final values: the Hiker's gift and what he says afterwards; Oil refused without a Lantern; ¥250 in Lavender; 200 steps, burning out in the dark, and a second Oil.
   - Verified before the Lantern was added, at 300 steps: bought in both Marts; burning out outside and under Flash (which stays lit); refused outside caves and under Flash; both floors; Escape Rope; saving and loading while lit; Repel running out on the same step; Flash alone as before.
-  - Rock Tunnel needs two Oil: the shortest way from the south entrance to the Pokémon Center on Route 10 took 281 steps.
+  - Rock Tunnel needs two Oil. Crossed on two from Route 10 to Lavender with the tunnel's trainers already beaten: 260 steps inside, the second Oil lit after 208, 117 steps of light left on reaching Lavender.
+  - Quest Log playback verified with a scene of using Oil and one in which it burns out, on a save with `FLAG_SYS_CAN_LINK_WITH_RS` set by hand (before that flag, using an item does not start a scene). Playback burns no steps, shows no burn-out message, and the real step count and light are back afterwards. The scene of using Oil was dark at first; fixed in 7c2f6f4d6 by recording the event after the light is on.
 - Remaining:
   - Check in a playthrough that players find the Lantern: Diglett's Cave is off the way from Vermilion to Rock Tunnel, and the only hint is on Route 10, just before the tunnel, and does not name the cave.
-  - Not tested: Quest Log playback after using Oil.
 - Last updated: 2026-12-24

@@ -145,6 +145,10 @@ When extending `playtest.py`:
   you back, travel by waypoints around it (for Saffron, the Underground Paths).
 - "No walkable route" is usually true: a Cut tree, an item or a person is in the way.
   In Mt. Moon B2F, for example, you must take a fossil before the exit opens.
+- Shut Card Key doors in Silph Co. look open until you have been on that floor, so a route may lead
+  to one. The tool then remembers it for the rest of the call, and `clear` ends with "cannot reach
+  or beat yet". The way in may be a warp pad behind a door on another floor: 9F's last grunt needs
+  `doors` on 3F. `doors` tries each door once, so run it again after it opened some.
 - Strange layouts (spinner tiles, ice, teleport mazes, boulders, switches) need
   `map`, `goto`, `walk` and `shot`.
 
@@ -194,6 +198,9 @@ When extending `playtest.py`:
 **Host**
 - Needs the `mgba` and `core18` snaps, `gcc` and `arm-none-eabi-nm`. The C shim is
   compiled on first use into `build/playtest/lib`.
+- The tool limits itself to 1 GB of memory (`MEMORY_LIMIT`; about 100 MB is normal). A `MemoryError`
+  is a bug in the tool: fix it, do not raise the limit.
+- "The game is not on a map" means the title screen, for example after a run that ended in a reset.
 - Do not launch the `mgba-qt` window unattended. The shell is not permitted to signal
   the snap, so even `timeout` hangs and the user has to close it.
 - BGB runs only Game Boy and Game Boy Color ROMs.

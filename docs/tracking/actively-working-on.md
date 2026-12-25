@@ -218,10 +218,14 @@ Format per entry:
   - The playtest tool's `intro` takes `NUZLOCKE`, and its `heal` accepts dead Pokémon.
   - Verified in the emulator, some cases with the flag, HP, poison or boxes set in memory: the menu and its text; a lost lab battle; encounters on Route 1 (first, second, duplicate, new species after a duplicate); on Route 15, running from a duplicate and catching one, and a shiny caught in a used and in an open area (made shiny in memory); in the Safari Zone, a refusal and a ball thrown at a duplicate; deaths from poison and in battle; healing at a Center; Revive, Rare Candy, Moon Stone and Super Potion on a dead Pokémon; PC deposit and withdrawal; save and reload; whiteout with and without Pokémon in the PC; the save erased at the end of a saved run, kept for a run that was never saved, and kept when the PC still has Pokémon; losing to Yang in this mode and in Hard Mode.
 - Playtest (2026-12-25, six runs; details in (local, gitignored) `playtests/2026-12-25-REPORT-nuzlocke.md`): none got past Mt. Moon, so Koga is untested. The rules themselves worked in normal play.
+- Playtest with the experience stop (2026-12-25 on 771676c14, three runs; details in (local, gitignored) `playtests/2026-12-25-REPORT-nuzlocke-2.md`):
+  - The stop works. In 987 battles nothing passed the cap outside a gym, and no run was refused at a gym for its levels. Brock was beaten in all three without a loss in the gym.
+  - None reached Koga: one ended at Ben (Mt. Moon), one after Misty, one at Lt. Surge with two badges. Each time, one strong and fast Pokémon killed the whole team (Porygon, Starmie, Raichu).
+  - After losing the main team, the PC fallback works but did not save a run: what is left is far below the next opponents, and most encounters are used.
 - Remaining:
-  - Play a full run with the experience stop (none yet), through Koga at least.
+  - Play past Lt. Surge, through Koga at least.
   - Not handled: dead Pokémon can still use field moves (kept on purpose, so that nobody gets stuck without Surf), and can be left at the Day Care or traded by link. Gifts and trades are free. Pokémon at the Day Care don't count as left when a run ends, so the save is erased even if a living one is there (user decision, 2026-12-24); Eggs don't count either. A reset or power-off between the lost battle and the erasing (a few seconds) still avoids it. Mail held by the first party member is lost in the whiteout swap. Trainer Tower and link battles don't kill.
-  - Not tested: anything after Mt. Moon, double battles and the Four Island Day Care with the experience stop, surfing and fishing encounters, scripted and roaming Pokémon, ghosts, in-game trades, a full party of six, Nick, mail, Trainer Tower.
+  - Not tested: anything after Lt. Surge, double battles and the Four Island Day Care with the experience stop, surfing and fishing encounters, scripted and roaming Pokémon, ghosts, in-game trades, a full party of six, Nick, mail, Trainer Tower.
 - Last updated: 2026-12-25
 
 ## [AW-16] Lantern and Oil (Flash alternative)

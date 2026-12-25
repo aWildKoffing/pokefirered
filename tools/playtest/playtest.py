@@ -2703,6 +2703,9 @@ class Game:
                 return print(f"grind stopped: {mon['name']} is dead")
             if mon['level'] >= level:
                 return print(f"grind done: {mon['name']} L{mon['level']} HP {mon['hp']}/{mon['top']}")
+            if self.nuzlocke():  # a weak lead relies on a strong partner to take over
+                partners = [m for m in self.party() if m['hp'] and m['level'] > mon['level'] + 3 and m['name'] not in self.config['bench']]
+                spent |= bool(partners) and all(m['hp'] < m['top'] * 0.6 for m in partners)
             if spent or mon['hp'] <= mon['top'] * (0.5 if self.nuzlocke() else LOW_HP) or mon['status'] == 'poisoned':
                 print(f"  {mon['name']} L{mon['level']} HP {mon['hp']}/{mon['top']} {mon['status']}: going to heal")
                 if not self.heal():

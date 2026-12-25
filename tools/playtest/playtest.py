@@ -26,6 +26,8 @@ on from the same frame. Quote commands that take an argument ("goto 6,8").
   heal                walk to the nearest Pokemon Center and heal; inside a gym
                       whose leader is unbeaten, use items from the bag instead
   hunt                walk in the grass here until a wild Pokemon appears
+  encounter           Nuzlocke Mode: walk in the grass here until the area's one encounter
+                      is over. The autopilot always tries to catch it
   check X,Y           walk up to a sign, PC or other fixture and press A
   catch SPECIES|NEW [NICKNAME [GRASS_LEVEL]]
                       hunt here for a species, or any not caught yet, weaken it and
@@ -77,7 +79,7 @@ on from the same frame. Quote commands that take an argument ("goto 6,8").
   read SYMBOL [N]     hex dump N bytes at a symbol or address
 """
 import faulthandler; faulthandler.register(10)  # kill -USR1 shows where it is stuck
-import argparse, collections, contextlib, ctypes, hashlib, io, json, os, re, resource, struct, subprocess, sys, time, zlib
+import argparse, collections, contextlib, ctypes, hashlib, io, json, os, re, resource, signal, struct, subprocess, sys, time, zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -803,6 +805,92 @@ class Game:
     def hard_mode(self):
         return bool(self.flag(self.sys_flags + 0x2B))
 
+    def nuzlocke(self):
+        """Whether the Nuzlocke rules apply: they start with the Pokedex."""
+        return bool(self.flag(self.sys_flags + 0x2E) and self.flag(self.sys_flags + 0x29))
+
+    def dead(self, i):
+        """Nuzlocke Mode: a fainted party member is dead (BoxPokemon.isDead) and stays at 0 HP."""
+        return bool(self.get('B', 'gPlayerParty', i * 100 + 19) & 16)
+
+    def endures(self, me, foe, share=1.0):
+        """How many average hits from this foe a Pokemon survives."""
+        rate, kill = self.odds(me, foe, share)
+        return rate * kill if kill < 99 else me['hp'] / max(1, me['top']) * 3
+
+    def new_encounter(self):
+        """Nuzlocke Mode: whether this wild Pokemon is the one that may be caught in this area."""
+        flags = self.get('I', 'gBattleTypeFlags')
+        return self.nuzlocke() and not flags & (8 | 1 << 15) and self.get('B', 'gBattleScripting', 0x26) == 0 and not self.caught()
+
+    def first_encounter(self):
+        """Nuzlocke Mode: try to catch an area's one encounter, as any player would. Whom to raise is not decided here."""
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.await_turn()
+        foe, balls = self.battler(1), lambda: sum(n for _, n in self.pockets()[1]['balls'])
+        self.record = record = dict(who='wild', foes=[f'{foe["name"]} L{foe["level"]}'], turns=0, potions={}, short=[],
+                                    start=[(m['name'], m['level'], m['hp']) for m in self.party()])
+        where, switches = self.map_name(self.map_id()), 0
+        for _ in range(40):
+            if not self.in_battle():
+                break
+            me, foe = self.battler(0), self.battler(1)
+            if not balls():
+                self.note(f'encounter for {where} missed: {foe["name"]} L{foe["level"]}, no balls left')
+                return self.fight(quiet=True)
+            record['turns'] += 1
+            share = foe['hp'] / max(1, foe['top'])
+            if self.endures(me, foe, share) < 1.5 and switches < 2:
+                safer = [m for _, m in self.bench_options(foe, share, [self.key_of(self.get('H', 'gBattlerPartyIndexes'))])
+                         if self.endures(m, foe, share) >= 2.5]
+                switches += 1
+                if safer and self.do_switch(safer[0]['key']) is not False:
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        self.fight(turns=0)  # until the next turn
+                    continue
+            if self.endures(me, foe, share) < 2 and me['hp'] < me['top'] * 0.45 and share > 0:  # no catch is worth a death
+                left = self.fight('run', quiet=True)
+                self.note(f'encounter for {where}: {foe["name"]} L{foe["level"]} given up at {me["name"]} HP {me["hp"]}/{me["top"]} ({left})')
+                return left
+            hits = []
+            for slot, move in enumerate(me['moves']):
+                if move and me['pp'][slot] and self.get('B', 'gBattleMoves', move * 12 + 1):
+                    only = dict(me, moves=tuple(move if i == slot else 0 for i in range(4)))
+                    hits.append((-self.odds(only, foe, share)[1], slot))
+            gentle = [h for h in hits if 4 <= -h[0] < 40]
+            with contextlib.redirect_stdout(io.StringIO()):
+                ended = self.fight(max(gentle)[1], 1) if share > 0.4 and gentle else self.throw()
+            if 'nickname' in self.text(self.mem('gDisplayedStringBattle', 300)):
+                self.report_battle('caught', record)
+                record['reported'] = True
+                self.note(f'encounter for {where}: caught {foe["name"]} L{foe["level"]}')
+                self.record = record
+                return self.fight(quiet=True)
+            if ended in ('won', 'lost', 'drew', 'ran'):
+                self.note(f'encounter for {where}: {foe["name"]} L{foe["level"]} not caught ({ended})')
+                return ended
+        return self.fight(quiet=True)
+
+    def area_used(self):
+        area = self.get('B', 'gMapHeader', 0x14) - 88  # KANTO_MAPSEC_START
+        return bool(self.get('B', self.get('I', 'gSaveBlock1Ptr'), 0x3D38 + area // 8) >> area % 8 & 1)
+
+    def encounter(self):
+        """Nuzlocke Mode: walk in the grass here until this area's one encounter is over."""
+        if not self.nuzlocke():
+            return print('only in Nuzlocke Mode, after the Pokedex')
+        home = self.map_name(self.map_id())
+        for _ in range(60):
+            if self.area_used():
+                return print('the encounter for this area is over')
+            if not self.tend() and not (self.heal() and self.travel(home)):
+                return
+            if not self.pace(self.grass()):
+                return
+            if not self.interrupted():
+                return print('stopped')
+        print('only species caught before; gave up')
+
     def potion_refused(self, key):
         """Why the ration forbids another Potion for this Pokemon in this battle, or None."""
         used = (self.record or {}).get('potions', {})
@@ -823,6 +911,14 @@ class Game:
         if wild:  # a benched Pokemon would take experience it should not have, such as past a level cap
             options = [o for o in options if o[1]['name'] not in self.config['bench']]
         best, other = options[0] if options else (0, None)
+        if self.nuzlocke():  # a faint is for good, so leave before it is likely
+            lasts = rate * kill if kill < 99 else self.endures(me, foe, share)
+            if lasts < 2 and not (kill == 1 and lasts >= 1.2) and not state.get('trapped'):
+                if wild and not self.get('I', 'gBattleTypeFlags') & 1 << 15:
+                    return 'run', None
+                safer = [m for _, m in options if m['hp'] > m['top'] * 0.4 and self.endures(m, foe, share) >= 2.5]
+                if safer and state['switches'] < 3:
+                    return 'switch', safer[0]
         if kill == 1 and rate >= 1 or kill == 1 and not other:
             return 'attack', None
         if state.get('trapped'):
@@ -974,6 +1070,8 @@ class Game:
                 self.record = None
                 done = self.dismiss()
                 left = self.lead()
+                if self.lost and not self.in_overworld() and not self.callback('CB2_WhiteOut'):
+                    print('  the game is no longer running: if this is a Nuzlocke run, it is over')
                 versus = f" against {foe['name']} L{foe['level']}" if foe else ''
                 print(f'battle over: {result}{versus}', f"({left['name']} L{left['level']} HP {left['hp']}/{left['top']}{' ' + left['status'] if left['status'] else ''})" if left else '')
                 self.last_mon = me
@@ -1277,7 +1375,7 @@ class Game:
         for _ in range(8):
             if self.in_battle():
                 self.run(60)
-                result = self.fight(quiet=True)
+                result = self.first_encounter() if self.new_encounter() else self.fight(quiet=True)
                 if result not in ('won', 'ran', 'caught'):
                     return False
                 self.fought = True
@@ -1310,7 +1408,7 @@ class Game:
         if self.free() and not self.resting and self.config['bench'] and self.party()[0]['name'] in self.config['bench']:
             self.tend()
         path = self.plan(goal)
-        careful = careful and self.fitness() >= 0.35
+        careful = careful and self.fitness() >= (0.6 if self.nuzlocke() else 0.35)
         for _ in range(5000):
             if path is None:
                 print(f'no walkable route to {what} from {self.map_name(self.map_id())} {self.player()[:2]}',
@@ -1431,7 +1529,7 @@ class Game:
         used = collections.Counter()
         stock = lambda: dict(self.pockets()[1]['items'])
         for i in range(len(self.party())):
-            if not self.party()[i]['hp']:
+            if not self.party()[i]['hp'] and not self.dead(i):
                 revive = next((n for n in ('REVIVE', 'MAX REVIVE') if n in stock()), None)
                 if revive and self.do_item(revive, self.key_of(i)):
                     used[revive] += 1
@@ -1453,6 +1551,8 @@ class Game:
         ids = self.find_map(name)
         if self.sealed() and ids != self.map_id():
             return print('not allowed: beat the gym leader or white out before leaving')
+        if self.nuzlocke() and not self.tend():  # a faint is for good, by poison too
+            return print('  your decision: the party is worn out or poisoned; `heal` or use items first')
         if self.follow(lambda at, x, y, _: at == ids and (not spot or (x, y) == spot), name, careful=True):
             print('arrived:', self.map_name(ids), self.player()[:2])
             return True
@@ -1461,6 +1561,8 @@ class Game:
         if self.sealed():
             self.restore()
             return print(f'in a gym, so healed from the bag only; party at {self.fitness():.0%}')
+        if self.nuzlocke():
+            self.tend(urgent=True)  # a trainer may be waiting on the way
         centers = {(g, i) for g, group in enumerate(self.maps) for i, n in enumerate(group) if n.endswith('PokemonCenter_1F')}
         if not self.follow(lambda at, *_: at in centers, 'a Pokemon Center'):
             return False
@@ -1483,8 +1585,7 @@ class Game:
                 ok = ok and self.talk(200) == 'free'
                 if not self.locked():
                     break
-        # In Nuzlocke Mode a fainted Pokemon is dead (BoxPokemon.isDead) and stays at 0 HP
-        healed = all(m['hp'] == m['top'] or self.get('B', 'gPlayerParty', i * 100 + 19) & 16 for i, m in enumerate(self.party()))
+        healed = all(m['hp'] == m['top'] or self.dead(i) for i, m in enumerate(self.party()))
         print('healed at' if ok and healed else 'healing went wrong at', self.map_name(ids))
         if not (ok and healed):
             print(said.getvalue())
@@ -2096,7 +2197,8 @@ class Game:
     # --- looking after the party ---
     def fitness(self):
         """Share of the fighting party's HP that is left."""
-        mons = [m for m in self.party() if m['name'] not in self.config['bench']] or self.party()
+        alive = [m for i, m in enumerate(self.party()) if not self.dead(i)] or self.party()
+        mons = [m for m in alive if m['name'] not in self.config['bench']] or alive
         return sum(m['hp'] for m in mons) / max(1, sum(m['top'] for m in mons))
 
     def use_best_potion(self, i):
@@ -2121,8 +2223,18 @@ class Game:
                     print(f"  used ANTIDOTE on {m['name']}")
                 elif m['hp'] < 12 and urgent:
                     self.use_best_potion(i)
-        mons = self.party()
-        fit = [i for i, m in enumerate(mons) if m['hp'] > m['top'] * 0.5 and m['name'] not in self.config['bench'] and self.fuel(i)]
+        mons, nuzlocke = self.party(), self.nuzlocke()
+        worn = False
+        if nuzlocke:  # nobody who fights may go into the next battle weak: a faint is for good
+            best = max((m['level'] for m in mons if m['hp']), default=0)
+            for i, m in enumerate(mons):
+                if m['hp'] and m['name'] not in self.config['bench'] and (m['level'] >= best - 6 or m['hp'] < m['top'] * 0.3):
+                    if urgent and m['hp'] < m['top'] * 0.5:
+                        self.use_best_potion(i)
+                    now = self.party()[i]
+                    worn |= now['hp'] < now['top'] * 0.6 or now['status'] in ('poisoned', 'burned') and now['hp'] < now['top'] * 0.8
+            mons = self.party()
+        fit = [i for i, m in enumerate(mons) if m['hp'] > m['top'] * (0.7 if nuzlocke else 0.5) and m['name'] not in self.config['bench'] and self.fuel(i)]
         if not fit:
             fit = [i for i, m in enumerate(mons) if m['hp'] > m['top'] * LOW_HP and m['name'] not in self.config['bench'] and self.fuel(i)]
         if not fit:
@@ -2133,11 +2245,13 @@ class Game:
                 return False
             fit = [best]
         # The weakest fit member leads: it shares the experience, and the autopilot swaps it out of danger.
+        if nuzlocke:  # but not one so weak that it only costs the others a turn
+            fit = [i for i in fit if mons[i]['level'] >= max(mons[j]['level'] for j in fit) - 3]
         want = min(fit, key=lambda i: mons[i]['level'])
         if 0 not in fit or mons[0]['level'] >= mons[want]['level'] + 2:
             if want:
                 self.make_lead(want, quiet=True)
-        return self.fitness() >= 0.35
+        return not worn and self.fitness() >= (0.6 if nuzlocke else 0.35)
 
     def fuel(self, i):
         """PP left in a member's attacks, or 0 if nearly spent."""
@@ -2230,7 +2344,7 @@ class Game:
         keys = [self.key_of(i) for i in (slots or range(len(self.party())))]
         for key in keys:
             m = self.mon(self.menu_slot(key))
-            if m['level'] < level:
+            if m['level'] < level and not self.dead(self.menu_slot(key)):
                 if self.menu_slot(key):
                     self.make_lead(self.menu_slot(key), quiet=True)
                 self.grind(level, key)
@@ -2571,7 +2685,7 @@ class Game:
             mon = self.party()[slot]
             if mon['level'] >= level:
                 return print(f"grind done: {mon['name']} L{mon['level']} HP {mon['hp']}/{mon['top']}")
-            if spent or mon['hp'] <= mon['top'] * LOW_HP or mon['status'] == 'poisoned':
+            if spent or mon['hp'] <= mon['top'] * (0.5 if self.nuzlocke() else LOW_HP) or mon['status'] == 'poisoned':
                 print(f"  {mon['name']} L{mon['level']} HP {mon['hp']}/{mon['top']} {mon['status']}: going to heal")
                 if not self.heal():
                     return
@@ -2746,6 +2860,8 @@ def execute(g, line):
         print(g.clock())
     elif cmd == 'hunt':
         g.hunt()
+    elif cmd == 'encounter':
+        g.encounter()
     elif cmd == 'grind':
         g.grind(int(args[0]))
     elif cmd == 'info':
@@ -2796,6 +2912,10 @@ def main():
     elif first[0] != 'back':
         g.load(args.session)
     began = time.time()
+
+    def expired(*_):
+        raise Stop('the time limit; the session is saved, so go on from here')
+    signal.signal(signal.SIGTERM, expired)  # from `timeout`
     try:
         try:
             for line in commands:

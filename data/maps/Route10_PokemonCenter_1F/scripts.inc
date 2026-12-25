@@ -22,7 +22,12 @@ Route10_PokemonCenter_1F_EventScript_FatMan::
 	end
 
 Route10_PokemonCenter_1F_EventScript_Gentleman::
+	goto_if_unset FLAG_GOT_LANTERN, Route10_PokemonCenter_1F_EventScript_GentlemanLanternHint
 	msgbox Route10_PokemonCenter_1F_Text_EveryTypeStrongerThanOthers, MSGBOX_NPC
+	end
+
+Route10_PokemonCenter_1F_EventScript_GentlemanLanternHint::
+	msgbox Route10_PokemonCenter_1F_Text_HikerHasLantern, MSGBOX_NPC
 	end
 
 Route10_PokemonCenter_1F_EventScript_Youngster::

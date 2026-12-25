@@ -186,3 +186,22 @@ Format per entry:
   - Check in a playthrough that a 3,500-coin TM is a real choice before Erika: run A reached Celadon with ¥58,944, and the older runs held ¥43,000-58,000 at Erika.
   - Decide whether money needs a sink after Koga.
 - Last updated: 2026-12-24
+
+## [AW-16] Lantern and Oil (Flash alternative)
+- Source: PF-3
+- Status: Needs testing (tested in the emulator; not yet in a full playthrough)
+- Context (d3ed41514, branch `feature/oil-item`):
+  - Decided 2026-12-24: Oil needs a Lantern, which comes from Diglett's Cave at the Route 2 end; Oil lasts 200 steps and costs ¥250; it also works on the Flash-gated floors of the Cerulean Cave rework (PF-2). Nothing more is needed for that: it works on any map with `requires_flash`.
+  - `ITEM_LANTERN` (347, an unused slot): key item with its own icon. The Hiker who found Rock Tunnel too dark gives it to anyone who talks to him, once (`FLAG_GOT_LANTERN`, 0x242, unused before; data/maps/DiglettsCave_NorthEntrance/scripts.inc:9).
+  - Until the player has the Lantern, the Gentleman in the Route 10 Pokémon Center says that a Hiker might part with his, and is probably exploring a different cave by now (vague on purpose, user decision 2026-12-24); after that he has his old line (data/maps/Route10_PokemonCenter_1F/scripts.inc:25). Both verified in the emulator.
+  - `ITEM_OIL` (87, an unused slot): sold in Cerulean and Lavender, the towns on either side of Rock Tunnel (data/maps/CeruleanCity_Mart/scripts.inc:35, data/maps/LavenderTown_Mart/scripts.inc:40). The icon is the Powder Jar's in new colours (graphics/items/icon_palettes/oil.pal).
+  - Used from the bag in a dark cave, Oil lights it fully (`FieldUseFunc_Oil`, src/item_use.c:574). It is refused, and not spent, without a Lantern in the bag, or where it is already bright: outside dark caves, under Flash, or while an earlier Oil burns.
+  - Steps count down everywhere, like Repel's (`UpdateOilCounter`, src/overworld.c:974), in `VAR_OIL_STEP_COUNT` (0x4029, unused before, so the save layout is the same). What is left still lights the cave after changing floors or going outside and back. When it runs out in a dark cave, the light closes in around the player (data/scripts/oil.inc).
+  - The Flash animation could only grow the light. It can now shrink it too, and Flash can be used while Oil burns (src/field_screen_effect.c:119, 198).
+  - Verified in the emulator with the final values: the Hiker's gift and what he says afterwards; Oil refused without a Lantern; ¥250 in Lavender; 200 steps, burning out in the dark, and a second Oil.
+  - Verified before the Lantern was added, at 300 steps: bought in both Marts; burning out outside and under Flash (which stays lit); refused outside caves and under Flash; both floors; Escape Rope; saving and loading while lit; Repel running out on the same step; Flash alone as before.
+  - Rock Tunnel needs two Oil. Crossed on two from Route 10 to Lavender with the tunnel's trainers already beaten: 260 steps inside, the second Oil lit after 208, 117 steps of light left on reaching Lavender.
+  - Quest Log playback verified with a scene of using Oil and one in which it burns out, on a save with `FLAG_SYS_CAN_LINK_WITH_RS` set by hand (before that flag, using an item does not start a scene). Playback burns no steps, shows no burn-out message, and the real step count and light are back afterwards. The scene of using Oil was dark at first; fixed in 7c2f6f4d6 by recording the event after the light is on.
+- Remaining:
+  - Check in a playthrough that players find the Lantern: Diglett's Cave is off the way from Vermilion to Rock Tunnel, and the only hint is on Route 10, just before the tunnel, and does not name the cave.
+- Last updated: 2026-12-24

@@ -79,6 +79,8 @@ bool32 Overworld_MusicCanOverrideMapMusic(u16 song);
 
 void SetFlashLevel(s32 a1);
 u8 Overworld_GetFlashLevel(void);
+void StartFlashScanlineEffect(void);
+bool8 UpdateOilCounter(void);
 
 void Overworld_SetSavedMusic(u16);
 void Overworld_ChangeMusicToDefault(void);

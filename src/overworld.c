@@ -953,7 +953,7 @@ static void SetDefaultFlashLevel(void)
 {
     if (!gMapHeader.cave)
         gSaveBlock1Ptr->flashLevel = 0;
-    else if (FlagGet(FLAG_SYS_FLASH_ACTIVE))
+    else if (FlagGet(FLAG_SYS_FLASH_ACTIVE) || VarGet(VAR_OIL_STEP_COUNT) != 0)
         gSaveBlock1Ptr->flashLevel = 0;
     else
         gSaveBlock1Ptr->flashLevel = gMaxFlashLevel;
@@ -969,6 +969,34 @@ void SetFlashLevel(s32 flashLevel)
 u8 Overworld_GetFlashLevel(void)
 {
     return gSaveBlock1Ptr->flashLevel;
+}
+
+bool8 UpdateOilCounter(void)
+{
+    u16 steps;
+
+    if (InUnionRoom() == TRUE)
+        return FALSE;
+
+    if (gQuestLogState == QL_STATE_PLAYBACK)
+        return FALSE;
+
+    steps = VarGet(VAR_OIL_STEP_COUNT);
+
+    if (steps != 0)
+    {
+        steps--;
+        VarSet(VAR_OIL_STEP_COUNT, steps);
+        if (steps == 0)
+        {
+            if (gMapHeader.cave && !FlagGet(FLAG_SYS_FLASH_ACTIVE))
+                ScriptContext_SetupScript(EventScript_OilRanOutInDarkCave);
+            else
+                ScriptContext_SetupScript(EventScript_OilRanOut);
+            return TRUE;
+        }
+    }
+    return FALSE;
 }
 
 void SetCurrentMapLayout(u16 mapLayoutId)
@@ -1748,13 +1776,18 @@ static void InitCurrentFlashLevelScanlineEffect(void)
     if (flashLevel != 0)
     {
         WriteFlashScanlineEffectBuffer(flashLevel);
-        ScanlineEffect_SetParams((struct ScanlineEffectParams){
-            .dmaDest = &REG_WIN0H,
-            .dmaControl = (2 >> 1) | ((DMA_16BIT | DMA_DEST_RELOAD | DMA_SRC_INC | DMA_REPEAT | DMA_START_HBLANK | DMA_ENABLE) << 16),
-            .initState = 1,
-            .unused9 = 0
-        });
+        StartFlashScanlineEffect();
     }
+}
+
+void StartFlashScanlineEffect(void)
+{
+    ScanlineEffect_SetParams((struct ScanlineEffectParams){
+        .dmaDest = &REG_WIN0H,
+        .dmaControl = (2 >> 1) | ((DMA_16BIT | DMA_DEST_RELOAD | DMA_SRC_INC | DMA_REPEAT | DMA_START_HBLANK | DMA_ENABLE) << 16),
+        .initState = 1,
+        .unused9 = 0
+    });
 }
 
 static bool32 LoadMapInStepsLink(u8 *state)

@@ -500,12 +500,12 @@ class Game:
     def boulder(self, local_id):
         return next(((x, y) for _, raw, x, y in self.objects() if raw[8] == local_id and (raw[10], raw[9]) == self.map_id()), None)
 
-    def plan_push(self, local_id, goal):
+    def plan_push(self, local_id, rock, goal):
         """Steps that bring a boulder to a tile. Walking into it moves the boulder and leaves the player in place."""
         others = {(x, y) for _, raw, x, y in self.objects() if raw[8] not in (local_id, 255) and not raw[2] & 1 and not raw[1] & 0x20}  # 255 is the player
         others |= {w[:2] for w in self.warp_list() if self.tile(*w[:2])[2] not in EXITS} - {goal}  # exit mats are safe to stand on
         x, y, _, elev = self.player()
-        start = (x, y, elev, self.boulder(local_id))
+        start = (x, y, elev, rock)
         came, queue, tiles = {start: None}, collections.deque([start]), {}
 
         def step(x, y, elev, d):
@@ -543,22 +543,29 @@ class Game:
     def push(self, local_id, goal):
         if not self.boulder(local_id) and not self.approach(local_id):
             return print('no such boulder on this map now')
-        if not self.flag(self.sys_flags + 5):  # Strength has to be used once per map visit
-            self.talkto(local_id)
-            self.tap('A')
-            self.talk(200)
-        for _ in range(600):
-            rock = self.boulder(local_id)
+        rock = None
+        for _ in range(100):
+            seen, (x, y) = self.boulder(local_id), self.player()[:2]
+            if not seen and rock and abs(rock[0] - x) + abs(rock[1] - y) <= 3:
+                return print(f'boulder {local_id} fell')
+            rock = seen or rock  # a detour can take it out of view, where the game unloads it
             if rock in (goal, None):
-                return print(f'boulder {local_id} is at {goal}' if rock else f'boulder {local_id} fell')
-            path = self.plan_push(local_id, goal)
+                return print(f'boulder {local_id} is at {goal}' if rock else 'lost sight of the boulder')
+            if not self.flag(self.sys_flags + 5):  # Strength has to be used once per map visit
+                if self.talkto(local_id) or not self.free():
+                    self.tap('A')
+                    self.talk(200)
+                if self.in_battle() and not self.interrupted():
+                    return print(f'stopped at {self.player()[:2]}')
+                continue
+            path = self.plan_push(local_id, rock, goal)
             if not path:
                 return print(f'cannot push boulder {local_id} from {rock} to {goal}; stand somewhere else, or leave the map to reset it')
             for d in path:
                 why = self.step(d)
                 if why == 'blocked':  # a push
                     self.run(40)
-                    if self.boulder(local_id) == rock:
+                    if self.boulder(local_id) in (rock, None):
                         break
                     rock = self.boulder(local_id)
                 elif why and not self.interrupted():

@@ -589,9 +589,10 @@ static void Task_UseOil(u8 taskId)
 {
     if (!IsSEPlaying())
     {
-        ItemUse_SetQuestLogEvent(QL_EVENT_USED_ITEM, NULL, gSpecialVar_ItemId, 0xFFFF);
         VarSet(VAR_OIL_STEP_COUNT, ItemId_GetHoldEffectParam(gSpecialVar_ItemId));
         SetFlashLevel(0); // takes effect when the field is redrawn
+        // After the var is set, so that the Quest Log scene is lit
+        ItemUse_SetQuestLogEvent(QL_EVENT_USED_ITEM, NULL, gSpecialVar_ItemId, 0xFFFF);
         RemoveUsedItem();
         StringExpandPlaceholders(gStringVar4, gText_LanternLit);
         DisplayItemMessageInBag(taskId, FONT_NORMAL, gStringVar4, Task_ReturnToBagFromContextMenu);

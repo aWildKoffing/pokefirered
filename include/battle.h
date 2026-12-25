@@ -536,6 +536,7 @@ struct BattleScripting
     u8 levelUpHP;
     bool8 expOnCatch;
     bool8 monCaught;
+    u8 nuzlockeCatch; // NUZLOCKE_CATCH_*
 };
 
 struct BattleSpriteInfo

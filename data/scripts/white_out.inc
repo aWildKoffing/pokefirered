@@ -31,6 +31,16 @@ EventScript_AfterWhiteOutMomHeal::
 	releaseall
 	end
 
+@ The party stays dead. NuzlockeReplaceLostParty has put a Pokémon from the PC in the first slot.
+EventScript_AfterWhiteOutNuzlocke::
+	lockall
+	bufferpartymonnick STR_VAR_1, 0
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	msgbox Text_NuzlockePartyLost
+	fadedefaultbgm
+	releaseall
+	end
+
 EventScript_FieldPoison::
 	lockall
 	textcolor NPC_TEXT_COLOR_NEUTRAL

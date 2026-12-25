@@ -198,6 +198,37 @@ Format per entry:
   - Decide whether money needs a sink after Koga.
 - Last updated: 2026-12-24
 
+## [AW-15] Nuzlocke Mode
+- Source: PF-7
+- Status: In progress (rules implemented and checked in the emulator; not played past Lt. Surge)
+- Context (branch feature/nuzlocke-mode):
+  - Third option in the bedroom's mode menu (data/maps/PalletTown_PlayersHouse_2F/scripts.inc:46). It sets `FLAG_SYS_HARD_MODE` and `FLAG_SYS_NUZLOCKE_MODE` (include/constants/flags.h:1380), so every Hard Mode rule (AW-11) applies. The rules live in src/nuzlocke.c.
+  - The rules start with the Pokédex, because Oak hands out the first Poké Balls with it (`IsNuzlockeActive`, src/nuzlocke.c:16). Losing the lab battle, or fainting on Route 1 before that, has no lasting effect.
+  - One encounter per area (spec, user 2026-12-24). An area is the "met at" name on the summary screen (`GetCurrentRegionMapSectionId`), so grass, water, fishing and all floors under one name share it. The first wild Pokémon uses it up whether it is caught or not. A species already caught in the Pokédex only uses it up if it is caught again, which the player may choose to do (user decision, 2026-12-24; `NuzlockeRegisterCatch`, src/battle_script_commands.c). Shiny Pokémon can always be caught and never use up an area. Static Pokémon (Snorlax, the legendaries) follow the area rule like any other (user decision, 2026-12-24). Used areas are stored in 16 bytes of the save that were unused (`nuzlockeAreasUsed`, include/global.h:820), so the save layout is the same.
+  - In a used area, balls are refused, and not used up, from the bag (src/item_use.c:769) and in the Safari Zone (src/battle_main.c:3236). Tower ghosts don't count, because they can't be caught.
+  - Death is permanent. A Pokémon at 0 HP after a battle or from poison gets a flag in its own data (`isDead`, include/pokemon.h:115; 1 of 4 unused bits), which stays with it in the PC and the save. Pokémon Centers, Revives, Rare Candies and the PC leave it at 0 HP, and it can't be given in an in-game trade.
+  - Whiteout: the first living Pokémon found in the PC swaps places with the first party member (`NuzlockeReplaceLostParty`, src/nuzlocke.c:112). With none left, the run is over: the game erases the save, says so, and resets to the title screen (user decision, 2026-12-24; src/field_screen_effect.c:423). The whole cartridge save is erased, Hall of Fame included, before the message, so a reset can't prevent it. A run that was never saved erases nothing, because the save then belongs to another game (`gDifferentSaveFile`). The mode's description in the bedroom warns about it.
+  - Nick (Cerulean) and Yang (Route 19) heal the party after a loss in the other modes. Here such a loss is a normal whiteout, and they can be battled again.
+  - Experience stops at the next gym's level cap (user decision, 2026-12-25; `NuzlockeLimitExpGain`, src/nuzlocke.c:167). Before, a run could be locked out for good: the few Pokémon left passed the cap (AW-11), and nothing else could be raised.
+    - The cap is the lowest one among the leaders not beaten yet (`GetNextGymLevelCap`, src/field_specials.c:2653), so it follows the trainer data. There is none inside the gym of an unbeaten leader, or after the eighth badge.
+    - A gain that would pass the cap is cut to land on it. A Pokémon at the cap gets nothing and its share is lost, as at L100 (user decision). Rare Candies have no effect and are not used up. The Day Care stops at the cap too.
+    - The officials still check levels (user decision). Beating a later gym first can therefore still leave the party over the cap of an earlier one, such as Koga before Erika, and so can a wild Pokémon caught above it.
+    - Hard Mode is unchanged. There, no experience at the cap was rejected (AW-11).
+    - Verified in the emulator, with foe levels, candies and Day Care steps set in memory: a large gain cut to L13, nothing after that, a partner's share halved, normal experience in Pewter Gym up to L14, L20 as the next cap after Brock, candies below and at the cap, the Route 5 Day Care below the cap (stops at 31, Erika's) and above it (no gain), and Hard Mode without the stop.
+  - The playtest tool's `intro` takes `NUZLOCKE`, and its `heal` accepts dead Pokémon.
+  - Verified in the emulator, some cases with the flag, HP, poison or boxes set in memory: the menu and its text; a lost lab battle; encounters on Route 1 (first, second, duplicate, new species after a duplicate); on Route 15, running from a duplicate and catching one, and a shiny caught in a used and in an open area (made shiny in memory); in the Safari Zone, a refusal and a ball thrown at a duplicate; deaths from poison and in battle; healing at a Center; Revive, Rare Candy, Moon Stone and Super Potion on a dead Pokémon; PC deposit and withdrawal; save and reload; whiteout with and without Pokémon in the PC; the save erased at the end of a saved run, kept for a run that was never saved, and kept when the PC still has Pokémon; losing to Yang in this mode and in Hard Mode.
+- Playtest (2026-12-25, six runs; details in (local, gitignored) `playtests/2026-12-25-REPORT-nuzlocke.md`): none got past Mt. Moon, so Koga is untested. The rules themselves worked in normal play.
+- Playtest with the experience stop (2026-12-25 on 771676c14, three runs; details in (local, gitignored) `playtests/2026-12-25-REPORT-nuzlocke-2.md`):
+  - The stop works. In 987 battles nothing passed the cap outside a gym, and no run was refused at a gym for its levels. Brock was beaten in all three without a loss in the gym.
+  - None reached Koga: one ended at Ben (Mt. Moon), one after Misty, one at Lt. Surge with two badges. Each time, one strong and fast Pokémon killed the whole team (Porygon, Starmie, Raichu).
+  - After losing the main team, the PC fallback works but did not save a run: what is left is far below the next opponents, and most encounters are used.
+- Rechecked after merging dev 0889c6ec6 (AW-17), in the emulator with HP, poison and boxes set in memory: a new game with a colour in this mode; the end of a run with the save erased, and with the save kept for a run that was never saved; a whiteout with a full party of six and one Pokémon in the PC; 45 wild battles without experience for a Pokémon at the cap, while one below it grew.
+- Remaining:
+  - Play past Lt. Surge, through Koga at least.
+  - Not handled: dead Pokémon can still use field moves (kept on purpose, so that nobody gets stuck without Surf), and can be left at the Day Care or traded by link. Gifts and trades are free. Pokémon at the Day Care don't count as left when a run ends, so the save is erased even if a living one is there (user decision, 2026-12-24); Eggs don't count either. A reset or power-off between the lost battle and the erasing (a few seconds) still avoids it. Mail held by the first party member is lost in the whiteout swap. Trainer Tower and link battles don't kill.
+  - Not tested: anything after Lt. Surge, double battles and the Four Island Day Care with the experience stop, surfing and fishing encounters, scripted and roaming Pokémon, ghosts, in-game trades, Nick, mail, Trainer Tower.
+- Last updated: 2026-12-25
+
 ## [AW-16] Lantern and Oil (Flash alternative)
 - Source: PF-3
 - Status: Needs testing (tested in the emulator; not yet in a full playthrough)

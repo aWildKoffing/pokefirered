@@ -21,6 +21,7 @@
 #include "link_rfu.h"
 #include "load_save.h"
 #include "m4a.h"
+#include "nuzlocke.h"
 #include "party_menu.h"
 #include "pokeball.h"
 #include "pokedex.h"
@@ -2283,6 +2284,7 @@ static void BattleStartClearSetData(void)
     gBattleScripting.animTargetsHit = 0;
     gBattleScripting.expOnCatch = FlagGet(FLAG_SYS_EXP_ON_CATCH) && !FlagGet(FLAG_SYS_HARD_MODE);
     gBattleScripting.monCaught = FALSE;
+    gBattleScripting.nuzlockeCatch = NuzlockeRegisterEncounter();
     gLeveledUpInBattle = 0;
     gAbsentBattlerFlags = 0;
     gBattleStruct->runTries = 0;
@@ -3231,6 +3233,14 @@ static void HandleTurnActionSelectionState(void)
                     MarkBattlerForControllerExec(gActiveBattler);
                     break;
                 case B_ACTION_SAFARI_BALL:
+                    if (gBattleScripting.nuzlockeCatch == NUZLOCKE_CATCH_AREA_USED)
+                    {
+                        gSelectionBattleScripts[gActiveBattler] = BattleScript_PrintNuzlockeCantCatch;
+                        gBattleCommunication[gActiveBattler] = STATE_SELECTION_SCRIPT;
+                        *(gBattleStruct->selectionScriptFinished + gActiveBattler) = FALSE;
+                        *(gBattleStruct->stateIdAfterSelScript + gActiveBattler) = STATE_BEFORE_ACTION_CHOSEN;
+                        return;
+                    }
                     if (IsPlayerPartyAndPokemonStorageFull())
                     {
                         gSelectionBattleScripts[gActiveBattler] = BattleScript_PrintFullBox;
@@ -3791,7 +3801,7 @@ static void HandleEndTurn_BattleLost(void)
     {
         if (gBattleTypeFlags & BATTLE_TYPE_TRAINER && GetTrainerBattleMode() == TRAINER_BATTLE_EARLY_RIVAL)
         {
-            if (GetRivalBattleFlags() & RIVAL_BATTLE_HEAL_AFTER)
+            if (GetRivalBattleFlags() & RIVAL_BATTLE_HEAL_AFTER && !IsNuzlockeActive())
                 gBattleCommunication[MULTISTRING_CHOOSER] = 1; // Dont do white out text
             else
                 gBattleCommunication[MULTISTRING_CHOOSER] = 2; // Do white out text
@@ -3925,6 +3935,7 @@ static void WaitForEvoSceneToFinish(void)
 
 static void ReturnFromBattleToOverworld(void)
 {
+    NuzlockeKillFaintedMonsAfterBattle();
     if (!(gBattleTypeFlags & BATTLE_TYPE_LINK))
     {
         RandomlyGivePartyPokerus(gPlayerParty);

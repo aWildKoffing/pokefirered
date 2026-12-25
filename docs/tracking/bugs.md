@@ -19,7 +19,7 @@ Format per entry:
 ## Open
 
 ## [BG-5] Rival uses Kanto-starter teams from Pokémon Tower onward when the player chose Johto/Hoenn
-- Status: Open
+- Status: Needs testing
 - Severity: Med
 - Repro:
   1. New game, JOHTO set, take Cyndaquil. The rival takes Totodile.
@@ -32,6 +32,13 @@ Format per entry:
 - Tracking: this is the open "Remaining" item in AW-5. No longer blocked: AW-10 (commit 5f02b6b29) added the runtime party lookup, so no new trainer IDs or script branches are needed.
 - Seen again 2026-12-24 on bbd349437, at the Tower: Torchic player, Wartortle L33; Treecko and Chikorita players, Charmeleon L33; Mudkip player, Venusaur L33.
 - Proposed fix: add Totodile/Chikorita/Cyndaquil/Mudkip/Treecko/Torchic parties for Tower, Silph, Route 22 (late) and Champion (first fight and rematch) to trainer_parties.h, and one entry per battle and starter type to `gRivalPartyVariants` (src/data/rival_parties.h). The BG-4 evolution fix is merged, so nothing blocks this.
+- Fix (e84cfc3cf, branch `fix/bg5-rival-late-parties`): added 30 parties to src/data/trainer_parties.h (from :5643, `sParty_RivalPokemonTowerTotodile`, to :11513, `sParty_ChampionRematchTorchic`) and 15 entries to `gRivalPartyVariants` (src/data/rival_parties.h:66-140).
+  - Each party copies the Kanto one (levels, IVs, items, other Pokémon) and changes only the starter. Kanto parties are unchanged.
+  - Starter stages follow the evolution levels. The Tower starter is now L33, so it is Feraligatr or Meganium (evolve at 30 and 32), not Croconaw as expected above; the other four are middle stages. All are final stages from Silph on, where the ace is L43 since 05567b202.
+  - The user approved the 18 movesets for Route 22 (late), Champion and rematch on 2026-12-24. All moves are legal by level-up, TM or tutor.
+  - Verified in the emulator on e84cfc3cf: all 45 battles (5 battles, 9 rival starters) load the species, levels and moves in the source. They were started from their battle scripts on a badge 5 save with the starter variables set, not reached in play.
+  - Verified in play, on the same parties before the branch was moved to the current dev: a Mudkip save beat the rival at the Tower through the normal trigger. He used Grovyle L33, and the prize money and the scene after the battle worked.
+  - Not tested: reaching Silph, Route 22 (late) and the Champion in play, and the difficulty of the new teams.
 - Added: 2026-12-22
 
 ## [BG-11] Pokédex rewards broken since KANTO_DEX_COUNT became 251 (Oak's rating, diploma, Trainer Card star)

@@ -17,7 +17,14 @@ extern const u8 PokedexRating_Text_LessThan110[];
 extern const u8 PokedexRating_Text_LessThan120[];
 extern const u8 PokedexRating_Text_LessThan130[];
 extern const u8 PokedexRating_Text_LessThan140[];
-extern const u8 PokedexRating_Text_LessThan150[];
+extern const u8 PokedexRating_Text_LessThan160[];
+extern const u8 PokedexRating_Text_LessThan180[];
+extern const u8 PokedexRating_Text_LessThan200[];
+extern const u8 PokedexRating_Text_LessThan225[];
+extern const u8 PokedexRating_Text_LessThan250[];
+extern const u8 PokedexRating_Text_LessThan275[];
+extern const u8 PokedexRating_Text_LessThan300[];
+extern const u8 PokedexRating_Text_NearlyComplete[];
 extern const u8 PokedexRating_Text_Complete[];
 
 u16 GetPokedexCount(void)
@@ -81,8 +88,29 @@ static const u8 *GetProfOaksRatingMessageByCount(u16 count)
     if (count < 140)
         return PokedexRating_Text_LessThan140;
 
+    if (count < 160)
+        return PokedexRating_Text_LessThan160;
+
+    if (count < 180)
+        return PokedexRating_Text_LessThan180;
+
+    if (count < 200)
+        return PokedexRating_Text_LessThan200;
+
+    if (count < 225)
+        return PokedexRating_Text_LessThan225;
+
+    if (count < 250)
+        return PokedexRating_Text_LessThan250;
+
+    if (count < 275)
+        return PokedexRating_Text_LessThan275;
+
+    if (count < 300)
+        return PokedexRating_Text_LessThan300;
+
     if (!HasAllMons())
-        return PokedexRating_Text_LessThan150;
+        return PokedexRating_Text_NearlyComplete;
 
     gSpecialVar_Result = TRUE;
     return PokedexRating_Text_Complete;

@@ -60,7 +60,8 @@ on from the same frame. Quote commands that take an argument ("goto 6,8").
   time                in-game play time
   bag                 money and items
   menu ENTRY          open pokedex, pokemon, bag, card, save or option from Start
-  use ITEM N          use an item on party member N, in the field or in battle
+  use ITEM N [MOVE]   use an item on party member N, in the field or in battle;
+                      an Ether or PP Up goes to its move 1-4 (default 1)
   switch N            in battle, change to party member N and stop at the next turn
   lead N|NAME         move party member N to the front, swapping places
   shop                what the clerk in this Mart sells (you must be in one)
@@ -104,11 +105,13 @@ AVOID_EFFECTS = {7, 8, 26, 38, 89, 92, 144, 158, 161, 170}
 SLOW_EFFECTS = {39, 75, 80, 145, 151, 155}
 LOW_HP = 0.3
 HMS = {15, 19, 57, 70, 148, 127, 249, 291}  # cannot be forgotten
-CUT = 15
+CUT, SURF = 15, 57
+WATER = {0x10, 0x11, 0x12, 0x15, 0x1A, 0x1B}  # tiles a surfing Pokemon can cross
 FLASH_ACTION = 18  # its entry in the party menu's list of actions
 SUBSTRUCTS = 'GAEM GAME GEAM GEMA GMAE GMEA AGEM AGME AEGM AEMG AMGE AMEG EGAM EGMA EAGM EAMG EMGA EMAG MGAE MGEA MAGE MAEG MEGA MEAG'.split()
 POTIONS = {'POTION': 20, 'SUPER POTION': 50, 'FRESH WATER': 50, 'SODA POP': 60, 'LEMONADE': 80, 'HYPER POTION': 200}
 HEALERS = {*POTIONS, 'MAX POTION', 'FULL RESTORE', 'MOOMOO MILK', 'ENERGYPOWDER', 'ENERGY ROOT'}
+PP_ITEMS = {'ETHER', 'MAX ETHER', 'PP UP', 'PP MAX'}  # these ask which move to restore
 # Healing in battle is rationed, so that a stretch that is too hard shows up as losses.
 POTIONS_PER_BATTLE, POTIONS_PER_MON = 3, 1
 # Battles that the player, not the autopilot, fights turn by turn.
@@ -1135,6 +1138,11 @@ class Game:
                     warps={(x, y): (group, num, warp) for x, y, _, warp, num, group in warps}, warp_list=warps)
 
     def plan(self, goal, avoid=()):
+        """Shortest route to a goal tile. Crosses water only if there is no dry route and a party member can Surf."""
+        path = self.search(goal, avoid, self.surfing())
+        return self.search(goal, avoid, True) if path is None and self.can_surf() else path
+
+    def search(self, goal, avoid, water):
         """Shortest route from here, over any number of maps, to a tile where goal(ids, x, y, tile)."""
         world = {}
 
@@ -1224,8 +1232,13 @@ class Game:
                     there = look(n, nx, ny)
                     if not there or there[0]:
                         continue
-                elif there[0] or (elev and there[1] not in (0, 15, elev)):
+                elif there[0]:
                     continue
+                elif elev and there[1] not in (0, 15, elev):
+                    onto = elev == 3 and there[1] == 1 and there[2] in WATER
+                    ashore = elev == 1 and there[1] == 3 and here and here[2] in WATER
+                    if not (water and (onto or ashore)):
+                        continue
                 if (nx, ny) in n['blocked'] or (at, nx, ny) in avoid:
                     continue
                 if there[2] in SPINS:  # slide until a stop tile or a wall
@@ -1297,6 +1310,11 @@ class Game:
             d, after = path.pop(0)
             if self.cut_ahead(d) and not self.cut(d):
                 return False
+            if self.surf_ahead(d):
+                if not self.surf(d):
+                    return False
+                path = self.plan(goal, avoid)
+                continue
             src = self.map_id(), *self.player()[:2]
             why = self.step(d)
             self.spot_items()
@@ -1631,9 +1649,9 @@ class Game:
                 self.run(60)
         return not trapped
 
-    def use_item(self, name, slot):
-        """Use something from the ITEMS pocket on a party member."""
-        used = self.do_item(name, self.key_of(slot))
+    def use_item(self, name, slot, move=0):
+        """Use something from the ITEMS pocket on a party member (and on one of its moves)."""
+        used = self.do_item(name, self.key_of(slot), move)
         if used is None:
             return
         print(f'used {name}' if used else f'{name} had no effect')
@@ -1644,7 +1662,7 @@ class Game:
         m = self.party()[slot]
         print(f"  {m['name']} HP {m['hp']}/{m['top']} {m['status']}")
 
-    def do_item(self, name, key):
+    def do_item(self, name, key, move=0):
         """True if the item was used up, False if it did nothing, None if we could not try."""
         fighting = self.in_battle()
         stock = lambda: next((n for item, n in self.pockets()[1]['items'] if item == name), 0)
@@ -1694,6 +1712,11 @@ class Game:
         self.run(20)
         self.party_cursor(self.menu_slot(key))
         self.tap('A')
+        if name in PP_ITEMS and self.until(lambda: self.task('Task_HandleRestoreWhichMoveInput') is not None):
+            self.run(20)
+            for _ in range(move):
+                self.tap('DOWN')
+            self.tap('A')
         for n in range(30):
             self.run(40)
             if stock() < before:
@@ -2313,6 +2336,32 @@ class Game:
         print('  cut down a tree')
         return True
 
+    def surfing(self):
+        return bool(self.get('B', 'gPlayerAvatar') & 8)
+
+    def can_surf(self):
+        return self.flag(self.sys_flags + 0x24) and any(SURF in self.mon(i)['moves'] for i in range(len(self.party())))
+
+    def surf_ahead(self, d):
+        x, y = self.player()[:2]
+        ahead = self.tile(x + DIRS[d][1], y + DIRS[d][2])
+        return bool(not self.surfing() and ahead and ahead[2] in WATER and self.can_surf())
+
+    def surf(self, d):
+        self.face(d)
+        with contextlib.redirect_stdout(io.StringIO()):
+            for _ in range(4):
+                if self.surfing() or self.talk(20) != 'choice':
+                    break
+                self.tap('A')
+                self.run(60)
+            self.until(lambda: self.surfing() and self.free(), 900)
+            self.settle(600)
+        if not self.surfing():
+            return print('could not surf here; take a screenshot')
+        print('  surfing')
+        return True
+
     def open_storage(self, option):
         """Walk to this Pokemon Center's PC and open SOMEONE'S PC on a main-menu option (0 withdraw, 1 deposit)."""
         home, w, h = self.map_id(), *self.get('ii', 'VMap')
@@ -2667,7 +2716,7 @@ def execute(g, line):
             g.tap('A')
             g.run(200)
     elif cmd == 'use':
-        g.use_item(args[0].replace('_', ' '), g.slot_of(args[1]))
+        g.use_item(args[0].replace('_', ' '), g.slot_of(args[1]), int(args[2]) - 1 if len(args) > 2 else 0)
     elif cmd == 'switch':
         g.switch(int(args[0]) - 1)
     elif cmd == 'lead':

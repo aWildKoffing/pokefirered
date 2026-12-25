@@ -1366,11 +1366,11 @@ static const u8 *const sListMenuLabels[][13] = {
     },
     [LISTMENU_GAME_CORNER_TM_PRIZES] =
     {
-        gText_Tm13_2500Coins,
-        gText_Tm23_1800Coins,
-        gText_Tm24_2500Coins,
-        gText_Tm30_2500Coins,
-        gText_Tm35_2500Coins,
+        gText_Tm13_3500Coins,
+        gText_Tm23_2500Coins,
+        gText_Tm24_3500Coins,
+        gText_Tm30_3500Coins,
+        gText_Tm35_3500Coins,
         gText_Tm02_3500Coins,
         gText_NoThanks_2,
     },

@@ -17386,7 +17386,7 @@
               {
                 "min_level": 27,
                 "max_level": 27,
-                "species": "SPECIES_SEAKING"
+                "species": "SPECIES_AZUMARILL"
               }
             ]
           },
@@ -18088,7 +18088,7 @@
               {
                 "min_level": 22,
                 "max_level": 27,
-                "species": "SPECIES_PSYDUCK"
+                "species": "SPECIES_CHINCHOU"
               },
               {
                 "min_level": 22,
@@ -18098,7 +18098,7 @@
               {
                 "min_level": 22,
                 "max_level": 25,
-                "species": "SPECIES_CHINCHOU"
+                "species": "SPECIES_PSYDUCK"
               },
               {
                 "min_level": 22,
@@ -18108,7 +18108,7 @@
               {
                 "min_level": 28,
                 "max_level": 28,
-                "species": "SPECIES_GOLDUCK"
+                "species": "SPECIES_LANTURN"
               }
             ]
           },
@@ -19963,9 +19963,9 @@
                 "species": "SPECIES_TENTACRUEL"
               },
               {
-                "min_level": 30,
-                "max_level": 30,
-                "species": "SPECIES_LANTURN"
+                "min_level": 26,
+                "max_level": 28,
+                "species": "SPECIES_VAPOREON"
               }
             ]
           },

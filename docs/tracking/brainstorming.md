@@ -65,10 +65,10 @@ Format per entry:
 - Maturity: Forming (in progress)
 - Code state (dev at 8f19d8e36 vs vanilla `src/data/wild_encounters.json` at origin/master 4f5fe2a, FireRed tables):
   - Touched (land only), 36 tables, typically 3-6 → 8-12 species including 1-7 Johto: Route 1-11, 22, 24, 25, Viridian Forest, Mt Moon 1F/B1F/B2F, Diglett's Cave B1F, Rock Tunnel 1F/B1F, Power Plant, Pokémon Tower 3F-7F, and since 519942484 (PR 4) Route 12-18 and 21 North/South.
-  - Levels of the newest tables, raised on 2026-12-24 (AW-7): Route 12 L25-32, Route 13 L30-34, Route 14 L31-35, Route 15 L32-36, Route 16 L25-29, Route 17 L32-36, Route 18 L32-37; Route 21 still L28-31 (vanilla: L22-30 on 12-15, L18-25 on 16, L20-29 on 17-18, L17-28 on 21). Not balance-tested.
-  - Light pass only: Pokémon Tower 3F-7F went 3 → 5 species each (+2 Johto ghosts/darks). Power Plant species expanded but levels left at vanilla 22-35.
-  - Untouched — land: Route 23, Safari Zone (all 4), Seafoam Islands, Pokémon Mansion, Victory Road, Cerulean Cave, Mt Ember, all Sevii Islands.
-  - Water: surfing and fishing species and levels revised for the Kanto routes and cities (PR 35). Levels on Routes 12-13, in Fuchsia and in the Safari Zone then raised to follow the grass (AW-7); Safari Zone water species are still vanilla. Untouched: Route 23, Seafoam Islands, Cerulean Cave, all Sevii Islands, and every rock smash table.
+  - Levels of the newest tables, raised on 2026-12-24 (AW-7): Route 12 L25-32, Route 13 L30-34, Route 14 L31-35, Route 15 L32-36, Route 16 L25-29, Route 17 L32-36, Route 18 L32-37; Route 21 L36-39 (vanilla: L22-30 on 12-15, L18-25 on 16, L20-29 on 17-18, L17-28 on 21). Not balance-tested.
+  - Light pass only: Pokémon Tower 3F-7F went 3 → 5 species each (+2 Johto ghosts/darks). Power Plant species expanded, levels raised from L22-35 to L30-43 (AW-7).
+  - Untouched — land: Route 23, Victory Road, Cerulean Cave, Mt Ember, all Sevii Islands. Levels raised but species still vanilla: Safari Zone (all 4), Seafoam Islands (L30-44), Pokémon Mansion (L34-45).
+  - Water: surfing and fishing species and levels revised for the Kanto routes and cities (PR 35). Levels on Routes 12-13, in Fuchsia and in the Safari Zone then raised to follow the grass (AW-7); Safari Zone water species are still vanilla. Routes 19-21, Pallet and Cinnabar raised by 6 levels, and Seafoam B3F-B4F raised with vanilla species (AW-7). Untouched: Route 23, Cerulean Cave, all Sevii Islands, and every rock smash table.
   - LeafGreen: only `sRoute5_LeafGreen` differs from vanilla. Every other LG table is vanilla.
 - Concrete starting point: the remaining land tables in story order: Safari Zone → Seafoam Islands → Pokémon Mansion → Route 23 → Victory Road. Then the untouched water tables and a rock smash pass.
 - Open questions: Do LeafGreen tables matter (FR-only build?), and if not, should the stray LG Route 5 edit be reverted? Is the Pokémon Tower's narrow pool intentional (theme) or unfinished?
@@ -77,6 +77,7 @@ Format per entry:
   - 2026-12-22: Inventory refreshed after the phase 1 grass rework (519942484).
   - 2026-12-24: Route 12-18 levels settled: raised to keep vanilla's gap below the route trainers (AW-7).
   - 2026-12-24: Water inventory refreshed after PR 35.
+  - 2026-12-24: Levels after Koga raised together with the trainers there (AW-7).
 - Added: 2026-12-20
 
 ## [BR-5] Trainer battle revision + level/XP curve analysis
@@ -91,3 +92,12 @@ Format per entry:
 - Refinement log:
   - 2026-12-20: Captured; state derived from the repo diff and the `xp-difficulty-curves/` folder.
 - Added: 2026-12-20
+
+## [BR-6] Harder Victory Road and a stronger League
+- Concept: Reimagine Victory Road with trainers that are really hard, and raise the Elite 4 and the first Champion battle, ideally to the mid or late 60s. Related to AW-7.
+- Maturity: Fleeting
+- Current state: the first Champion's ace is L63, the Elite 4's L54-60, Victory Road trainers average L43, Giovanni L55 since AW-7.
+- Open questions: How the player gets to the 60s. A party of four leaves Blaine at about L51 in the xp_curve model, L52 to L60 takes about 310,000 exp for the four, and Victory Road gives about 63,000 today, so harder trainers there will not be enough alone. Whether the player should be close to the Champion's level at all. What Victory Road should look like.
+- Refinement log:
+  - 2026-12-24: Captured from the user while setting the levels of Blaine and Giovanni.
+- Added: 2026-12-24

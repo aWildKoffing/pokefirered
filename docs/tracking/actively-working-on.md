@@ -289,3 +289,16 @@ Format per entry:
 - Remaining:
   - Not tested: a playthrough. Link play is out of scope (user decision, 2026-12-25): partners see Red or Leaf, and in link rooms other players are drawn as your character.
 - Last updated: 2026-12-25
+
+## [AW-19] Tool for player character art
+- Source: ad-hoc (user request, 2026-12-25), follow-up of AW-18
+- Status: Needs testing
+- Context (branch feature/player-character-tool, off dev b5e66a4f6):
+  - `tools/player_characters/player_characters.py` turns the local scripts that made AW-18's map art into one tool. `make` builds a character's map sprites, palettes and credits run from settings in `characters.py`; `look`, `check` and `sheet` help to write the settings and review the result, and `save` puts a character into a copy of a .sav for testing. Usage: tools/player_characters/README.md.
+  - `.claude/skills/player-characters/SKILL.md`: the workflow, what the user's reviews of AW-18 taught about back sprites, and how to check a throw in the game.
+  - Has settings for the seven characters made that way. Brendan, May and the boy Cooltrainer were made differently, so they only have `check` and `sheet`. Portraits and back sprites stay hand-drawn.
+  - No game code or art changed.
+  - Verified: `make` reproduces all 77 files of the seven characters exactly. `check --rom` finds no problems in the ten characters, and all 770 map frames match the built ROM. Planted mistakes (missing file, wrong size, wrong palette, too many colors, empty frame, changed pixel against the ROM, no recolorable clothes) are all reported. A trial Picnicker, not kept, got every map frame from 12 lines of settings. Saves made with `save` load, and show the character on the Trainer Card, in a trainer, a wild and a Safari battle.
+- Remaining:
+  - Not tested: the credits settings with a new head, and using the tool for a character that goes into the game.
+- Last updated: 2026-12-25

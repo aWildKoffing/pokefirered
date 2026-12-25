@@ -31,7 +31,9 @@ Two rules make the colour choice and the shared sprites work:
 - **Clothes** that change colour use positions 11 (light) and 12 (dark) in the map, back and credits images, and 12 and 13 in the portrait. Nothing else may use them there: give the portrait's Poké Ball a red of its own.
 - **Map palette** positions 6, 7, 9, 10 and 15 must stay as they are, because the surf blob and the Fly bird use them.
 
-Missing map frames can be made from Red's, with the character's head and Red's clothes recoloured. Red's face is one pixel lower than an NPC's. For back sprites, start from an official one: `graphics/trainers/back_pics` here and in pokeemerald. The Cooltrainer's is based on Steven's, with new hair and cuffs. The hand of the first throw frame must fit the held Safari Ball, which is drawn behind it at `heldBallX`, `heldBallY` (src/player_character.c); Red's and Leaf's hands fit 23,11 and 23,13. Outline the shaded side in black and the lit side in a dark shade of its own colour, as Red's and Leaf's are. The throw frames are in one of two orders: most use `sBackAnims_RSBrendan` (throw x3, standing); the Hiker uses `sBackAnims_Pokedude` (standing, throw x3).
+[tools/player_characters](../tools/player_characters/README.md) makes the map images, their palettes and the credits run from an NPC's walking sprite and a few settings, and `check` finds wrong sizes and palettes in all of them. The portrait and the back sprite are drawn by hand.
+
+For back sprites, start from an official one: `graphics/trainers/back_pics` here and in pokeemerald. The Cooltrainer's is based on Steven's, with new hair and cuffs. The hand of the first throw frame must fit the held Safari Ball, which is drawn behind it at `heldBallX`, `heldBallY` (src/player_character.c); Red's and Leaf's hands fit 23,11 and 23,13. Outline the shaded side in black and the lit side in a dark shade of its own colour, as Red's and Leaf's are. The throw frames are in one of two orders: most use `sBackAnims_RSBrendan` (throw x3, standing); the Hiker uses `sBackAnims_Pokedude` (standing, throw x3).
 
 ## 2. Code
 

@@ -220,7 +220,7 @@ Format per entry:
 ## [AW-17] Colour choice for Red and Leaf
 - Source: PF-5
 - Status: Needs testing (implemented and checked in the emulator; no playthrough yet)
-- Context (branch feature/player-colours, off dev eb719f67c):
+- Context (fca0444c3, PR 41; branch feature/player-colours, off dev eb719f67c):
   - After boy or girl, Oak asks for a colour: red (the original), blue, green, purple or black (four extra colours chosen by the user 2026-12-25). The picture changes with the cursor (`Task_OakSpeech_AskPlayerColor`, src/oak_speech.c:1335). It recolours Red's cap and vest, and Leaf's skirt and hat trim.
   - Saved in `playerColor` (include/global.h:345), a byte that was unused, so the save layout is the same. Older saves have 0 there and stay red.
   - The colours are in one table (src/player_color.c). They replace two entries (five in Oak's speech) after each player palette is loaded, so there are no new palette files. The surf blob and Fly bird share the map palette but do not use those entries.

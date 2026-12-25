@@ -8,6 +8,8 @@ grep -rnE "ROCKET_ADMIN\b|RocketAdmin\b|rocket_admin" spritesheet_rules.mk inclu
 
 Line numbers below are from when this was written. If they have moved, search for the names.
 
+**Quick way:** once the art is drawn, `python3 tools/npc_characters/npc_characters.py add NAME --map --text male --portrait` makes the changes in steps 2 and 5 (and 7, with `--own-palette`), and `check NAME --rom` looks for mistakes after a build. See [tools/npc_characters](../tools/npc_characters/README.md). The steps below explain what they do. For a character the player controls, see [adding_player_characters.md](adding_player_characters.md).
+
 ## 1. Draw the PNG
 
 Copy an existing sprite that already uses the palette you want and has nine frames (blue: `bill`, white: `rocket_m`), then edit the copy:
@@ -86,10 +88,10 @@ There is no build rule to add. In each file, copy the last entry and rename it:
 | File | Add |
 |---|---|
 | `include/constants/trainers.h:169` | `TRAINER_PIC_...` with the next number |
-| `include/graphics.h:2594` and `:2754` | `extern` lines for the image and the palette |
+| `include/graphics.h:2594` and `:2764` | `extern` lines for the image and the palette |
 | `src/data/graphics/trainers.h:445` | The image and palette data |
-| `src/data/trainer_graphics/front_pic_tables.h:157`, `:310` and `:469` | One more `{.size = 8, .y_offset = 1}` line at the end of `gTrainerFrontPicCoords`, a `TRAINER_SPRITE` and a `TRAINER_PAL` |
-| `src/data/trainer_graphics/front_pic_anims.h:741` and `:926` | `sAnims_...`, and its table entry |
+| `src/data/trainer_graphics/front_pic_tables.h:167`, `:320` and `:489` | One more `{.size = 8, .y_offset = 1}` line at the end of `gTrainerFrontPicCoords`, a `TRAINER_SPRITE` and a `TRAINER_PAL` |
+| `src/data/trainer_graphics/front_pic_anims.h:741` and `:976` | `sAnims_...`, and its table entry |
 
 The `gTrainerFrontPicCoords` lines have no names, so that one is easy to miss. The table needs one line per portrait.
 
@@ -101,9 +103,9 @@ The class is the title before the trainer's name in battle. Example: `TRAINER_CL
 
 | File | Add |
 |---|---|
-| `include/constants/trainers.h:298` | `TRAINER_CLASS_...` with the next number |
+| `include/constants/trainers.h:318` | `TRAINER_CLASS_...` with the next number |
 | `src/data/text/trainer_class_names.h:110` | The title, 12 characters at most |
-| `src/battle_main.c:469` | Prize money: 4 x the level of the last Pokemon x this number. Without an entry it is 5. |
+| `src/battle_main.c:470` | Prize money: 4 x the level of the last Pokemon x this number. Without an entry it is 5. |
 
 Use it by setting `.trainerClass` on a trainer in `src/data/trainers.h`.
 
@@ -115,7 +117,7 @@ Only when none of the four shared palettes fits. Example: Yang, because none of 
 |---|---|
 | `graphics/object_events/palettes/` | `NEW_NAME.pal`, with the colors in the same order as in the PNG, and `NEW_NAME_reflection.pal`, a paler copy for reflections in water |
 | `src/data/object_events/object_event_graphics.h:124` | The two `gObjectEventPal_...` lines |
-| `src/event_object_movement.c:471` | Two `OBJ_EVENT_PAL_TAG_...` values, using the next free numbers |
-| `src/event_object_movement.c:502` | Both palettes in `sObjectEventSpritePalettes` |
-| `src/event_object_movement.c:605` and `:625` | The reflection list, and its entry in `gSpecialObjectReflectionPaletteSets`. Without them, the reflection shows the wrong colors. |
+| `src/event_object_movement.c:473` | Two `OBJ_EVENT_PAL_TAG_...` values, using the next free numbers |
+| `src/event_object_movement.c:505` | Both palettes in `sObjectEventSpritePalettes` |
+| `src/event_object_movement.c:608` and `:628` | The reflection list, and its entry in `gSpecialObjectReflectionPaletteSets`. Without them, the reflection shows the wrong colors. |
 | `src/data/object_events/object_event_graphics_info.h:1502` | `.paletteTag` set to the new tag, and `.paletteSlot` to `PALSLOT_NPC_SPECIAL` |

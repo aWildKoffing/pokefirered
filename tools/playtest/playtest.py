@@ -45,6 +45,7 @@ on from the same frame. Quote commands that take an argument ("goto 6,8").
   teach TM39 N [SLOT] teach a TM or HM to member N, forgetting move 1-4
   flash               light up a dark cave with a Pokemon that knows Flash
   trashcans           solve Vermilion Gym's switches from the text on screen
+  push ID X,Y         push a Strength boulder to a tile, such as a floor switch or a hole
   doors               Silph Co.: open every Card Key door you can reach on this floor
   deposit N|NAME      in a Pokemon Center: put party member N in box 1 (gym party limits)
   withdraw SPECIES    in a Pokemon Center: take a Pokemon back from box 1
@@ -495,6 +496,76 @@ class Game:
             if why and why != 'blocked':
                 return print(f'stopped at {self.player()[:2]}: {why}')
         print('gave up at', self.player()[:2])
+
+    def boulder(self, local_id):
+        return next(((x, y) for _, raw, x, y in self.objects() if raw[8] == local_id and (raw[10], raw[9]) == self.map_id()), None)
+
+    def plan_push(self, local_id, goal):
+        """Steps that bring a boulder to a tile. Walking into it moves the boulder and leaves the player in place."""
+        others = {(x, y) for _, raw, x, y in self.objects() if raw[8] not in (local_id, 255) and not raw[2] & 1 and not raw[1] & 0x20}  # 255 is the player
+        others |= {w[:2] for w in self.warp_list() if self.tile(*w[:2])[2] not in EXITS} - {goal}  # exit mats are safe to stand on
+        x, y, _, elev = self.player()
+        start = (x, y, elev, self.boulder(local_id))
+        came, queue, tiles = {start: None}, collections.deque([start]), {}
+
+        def step(x, y, elev, d):
+            nx, ny = x + DIRS[d][1], y + DIRS[d][2]
+            for spot in ((x, y), (nx, ny)):
+                if spot not in tiles:
+                    tiles[spot] = self.tile(*spot)
+            here, there = tiles[x, y], tiles[nx, ny]
+            if not there or (nx, ny) in others or (nx, ny) != goal and there[0] or elev and there[1] not in (0, 15, elev):
+                return None
+            if d == EXITS.get(here[2]) or d in WALLS.get(here[2], '') or OPPOSITE[d] in WALLS.get(there[2], '') or there[2] in LEDGES:
+                return None
+            return nx, ny, elev if there[1] == 15 else there[1]
+
+        while queue:
+            node = queue.popleft()
+            x, y, elev, rock = node
+            if rock == goal:
+                path = []
+                while came[node]:
+                    node, d = came[node]
+                    path.append(d)
+                return path[::-1]
+            for d, (_, dx, dy, _) in DIRS.items():
+                if (x + dx, y + dy) == rock:
+                    moved = step(*rock, elev, d)
+                    new = moved and (x, y, elev, moved[:2])
+                else:
+                    moved = step(x, y, elev, d)
+                    new = moved and (*moved, rock)
+                if new and new not in came:
+                    came[new] = (node, d)
+                    queue.append(new)
+
+    def push(self, local_id, goal):
+        if not self.boulder(local_id) and not self.approach(local_id):
+            return print('no such boulder on this map now')
+        if not self.flag(self.sys_flags + 5):  # Strength has to be used once per map visit
+            self.talkto(local_id)
+            self.tap('A')
+            self.talk(200)
+        for _ in range(600):
+            rock = self.boulder(local_id)
+            if rock in (goal, None):
+                return print(f'boulder {local_id} is at {goal}' if rock else f'boulder {local_id} fell')
+            path = self.plan_push(local_id, goal)
+            if not path:
+                return print(f'cannot push boulder {local_id} from {rock} to {goal}; stand somewhere else, or leave the map to reset it')
+            for d in path:
+                why = self.step(d)
+                if why == 'blocked':  # a push
+                    self.run(40)
+                    if self.boulder(local_id) == rock:
+                        break
+                    rock = self.boulder(local_id)
+                elif why and not self.interrupted():
+                    return print(f'stopped at {self.player()[:2]}')
+                elif why:
+                    break
+        print('gave up pushing')
 
     def face(self, d):
         self.run(16)  # a player still finishing a step would walk instead of turning
@@ -2833,6 +2904,8 @@ def execute(g, line):
         g.nickname(line.split(None, 1)[1])
     elif cmd == 'save':
         g.save_game(*args)
+    elif cmd == 'push':
+        g.push(int(args[0]), tuple(int(v) for v in args[1].split(',')))
     elif cmd == 'check':
         g.check(tuple(int(v) for v in args[0].split(',')))
     elif cmd == 'catch':

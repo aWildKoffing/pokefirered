@@ -158,14 +158,25 @@ Format per entry:
 
 ## [AW-14] Mart stock and money sinks
 - Source: ad-hoc
-- Status: Needs testing (balance playtest)
+- Status: Needs testing (playtest passed 2026-12-24; decisions left)
 - Context: the 2026-12-24 playtests held ¥43,000-58,000 at Erika and ¥99,000-130,000 at Koga with little to spend it on. Changes (44fc80586, branch `feature/mart-expansion`):
   - PP items: Ether in every Mart from Cerulean on, Max Ether from Fuchsia on, Elixir from Saffron on, and Max Elixir in Cinnabar, the Sevii Islands, the Indigo Plateau and Trainer Tower. Celadon 3F keeps Ether, Max Ether and Elixir; its Max Elixir is gone, and PP Up moved to the 5F vitamin counter. Viridian, Pewter and the Two Island stall are unchanged.
-  - Celadon 2F TMs grow with the number of badges, whichever they are: 6 TMs, then 12, 18, 23, 31 and 34 at 4, 5, 6, 7 and 8 badges (data/maps/CeladonCity_DepartmentStore_2F/scripts.inc:46). One list, newest tier first; each badge count starts at its own label. Until 8 badges the clerk says that new TMs come in every so often.
-  - TM prices (src/data/items.json): 2000 for TM10, 17, 44, 45; 3000 for TM37; 4000 for TM01, 04, 06, 08, 19, 22, 31, 40, 42, 47; 5500 for TM29, 36; 7500 for TM26, 50. Selling them pays half, so found and gift copies are worth more too.
-  - Not sold on purpose: the six Game Corner TMs (TM02, 13, 23, 24, 30, 35), the three rooftop TMs (TM16, 20, 33), and TM09, 12, 32, 41, 46, 48, 49.
+  - Celadon 2F TMs grow with the number of badges, whichever they are: 7 TMs, then 13, 19, 24, 32 and 35 at 4, 5, 6, 7 and 8 badges (data/maps/CeladonCity_DepartmentStore_2F/scripts.inc:46). One list, newest tier first; each badge count starts at its own label. Until 8 badges the clerk says that new TMs come in every so often.
+  - TM prices (src/data/items.json): 2000 for TM10, 17, 44, 45, 46; 3000 for TM37; 4000 for TM01, 04, 06, 08, 19, 22, 31, 40, 42, 47; 5500 for TM29, 36; 7500 for TM26, 50. Selling them pays half, so found and gift copies are worth more too.
+  - Not sold on purpose: the six Game Corner TMs (TM02, 13, 23, 24, 30, 35), the three rooftop TMs (TM16, 20, 33), and TM09, 12, 32, 41, 48, 49.
   - Celadon 4F lists Moon and Sun Stones, but they are out of stock until `FLAG_DEFEATED_KOGA` (`IsItemOutOfStock`, src/shop.c).
+  - TM tiers changed after the playtest (user decision, 05b031fa8): TM46 Thief added at 4 badges for ¥2,000; TM42 Facade moved from 6 badges to 4, TM44 Rest from 4 to the first tier, TM40 Aerial Ace from 4 to 5, and TM06 Toxic from 5 to 6. Water Pulse, Shock Wave and Rock Tomb stay, because Celadon sells all eight leaders' TMs. Verified in the emulator: the list at 3-8 badges, and each of the five bought.
+  - Game Corner TM prizes raised after the playtest (user decision, 05b031fa8): TM13, 24, 30 and 35 cost 3,500 coins (¥58,000), up from 2,500; TM23 costs 2,500, up from 1,800 (data/maps/CeladonCity_GameCorner_PrizeRoom/scripts.inc:297, menu text in src/strings.c:440). TM02 and the Pokémon and item prizes are unchanged. Verified in the emulator: all six TMs bought at the exact price and refused one coin short, and one bought with ¥58,000 of coins.
   - Safari Balls removed from Fuchsia (BG-7). Poké Balls stay at ¥150 (user decision).
   - Verified in the emulator, with badges and money set in memory: TM count, top item and a purchase at 0 and 3-8 badges; Moon and Sun Stones refused before Koga and sold after; Ether in Cerulean, Vermilion, Lavender and Fuchsia; Max Ether and Elixir on 3F; PP Up on 5F. The other Marts were checked in the built ROM only.
-- Remaining: check in a full playthrough that players use the sinks and that the TM tiers don't make Sabrina, Blaine or Giovanni too easy.
+- Playtest (2026-12-24 on f9eea9b95; details in (local, gitignored) `playtests/2026-12-24-REPORT-aw14-marts.md`): run A, a new game to 8 badges; run B, an older save from 5 to 8 badges.
+  - TM tiers: no sign that they make Sabrina, Blaine or Giovanni too easy. No tier TM was used against the first two. Run B used Psychic against Giovanni, lost once at L40-52 and won at L43-52.
+  - Money: run A held ¥23,000 at Erika and ¥51,000 at Koga. After Koga it grew again, to ¥98,000 at 8 badges.
+  - PP items: PP was restored before six leader fights, twice with key moves at 0 PP.
+  - The Game Corner mattered more than the shelf. Each run spent ¥80,000 on coins. Thunderbolt (then 2,500 coins) beat three of Koga's four Pokémon with one Ampharos; Koga had taken 18 battles for 6 wins before.
+  - The 2,500-coin pack stays as it is. It is a convenience: the same coins cost ¥45,000 in 500 packs, so it saves ¥5,000 and unlocks nothing. What made Thunderbolt cheap was its prize cost, 2,500 coins against 4,000 in vanilla, so that was raised instead.
+  - Not tested: Elite Four, Sevii Islands, Hard Mode, the 7-badge shelf in play. Vitamins, PP Up, stones and Max Elixir were not bought.
+- Remaining:
+  - Check in a playthrough that a 3,500-coin TM is a real choice before Erika: run A reached Celadon with ¥58,944, and the older runs held ¥43,000-58,000 at Erika.
+  - Decide whether money needs a sink after Koga.
 - Last updated: 2026-12-24

@@ -99,7 +99,7 @@ When extending `playtest.py`:
 | New game | `new "intro NAME RIVAL [GIRL] [HARD]"` ends in the bedroom |
 | Name something | `type NAME` on the naming screen; `nickname NAME` after a catch |
 | Shop | in a Mart: `shop` lists the stock, `buy POTION*4 ANTIDOTE` |
-| Items | `bag`; `use POTION 1` in the field or in battle |
+| Items | `bag`; `use POTION 1` in the field or in battle; `use ETHER 1 3` restores move 3 |
 | Party order | `lead N` in the field, `switch N` in battle. Walking puts the weakest member first, so prefer names: `lead`, `deposit`, `use ITEM` and `teach` take a species |
 | Save in-game | `save [FILE]`, which also exports a .sav |
 | Start menu screens | `menu card` (or pokedex, pokemon, bag, option), then `shot` |
@@ -133,7 +133,9 @@ When extending `playtest.py`:
 - NPCs wander, so use `talkto` instead of coordinates.
 - Near a map border, objects from the neighbouring map are loaded too, with IDs that
   can repeat. `talkto` considers only the current map.
-- `goto` stays on one map; `travel` crosses them. Neither surfs, cuts or uses strength.
+- `goto` stays on one map; `travel` crosses them. `travel` surfs when there is no dry route, once a
+  party member knows Surf and Koga is beaten. Nothing uses Strength, and Seafoam's boulders block
+  the way from Route 20 to Cinnabar: `avoid SeafoamIslands_1F`, then go by Pallet Town.
 - `travel` fights wild Pokemon and trainers it meets. It hands back for low HP, a new
   move, a loss, new poison, a choice, or a script that turns it back. Read the text,
   act, and repeat it. It mentions item balls it passes; collect them with `talkto ID`.

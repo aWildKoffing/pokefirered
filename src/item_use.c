@@ -61,6 +61,7 @@ static void InitBerryPouchFromBattle(void);
 static void InitTeachyTvFromBag(void);
 static void Task_InitTeachyTvFromField(u8 taskId);
 static void Task_UseRepel(u8 taskId);
+static void Task_UseOil(u8 taskId);
 static void RemoveUsedItem(void);
 static void Task_UsedBlackWhiteFlute(u8 taskId);
 static void ItemUseOnFieldCB_EscapeRope(u8 taskId);
@@ -567,6 +568,34 @@ static void Task_UseRepel(u8 taskId)
         ItemUse_SetQuestLogEvent(QL_EVENT_USED_ITEM, NULL, gSpecialVar_ItemId, 0xFFFF);
         VarSet(VAR_REPEL_STEP_COUNT, ItemId_GetHoldEffectParam(gSpecialVar_ItemId));
         RemoveUsedItem();
+        DisplayItemMessageInBag(taskId, FONT_NORMAL, gStringVar4, Task_ReturnToBagFromContextMenu);
+    }
+}
+
+void FieldUseFunc_Oil(u8 taskId)
+{
+    if (!CheckBagHasItem(ITEM_LANTERN, 1))
+        DisplayItemMessageInBag(taskId, FONT_NORMAL, gText_NoLanternForOil, Task_ReturnToBagFromContextMenu);
+    else if (Overworld_GetFlashLevel() != 0)
+    {
+        PlaySE(SE_M_REFLECT);
+        gTasks[taskId].func = Task_UseOil;
+    }
+    else
+        // Not a dark cave, or already lit by FLASH or an earlier OIL
+        DisplayItemMessageInBag(taskId, FONT_NORMAL, gText_AlreadyBrightHere, Task_ReturnToBagFromContextMenu);
+}
+
+static void Task_UseOil(u8 taskId)
+{
+    if (!IsSEPlaying())
+    {
+        VarSet(VAR_OIL_STEP_COUNT, ItemId_GetHoldEffectParam(gSpecialVar_ItemId));
+        SetFlashLevel(0); // takes effect when the field is redrawn
+        // After the var is set, so that the Quest Log scene is lit
+        ItemUse_SetQuestLogEvent(QL_EVENT_USED_ITEM, NULL, gSpecialVar_ItemId, 0xFFFF);
+        RemoveUsedItem();
+        StringExpandPlaceholders(gStringVar4, gText_LanternLit);
         DisplayItemMessageInBag(taskId, FONT_NORMAL, gStringVar4, Task_ReturnToBagFromContextMenu);
     }
 }

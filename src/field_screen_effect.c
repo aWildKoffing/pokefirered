@@ -123,6 +123,10 @@ static void UpdateFlashLevelEffect(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
 
+    // A shrinking circle doesn't overwrite the rows that it no longer reaches
+    if (tFlashRadiusDelta < 0 && tState != 2)
+        CpuFill16(0, gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer], DISPLAY_HEIGHT * sizeof(u16));
+
     switch (tState)
     {
     case 0:
@@ -133,7 +137,7 @@ static void UpdateFlashLevelEffect(u8 taskId)
         SetFlashScanlineEffectWindowBoundaries(gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer], tFlashCenterX, tFlashCenterY, tCurFlashRadius);
         tState = 0;
         tCurFlashRadius += tFlashRadiusDelta;
-        if (tCurFlashRadius > tDestFlashRadius)
+        if (tFlashRadiusDelta > 0 ? tCurFlashRadius > tDestFlashRadius : tCurFlashRadius < tDestFlashRadius)
         {
             if (tClearScanlineEffect == TRUE)
             {
@@ -200,6 +204,13 @@ void AnimateFlash(u8 newFlashLevel)
     bool32 fullBrightness = FALSE;
     if (newFlashLevel == 0)
         fullBrightness = TRUE;
+    else if (curFlashLevel == 0)
+    {
+        // Nothing is dark yet, so the effect isn't running
+        SetFlashScanlineEffectWindowBoundaries(gScanlineEffectRegBuffers[0], DISPLAY_WIDTH / 2, DISPLAY_HEIGHT / 2, sFlashLevelToRadius[0]);
+        CpuFastCopy(&gScanlineEffectRegBuffers[0], &gScanlineEffectRegBuffers[1], 240 * 8);
+        StartFlashScanlineEffect();
+    }
     StartUpdateFlashLevelEffect(DISPLAY_WIDTH / 2, DISPLAY_HEIGHT / 2, sFlashLevelToRadius[curFlashLevel], sFlashLevelToRadius[newFlashLevel], fullBrightness, 2);
     StartWaitForFlashUpdate();
     LockPlayerFieldControls();

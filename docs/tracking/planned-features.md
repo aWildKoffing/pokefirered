@@ -22,13 +22,7 @@ Format per entry:
 ## [PF-2] Cerulean Cave rework
 - Objective: Replace current 2-3 floor maze with a deeper multi-level cave, escalating wild Pokémon strength by depth, Flash required for deepest floors, underground water source (Mewtwo habitat justification), and a gated Mt Moon connection unlockable later in the game.
 - Priority: Med
-- Dependencies: PF-3 (Lantern item interacts with Flash gating — decide if Lantern bypasses this requirement or not)
-- Added: 2026-09-11
-
-## [PF-3] Lantern item (Flash alternative)
-- Objective: New item providing Flash's lighting effect; fueled by Oil, consumed step-based like Repel (e.g. 300 steps per charge).
-- Priority: Med
-- Dependencies: PF-2 (must decide interaction with Cerulean Cave's Flash-gated floors)
+- Dependencies: AW-16 (Lantern and Oil, was PF-3). Decided 2026-12-24: Oil lights the Flash-gated floors just as Flash does.
 - Added: 2026-09-11
 
 ## [PF-5] Character customization + female protagonist option

@@ -91,11 +91,13 @@
 #define VARIOUS_RETURN_OPPONENT_MON2            10
 #define VARIOUS_CHECK_POKEFLUTE                 11
 #define VARIOUS_WAIT_FANFARE                    12
+#define VARIOUS_TRY_POWER_HERB                  13
 
 // Cmd_manipulatedmg
 #define DMG_CHANGE_SIGN            0
 #define DMG_RECOIL_FROM_MISS       1
 #define DMG_DOUBLED                2
+#define DMG_BIG_ROOT               3
 
 // Cmd_jumpifcantswitch
 #define SWITCH_IGNORE_ESCAPE_PREVENTION   (1 << 7)
@@ -125,21 +127,25 @@
 // cases for Cmd_moveend
 #define MOVEEND_RAGE                            0
 #define MOVEEND_DEFROST                         1
-#define MOVEEND_SYNCHRONIZE_TARGET              2
-#define MOVEEND_ON_DAMAGE_ABILITIES             3
-#define MOVEEND_IMMUNITY_ABILITIES              4
-#define MOVEEND_SYNCHRONIZE_ATTACKER            5
-#define MOVEEND_CHOICE_MOVE                     6
-#define MOVEEND_CHANGED_ITEMS                   7
-#define MOVEEND_ATTACKER_INVISIBLE              8
-#define MOVEEND_ATTACKER_VISIBLE                9
-#define MOVEEND_TARGET_VISIBLE                  10
-#define MOVEEND_ITEM_EFFECTS_ALL                11
-#define MOVEEND_KINGSROCK_SHELLBELL             12
-#define MOVEEND_SUBSTITUTE                      13
-#define MOVEEND_UPDATE_LAST_MOVES               14
-#define MOVEEND_MIRROR_MOVE                     15
-#define MOVEEND_NEXT_TARGET                     16
-#define MOVEEND_COUNT                           17
+#define MOVEEND_FOCUS_SASH                      2
+#define MOVEEND_SYNCHRONIZE_TARGET              3
+#define MOVEEND_ON_DAMAGE_ABILITIES             4
+#define MOVEEND_DESTINY_KNOT                    5
+#define MOVEEND_STICKY_BARB                     6
+#define MOVEEND_IMMUNITY_ABILITIES              7
+#define MOVEEND_SYNCHRONIZE_ATTACKER            8
+#define MOVEEND_CHOICE_MOVE                     9
+#define MOVEEND_CHANGED_ITEMS                   10
+#define MOVEEND_ATTACKER_INVISIBLE              11
+#define MOVEEND_ATTACKER_VISIBLE                12
+#define MOVEEND_TARGET_VISIBLE                  13
+#define MOVEEND_ITEM_EFFECTS_ALL                14
+#define MOVEEND_KINGSROCK_SHELLBELL             15
+#define MOVEEND_SUBSTITUTE                      16
+#define MOVEEND_UPDATE_LAST_MOVES               17
+#define MOVEEND_MIRROR_MOVE                     18
+#define MOVEEND_NEXT_TARGET                     19
+#define MOVEEND_ATTACKER_ITEMS                  20
+#define MOVEEND_COUNT                           21
 
 #endif // GUARD_CONSTANTS_BATTLE_SCRIPT_COMMANDS_H

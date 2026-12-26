@@ -342,7 +342,7 @@ u8 TrySetCantSelectMoveBattleScript(void)
 
     gPotentialItemEffectBattler = gActiveBattler;
 
-    if (holdEffect == HOLD_EFFECT_CHOICE_BAND && *choicedMove != MOVE_NONE && *choicedMove != MOVE_UNAVAILABLE && *choicedMove != move)
+    if (IS_CHOICE_HOLD_EFFECT(holdEffect) && *choicedMove != MOVE_NONE && *choicedMove != MOVE_UNAVAILABLE && *choicedMove != move)
     {
         gCurrentMove = *choicedMove;
         gLastUsedItem = gBattleMons[gActiveBattler].item;
@@ -394,8 +394,8 @@ u8 CheckMoveLimitations(u8 battlerId, u8 unusableMoves, u8 check)
         // Encore
         if (gDisableStructs[battlerId].encoreTimer && gDisableStructs[battlerId].encoredMove != gBattleMons[battlerId].moves[i])
             unusableMoves |= gBitTable[i];
-        // Choice Band
-        if (holdEffect == HOLD_EFFECT_CHOICE_BAND && *choicedMove != MOVE_NONE && *choicedMove != MOVE_UNAVAILABLE && *choicedMove != gBattleMons[battlerId].moves[i])
+        // Choice items
+        if (IS_CHOICE_HOLD_EFFECT(holdEffect) && *choicedMove != MOVE_NONE && *choicedMove != MOVE_UNAVAILABLE && *choicedMove != gBattleMons[battlerId].moves[i])
             unusableMoves |= gBitTable[i];
     }
     return unusableMoves;
@@ -738,6 +738,7 @@ enum
     ENDTURN_TAUNT,
     ENDTURN_YAWN,
     ENDTURN_ITEMS2,
+    ENDTURN_HARMFUL_ITEMS,
     ENDTURN_BATTLER_COUNT
 };
 
@@ -765,7 +766,7 @@ u8 DoBattlerEndTurnEffects(void)
                     gBattleMoveDamage = gBattleMons[gActiveBattler].maxHP / 16;
                     if (gBattleMoveDamage == 0)
                         gBattleMoveDamage = 1;
-                    gBattleMoveDamage *= -1;
+                    gBattleMoveDamage = -ApplyBigRoot(gActiveBattler, gBattleMoveDamage);
                     BattleScriptExecute(BattleScript_IngrainTurnHeal);
                     effect++;
                 }
@@ -783,6 +784,11 @@ u8 DoBattlerEndTurnEffects(void)
                 break;
             case ENDTURN_ITEMS2:  // item effects again
                 if (ItemBattleEffects(ITEMEFFECT_NORMAL, gActiveBattler, TRUE))
+                    effect++;
+                gBattleStruct->turnEffectsTracker++;
+                break;
+            case ENDTURN_HARMFUL_ITEMS:  // flame orb, toxic orb, sticky barb
+                if (ItemBattleEffects(ITEMEFFECT_HARMFUL, gActiveBattler, FALSE))
                     effect++;
                 gBattleStruct->turnEffectsTracker++;
                 break;
@@ -2077,6 +2083,7 @@ u8 AbilityBattleEffects(u8 caseID, u8 battler, u8 ability, u8 special, u16 moveA
                  && GetGenderFromSpeciesAndPersonality(speciesDef, pidDef) != MON_GENDERLESS)
                 {
                     gBattleMons[gBattlerAttacker].status2 |= STATUS2_INFATUATED_WITH(gBattlerTarget);
+                    gSpecialStatuses[gBattlerAttacker].infatuated = TRUE;
                     BattleScriptPushCursor();
                     gBattlescriptCurrInstr = BattleScript_CuteCharmActivates;
                     effect++;
@@ -2481,6 +2488,34 @@ enum
         effect = ITEM_STATS_CHANGE;                                                         \
     }
 
+u8 GetBattlerHoldEffect(u8 battlerId)
+{
+    if (gBattleMons[battlerId].item == ITEM_ENIGMA_BERRY)
+        return gEnigmaBerries[battlerId].holdEffect;
+    return ItemId_GetHoldEffect(gBattleMons[battlerId].item);
+}
+
+u8 GetBattlerHoldEffectParam(u8 battlerId)
+{
+    if (gBattleMons[battlerId].item == ITEM_ENIGMA_BERRY)
+        return gEnigmaBerries[battlerId].holdEffectParam;
+    return ItemId_GetHoldEffectParam(gBattleMons[battlerId].item);
+}
+
+s32 ApplyBigRoot(u8 battlerId, s32 healAmount)
+{
+    if (GetBattlerHoldEffect(battlerId) == HOLD_EFFECT_BIG_ROOT)
+        healAmount = healAmount * (100 + GetBattlerHoldEffectParam(battlerId)) / 100;
+    return healAmount;
+}
+
+// Whether Spikes and Arena Trap affect the battler
+bool8 IsBattlerGrounded(u8 battlerId)
+{
+    return GetBattlerHoldEffect(battlerId) == HOLD_EFFECT_IRON_BALL
+        || (!IS_BATTLER_OF_TYPE(battlerId, TYPE_FLYING) && gBattleMons[battlerId].ability != ABILITY_LEVITATE);
+}
+
 u8 ItemBattleEffects(u8 caseID, u8 battlerId, bool8 moveTurn)
 {
     int i = 0;
@@ -2560,10 +2595,15 @@ u8 ItemBattleEffects(u8 caseID, u8 battlerId, bool8 moveTurn)
             switch (battlerHoldEffect)
             {
             case HOLD_EFFECT_RESTORE_HP:
+            case HOLD_EFFECT_RESTORE_HP_PERCENT:
                 if (gBattleMons[battlerId].hp <= gBattleMons[battlerId].maxHP / 2 && !moveTurn)
                 {
                     gBattleMoveDamage = battlerHoldEffectParam;
-                    if (gBattleMons[battlerId].hp + battlerHoldEffectParam > gBattleMons[battlerId].maxHP)
+                    if (battlerHoldEffect == HOLD_EFFECT_RESTORE_HP_PERCENT)
+                        gBattleMoveDamage = gBattleMons[battlerId].maxHP * battlerHoldEffectParam / 100;
+                    if (gBattleMoveDamage == 0)
+                        gBattleMoveDamage = 1;
+                    if (gBattleMons[battlerId].hp + gBattleMoveDamage > gBattleMons[battlerId].maxHP)
                         gBattleMoveDamage = gBattleMons[battlerId].maxHP - gBattleMons[battlerId].hp;
                     gBattleMoveDamage *= -1;
                     BattleScriptExecute(BattleScript_ItemHealHP_RemoveItem);
@@ -2623,6 +2663,23 @@ u8 ItemBattleEffects(u8 caseID, u8 battlerId, bool8 moveTurn)
                     BattleScriptExecute(BattleScript_WhiteHerbEnd2);
                 }
                 break;
+            case HOLD_EFFECT_BLACK_SLUDGE:
+                if (!IS_BATTLER_OF_TYPE(battlerId, TYPE_POISON))
+                {
+                    // Steel types are immune to the damage
+                    if (!IS_BATTLER_OF_TYPE(battlerId, TYPE_STEEL) && !moveTurn)
+                    {
+                        gBattleMoveDamage = gBattleMons[battlerId].maxHP / 8;
+                        if (gBattleMoveDamage == 0)
+                            gBattleMoveDamage = 1;
+                        PREPARE_ITEM_BUFFER(gBattleTextBuff1, gLastUsedItem);
+                        BattleScriptExecute(BattleScript_ItemHurtTurnDmg);
+                        effect = ITEM_HP_CHANGE;
+                        RecordItemEffectBattle(battlerId, battlerHoldEffect);
+                    }
+                    break;
+                }
+                // fallthrough: heals Poison types like Leftovers
             case HOLD_EFFECT_LEFTOVERS:
                 if (gBattleMons[battlerId].hp < gBattleMons[battlerId].maxHP && !moveTurn)
                 {
@@ -2635,38 +2692,6 @@ u8 ItemBattleEffects(u8 caseID, u8 battlerId, bool8 moveTurn)
                     BattleScriptExecute(BattleScript_ItemHealHP_End2);
                     effect = ITEM_HP_CHANGE;
                     RecordItemEffectBattle(battlerId, battlerHoldEffect);
-                }
-                break;
-            case HOLD_EFFECT_BLACK_SLUDGE:
-                // if the pokemon is poison type, heal it instead of damaging it
-                if (IS_BATTLER_OF_TYPE(battlerId, TYPE_POISON))
-                {
-                    if (gBattleMons[battlerId].hp < gBattleMons[battlerId].maxHP && !moveTurn)
-                    {
-                        gBattleMoveDamage = gBattleMons[battlerId].maxHP / 16;
-                        if (gBattleMoveDamage == 0)
-                            gBattleMoveDamage = 1;
-                        if (gBattleMons[battlerId].hp + gBattleMoveDamage > gBattleMons[battlerId].maxHP)
-                            gBattleMoveDamage = gBattleMons[battlerId].maxHP - gBattleMons[battlerId].hp;
-                        gBattleMoveDamage *= -1;
-                        BattleScriptExecute(BattleScript_ItemHealHP_End2);
-                        effect = ITEM_HP_CHANGE;
-                        RecordItemEffectBattle(battlerId, battlerHoldEffect);
-                    }
-                }
-                // steel types are immune to the damage
-                else if (!IS_BATTLER_OF_TYPE(battlerId, TYPE_STEEL) && gBattleMons[battlerId].ability != ABILITY_IMMUNITY)
-                {
-
-                    gBattleMons[battlerId].status1 &= STATUS1_TOXIC_POISON;
-
-                    BattleScriptExecute(BattleScript_MoveEffectToxic);
-                    effect = ITEM_STATUS_CHANGE;
-                    RecordItemEffectBattle(battlerId, battlerHoldEffect);
-                }
-                else
-                {
-                    // no effect
                 }
                 break;
             case HOLD_EFFECT_CONFUSE_SPICY:
@@ -2874,6 +2899,57 @@ u8 ItemBattleEffects(u8 caseID, u8 battlerId, bool8 moveTurn)
                     if (MOVE_IS_PERMANENT(battlerId, i))
                         gBattleMons[battlerId].pp[i] = changedPP;
                     break;
+                }
+            }
+        }
+        break;
+    case ITEMEFFECT_HARMFUL:
+        if (gBattleMons[battlerId].hp)
+        {
+            switch (battlerHoldEffect)
+            {
+            case HOLD_EFFECT_FLAME_ORB:
+                if (!(gBattleMons[battlerId].status1 & STATUS1_ANY)
+                 && !IS_BATTLER_OF_TYPE(battlerId, TYPE_FIRE)
+                 && gBattleMons[battlerId].ability != ABILITY_WATER_VEIL
+                 && !(gSideStatuses[GetBattlerSide(battlerId)] & SIDE_STATUS_SAFEGUARD))
+                {
+                    gBattleMons[battlerId].status1 |= STATUS1_BURN;
+                    BattleScriptExecute(BattleScript_FlameOrbActivates);
+                    effect = ITEM_STATUS_CHANGE;
+                }
+                break;
+            case HOLD_EFFECT_TOXIC_ORB:
+                if (!(gBattleMons[battlerId].status1 & STATUS1_ANY)
+                 && !IS_BATTLER_OF_TYPE(battlerId, TYPE_POISON)
+                 && !IS_BATTLER_OF_TYPE(battlerId, TYPE_STEEL)
+                 && gBattleMons[battlerId].ability != ABILITY_IMMUNITY
+                 && !(gSideStatuses[GetBattlerSide(battlerId)] & SIDE_STATUS_SAFEGUARD))
+                {
+                    gBattleMons[battlerId].status1 |= STATUS1_TOXIC_POISON;
+                    BattleScriptExecute(BattleScript_ToxicOrbActivates);
+                    effect = ITEM_STATUS_CHANGE;
+                }
+                break;
+            case HOLD_EFFECT_STICKY_BARB:
+                gBattleMoveDamage = gBattleMons[battlerId].maxHP / battlerHoldEffectParam;
+                if (gBattleMoveDamage == 0)
+                    gBattleMoveDamage = 1;
+                PREPARE_ITEM_BUFFER(gBattleTextBuff1, gLastUsedItem);
+                BattleScriptExecute(BattleScript_ItemHurtTurnDmg);
+                effect = ITEM_HP_CHANGE;
+                break;
+            }
+            if (effect != 0)
+            {
+                gBattleScripting.battler = battlerId;
+                gPotentialItemEffectBattler = battlerId;
+                gActiveBattler = gBattlerAttacker = battlerId;
+                RecordItemEffectBattle(battlerId, battlerHoldEffect);
+                if (effect == ITEM_STATUS_CHANGE)
+                {
+                    BtlController_EmitSetMonData(BUFFER_A, REQUEST_STATUS_BATTLE, 0, 4, &gBattleMons[battlerId].status1);
+                    MarkBattlerForControllerExec(gActiveBattler);
                 }
             }
         }

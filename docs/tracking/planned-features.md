@@ -49,12 +49,6 @@ Format per entry:
 - Dependencies: None
 - Added: 2026-09-11
 
-## [PF-14] Review items, add new hold items from later gens
-- Objective: Audit item list; add newer-gen hold items (e.g. Black Sludge).
-- Priority: Med
-- Dependencies: None. Note: wild held items in rare encounter slots (AW-7) use existing items only; that is not this work.
-- Added: 2026-09-11
-
 ## [PF-17] Make WEATHER_DROUGHT work as a harsh-sunlight map weather
 - Objective: Any map set to `WEATHER_DROUGHT` looks bright and hot, with Emerald's pulsing brightness, and its battles start in harsh sunlight. First targets: Cinnabar Gym (currently `WEATHER_SUNNY`, which does nothing) and Viridian Gym (originally drought; see BG-2).
 - Priority: Low (cosmetic and gym flavour; raise it if the gym designs depend on sun)

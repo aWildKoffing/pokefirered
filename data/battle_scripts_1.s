@@ -779,7 +779,7 @@ BattleScript_EffectRazorWind::
 	jumpifword CMP_COMMON_BITS, gHitMarker, HITMARKER_NO_ATTACKSTRING, BattleScript_TwoTurnMovesSecondTurn
 	setbyte sTWOTURN_STRINGID, B_MSG_TURN1_RAZOR_WIND
 	call BattleScriptFirstChargingTurn
-	goto BattleScript_MoveEnd
+	goto BattleScript_TryPowerHerb
 
 BattleScript_TwoTurnMovesSecondTurn::
 	attackcanceler
@@ -790,6 +790,16 @@ BattleScript_TwoTurnMovesSecondTurn::
 	jumpifnotmove MOVE_SKY_ATTACK, BattleScript_HitFromAccCheck
 	setmoveeffect MOVE_EFFECT_FLINCH
 	goto BattleScript_HitFromAccCheck
+
+BattleScript_TryPowerHerb::
+	various BS_ATTACKER, VARIOUS_TRY_POWER_HERB
+	jumpifbyte CMP_EQUAL, cMULTISTRING_CHOOSER, FALSE, BattleScript_MoveEnd
+	playanimation BS_ATTACKER, B_ANIM_HELD_ITEM_EFFECT
+	printstring STRINGID_PKMNCHARGEDBYITEM
+	waitmessage B_WAIT_TIME_LONG
+	removeitem BS_ATTACKER
+	jumpifstatus3 BS_ATTACKER, STATUS3_SEMI_INVULNERABLE, BattleScript_SecondTurnSemiInvulnerable
+	goto BattleScript_TwoTurnMovesSecondTurn
 
 BattleScriptFirstChargingTurn::
 	attackcanceler
@@ -1063,7 +1073,7 @@ BattleScript_EffectSkyAttack::
 	jumpifword CMP_COMMON_BITS, gHitMarker, HITMARKER_NO_ATTACKSTRING, BattleScript_TwoTurnMovesSecondTurn
 	setbyte sTWOTURN_STRINGID, B_MSG_TURN1_SKY_ATTACK
 	call BattleScriptFirstChargingTurn
-	goto BattleScript_MoveEnd
+	goto BattleScript_TryPowerHerb
 
 BattleScript_EffectConfuseHit::
 	setmoveeffect MOVE_EFFECT_CONFUSION
@@ -1817,7 +1827,7 @@ BattleScript_EffectSkullBash::
 	printfromtable gStatUpStringIds
 	waitmessage B_WAIT_TIME_LONG
 BattleScript_SkullBashEnd::
-	goto BattleScript_MoveEnd
+	goto BattleScript_TryPowerHerb
 
 BattleScript_EffectTwister::
 	jumpifnostatus3 BS_TARGET, STATUS3_ON_AIR, BattleScript_FlinchEffect
@@ -1863,6 +1873,7 @@ BattleScript_DoHitAllWithUndergroundBonus::
 	tryfaintmon BS_TARGET
 	moveendto MOVEEND_NEXT_TARGET
 	jumpifnexttargetvalid BattleScript_HitsAllWithUndergroundBonusLoop
+	moveendcase MOVEEND_ATTACKER_ITEMS
 	end
 BattleScript_HitAllWithUndergroundBonusMissed::
 	pause B_WAIT_TIME_SHORT
@@ -1872,6 +1883,7 @@ BattleScript_HitAllWithUndergroundBonusMissed::
 	waitmessage B_WAIT_TIME_LONG
 	moveendto MOVEEND_NEXT_TARGET
 	jumpifnexttargetvalid BattleScript_HitsAllWithUndergroundBonusLoop
+	moveendcase MOVEEND_ATTACKER_ITEMS
 	end
 
 BattleScript_EffectFutureSight::
@@ -1905,7 +1917,7 @@ BattleScript_SolarBeamDecideTurn::
 	jumpifword CMP_COMMON_BITS, gHitMarker, HITMARKER_NO_ATTACKSTRING, BattleScript_TwoTurnMovesSecondTurn
 	setbyte sTWOTURN_STRINGID, B_MSG_TURN1_SOLAR_BEAM
 	call BattleScriptFirstChargingTurn
-	goto BattleScript_MoveEnd
+	goto BattleScript_TryPowerHerb
 BattleScript_SolarBeamOnFirstTurn::
 	orword gHitMarker, HITMARKER_CHARGING
 	setmoveeffect MOVE_EFFECT_CHARGING | MOVE_EFFECT_AFFECTS_USER
@@ -1988,7 +2000,7 @@ BattleScript_FirstTurnFly::
 BattleScript_FirstTurnSemiInvulnerable::
 	call BattleScriptFirstChargingTurn
 	setsemiinvulnerablebit
-	goto BattleScript_MoveEnd
+	goto BattleScript_TryPowerHerb
 
 BattleScript_SecondTurnSemiInvulnerable::
 	attackcanceler
@@ -3103,6 +3115,7 @@ BattleScript_PursuitDmgOnSwitchOut::
 	waitmessage B_WAIT_TIME_LONG
 	tryfaintmon BS_TARGET
 	moveendfromto MOVEEND_ON_DAMAGE_ABILITIES, MOVEEND_CHOICE_MOVE
+	moveendcase MOVEEND_ATTACKER_ITEMS
 	getbattlerfainted BS_TARGET
 	jumpifbyte CMP_EQUAL, gBattleCommunication, FALSE, BattleScript_PursuitDmgOnSwitchOutRet
 	setbyte sGIVEEXP_STATE, 0
@@ -3230,6 +3243,7 @@ BattleScript_LeechSeedTurnDrain::
 	healthbarupdate BS_ATTACKER
 	datahpupdate BS_ATTACKER
 	copyword gBattleMoveDamage, gHpDealt
+	manipulatedamage DMG_BIG_ROOT
 	jumpifability BS_ATTACKER, ABILITY_LIQUID_OOZE, BattleScript_LeechSeedLiquidOoze
 	manipulatedamage 0
 	setbyte cMULTISTRING_CHOOSER, 3
@@ -4328,6 +4342,11 @@ BattleScript_ItemHealHP_End2::
 	call BattleScript_ItemHealHP_Ret
 	end2
 
+BattleScript_ItemHurtTurnDmg::
+	printstring STRINGID_PKMNHURTBY
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_DoTurnDmg
+
 BattleScript_ItemHealHP_Ret::
 	playanimation BS_ATTACKER, B_ANIM_HELD_ITEM_EFFECT
 	printstring STRINGID_PKMNSITEMRESTOREDHPALITTLE
@@ -4344,6 +4363,39 @@ BattleScript_SelectingNotAllowedMoveChoiceItem::
 BattleScript_FocusBandActivates::
 	playanimation BS_TARGET, B_ANIM_FOCUS_BAND
 	printstring STRINGID_PKMNHUNGONWITHX
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_FocusSashActivates::
+	call BattleScript_FocusBandActivates
+	removeitem BS_TARGET
+	return
+
+BattleScript_LifeOrbHurts::
+	orword gHitMarker, HITMARKER_IGNORE_SUBSTITUTE | HITMARKER_PASSIVE_DAMAGE
+	healthbarupdate BS_ATTACKER
+	datahpupdate BS_ATTACKER
+	tryfaintmon BS_ATTACKER
+	return
+
+BattleScript_FlameOrbActivates::
+	statusanimation BS_ATTACKER
+	printstring STRINGID_PKMNBURNEDBYITEM
+	goto BattleScript_OrbUpdateStatusIcon
+
+BattleScript_ToxicOrbActivates::
+	statusanimation BS_ATTACKER
+	printstring STRINGID_PKMNPOISONEDBYITEM
+BattleScript_OrbUpdateStatusIcon:
+	waitmessage B_WAIT_TIME_LONG
+	updatestatusicon BS_ATTACKER
+	waitstate
+	end2
+
+BattleScript_DestinyKnotActivates::
+	playanimation BS_SCRIPTING, B_ANIM_HELD_ITEM_EFFECT
+	status2animation BS_EFFECT_BATTLER, STATUS2_INFATUATION
+	printstring STRINGID_PKMNSITEMINFATUATEDY
 	waitmessage B_WAIT_TIME_LONG
 	return
 

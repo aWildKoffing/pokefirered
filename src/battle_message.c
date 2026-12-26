@@ -500,6 +500,10 @@ static const u8 sText_PkmnsItemRestoredStatus[] = _("{B_SCR_ACTIVE_NAME_WITH_PRE
 static const u8 sText_PkmnsItemRestoredHPALittle[] = _("{B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_LAST_ITEM}\nrestored its HP a little!");
 static const u8 sText_ItemAllowsOnlyYMove[] = _("{B_LAST_ITEM}'s effect allows only\n{B_CURRENT_MOVE} to be used!\p");
 static const u8 sText_PkmnHungOnWithX[] = _("{B_DEF_NAME_WITH_PREFIX} hung on\nusing its {B_LAST_ITEM}!");
+static const u8 sText_PkmnChargedByItem[] = _("{B_ATK_NAME_WITH_PREFIX} was fully\ncharged by its {B_LAST_ITEM}!");
+static const u8 sText_PkmnBurnedByItem[] = _("{B_ATK_NAME_WITH_PREFIX} was burned\nby its {B_LAST_ITEM}!");
+static const u8 sText_PkmnPoisonedByItem[] = _("{B_ATK_NAME_WITH_PREFIX} was badly\npoisoned by its {B_LAST_ITEM}!");
+static const u8 sText_PkmnsItemInfatuatedY[] = _("{B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_LAST_ITEM}\ninfatuated {B_EFF_NAME_WITH_PREFIX}!");
 const u8 gText_EmptyString3[] = _("");
 static const u8 sText_PlayedFluteCatchyTune[] = _("{B_PLAYER_NAME} played the {B_LAST_ITEM}.\pNow, that's a catchy tune!");
 static const u8 sText_PlayedThe[] = _("{B_PLAYER_NAME} played the\n{B_LAST_ITEM}.");
@@ -890,7 +894,11 @@ const u8 *const gBattleStringsTable[BATTLESTRINGS_COUNT - BATTLESTRINGS_TABLE_ST
     [STRINGID_TRAINER1WINTEXT - BATTLESTRINGS_TABLE_START]               = sText_Trainer1WinText,
     [STRINGID_TRAINER1MON2COMEBACK - BATTLESTRINGS_TABLE_START]          = sText_Trainer1RecallPkmn2,
     [STRINGID_TRAINER1MON1AND2COMEBACK - BATTLESTRINGS_TABLE_START]      = sText_Trainer1RecallBoth,
-    [STRINGID_NUZLOCKEAREAUSED - BATTLESTRINGS_TABLE_START]              = sText_NuzlockeAreaUsed
+    [STRINGID_NUZLOCKEAREAUSED - BATTLESTRINGS_TABLE_START]              = sText_NuzlockeAreaUsed,
+    [STRINGID_PKMNCHARGEDBYITEM - BATTLESTRINGS_TABLE_START]             = sText_PkmnChargedByItem,
+    [STRINGID_PKMNBURNEDBYITEM - BATTLESTRINGS_TABLE_START]              = sText_PkmnBurnedByItem,
+    [STRINGID_PKMNPOISONEDBYITEM - BATTLESTRINGS_TABLE_START]            = sText_PkmnPoisonedByItem,
+    [STRINGID_PKMNSITEMINFATUATEDY - BATTLESTRINGS_TABLE_START]          = sText_PkmnsItemInfatuatedY
 };
 
 const u16 gMissStringIds[] =

@@ -45,6 +45,9 @@
 #define ITEMEFFECT_DUMMY                        2 // Unused, empty
 #define ITEMEFFECT_MOVE_END                     3
 #define ITEMEFFECT_KINGSROCK_SHELLBELL          4
+#define ITEMEFFECT_HARMFUL                      5 // Items that hurt their holder at the end of the turn
+
+#define IS_CHOICE_HOLD_EFFECT(holdEffect)((holdEffect) == HOLD_EFFECT_CHOICE_BAND || (holdEffect) == HOLD_EFFECT_CHOICE_SCARF || (holdEffect) == HOLD_EFFECT_CHOICE_SPECS)
 
 #define WEATHER_HAS_EFFECT ((!AbilityBattleEffects(ABILITYEFFECT_CHECK_ON_FIELD, 0, ABILITY_CLOUD_NINE, 0, 0) && !AbilityBattleEffects(ABILITYEFFECT_CHECK_ON_FIELD, 0, ABILITY_AIR_LOCK, 0, 0)))
 #define WEATHER_HAS_EFFECT2 ((!AbilityBattleEffects(ABILITYEFFECT_FIELD_SPORT, 0, ABILITY_CLOUD_NINE, 0, 0) && !AbilityBattleEffects(ABILITYEFFECT_FIELD_SPORT, 0, ABILITY_AIR_LOCK, 0, 0)))
@@ -88,6 +91,10 @@ u8 CastformDataTypeChange(u8 battler);
 u8 AbilityBattleEffects(u8 caseID, u8 battler, u8 ability, u8 special, u16 moveArg);
 void BattleScriptExecute(const u8 *BS_ptr);
 void BattleScriptPushCursorAndCallback(const u8 *BS_ptr);
+u8 GetBattlerHoldEffect(u8 battlerId);
+u8 GetBattlerHoldEffectParam(u8 battlerId);
+bool8 IsBattlerGrounded(u8 battlerId);
+s32 ApplyBigRoot(u8 battlerId, s32 healAmount);
 u8 ItemBattleEffects(u8 caseID, u8 battlerId, bool8 moveTurn);
 void ClearFuryCutterDestinyBondGrudge(u8 battlerId);
 void HandleAction_RunBattleScript(void);

@@ -19,7 +19,7 @@ on from the same frame. Quote commands that take an argument ("goto 6,8").
                       appears or a battle starts (max N presses)
   fight [MOVE [N]]    use move 1-4 for N turns. Without arguments the autopilot
                       plays to the end: best move, switches, a few Potions.
-                      Rival and gym leader battles go one turn per call: pick
+                      Rival, leader and Elite Four battles go one turn per call: pick
                       a move, `switch` or `use`; plain `fight` shows the state
   run                 flee from a wild battle
   travel MAP [X,Y]    walk to another map, battling on the way; stops for decisions
@@ -45,6 +45,7 @@ on from the same frame. Quote commands that take an argument ("goto 6,8").
   teach TM39 N [SLOT] teach a TM or HM to member N, forgetting move 1-4
   flash               light up a dark cave with a Pokemon that knows Flash
   trashcans           solve Vermilion Gym's switches from the text on screen
+  push ID X,Y         push a Strength boulder to a tile, such as a floor switch or a hole
   doors               Silph Co.: open every Card Key door you can reach on this floor
   deposit N|NAME      in a Pokemon Center: put party member N in box 1 (gym party limits)
   withdraw SPECIES    in a Pokemon Center: take a Pokemon back from box 1
@@ -118,7 +119,7 @@ PP_ITEMS = {'ETHER', 'MAX ETHER', 'PP UP', 'PP MAX'}  # these ask which move to 
 # Healing in battle is rationed, so that a stretch that is too hard shows up as losses.
 POTIONS_PER_BATTLE, POTIONS_PER_MON = 3, 1
 # Battles that the player, not the autopilot, fights turn by turn.
-KEY_CLASSES = ('LEADER', 'RIVAL_EARLY', 'RIVAL_LATE', 'CHAMPION', 'CHALLENGER')
+KEY_CLASSES = ('LEADER', 'BOSS', 'ELITE_FOUR', 'RIVAL_EARLY', 'RIVAL_LATE', 'CHAMPION', 'CHALLENGER')
 # Attacks with at most a side effect. One may replace a weaker one of its type unasked.
 PLAIN_EFFECTS = {0, 2, 3, 4, 5, 6, 17, 31, 34, 36, 43, *range(68, 74), 76, 125, 138, 139, 140, 146, 149, 150, 200, 202, 209}
 MIN_SWAP_PP = 10  # an attack with fewer PP is a trade-off, so it is never swapped in unasked
@@ -495,6 +496,83 @@ class Game:
             if why and why != 'blocked':
                 return print(f'stopped at {self.player()[:2]}: {why}')
         print('gave up at', self.player()[:2])
+
+    def boulder(self, local_id):
+        return next(((x, y) for _, raw, x, y in self.objects() if raw[8] == local_id and (raw[10], raw[9]) == self.map_id()), None)
+
+    def plan_push(self, local_id, rock, goal):
+        """Steps that bring a boulder to a tile. Walking into it moves the boulder and leaves the player in place."""
+        others = {(x, y) for _, raw, x, y in self.objects() if raw[8] not in (local_id, 255) and not raw[2] & 1 and not raw[1] & 0x20}  # 255 is the player
+        others |= {w[:2] for w in self.warp_list() if self.tile(*w[:2])[2] not in EXITS} - {goal}  # exit mats are safe to stand on
+        x, y, _, elev = self.player()
+        start = (x, y, elev, rock)
+        came, queue, tiles = {start: None}, collections.deque([start]), {}
+
+        def step(x, y, elev, d):
+            nx, ny = x + DIRS[d][1], y + DIRS[d][2]
+            for spot in ((x, y), (nx, ny)):
+                if spot not in tiles:
+                    tiles[spot] = self.tile(*spot)
+            here, there = tiles[x, y], tiles[nx, ny]
+            if not there or (nx, ny) in others or (nx, ny) != goal and there[0] or elev and there[1] not in (0, 15, elev):
+                return None
+            if d == EXITS.get(here[2]) or d in WALLS.get(here[2], '') or OPPOSITE[d] in WALLS.get(there[2], '') or there[2] in LEDGES:
+                return None
+            return nx, ny, elev if there[1] == 15 else there[1]
+
+        while queue:
+            node = queue.popleft()
+            x, y, elev, rock = node
+            if rock == goal:
+                path = []
+                while came[node]:
+                    node, d = came[node]
+                    path.append(d)
+                return path[::-1]
+            for d, (_, dx, dy, _) in DIRS.items():
+                if (x + dx, y + dy) == rock:
+                    moved = step(*rock, elev, d)
+                    new = moved and (x, y, elev, moved[:2])
+                else:
+                    moved = step(x, y, elev, d)
+                    new = moved and (*moved, rock)
+                if new and new not in came:
+                    came[new] = (node, d)
+                    queue.append(new)
+
+    def push(self, local_id, goal):
+        if not self.boulder(local_id) and not self.approach(local_id):
+            return print('no such boulder on this map now')
+        rock = None
+        for _ in range(100):
+            seen, (x, y) = self.boulder(local_id), self.player()[:2]
+            if not seen and rock and abs(rock[0] - x) + abs(rock[1] - y) <= 3:
+                return print(f'boulder {local_id} fell')
+            rock = seen or rock  # a detour can take it out of view, where the game unloads it
+            if rock in (goal, None):
+                return print(f'boulder {local_id} is at {goal}' if rock else 'lost sight of the boulder')
+            if not self.flag(self.sys_flags + 5):  # Strength has to be used once per map visit
+                if self.talkto(local_id) or not self.free():
+                    self.tap('A')
+                    self.talk(200)
+                if self.in_battle() and not self.interrupted():
+                    return print(f'stopped at {self.player()[:2]}')
+                continue
+            path = self.plan_push(local_id, rock, goal)
+            if not path:
+                return print(f'cannot push boulder {local_id} from {rock} to {goal}; stand somewhere else, or leave the map to reset it')
+            for d in path:
+                why = self.step(d)
+                if why == 'blocked':  # a push
+                    self.run(40)
+                    if self.boulder(local_id) in (rock, None):
+                        break
+                    rock = self.boulder(local_id)
+                elif why and not self.interrupted():
+                    return print(f'stopped at {self.player()[:2]}')
+                elif why:
+                    break
+        print('gave up pushing')
 
     def face(self, d):
         self.run(16)  # a player still finishing a step would walk instead of turning
@@ -1182,6 +1260,9 @@ class Game:
                         self.tap('A')
                         self.run(30)  # a stray B while the move menu opens would cancel it
                 elif func in move_menus:
+                    if slot == 'run' or slot is None and turns == 0:  # opened by hand: back to the action menu
+                        self.tap('B')
+                        break
                     me = self.battler(i)
                     foe = next((f for f in map(self.battler, (1, 3)[:len(ours)]) if f['hp']), self.battler(1))
                     if state.get('tried') is not None:  # still asked: that one is disabled or blocked
@@ -2720,6 +2801,7 @@ class Game:
             if self.nuzlocke():  # a weak lead relies on a strong partner to take over
                 partners = [m for m in self.party() if m['hp'] and m['level'] > mon['level'] + 3 and m['name'] not in self.config['bench']]
                 spent |= bool(partners) and all(m['hp'] < m['top'] * 0.6 for m in partners)
+                spent |= any(m['hp'] and m['status'] == 'poisoned' for m in self.party())  # it kills at every step
             if spent or mon['hp'] <= mon['top'] * (0.5 if self.nuzlocke() else LOW_HP) or mon['status'] == 'poisoned':
                 print(f"  {mon['name']} L{mon['level']} HP {mon['hp']}/{mon['top']} {mon['status']}: going to heal")
                 if not self.heal():
@@ -2833,6 +2915,8 @@ def execute(g, line):
         g.nickname(line.split(None, 1)[1])
     elif cmd == 'save':
         g.save_game(*args)
+    elif cmd == 'push':
+        g.push(int(args[0]), tuple(int(v) for v in args[1].split(',')))
     elif cmd == 'check':
         g.check(tuple(int(v) for v in args[0].split(',')))
     elif cmd == 'catch':

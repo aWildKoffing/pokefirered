@@ -26,8 +26,13 @@ Format per entry:
   - Houndoom has only Ember for Fire up to at least 46. Houndour learns Flamethrower at 43, so evolving at 24 costs it.
   - Treecko's line has only Absorb for Grass until Leaf Blade at 29.
   - Wild Cubone at L6-8 in Mt. Moon know only Growl and Tail Whip; Bone Club comes at 9.
-- Remaining: Balance pass through playtesting. Hoenn species learnsets not yet covered by this pass; decide whether they're in scope. PF-9 (TM learnsets) is still open.
-- Last updated: 2026-12-24
+- Playtest notes from one Treecko run to badge 5 (played, 2026-12-25 on b5e66a4f6; run folder (local, gitignored) `playtests/2026-12-25-c5-normal-treecko`):
+  - Grovyle fought from L16 to L28 with Absorb as its only Grass attack; Leaf Blade came at 29. TM09 Bullet Seed, a visible item in Mt. Moon 1F, covers the gap (not used in this run).
+  - Flareon from an Eevee caught at L14 and given a Fire Stone on the first visit to Celadon (L23) has no Fire attack: Ember was at 16, Flame Wheel comes at 36.
+  - Wild Vulpix at L20 on Route 8 knows Tail Whip, Roar, Quick Attack and Will-O-Wisp. Ember (L1) has been pushed out, so it has no Fire attack until Flamethrower at 29.
+  - So neither early Fire type could attack with Fire before Erika. Growlithe, met on Route 7 at L21, keeps Ember (read from the table, not caught).
+- Remaining: Balance pass through playtesting. Hoenn species learnsets not yet covered by this pass; decide whether they're in scope. PF-9 (TM learnsets) is still open. The user will fill some of the gaps above personally (2026-12-25).
+- Last updated: 2026-12-25
 
 ## [AW-5] Rival cast: first appearances + canon rival rework
 - Source: SL-1
@@ -50,26 +55,18 @@ Format per entry:
     - Verified in the emulator: win; loss (party forced to 1 HP); both with a full bag, a map reload, and then room made; saying no; `nick-returned.sav`. He was gone after a reload in every case where he gave the gift.
 - Playtest: Brittany, Ben and Nick battled and beaten (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`). Nick returned after losing. Fixed 2026-12-24: he is now battled once, win or lose, and flies away afterwards (see BG-12).
 - Playtest: Yang met in all six runs right after Koga, without shortcuts (2026-12-24 on bbd349437; details in (local, gitignored) `playtests/2026-12-24-REPORT.md`). Three wins and three losses with main teams of L36-47. Verified in play: Metal Coat after a win and after a loss, party healed and no money lost after a loss, ¥3,600 after a win, and gone after a map reload. Brittany and Ben were each beaten in all six runs. Nick was not battled.
+- Playtest: late canon rival (played, 2026-12-25 on b5e66a4f6; run folders (local, gitignored) `playtests/2026-12-25-c2-A-totodile`, `-c2-B-torchic-late` and `-bg5-silph`). Provisional: two teams, both raised before the Koga to Giovanni level pass, and one try per battle.
+  - Silph Co. (ace 43): won first try by a team at L43-50 (8 turns, no faint).
+  - Route 22, late (ace 53): won first try by both, at L52-54 (16 turns) and L44-52 (12 turns), no faints.
+  - Champion (ace 63): won first try by both, at L56-61 (25 turns) and by L52-56 with two of its five already fainted (28 turns). He used Full Restore three times in a row on Alakazam at 2-8% HP.
+- Playtest: Nick (played, 2026-12-25 on b5e66a4f6, run folder (local, gitignored) `playtests/2026-12-25-c5-normal-treecko`): asked first, then battled with a Nidorino L24 in the lead. His Beldum L20 lost in 5 turns, and he gave the Scope Lens. One win; the loss gift was not seen in play. Brittany and Ben were beaten in the same game.
+  - Cerulean, S.S. Anne and Pokémon Tower (played, 2026-12-25; run folder (local, gitignored) `playtests/2026-12-25-c5-normal-treecko`, Treecko player): each won first try, at party averages of L18, L25 and L34 against aces of L18, L24 and L33, with no, one and no faint.
 - Remaining:
   - Jer has no trainer yet.
   - Yang says he may go to the Seafoam Islands. No encounter there exists.
-  - Canon rival variants for Pokémon Tower, Silph, Route 22 (late), Champion and Champion rematch were added in e84cfc3cf (BG-5). Their difficulty is untested.
+  - Canon rival variants for Pokémon Tower, Silph, Route 22 (late), Champion and Champion rematch were added in e84cfc3cf (BG-5). Difficulty of the Champion rematch is untested; Silph, Route 22 and the Champion are in the playtest below.
   - Trainer-ID capacity is resolved by AW-10: 53 IDs are free (747-799).
-- Last updated: 2026-12-24
-
-## [AW-6] Gym challenge rules
-- Source: ad-hoc (related to PF-6 level caps)
-- Status: Needs testing (playtest passed 2026-12-22)
-- Context: gym leaders + Giovanni and the Elite 4 revised (gym-leaders branch). Rule set, verified in code:
-  - Party limit: an official outside the gym refuses a party larger than the leader's own (`GetPartySizeLimit`, src/scrcmd.c:2268). Pewter 2, Cerulean 3, Vermilion 3, Celadon 4, Fuchsia 4, Saffron 4, Cinnabar 4, Viridian 5. He stops checking once the leader is beaten. Commits 821caf0, face3e4, fixed in 42d86d0b9, Fuchsia and Saffron added in b657f42bd (see BG-6), Cinnabar and Viridian in 3baba2de6 (AW-11). Viridian's official does not name the leader, whose identity is a secret until the battle. The number each official says is read from the same data since 3baba2de6, so it follows a change of party size (verified in the emulator at all eight gyms).
-  - One attempt: a blocker on the exit mat keeps the player in until the leader is beaten, in all eight gyms (data/scripts/gym_exit_blocker.inc; d0b09ad, f3122883a, PR 2). Saffron Gym no longer allows Escape Rope or Dig.
-  - Reward: two copies of the leader's TM (e514533). Brock TM39, Misty TM03, Lt. Surge TM34, Erika TM19, Koga TM06, Sabrina TM04, Blaine TM38, Giovanni TM26.
-  - Weather (2103aab): Pewter sandstorm, Cerulean rain, Celadon shade, Fuchsia fog, Cinnabar `WEATHER_SUNNY` (no effect, see PF-17). None in the others.
-- Remaining:
-  - Playtest: passed in all eight gyms (2026-12-22 on 234a849e3; details in (local, gitignored) `playtests/2026-12-22-REPORT.md`): exit blocked before the leader and open after, two copies of the right TM, weather as listed. Cinnabar and Viridian were reached by warp with boosted stats, so their difficulty is untested.
-  - Gym weather: the Viridian drought hang (BG-2) is closed with Viridian Gym set to `WEATHER_NONE`, and harsh-sun gyms are PF-17.
-  - Playtest 2026-12-24 (six runs through Koga on bbd349437): two copies of each TM at all five gyms; parties at the limit let in at all five, and a party of 3 refused at Pewter. Koga's draws are BG-14. What is left to test is the difficulty of Cinnabar and Viridian.
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
 ## [AW-7] Early-game progression & content rebalance
 - Source: ad-hoc
@@ -104,8 +101,18 @@ Format per entry:
   - 34 wild Pokémon met on Routes 19-21 and in the Mansion were all in the new ranges. Not met in play: Seafoam Islands, Power Plant, fishing, Pallet and Cinnabar surfing. Not fought: Sabrina after the new gym trainers, four trainers on Route 20 and part of Route 21 and the Mansion, and Blaine or Giovanni in Hard Mode.
   - Viridian Gym trainers raised to L49-51 (decided 2026-12-24), the first pass left them at an average ace of 39.9: all eight parties in src/data/trainer_parties.h, average ace now 50.3, team size 3.0 to 2.1, exp 28.0k to 31.1k. Rhydon, Machamp, Steelix, Golem and Donphan replace duplicates and unevolved Pokémon.
   - Played with the same two teams: 16 battles, none lost. The L51-53 team needed 7 Hyper or Super Potions between battles, the L42-43 team 15 and a Revive, with one faint.
-- Remaining: Play Erika after the new gym trainers, and the raised rematches of Chris and Megan. Playtest the balance of the raised wild levels, and of the new Route 16, 17 and 21 tables. The team at L43-44 has not met Giovanni since the Viridian Gym trainers were raised. Sevii Islands 1-3 trainers average L36-38. Beyond Giovanni see BR-6.
-- Last updated: 2026-12-24
+  - Giovanni after the raised gym trainers (played, 2026-12-25 on b5e66a4f6; run folders (local, gitignored) `playtests/2026-12-25-c3-giovanni` and `-c3-giovanni-2`): the lower team of the last pass (L39-42 and a Blaziken L52, average 42) went in twice from `before-ViridianGym.sav`, with 9 Hyper and 7 Super Potions. Two copies of one team, so a small sample.
+    - The eight gym trainers won 1 of 17 battles (Samuel, the last one) and used up every healing item in both copies.
+    - Giovanni won 1 of 3. The loss came at 24% party health with an empty bag. Both wins (23 and 25 turns, three of five fainted, all three Potions of the ration and 2 and 4 Revives in battle) followed a trip to Cinnabar for 15 Hyper Potions and 5-6 Revives.
+  - Hard Mode after Koga on the raised levels (played, 2026-12-25, details under AW-11): all trainers on Routes 19-21 except the one on Route 21 South that the tool could not reach, one Mansion trainer and the gyms of Sabrina, Blaine and Giovanni. The party of L43-50 lost none of its 27 route battles. Seafoam Islands B1F was entered: one encounter, Psyduck L37, in the new range.
+  - New Normal Mode game to Koga (played, 2026-12-25 on b5e66a4f6; run folder (local, gitignored) `playtests/2026-12-25-c5-normal-treecko`; Treecko, party of four): 238 trainer battles, 3 lost (the lab rival, Lt. Surge, one in Rock Tunnel). Leaders: Brock, Misty, Erika and Koga first try, Lt. Surge second try. One run, so a hint, not a rate.
+    - Erika after the new gym trainers: her eight trainers won 0 of 8 against a party averaging +4 over their aces, one Nidoking L40-42 doing most of the work. Erika was won first try in 10 turns, no faint. The other member of the party of four was a L23 Vulpix, so in effect three did it.
+    - Raised Vs. Seeker rematches, both won: Megan (Pidgeotto 26, Raticate 26, Nidoran♂ 27, Meowth 25, Pikachu 26) in 14 turns and Chris (Growlithe 27, Charmander 27) in 3.
+    - Party average minus trainers' ace: +0.8 on Route 9, +2.6 on Route 10, -0.4 in Rock Tunnel, +3.0 on Route 8, +1.7 to +2.5 on Routes 12-14, +0.8 on Route 15, +3.9 and +3.3 on Routes 16 and 17, +1.8 in the Fuchsia Gym.
+    - Found in the Nuzlocke run (played, 2026-12-25, `playtests/2026-12-25-c6-nuzlocke-honest-2`): Lea and Jed on Route 16 (Rapidash and Ninetales L36, a double battle; L29 in the original game) stand on the way to the house with Fly and can be met before Erika, whose cap in Hard and Nuzlocke Mode is 31. They killed a L31 Fearow and a L22 Sandslash there. They stay as they are (user decision, 2026-12-25).
+    - Wild levels: 478 wild Pokémon in the grass and caves of 32 maps, all inside the tables, including Routes 9 (5, L17-18), 12 (L28-32), 13 (L30-34) and 17 (22, L32-36), which had not been met before. Super Rod: Route 12 L28-32 (4), Route 13 L29-33 (3), Fuchsia L32-33 (2), all in range.
+- Remaining: Not met in play: the Good Rod, surfing on Route 12, in Fuchsia and in the Safari Zone, most of the Seafoam Islands, the Power Plant. Playtest the balance of the new Route 21 table. Sevii Islands 1-3 trainers average L36-38. Beyond Giovanni see BR-6.
+- Last updated: 2026-12-25
 
 ## [AW-8] QoL batch
 - Source: ad-hoc
@@ -121,31 +128,6 @@ Format per entry:
 - Context: `{ ITEM_RARE_CANDY, 99 }` in `gNewGamePCItems` (src/player_pc.c:102, `/*TODO remove after testing*/`, commit e8cac55). Untracked `memoryUsageStats.txt` in the repo root.
 - Remaining: Remove the Rare Candies (or put them behind a debug build flag). Add `memoryUsageStats.txt` to .gitignore or delete it.
 - Last updated: 2026-12-20
-
-## [AW-11] Hard Mode option
-- Source: PF-6
-- Status: Needs testing (played through Koga 2026-12-23; lockout fixed)
-- Context (3baba2de6, PR 14):
-  - Chosen in the bedroom at the start of a new game, before the player can move, and confirmed with Yes/No (data/maps/PalletTown_PlayersHouse_2F/scripts.inc:28). Stored in `FLAG_SYS_HARD_MODE` (include/constants/flags.h:1377). Nothing changes it afterwards. Saves made before this are in Normal Mode.
-  - No items in battle: trainer battles refuse the bag (src/battle_main.c:3189). In wild battles only Poké Balls can be used (`OpenContextMenu`, src/item_menu.c:1347). Opponents still use their items, and held items still work.
-  - Battle style: always Set in battle (src/battle_main.c:2263), and locked in the option menu (src/option_menu.c:421).
-  - No XP from captures: forced off in battle (src/battle_main.c:2283), and the GBA Kid refuses to change it (AW-4).
-  - Level caps: new script command `checkgymlevelcap` (`ScrCmd_checkgymlevelcap`, src/scrcmd.c:2323). The cap is the level of the leader's strongest Pokémon minus 1, read from the trainer data, so it follows any rebalance. Currently Brock 13, Misty 20, Lt. Surge 25, Erika 31, Koga 43, Sabrina 45, Blaine 51, Giovanni 54 (the last two since the AW-7 pass of 2026-12-24). The official checks the party on entry, before the party limit (AW-6), until the leader is beaten. Eggs are ignored.
-  - The Trainer Card shows each gym's cap in its empty badge slot, in Hard Mode and Nuzlocke Mode (requested by the user 2026-12-25; `PrintGymLevelCapsOnCard`, src/trainer_card.c:1268). The badge replaces it once won. It is the number the official says, so it includes a cap raised by a loss. It takes the place of the slot's small number, which Normal Mode still shows. Verified in the emulator with flags and caps set in memory: both modes and Normal Mode; no, some and all badges; raised caps, also 100; turning the card over and back. Not tested: the card in the Union Room, which shows no badges or caps.
-  - Cinnabar and Viridian had no official. Decided 2026-12-23: they get one in every mode, like the other gyms, with the party limit (AW-6) and the Hard Mode level cap (3baba2de6).
-  - The playtest tool's `intro` takes `HARD`.
-  - Verified in the emulator: the choice (both modes, declining, B does nothing). All eight gyms let a party in at the cap and refuse one level above it, and let it in again in Normal Mode or once the leader is beaten. Bag, switch prompt and capture XP compared between the modes. Misty still uses her Super Potion. Bag refused in the first rival battle. GBA Kid. Party limit in Hard Mode. Cinnabar and Viridian in both modes: party at and over the limit, and leader beaten; in Normal Mode, gym still locked.
-  - Played from a new game through Koga three times (2026-12-23, PR 14 merged with dev e181c2727; details in (local, gitignored) `playtests/2026-12-23-REPORT-hard-mode.md`). All three beat Koga, with 9-11 trainer battles lost each and 73-172 minutes of grinding, all of it before Misty and Lt. Surge or earlier. Tries per leader in the three runs: Brock 1/2/2, Misty 5/1/4, Lt. Surge 2/4/1, Erika 1/2/3, Koga 2/1/1. Double battles and the old man's catching tutorial work.
-  - Verified in play: a loss can lock the team out. The official checks the level cap on every entry until the leader is beaten, but the gym's trainers and the leader's own Pokémon give experience, so a Pokémon that entered at the cap is refused on the retry (Misty twice, Lt. Surge, Koga). Levels cannot go down, so the player has to raise others.
-  - Lockout fixed (bb4ca886e, PR 18). Decided 2026-12-23: a loss raises that gym's cap to the highest level in the party that lost, never below the normal cap. `RaiseGymLevelCapAfterWhiteOut` (src/field_specials.c:2573) runs on every whiteout on a gym's map in Hard Mode (src/overworld.c:250) and stores the level in `VAR_GYM_LEVEL_CAPS` (0x408D, 8 variables that were unused, so the save layout is the same). `GetGymLevelCap` (src/scrcmd.c:2292) uses it, and the official states the raised cap. Rejected: no experience at the cap (feels bad to play), leaving the gym at will (does not cover the leader's own experience), a flat +1 (too little at Erika and Koga by estimate).
-  - Verified in the emulator, some cases with levels, HP or map set in memory: after a real loss to Koga a party with a L44 is let in again, and once trained to L45 on Route 18 it is refused with "Lv. 44". Losing to a gym trainer (Misty's) and fainting from poison count too. A party that lost below the cap keeps the normal cap. A later loss never lowers it. Each of the eight gyms has its own value. Losses outside gyms and in Normal Mode change nothing. The value survives saving.
-- Remaining:
-  - Decide what to do about passing a cap before reaching the gym, which the lockout fix does not change: clearing Mt. Moon puts a team of three at L18-20, against Misty's cap of 20.
-  - Consider whether leaders should still heal in Hard Mode: Erika and Koga each won a battle by healing their last or second Pokémon from 2% and 32% to full.
-  - Decide how a benched Pokémon should be kept under a cap. Played three more times through Koga (2026-12-24 on bbd349437; details in (local, gitignored) `playtests/2026-12-24-REPORT.md`): all three beat him. The starter was over the cap at 8 of 15 gym entries, from trainers and wild hunts before the gym: Viridian Forest and Route 2 for Brock, Mt. Moon and Routes 24-25 for Misty. The raised cap after a loss let the same team back in at Pewter, Vermilion and Celadon. Four other Pokémon passed the cap while benched, by being switched in, and had to stay in the PC: Noctowl L27, Weepinbell L27 and Dugtrio L26 at Vermilion, Fearow L45 at Fuchsia.
-  - Tested 2026-12-24, all as intended: in battle the Berry Pouch and Teachy TV offer only CANCEL; the Teachy TV's catching and status programmes play to the end; a Pokémon over the cap is refused, and let in as an Egg. The pouch, berries and Egg were written to emulated memory.
-  - Played after Koga once (2026-12-24, AW-7): Silph Co. and the Saffron Gym trainers. Not tested in play: Sabrina and everything after her.
-- Last updated: 2026-12-25
 
 ## [AW-12] Custom overworld sprites
 - Source: ad-hoc (related to SL-1, AW-5)
@@ -174,36 +156,12 @@ Format per entry:
   - Later battles for the second portraits of Nick and Ben.
 - Last updated: 2026-12-24
 
-## [AW-14] Mart stock and money sinks
-- Source: ad-hoc
-- Status: Needs testing (playtest passed 2026-12-24; decisions left)
-- Context: the 2026-12-24 playtests held ¥43,000-58,000 at Erika and ¥99,000-130,000 at Koga with little to spend it on. Changes (44fc80586, branch `feature/mart-expansion`):
-  - PP items: Ether in every Mart from Cerulean on, Max Ether from Fuchsia on, Elixir from Saffron on, and Max Elixir in Cinnabar, the Sevii Islands, the Indigo Plateau and Trainer Tower. Celadon 3F keeps Ether, Max Ether and Elixir; its Max Elixir is gone, and PP Up moved to the 5F vitamin counter. Viridian, Pewter and the Two Island stall are unchanged.
-  - Celadon 2F TMs grow with the number of badges, whichever they are: 7 TMs, then 13, 19, 24, 32 and 35 at 4, 5, 6, 7 and 8 badges (data/maps/CeladonCity_DepartmentStore_2F/scripts.inc:46). One list, newest tier first; each badge count starts at its own label. Until 8 badges the clerk says that new TMs come in every so often.
-  - TM prices (src/data/items.json): 2000 for TM10, 17, 44, 45, 46; 3000 for TM37; 4000 for TM01, 04, 06, 08, 19, 22, 31, 40, 42, 47; 5500 for TM29, 36; 7500 for TM26, 50. Selling them pays half, so found and gift copies are worth more too.
-  - Not sold on purpose: the six Game Corner TMs (TM02, 13, 23, 24, 30, 35), the three rooftop TMs (TM16, 20, 33), and TM09, 12, 32, 41, 48, 49.
-  - Celadon 4F lists Moon and Sun Stones, but they are out of stock until `FLAG_DEFEATED_KOGA` (`IsItemOutOfStock`, src/shop.c).
-  - TM tiers changed after the playtest (user decision, 05b031fa8): TM46 Thief added at 4 badges for ¥2,000; TM42 Facade moved from 6 badges to 4, TM44 Rest from 4 to the first tier, TM40 Aerial Ace from 4 to 5, and TM06 Toxic from 5 to 6. Water Pulse, Shock Wave and Rock Tomb stay, because Celadon sells all eight leaders' TMs. Verified in the emulator: the list at 3-8 badges, and each of the five bought.
-  - Game Corner TM prizes raised after the playtest (user decision, 05b031fa8): TM13, 24, 30 and 35 cost 3,500 coins (¥58,000), up from 2,500; TM23 costs 2,500, up from 1,800 (data/maps/CeladonCity_GameCorner_PrizeRoom/scripts.inc:297, menu text in src/strings.c:440). TM02 and the Pokémon and item prizes are unchanged. Verified in the emulator: all six TMs bought at the exact price and refused one coin short, and one bought with ¥58,000 of coins.
-  - Safari Balls removed from Fuchsia (BG-7). Poké Balls stay at ¥150 (user decision).
-  - Verified in the emulator, with badges and money set in memory: TM count, top item and a purchase at 0 and 3-8 badges; Moon and Sun Stones refused before Koga and sold after; Ether in Cerulean, Vermilion, Lavender and Fuchsia; Max Ether and Elixir on 3F; PP Up on 5F. The other Marts were checked in the built ROM only.
-- Playtest (2026-12-24 on f9eea9b95; details in (local, gitignored) `playtests/2026-12-24-REPORT-aw14-marts.md`): run A, a new game to 8 badges; run B, an older save from 5 to 8 badges.
-  - TM tiers: no sign that they make Sabrina, Blaine or Giovanni too easy. No tier TM was used against the first two. Run B used Psychic against Giovanni, lost once at L40-52 and won at L43-52.
-  - Money: run A held ¥23,000 at Erika and ¥51,000 at Koga. After Koga it grew again, to ¥98,000 at 8 badges.
-  - PP items: PP was restored before six leader fights, twice with key moves at 0 PP.
-  - The Game Corner mattered more than the shelf. Each run spent ¥80,000 on coins. Thunderbolt (then 2,500 coins) beat three of Koga's four Pokémon with one Ampharos; Koga had taken 18 battles for 6 wins before.
-  - The 2,500-coin pack stays as it is. It is a convenience: the same coins cost ¥45,000 in 500 packs, so it saves ¥5,000 and unlocks nothing. What made Thunderbolt cheap was its prize cost, 2,500 coins against 4,000 in vanilla, so that was raised instead.
-  - Not tested: Elite Four, Sevii Islands, Hard Mode, the 7-badge shelf in play. Vitamins, PP Up, stones and Max Elixir were not bought.
-- Remaining:
-  - Check in a playthrough that a 3,500-coin TM is a real choice before Erika: run A reached Celadon with ¥58,944, and the older runs held ¥43,000-58,000 at Erika.
-  - Decide whether money needs a sink after Koga.
-- Last updated: 2026-12-24
-
 ## [AW-15] Nuzlocke Mode
 - Source: PF-7
-- Status: In progress (rules implemented and checked in the emulator; not played past Lt. Surge)
+- Status: In progress (rules implemented and checked in the emulator; played to Erika, not to Koga)
 - Context (branch feature/nuzlocke-mode):
   - Third option in the bedroom's mode menu (data/maps/PalletTown_PlayersHouse_2F/scripts.inc:46). It sets `FLAG_SYS_HARD_MODE` and `FLAG_SYS_NUZLOCKE_MODE` (include/constants/flags.h:1380), so every Hard Mode rule (AW-11) applies. The rules live in src/nuzlocke.c.
+  - In Hard Mode, and so here too, gym leaders, the Elite Four and the Champion no longer restore HP with items (user decision, 2026-12-25; `IsHealingBlockedForBoss`, src/battle_ai_switch_items.c:566, 4897451d3 and e0518be99). Leaders still use Full Heals, and all other trainers still heal. Verified in the emulator with HP set in memory, before and after the change: Giovanni, Bruno and the Champion in Hard Mode, Erika in this mode. The balance run below was played before it.
   - The rules start with the Pokédex, because Oak hands out the first Poké Balls with it (`IsNuzlockeActive`, src/nuzlocke.c:16). Losing the lab battle, or fainting on Route 1 before that, has no lasting effect.
   - One encounter per area (spec, user 2026-12-24). An area is the "met at" name on the summary screen (`GetCurrentRegionMapSectionId`), so grass, water, fishing and all floors under one name share it. The first wild Pokémon uses it up whether it is caught or not. A species already caught in the Pokédex only uses it up if it is caught again, which the player may choose to do (user decision, 2026-12-24; `NuzlockeRegisterCatch`, src/battle_script_commands.c). Shiny Pokémon can always be caught and never use up an area. Static Pokémon (Snorlax, the legendaries) follow the area rule like any other (user decision, 2026-12-24). Used areas are stored in 16 bytes of the save that were unused (`nuzlockeAreasUsed`, include/global.h:820), so the save layout is the same.
   - In a used area, balls are refused, and not used up, from the bag (src/item_use.c:769) and in the Safari Zone (src/battle_main.c:3236). Tower ghosts don't count, because they can't be caught.
@@ -224,45 +182,28 @@ Format per entry:
   - None reached Koga: one ended at Ben (Mt. Moon), one after Misty, one at Lt. Surge with two badges. Each time, one strong and fast Pokémon killed the whole team (Porygon, Starmie, Raichu).
   - After losing the main team, the PC fallback works but did not save a run: what is left is far below the next opponents, and most encounters are used.
 - Rechecked after merging dev 0889c6ec6 (AW-17), in the emulator with HP, poison and boxes set in memory: a new game with a colour in this mode; the end of a run with the save erased, and with the save kept for a run that was never saved; a whiteout with a full party of six and one Pokémon in the PC; 45 wild battles without experience for a Pokémon at the cap, while one below it grew.
+- Playtest, balance (played, 2026-12-25 on b5e66a4f6; run folder (local, gitignored) `playtests/2026-12-25-c6-nuzlocke-honest-2`): one new run, Treecko, no reloads, played until the last Pokémon died. It got three badges, one more than the best of the nine earlier runs, and ended after 28 hours of play time. One run, so a hint, not odds.
+  - Leaders: Brock (4 turns), Misty (6) and Lt. Surge (4) at the first try, nobody lost in those battles. Erika won in 25 turns; her last Pokémon had about 40% left. The rival won once on the S.S. Anne and lost the rematch.
+  - The answers were there for a prepared player: TM09 Bullet Seed from Mt. Moon for Misty; a Geodude from Mt. Moon with TM28 Dig, evolved to Graveler, for Lt. Surge.
+  - Losing the whole team was not the end. After the S.S. Anne only L7-15 were left in the PC. 264 wild battles, and 125 more for a Gyarados, brought them to L20-25; that team won the rematch and beat Lt. Surge. This differs from the three runs above. After Erika the same attempt failed: the team trained for it died to wild Pokémon.
+  - 20 Pokémon died: 8 against leaders and the rival, 6 against other trainers, 6 against wild Pokémon. A wild Pineco killed one at L22 and probably one at L27 (Route 6, L13-15; it learns Selfdestruct at L8).
+  - The experience stop held in all 1,976 battles outside gyms. Nobody was refused at a gate for a level.
+  - The Old Rod gave a Magikarp in Vermilion, on Route 12 and in Celadon. A species that was caught before may be caught again in each new area, so fishing keeps a losing run supplied. Two were raised to Gyarados.
+  - The end of the run works in normal play: the game reset to its intro, and the title screen then started a new game without offering a save.
+  - What went wrong through the tester or the tool, not the game: three encounters lost for lack of Poké Balls; a wrong `talk` opened the move menu, and the tool then played six turns against the rival by itself (fixed in 3ea20ef4a), which cost Pidgeotto; Magnitude (Geodude) and Wing Attack (Zubat) passed by; most deaths outside leader battles came with the autopilot. A careful player should get further.
+- Playtest, coverage (rigged, 2026-12-25 on b5e66a4f6; run folder (local, gitignored) `playtests/2026-12-25-c6-nuzlocke-coverage`, from `2026-12-25-nuzlocke-9-mudkip/before-VermilionGym` with memory edits and reloads; says nothing about difficulty). Everything worked as described above. "Open" and "closed" below are the game's own catch check, read from memory (`nuzlockeCatch`):
+  - Fishing and surfing: the first bite in Fuchsia was open and used the area up. After that a fishing and a surfing encounter there were closed.
+  - Static: Snorlax on Route 12 was open and used the route up; a surfing encounter there was then closed.
+  - Ghosts: a ghost on Pokémon Tower 3F (screenshot checked) did not use the Tower up. With the Silph Scope, a Misdreavus on the same floor did.
+  - Roaming: a Raikou on Route 15 was open in the unused area and closed in the used one. There a Poké Ball was refused with "You've already had your one encounter in this area" and stayed in the bag (screenshot checked).
+  - In-game trade (Route 11 gate): a dead Nidorino was refused as if it were the wrong species ("What?", screenshot checked) and stayed in the party; the same one alive was traded. The trade used up no area.
+  - Nick: a loss was a normal whiteout, the party stayed dead, a Pokémon came out of the PC, and he could be battled again.
+  - Four Island Day Care: a Butterfree at L24 with 60,000 steps set grew by exactly 1, to the cap of 25.
+  - Double battle (Route 8, Eli and Anne): a partner at the cap got no experience while the other one did; a Pokémon that fainted there stayed dead after a Center.
 - Remaining:
-  - Play past Lt. Surge, through Koga at least.
+  - Play past Erika, through Koga at least.
   - Not handled: dead Pokémon can still use field moves (kept on purpose, so that nobody gets stuck without Surf), and can be left at the Day Care or traded by link. Gifts and trades are free. Pokémon at the Day Care don't count as left when a run ends, so the save is erased even if a living one is there (user decision, 2026-12-24); Eggs don't count either. A reset or power-off between the lost battle and the erasing (a few seconds) still avoids it. Mail held by the first party member is lost in the whiteout swap. Trainer Tower and link battles don't kill.
-  - Not tested: anything after Lt. Surge, double battles and the Four Island Day Care with the experience stop, surfing and fishing encounters, scripted and roaming Pokémon, ghosts, in-game trades, Nick, mail, Trainer Tower.
-- Last updated: 2026-12-25
-
-## [AW-16] Lantern and Oil (Flash alternative)
-- Source: PF-3
-- Status: Needs testing (tested in the emulator; not yet in a full playthrough)
-- Context (d3ed41514, branch `feature/oil-item`):
-  - Decided 2026-12-24: Oil needs a Lantern, which comes from Diglett's Cave at the Route 2 end; Oil lasts 200 steps and costs ¥250; it also works on the Flash-gated floors of the Cerulean Cave rework (PF-2). Nothing more is needed for that: it works on any map with `requires_flash`.
-  - `ITEM_LANTERN` (347, an unused slot): key item with its own icon. The Hiker who found Rock Tunnel too dark gives it to anyone who talks to him, once (`FLAG_GOT_LANTERN`, 0x242, unused before; data/maps/DiglettsCave_NorthEntrance/scripts.inc:9).
-  - Until the player has the Lantern, the Gentleman in the Route 10 Pokémon Center says that a Hiker might part with his, and is probably exploring a different cave by now (vague on purpose, user decision 2026-12-24); after that he has his old line (data/maps/Route10_PokemonCenter_1F/scripts.inc:25). Both verified in the emulator.
-  - `ITEM_OIL` (87, an unused slot): sold in Cerulean and Lavender, the towns on either side of Rock Tunnel (data/maps/CeruleanCity_Mart/scripts.inc:35, data/maps/LavenderTown_Mart/scripts.inc:40). The icon is the Powder Jar's in new colours (graphics/items/icon_palettes/oil.pal).
-  - Used from the bag in a dark cave, Oil lights it fully (`FieldUseFunc_Oil`, src/item_use.c:574). It is refused, and not spent, without a Lantern in the bag, or where it is already bright: outside dark caves, under Flash, or while an earlier Oil burns.
-  - Steps count down everywhere, like Repel's (`UpdateOilCounter`, src/overworld.c:974), in `VAR_OIL_STEP_COUNT` (0x4029, unused before, so the save layout is the same). What is left still lights the cave after changing floors or going outside and back. When it runs out in a dark cave, the light closes in around the player (data/scripts/oil.inc).
-  - The Flash animation could only grow the light. It can now shrink it too, and Flash can be used while Oil burns (src/field_screen_effect.c:119, 198).
-  - Verified in the emulator with the final values: the Hiker's gift and what he says afterwards; Oil refused without a Lantern; ¥250 in Lavender; 200 steps, burning out in the dark, and a second Oil.
-  - Verified before the Lantern was added, at 300 steps: bought in both Marts; burning out outside and under Flash (which stays lit); refused outside caves and under Flash; both floors; Escape Rope; saving and loading while lit; Repel running out on the same step; Flash alone as before.
-  - Rock Tunnel needs two Oil. Crossed on two from Route 10 to Lavender with the tunnel's trainers already beaten: 260 steps inside, the second Oil lit after 208, 117 steps of light left on reaching Lavender.
-  - Quest Log playback verified with a scene of using Oil and one in which it burns out, on a save with `FLAG_SYS_CAN_LINK_WITH_RS` set by hand (before that flag, using an item does not start a scene). Playback burns no steps, shows no burn-out message, and the real step count and light are back afterwards. The scene of using Oil was dark at first; fixed in 7c2f6f4d6 by recording the event after the light is on.
-- Remaining:
-  - Check in a playthrough that players find the Lantern: Diglett's Cave is off the way from Vermilion to Rock Tunnel, and the only hint is on Route 10, just before the tunnel, and does not name the cave.
-- Last updated: 2026-12-24
-
-## [AW-17] Colour choice for Red and Leaf
-- Source: PF-5
-- Status: Needs testing (implemented and checked in the emulator; no playthrough yet)
-- Context (fca0444c3, PR 41; branch feature/player-colours, off dev eb719f67c):
-  - After boy or girl, Oak asks for a colour: red (the original), blue, green, purple or black (four extra colours chosen by the user 2026-12-25). The picture changes with the cursor (`Task_OakSpeech_AskPlayerColor`, src/oak_speech.c:1335). It recolours Red's cap and vest, and Leaf's skirt and hat trim.
-  - Saved in `playerColor` (include/global.h:345), a byte that was unused, so the save layout is the same. Older saves have 0 there and stay red.
-  - The colours are in one table (src/player_color.c). They replace two entries (five in Oak's speech) after each player palette is loaded, so there are no new palette files. The surf blob and Fly bird share the map palette but do not use those entries.
-  - Applied on the map, in reflections and on the naming screen (`RecolorPlayerObjectPalette`, src/event_object_movement.c:2152), and in battle, the pre-battle mugshot, Trainer Card, Hall of Fame, credits and town map. The Pokédex size comparison shows a black silhouette and needs nothing.
-  - In both portraits, the Poké Ball, and in Leaf's portrait and intro picture her mouth, moved to colours of their own, so they stay red. The ball is now one shade of red instead of two.
-  - Link partners see the original colours (user decision, 2026-12-25). On this side, other players in link rooms are drawn with your colour.
-  - The playtest tool's `intro` takes `BLUE`, `GREEN`, `PURPLE` or `BLACK`.
-  - Verified in the emulator, with colours, items and moves set in memory for the later screens: the menu for both characters (all colours, wrap-around, B does nothing) and the naming screen; walking, reflection, bike, fishing, surfing, Itemfinder, VS Seeker on foot, Fly out and in, town map; Trainer Card, also with the original colours; lab battle, trainer battle and throw, Safari battle, mugshot, Hall of Fame, credits; Quest Log scenes stay grey; saving and reloading; saves from before this change load. Each screen was seen in one or two colours, not all four.
-- Remaining:
-  - Not tested: a playthrough, link play, the VS Seeker on the bike, returning to a Safari battle from another screen (src/reshow_battle_screen.c:208).
+  - Not tested: mail, Trainer Tower.
 - Last updated: 2026-12-25
 
 ## [AW-18] More playable characters
@@ -286,8 +227,9 @@ Format per entry:
   - Verified in the emulator for all ten, with items, moves and the character set in memory for the later screens: both menus and all five colours, naming screen, walking, running, reflection, bike, fishing, surfing, Itemfinder, VS Seeker on foot and on the bike, Fly, Trainer Card, trainer battle with its mugshot and throw, Safari Ball throw, Hall of Fame, credits. Quest Log scenes were checked with Brendan, May and Battle Girl. Each screen was seen in one or two colours; every colour was checked on the art itself. New games started normally, saved and reloaded. Red and Leaf look as before in the menu, a battle, and (Leaf) the credits. Frames were also scanned for holes and palette mismatches, and all 770 map frames of the ten characters were read back from the built ROM and match the PNGs.
   - After merging dev with Nuzlocke Mode and the Trainer Card level caps (2026-12-25), rechecked in the emulator for all twelve: bike, surfing, fishing, Trainer Card, Fly, VS Seeker, trainer battle intro and throw, Safari Ball throw, Hall of Fame, credits. New games in Normal, Hard and Nuzlocke Mode with a new character show the right picture, colour and level caps on the Trainer Card.
   - Review images for the seven are in (local, gitignored) `playtests/2026-12-25-player-character-art/review/`.
+- Playtest (played, 2026-12-25 on b5e66a4f6, run folder (local, gitignored) `playtests/2026-12-25-c5-normal-treecko`): Battle Girl in purple from a new Normal Mode game to Koga, five badges, about 19 hours of play time. Right in every screenshot opened: indoors, outside, in the dark and lit Rock Tunnel, with the Vs. Seeker and while fishing.
 - Remaining:
-  - Not tested: a playthrough. Link play is out of scope (user decision, 2026-12-25): partners see Red or Leaf, and in link rooms other players are drawn as your character.
+  - Not tested: a playthrough past Koga, or with the other nine. Link play is out of scope (user decision, 2026-12-25): partners see Red or Leaf, and in link rooms other players are drawn as your character.
 - Last updated: 2026-12-25
 
 ## [AW-19] Tool for player character art

@@ -156,38 +156,12 @@ Format per entry:
   - Later battles for the second portraits of Nick and Ben.
 - Last updated: 2026-12-24
 
-## [AW-14] Mart stock and money sinks
-- Source: ad-hoc
-- Status: Needs testing (done: playtested and decided 2026-12-25; the user has not closed it yet)
-- Context: the 2026-12-24 playtests held ¥43,000-58,000 at Erika and ¥99,000-130,000 at Koga with little to spend it on. Changes (44fc80586, branch `feature/mart-expansion`):
-  - PP items: Ether in every Mart from Cerulean on, Max Ether from Fuchsia on, Elixir from Saffron on, and Max Elixir in Cinnabar, the Sevii Islands, the Indigo Plateau and Trainer Tower. Celadon 3F keeps Ether, Max Ether and Elixir; its Max Elixir is gone, and PP Up moved to the 5F vitamin counter. Viridian, Pewter and the Two Island stall are unchanged.
-  - Celadon 2F TMs grow with the number of badges, whichever they are: 7 TMs, then 13, 19, 24, 32 and 35 at 4, 5, 6, 7 and 8 badges (data/maps/CeladonCity_DepartmentStore_2F/scripts.inc:46). One list, newest tier first; each badge count starts at its own label. Until 8 badges the clerk says that new TMs come in every so often.
-  - TM prices (src/data/items.json): 2000 for TM10, 17, 44, 45, 46; 3000 for TM37; 4000 for TM01, 04, 06, 08, 19, 22, 31, 40, 42, 47; 5500 for TM29, 36; 7500 for TM26, 50. Selling them pays half, so found and gift copies are worth more too.
-  - Not sold on purpose: the six Game Corner TMs (TM02, 13, 23, 24, 30, 35), the three rooftop TMs (TM16, 20, 33), and TM09, 12, 32, 41, 48, 49.
-  - Celadon 4F lists Moon and Sun Stones, but they are out of stock until `FLAG_DEFEATED_KOGA` (`IsItemOutOfStock`, src/shop.c).
-  - TM tiers changed after the playtest (user decision, 05b031fa8): TM46 Thief added at 4 badges for ¥2,000; TM42 Facade moved from 6 badges to 4, TM44 Rest from 4 to the first tier, TM40 Aerial Ace from 4 to 5, and TM06 Toxic from 5 to 6. Water Pulse, Shock Wave and Rock Tomb stay, because Celadon sells all eight leaders' TMs. Verified in the emulator: the list at 3-8 badges, and each of the five bought.
-  - Game Corner TM prizes raised after the playtest (user decision, 05b031fa8): TM13, 24, 30 and 35 cost 3,500 coins (¥58,000), up from 2,500; TM23 costs 2,500, up from 1,800 (data/maps/CeladonCity_GameCorner_PrizeRoom/scripts.inc:297, menu text in src/strings.c:440). TM02 and the Pokémon and item prizes are unchanged. Verified in the emulator: all six TMs bought at the exact price and refused one coin short, and one bought with ¥58,000 of coins.
-  - Safari Balls removed from Fuchsia (BG-7). Poké Balls stay at ¥150 (user decision).
-  - Verified in the emulator, with badges and money set in memory: TM count, top item and a purchase at 0 and 3-8 badges; Moon and Sun Stones refused before Koga and sold after; Ether in Cerulean, Vermilion, Lavender and Fuchsia; Max Ether and Elixir on 3F; PP Up on 5F. The other Marts were checked in the built ROM only.
-- Playtest (2026-12-24 on f9eea9b95; details in (local, gitignored) `playtests/2026-12-24-REPORT-aw14-marts.md`): run A, a new game to 8 badges; run B, an older save from 5 to 8 badges.
-  - TM tiers: no sign that they make Sabrina, Blaine or Giovanni too easy. No tier TM was used against the first two. Run B used Psychic against Giovanni, lost once at L40-52 and won at L43-52.
-  - Money: run A held ¥23,000 at Erika and ¥51,000 at Koga. After Koga it grew again, to ¥98,000 at 8 badges.
-  - PP items: PP was restored before six leader fights, twice with key moves at 0 PP.
-  - The Game Corner mattered more than the shelf. Each run spent ¥80,000 on coins. Thunderbolt (then 2,500 coins) beat three of Koga's four Pokémon with one Ampharos; Koga had taken 18 battles for 6 wins before.
-  - The 2,500-coin pack stays as it is. It is a convenience: the same coins cost ¥45,000 in 500 packs, so it saves ¥5,000 and unlocks nothing. What made Thunderbolt cheap was its prize cost, 2,500 coins against 4,000 in vanilla, so that was raised instead.
-  - Not tested: Sevii Islands, Hard Mode, the 7-badge shelf in play. Vitamins, PP Up and stones were not bought.
-- Playtest of the Elite Four (played, 2026-12-25 on b5e66a4f6; run folders (local, gitignored) `playtests/2026-12-25-c2-A-totodile` and `-c2-B-torchic-late`, the same two teams): the Indigo Plateau shop is a sink. Run A arrived with ¥105,376 and spent ¥103,000 there over two attempts, run B arrived with ¥80,826, spent ¥66,000 and then lost half of the rest twice. Both had ¥1,700-53,000 left between attempts. Bought: Full Restores, Max Potions, Revives, and 5 and 3 Max Elixirs. PP was restored 4 times in A's winning attempt and 6 times in B's, between battles.
-- Decided (user, 2026-12-25): a Game Corner TM stays at 3,500 coins, and money needs no sink after Koga, because the player can go back to Celadon to shop.
-- Checked in a playthrough (played, 2026-12-25; run folder (local, gitignored) `playtests/2026-12-25-c5-normal-treecko`): is a 3,500-coin TM (¥58,000) a real choice before Erika? On reaching Celadon the run held ¥48,014, or ¥59,614 with its four valuables sold, so the TM would have left ¥1,614. After the Rocket Hideout it held ¥52,206, or ¥63,806, which would have left ¥5,806. Affordable, but only by giving up everything else. It was not bought, and Erika was beaten without it. Before Koga the run held about ¥100,000.
-- Remaining: nothing.
-- Last updated: 2026-12-25
-
 ## [AW-15] Nuzlocke Mode
 - Source: PF-7
 - Status: In progress (rules implemented and checked in the emulator; played to Erika, not to Koga)
 - Context (branch feature/nuzlocke-mode):
   - Third option in the bedroom's mode menu (data/maps/PalletTown_PlayersHouse_2F/scripts.inc:46). It sets `FLAG_SYS_HARD_MODE` and `FLAG_SYS_NUZLOCKE_MODE` (include/constants/flags.h:1380), so every Hard Mode rule (AW-11) applies. The rules live in src/nuzlocke.c.
-  - In Hard Mode, and so here too, gym leaders no longer restore HP with items (user decision, 2026-12-25; `IsHealingBlockedForLeader`, src/battle_ai_switch_items.c:565, 4897451d3). They still use Full Heals, and all other trainers still heal. Verified in the emulator with HP set in memory: Erika used a Hyper Potion before the change and none after it. The balance run below was played before it.
+  - In Hard Mode, and so here too, gym leaders, the Elite Four and the Champion no longer restore HP with items (user decision, 2026-12-25; `IsHealingBlockedForBoss`, src/battle_ai_switch_items.c:566, 4897451d3 and e0518be99). Leaders still use Full Heals, and all other trainers still heal. Verified in the emulator with HP set in memory, before and after the change: Giovanni, Bruno and the Champion in Hard Mode, Erika in this mode. The balance run below was played before it.
   - The rules start with the Pokédex, because Oak hands out the first Poké Balls with it (`IsNuzlockeActive`, src/nuzlocke.c:16). Losing the lab battle, or fainting on Route 1 before that, has no lasting effect.
   - One encounter per area (spec, user 2026-12-24). An area is the "met at" name on the summary screen (`GetCurrentRegionMapSectionId`), so grass, water, fishing and all floors under one name share it. The first wild Pokémon uses it up whether it is caught or not. A species already caught in the Pokédex only uses it up if it is caught again, which the player may choose to do (user decision, 2026-12-24; `NuzlockeRegisterCatch`, src/battle_script_commands.c). Shiny Pokémon can always be caught and never use up an area. Static Pokémon (Snorlax, the legendaries) follow the area rule like any other (user decision, 2026-12-24). Used areas are stored in 16 bytes of the save that were unused (`nuzlockeAreasUsed`, include/global.h:820), so the save layout is the same.
   - In a used area, balls are refused, and not used up, from the bag (src/item_use.c:769) and in the Safari Zone (src/battle_main.c:3236). Tower ghosts don't count, because they can't be caught.

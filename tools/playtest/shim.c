@@ -74,6 +74,13 @@ void pt_read(struct mCore *core, uint32_t addr, uint8_t *out, int len)
         out[i] = core->busRead8(core, addr + i);
 }
 
+// Only rig.py uses this. A playtest never writes to the game's memory.
+void pt_write(struct mCore *core, uint32_t addr, const uint8_t *data, int len)
+{
+    for (int i = 0; i < len; i++)
+        core->busWrite8(core, addr + i, data[i]);
+}
+
 const void *pt_pixels(void)
 {
     return sPixels;

@@ -178,6 +178,8 @@ def load_charmap():
 
 
 class Game:
+    rigged = False  # rig.py sets this
+
     def __init__(self, session):
         if not os.path.exists(ROM) or not os.path.exists(ELF):
             die('no ROM; run `make -j` first')
@@ -3027,6 +3029,8 @@ def main():
         name, g.session = g.session, 'main'  # any session may start from the run's saves
         path = first[1] if '/' in first[1] else g.folder('saves', first[1].removesuffix('.sav') + '.sav')
         g.session = name
+        if '/rigged/' in os.path.realpath(path) and not g.rigged:
+            die('that save comes from a rigged test, so it cannot start a playtest')
         if not g.lib.pt_load_sav(g.core, path.encode()):
             die('could not load ' + first[1])
         g.resume()

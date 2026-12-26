@@ -18,8 +18,10 @@ Format per entry:
 
 ## Open
 
+## Closed
+
 ## [BG-16] Pallet Town parcel NPC never moves to the town exit if START was opened first
-- Status: Needs testing
+- Status: Closed (2026-12-25, PR 42 merged into dev at 03f05dfc9; fix in 584293116)
 - Severity: Med (the parcel shortcut is silently lost; the Viridian Mart delivery still works)
 - Repro:
   1. New game. Press START once (or read the Trainer Tips sign in Pallet Town) before taking a starter.
@@ -34,7 +36,7 @@ Format per entry:
 - Added: 2026-12-25
 
 ## [BG-5] Rival uses Kanto-starter teams from Pokémon Tower onward when the player chose Johto/Hoenn
-- Status: Needs testing
+- Status: Closed (2026-12-25, PR 40 merged into dev at 8afa1d2ec; fix in e84cfc3cf)
 - Severity: Med
 - Repro:
   1. New game, JOHTO set, take Cyndaquil. The rival takes Totodile.
@@ -60,7 +62,7 @@ Format per entry:
 - Added: 2026-12-22
 
 ## [BG-11] Pokédex rewards broken since KANTO_DEX_COUNT became 251 (Oak's rating, diploma, Trainer Card star)
-- Status: Needs testing (fixed in cdaaa479f and e3c1582f1 on branch `fix/oak-dex-rating`; verified in the emulator)
+- Status: Closed (2026-12-25, PR 32 merged into dev at fd9f8bbb9; fix in cdaaa479f and e3c1582f1)
 - Severity: Low
 - Repro (from code, not observed in play):
   1. Catch between 150 and 249 species with national numbers up to 251.
@@ -89,8 +91,6 @@ Format per entry:
   - Seen on the way, by design: the Pokédex screen itself says 18 and 28 owned at those points, because it hides Hoenn species until the National Dex (BG-4). A player can see two different numbers.
   - Not tested in play: the aides at 40 and 50, the National Dex unlock, the diploma, the tiers above 30.
 - Added: 2026-12-22
-
-## Closed
 
 ## [BG-7] Fuchsia Mart sells Safari Balls for ₽0
 - Status: Closed (2026-12-24, PR 30 merged into dev at 051a392d0; fix in 44fc80586)

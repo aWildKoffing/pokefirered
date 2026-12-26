@@ -124,6 +124,7 @@ Format per entry:
     - Erika after the new gym trainers: her eight trainers won 0 of 8 against a party averaging +4 over their aces, one Nidoking L40-42 doing most of the work. Erika was won first try in 10 turns, no faint. The other member of the party of four was a L23 Vulpix, so in effect three did it.
     - Raised Vs. Seeker rematches, both won: Megan (Pidgeotto 26, Raticate 26, Nidoran♂ 27, Meowth 25, Pikachu 26) in 14 turns and Chris (Growlithe 27, Charmander 27) in 3.
     - Party average minus trainers' ace: +0.8 on Route 9, +2.6 on Route 10, -0.4 in Rock Tunnel, +3.0 on Route 8, +1.7 to +2.5 on Routes 12-14, +0.8 on Route 15, +3.9 and +3.3 on Routes 16 and 17, +1.8 in the Fuchsia Gym.
+    - Found in the Nuzlocke run (played, 2026-12-25, `playtests/2026-12-25-c6-nuzlocke-honest-2`): Lea and Jed on Route 16 (Rapidash and Ninetales L36, a double battle; L29 in the original game) stand on the way to the house with Fly, which needs only Cut. They can be met before Erika, whose cap in Hard and Nuzlocke Mode is 31. They killed a L31 Fearow and a L22 Sandslash there.
     - Wild levels: 478 wild Pokémon in the grass and caves of 32 maps, all inside the tables, including Routes 9 (5, L17-18), 12 (L28-32), 13 (L30-34) and 17 (22, L32-36), which had not been met before. Super Rod: Route 12 L28-32 (4), Route 13 L29-33 (3), Fuchsia L32-33 (2), all in range.
 - Remaining: Not met in play: the Good Rod, surfing on Route 12, in Fuchsia and in the Safari Zone, most of the Seafoam Islands, the Power Plant. Playtest the balance of the new Route 21 table. Sevii Islands 1-3 trainers average L36-38. Beyond Giovanni see BR-6.
 - Last updated: 2026-12-25
@@ -227,7 +228,7 @@ Format per entry:
 
 ## [AW-15] Nuzlocke Mode
 - Source: PF-7
-- Status: In progress (rules implemented and checked in the emulator; not played past Lt. Surge)
+- Status: In progress (rules implemented and checked in the emulator; played to Erika, not to Koga)
 - Context (branch feature/nuzlocke-mode):
   - Third option in the bedroom's mode menu (data/maps/PalletTown_PlayersHouse_2F/scripts.inc:46). It sets `FLAG_SYS_HARD_MODE` and `FLAG_SYS_NUZLOCKE_MODE` (include/constants/flags.h:1380), so every Hard Mode rule (AW-11) applies. The rules live in src/nuzlocke.c.
   - The rules start with the Pokédex, because Oak hands out the first Poké Balls with it (`IsNuzlockeActive`, src/nuzlocke.c:16). Losing the lab battle, or fainting on Route 1 before that, has no lasting effect.
@@ -250,10 +251,29 @@ Format per entry:
   - None reached Koga: one ended at Ben (Mt. Moon), one after Misty, one at Lt. Surge with two badges. Each time, one strong and fast Pokémon killed the whole team (Porygon, Starmie, Raichu).
   - After losing the main team, the PC fallback works but did not save a run: what is left is far below the next opponents, and most encounters are used.
 - Rechecked after merging dev 0889c6ec6 (AW-17), in the emulator with HP, poison and boxes set in memory: a new game with a colour in this mode; the end of a run with the save erased, and with the save kept for a run that was never saved; a whiteout with a full party of six and one Pokémon in the PC; 45 wild battles without experience for a Pokémon at the cap, while one below it grew.
+- Playtest, balance (played, 2026-12-25 on b5e66a4f6; run folder (local, gitignored) `playtests/2026-12-25-c6-nuzlocke-honest-2`): one new run, Treecko, no reloads, played until the last Pokémon died. It got three badges, one more than the best of the nine earlier runs, and ended after 28 hours of play time. One run, so a hint, not odds.
+  - Leaders: Brock (4 turns), Misty (6) and Lt. Surge (4) at the first try, nobody lost in those battles. Erika won in 25 turns; her last Pokémon had about 40% left. The rival won once on the S.S. Anne and lost the rematch.
+  - The answers were there for a prepared player: TM09 Bullet Seed from Mt. Moon for Misty; a Geodude from Mt. Moon with TM28 Dig, evolved to Graveler, for Lt. Surge.
+  - Losing the whole team was not the end. After the S.S. Anne only L7-15 were left in the PC. 264 wild battles, and 125 more for a Gyarados, brought them to L20-25; that team won the rematch and beat Lt. Surge. This differs from the three runs above. After Erika the same attempt failed: the team trained for it died to wild Pokémon.
+  - 20 Pokémon died: 8 against leaders and the rival, 6 against other trainers, 6 against wild Pokémon. A wild Pineco killed one at L22 and probably one at L27 (Route 6, L13-15; it learns Selfdestruct at L8).
+  - The experience stop held in all 1,976 battles outside gyms. Nobody was refused at a gate for a level.
+  - A party limit of 3 at the Vermilion Gym includes the Pokémon with Cut, because the tree in front of the gym is back after a visit to the PC.
+  - The Old Rod gave a Magikarp in Vermilion, on Route 12 and in Celadon. A species that was caught before may be caught again in each new area, so fishing keeps a losing run supplied. Two were raised to Gyarados.
+  - The end of the run works in normal play: the game reset to its intro, and the title screen then started a new game without offering a save.
+  - What went wrong through the tester or the tool, not the game: three encounters lost for lack of Poké Balls; a wrong `talk` opened the move menu, and the tool then played six turns against the rival by itself (fixed in 3ea20ef4a), which cost Pidgeotto; Magnitude (Geodude) and Wing Attack (Zubat) passed by; most deaths outside leader battles came with the autopilot. A careful player should get further.
+- Playtest, coverage (rigged, 2026-12-25 on b5e66a4f6; run folder (local, gitignored) `playtests/2026-12-25-c6-nuzlocke-coverage`, from `2026-12-25-nuzlocke-9-mudkip/before-VermilionGym` with memory edits and reloads; says nothing about difficulty). Everything worked as described above. "Open" and "closed" below are the game's own catch check, read from memory (`nuzlockeCatch`):
+  - Fishing and surfing: the first bite in Fuchsia was open and used the area up. After that a fishing and a surfing encounter there were closed.
+  - Static: Snorlax on Route 12 was open and used the route up; a surfing encounter there was then closed.
+  - Ghosts: a ghost on Pokémon Tower 3F (screenshot checked) did not use the Tower up. With the Silph Scope, a Misdreavus on the same floor did.
+  - Roaming: a Raikou on Route 15 was open in the unused area and closed in the used one. There a Poké Ball was refused with "You've already had your one encounter in this area" and stayed in the bag (screenshot checked).
+  - In-game trade (Route 11 gate): a dead Nidorino was refused as if it were the wrong species ("What?", screenshot checked) and stayed in the party; the same one alive was traded. The trade used up no area.
+  - Nick: a loss was a normal whiteout, the party stayed dead, a Pokémon came out of the PC, and he could be battled again.
+  - Four Island Day Care: a Butterfree at L24 with 60,000 steps set grew by exactly 1, to the cap of 25.
+  - Double battle (Route 8, Eli and Anne): a partner at the cap got no experience while the other one did; a Pokémon that fainted there stayed dead after a Center.
 - Remaining:
-  - Play past Lt. Surge, through Koga at least.
+  - Play past Erika, through Koga at least.
   - Not handled: dead Pokémon can still use field moves (kept on purpose, so that nobody gets stuck without Surf), and can be left at the Day Care or traded by link. Gifts and trades are free. Pokémon at the Day Care don't count as left when a run ends, so the save is erased even if a living one is there (user decision, 2026-12-24); Eggs don't count either. A reset or power-off between the lost battle and the erasing (a few seconds) still avoids it. Mail held by the first party member is lost in the whiteout swap. Trainer Tower and link battles don't kill.
-  - Not tested: anything after Lt. Surge, double battles and the Four Island Day Care with the experience stop, surfing and fishing encounters, scripted and roaming Pokémon, ghosts, in-game trades, Nick, mail, Trainer Tower.
+  - Not tested: mail, Trainer Tower.
 - Last updated: 2026-12-25
 
 ## [AW-16] Lantern and Oil (Flash alternative)

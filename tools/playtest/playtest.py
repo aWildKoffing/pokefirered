@@ -19,7 +19,7 @@ on from the same frame. Quote commands that take an argument ("goto 6,8").
                       appears or a battle starts (max N presses)
   fight [MOVE [N]]    use move 1-4 for N turns. Without arguments the autopilot
                       plays to the end: best move, switches, a few Potions.
-                      Rival and gym leader battles go one turn per call: pick
+                      Rival, leader and Elite Four battles go one turn per call: pick
                       a move, `switch` or `use`; plain `fight` shows the state
   run                 flee from a wild battle
   travel MAP [X,Y]    walk to another map, battling on the way; stops for decisions

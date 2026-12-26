@@ -299,6 +299,17 @@ Format per entry:
   - Raised the old items to Platinum's values (user decision, 2026-12-25; src/data/items.json): the 17 type boosters and Sea Incense to 20%, Lax Incense to 10%. Sitrus Berry restores 25% of max HP, held (`HOLD_EFFECT_RESTORE_HP_PERCENT`, src/battle_util.c) and from the bag (`ITEM6_HEAL_HP_QUARTER`, src/pokemon.c), as in Platinum. It heals less than the old 30 HP below 120 max HP. Enemy trainers' items change too.
   - Verified in the emulator (old items): x1.2 damage for all 18 boosters, 14 misses in 135 attacks against Lax Incense, Sitrus Berry held (above, at and below half HP, at least 1 HP, on a foe) and from the bag; Oran Berry and Berry Juice as before.
 - Remaining:
-  - Decide where the player gets the new items (none is sold, placed or held by wild Pokemon yet).
+  - Where the player gets the new items is AW-23 (none is sold, placed or held by wild Pokemon yet).
   - Not tested: link battles, the enemy AI's use of the new items, catching a wild Muk or Weezing that holds Black Sludge.
+- Last updated: 2026-12-25
+
+## [AW-23] Locations for the new held items
+- Source: ad-hoc (user request, 2026-12-25), follow-up of AW-22
+- Status: In progress (planning; nothing implemented)
+- Context: the 32 held items of AW-22 cannot be obtained yet. The first plan is in [held-item-locations.md](held-item-locations.md): 7 items on wild Pokémon, 6 gifts, 8 as item balls or hidden items and 11 in a new counter in the Celadon Dept. Store. The strongest items come around Koga or later, shop prices are far above Platinum's because money was plentiful in the playtests, and Focus Sash is not sold.
+  - Based on every item ball, hidden item, Mart, gift and wild held item in the source at 0dad2bd1c, the money figures of the AW-14 playtest, and Platinum's wild holders.
+- Remaining:
+  - User decisions, listed at the end of the plan: prices, Life Orb's place, number of Focus Sashes, Choice Band, Koga's daughter, the 50% slots, and whether PF-18 is done together with this.
+  - Then implement in this order: wild holders, shop, item balls, gifts.
+  - Playtest the balance from a save before Celadon.
 - Last updated: 2026-12-25

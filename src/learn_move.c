@@ -816,6 +816,7 @@ static void MoveLearnerInitListMenu(void)
 static void PrintMoveInfo(u16 move)
 {
     u8 buffer[50];
+    BlitMenuInfoIcon(0, MENU_INFO_ICON_SPLIT + MOVE_SPLIT(move), 8, 4);
     BlitMenuInfoIcon(2, gBattleMoves[move].type + 1, 1, 4);
 
     if (gBattleMoves[move].power < 2)
@@ -844,7 +845,6 @@ static void PrintMoveInfo(u16 move)
 
 static void LoadMoveInfoUI(void)
 {
-    BlitMenuInfoIcon(0, MENU_INFO_ICON_TYPE, 1, 4);
     BlitMenuInfoIcon(1, MENU_INFO_ICON_POWER, 0, 4);
     BlitMenuInfoIcon(1, MENU_INFO_ICON_ACCURACY, 0, 19);
     BlitMenuInfoIcon(0, MENU_INFO_ICON_PP, 1, 19);
@@ -863,18 +863,21 @@ static void LoadMoveInfoUI(void)
 static void PrintMoveInfoHandleCancel_CopyToVram(void)
 {
     int i;
+    FillWindowPixelRect(0, PIXEL_FILL(0), 1, 4, 40, 12);
     if (sMoveRelearner->selectedIndex != 0xFE)
     {
         PrintMoveInfo(sMoveRelearner->learnableMoves[sMoveRelearner->selectedIndex]);
     }
     else
     {
+        BlitMenuInfoIcon(0, MENU_INFO_ICON_TYPE, 1, 4);
         for (i = 2; i < 6; i++)
         {
             FillWindowPixelBuffer(i, PIXEL_FILL(0));
             CopyWindowToVram(i, COPYWIN_GFX);
         }
     }
+    CopyWindowToVram(0, COPYWIN_GFX);
     CopyWindowToVram(3, COPYWIN_GFX);
     CopyWindowToVram(4, COPYWIN_GFX);
     CopyWindowToVram(2, COPYWIN_GFX);

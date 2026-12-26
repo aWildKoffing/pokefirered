@@ -14,6 +14,7 @@
 #define MENU_INFO_ICON_ACCURACY  (NUMBER_OF_MON_TYPES + 3)
 #define MENU_INFO_ICON_PP        (NUMBER_OF_MON_TYPES + 4)
 #define MENU_INFO_ICON_EFFECT    (NUMBER_OF_MON_TYPES + 5)
+#define MENU_INFO_ICON_SPLIT     (NUMBER_OF_MON_TYPES + 6) // Add a MOVE_SPLIT_* value
 
 struct MenuAction
 {

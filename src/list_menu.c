@@ -9,6 +9,7 @@
 #include "graphics.h"
 #include "strings.h"
 #include "pokemon_icon.h"
+#include "constants/moves.h"
 #include "constants/songs.h"
 
 struct MysteryGiftLinkMenuStruct
@@ -75,6 +76,9 @@ static const struct MoveMenuInfoIcon sMenuInfoIcons[] =
     [MENU_INFO_ICON_ACCURACY]  = { 40, 12, 0xC8 },
     [MENU_INFO_ICON_PP]        = { 40, 12, 0xE0 },
     [MENU_INFO_ICON_EFFECT]    = { 40, 12, 0xE8 },
+    [MENU_INFO_ICON_SPLIT + MOVE_SPLIT_PHYSICAL] = { 24, 12, 0x04 },
+    [MENU_INFO_ICON_SPLIT + MOVE_SPLIT_SPECIAL]  = { 24, 12, 0x08 },
+    [MENU_INFO_ICON_SPLIT + MOVE_SPLIT_STATUS]   = { 24, 12, 0x0C },
 };
 
 static void ListMenuDummyTask(u8 taskId)

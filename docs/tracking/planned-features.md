@@ -22,7 +22,7 @@ Format per entry:
 ## [PF-2] Cerulean Cave rework
 - Objective: Replace current 2-3 floor maze with a deeper multi-level cave, escalating wild Pokémon strength by depth, Flash required for deepest floors, underground water source (Mewtwo habitat justification), and a gated Mt Moon connection unlockable later in the game.
 - Priority: Med
-- Dependencies: AW-16 (Lantern and Oil, was PF-3). Decided 2026-12-24: Oil lights the Flash-gated floors just as Flash does.
+- Dependencies: AW-16 (Lantern and Oil, was PF-3; done, closed 2026-12-25). Decided 2026-12-24: Oil lights the Flash-gated floors just as Flash does.
 - Added: 2026-09-11
 
 ## [PF-9] Review/tweak TM learnsets
@@ -48,12 +48,6 @@ Format per entry:
 - Priority: Med
 - Dependencies: None
 - Added: 2026-09-11
-
-## [PF-16] Show move category (physical/special/status) in UI
-- Objective: Show each move's split, as modern games do, on the summary screen move details and in the battle move-selection window. Today no UI reads `.split` (pokemon_summary_screen.c, battle_controller_player.c).
-- Priority: Low
-- Dependencies: AW-1 (PF-4 split). Needs 3 category icons/graphics and a free spot in each layout.
-- Added: 2026-12-20
 
 ## [PF-17] Make WEATHER_DROUGHT work as a harsh-sunlight map weather
 - Objective: Any map set to `WEATHER_DROUGHT` looks bright and hot, with Emerald's pulsing brightness, and its battles start in harsh sunlight. First targets: Cinnabar Gym (currently `WEATHER_SUNNY`, which does nothing) and Viridian Gym (originally drought; see BG-2).

@@ -1,6 +1,6 @@
 ---
 name: playtest
-description: Build pokefirered and play-test it headlessly as a player (walk, talk, battle, use menus, take screenshots, read game state). Use after changing maps, scripts, text, battle or UI code, or whenever asked to run, play, screenshot or verify the game.
+description: Build pokefirered and play-test it headlessly as a player (walk, talk, battle, use menus, take screenshots, read game state). Use after changing maps, scripts, text, battle or UI code, or whenever asked to run, play, screenshot or verify the game, and always for difficulty, balance or player experience. To force one rare state by editing memory, use rigged-testing instead.
 ---
 
 # Build, play, verify
@@ -26,7 +26,8 @@ from a fixed plan or a previous run's team.
 
 Three rules are built into the tool. Do not work around them:
 
-- **Rival and gym leader battles are yours**, turn by turn (the Champion is the rival too).
+- **Rival, gym leader, Giovanni and Elite Four battles are yours**, turn by turn (the Champion
+  is the rival too).
   `fight` only prints the state there; act with `fight MOVE`, `switch N` or `use ITEM N`. Each
   call plays one turn and prints a short summary, which is enough to decide on: do not add
   `info` or `shot`. The autopilot plays all other battles, including its own switches.
@@ -38,11 +39,35 @@ Three rules are built into the tool. Do not work around them:
   old one, with more power after accuracy, where neither has special mechanics (Bubble to
   Water Gun). It logs those.
 
+### Never rig a playtest
+
+`rig.py`, next to this tool, edits the game's memory: HP, levels, items, money, flags, position. It is
+for a different job, checking that one rule works (skill `rigged-testing`), and **it is off limits in a
+playtest run**. The purpose of a run is to feel the balance and the player's experience, and one free
+item, healed Pokemon or skipped walk makes everything after it worthless as evidence.
+
+You will be tempted when a run is slow, stuck, broke or lost. Those moments are the findings:
+
+| In a run, when | Do | Not |
+| --- | --- | --- |
+| money or medicine runs out | log it, then earn, sell or go without | `give`, `money` |
+| the team is too weak | log it, then `train` within the limit, or lose | `mon ... level=`, `hp=` |
+| a leader keeps winning | log the losses, change the team or plan | `foe hp=`, a badge flag |
+| the walk is long, or the way is blocked | walk, or report the block | `warp`, `flag` |
+| you want to know why something happened | log the question for after the run | `peek`, `foe` |
+
+Use `rig.py` only when both are true: the question is whether a specific rule, screen or fix works,
+and no playtest result depends on the answer. If such a question comes up in a run, finish or pause the
+run, then test it in a separate `rig.py` session from a copy of a save. Never carry a rigged save back;
+the tool refuses it. If the user asks for a playtest, the answer is always this tool. If you are not
+sure which one is meant, ask.
+
 When extending `playtest.py`:
 - Add a command for a chore that keeps costing steps and that any player would do the same way.
 - Do not add scripted routes, story walkthroughs, fixed teams or shopping lists, boss
   strategies, or a command that plays a whole section of the game.
 - If a command meets a major decision, make it stop and report instead of choosing.
+- Never add a command that writes to the game's memory. Those belong in `rig.py`.
 
 ## The loop
 
@@ -93,6 +118,7 @@ When extending `playtest.py`:
 | Flee, catch | `run`; `catch SPECIES NICKNAME`, or `hunt` and `throw` by hand |
 | Teach a TM or HM | `teach TM39 N SLOT`; `flash`; `travel` uses Cut and Flash itself |
 | PC, sign, switch | `check X,Y`; `trashcans` for Vermilion Gym |
+| Strength boulder | `push ID X,Y`, onto a floor switch or into a hole |
 | Heal | `heal`: at a Pokemon Center, or from the bag inside an unbeaten gym |
 | Train | `clear` first; then `gym MAP` for the limit, and `train LEVEL` where wild Pokemon live |
 | Keep someone out of the lead | `bench NAME` (HM users, catches you will not raise) |
@@ -134,8 +160,8 @@ When extending `playtest.py`:
 - Near a map border, objects from the neighbouring map are loaded too, with IDs that
   can repeat. `talkto` considers only the current map.
 - `goto` stays on one map; `travel` crosses them. `travel` surfs when there is no dry route, once a
-  party member knows Surf and Koga is beaten. Nothing uses Strength, and Seafoam's boulders block
-  the way from Route 20 to Cinnabar: `avoid SeafoamIslands_1F`, then go by Pallet Town.
+  party member knows Surf and Koga is beaten. `travel` does not use Strength (`push` does), and
+  Seafoam's boulders block the way from Route 20 to Cinnabar: `avoid SeafoamIslands_1F`, then go by Pallet Town.
 - `travel` fights wild Pokemon and trainers it meets. It hands back for low HP, a new
   move, a loss, new poison, a choice, or a script that turns it back. Read the text,
   act, and repeat it. It mentions item balls it passes; collect them with `talkto ID`.
@@ -165,7 +191,7 @@ When extending `playtest.py`:
 - The autopilot (`fight`, `travel`, `clear`, `catch`, `train`) switches to a clearly better
   matchup, drinks rationed Potions against trainers and flees hopeless wild battles. It
   judges by types, its own stats and the foe's level and HP bar, never by hidden stats.
-  It hands back for a new move and for rivals and gym leaders (see "Expected use").
+  It hands back for a new move and for the battles that are yours (see "Expected use").
 - Against those, you also choose who replaces a fainted Pokemon, and whether to switch for
   free before the next opponent comes out: `switch N`, or `fight MOVE` to stay in.
 - Between battles it cures poison and paralysis from the bag, and puts the lowest-level fit
@@ -180,6 +206,11 @@ When extending `playtest.py`:
   adding a controller.
 - The best move is the strongest by power, type, accuracy and PP. It never picks
   status moves. In double battles it does not switch.
+- Chained commands run on past a `learn` offer, a faint or a loss. Where one of those is possible,
+  give one command per call, and never put `talk` in front of `fight` before a boss.
+- Known faults, not fixed: an evolution by stone accepts the move it offers; the autopilot leaves a
+  sleeping Pokemon in; `switch` fails after a faint in a double battle; `train` flees from everything
+  when only one fighter is left.
 - If it gives up as "stuck", continue with `press` and `shot`. If a command hangs,
   `kill -USR1 PID` prints where it is; the session is only saved when a command ends.
 
@@ -201,11 +232,14 @@ When extending `playtest.py`:
 - Raise partners by leading with them (`lead`, `train`): a strong member takes over and both share experience.
   Raise the starter to about L9 first, and watch the gym's level cap.
 - In rival and leader battles, give one move per call. A queued second attack has cost a Pokemon.
+- Check the Poke Ball count before each new area, and the medicine before each gym.
+- `train` stops when any member is poisoned, because poison kills for good here.
 - Save often (`save NAME`): the game erases its save when the run ends, but not the exported .sav.
 
 **Host**
 - Needs the `mgba` and `core18` snaps, `gcc` and `arm-none-eabi-nm`. The C shim is
-  compiled on first use into `build/playtest/lib`.
+  compiled on first use into `build/playtest/lib`. For parallel runs, give each its own tree with its
+  own `build/`.
 - The tool limits itself to 1 GB of memory (`MEMORY_LIMIT`; about 100 MB is normal). A `MemoryError`
   is a bug in the tool: fix it, do not raise the limit.
 - "The game is not on a map" means the title screen, for example after a run that ended in a reset.

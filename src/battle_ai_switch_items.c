@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
+#include "event_data.h"
 #include "random.h"
 #include "util.h"
 #include "constants/abilities.h"
@@ -10,6 +11,7 @@
 #include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/pokemon.h"
+#include "constants/trainers.h"
 
 static bool8 HasSuperEffectiveMoveAgainstOpponents(bool8 noRng);
 static bool8 FindMonWithFlagsAndSuperEffective(u8 flags, u8 moduloPercent);
@@ -562,6 +564,19 @@ static u8 GetAI_ItemType(u8 itemId, const u8 *itemEffect) // NOTE: should take u
         return AI_ITEM_NOT_RECOGNIZABLE;
 }
 
+// In Hard Mode, and so in Nuzlocke Mode, gym leaders, the Elite Four and the Champion don't restore HP with items.
+// Leaders still use Full Heals.
+static bool8 IsHealingBlockedForBoss(u8 itemType)
+{
+    u8 trainerClass = gTrainers[gTrainerBattleOpponent_A].trainerClass;
+
+    return (itemType == AI_ITEM_HEAL_HP || itemType == AI_ITEM_FULL_RESTORE)
+        && (trainerClass == TRAINER_CLASS_LEADER
+         || trainerClass == TRAINER_CLASS_ELITE_FOUR
+         || trainerClass == TRAINER_CLASS_CHAMPION)
+        && FlagGet(FLAG_SYS_HARD_MODE);
+}
+
 static bool8 ShouldUseItem(void)
 {
     s32 i;
@@ -590,6 +605,8 @@ static bool8 ShouldUseItem(void)
         else
             itemEffects = gItemEffectTable[item - ITEM_POTION];
         *(gBattleStruct->AI_itemType + gActiveBattler / 2) = GetAI_ItemType(item, itemEffects);
+        if (IsHealingBlockedForBoss(*(gBattleStruct->AI_itemType + gActiveBattler / 2)))
+            continue;
         switch (*(gBattleStruct->AI_itemType + gActiveBattler / 2))
         {
         case AI_ITEM_FULL_RESTORE:

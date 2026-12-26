@@ -215,7 +215,7 @@ When extending `playtest.py`:
 **Host**
 - Needs the `mgba` and `core18` snaps, `gcc` and `arm-none-eabi-nm`. The C shim is
   compiled on first use into `build/playtest/lib`. For parallel runs, give each its own tree with its
-  own `build/`, and let one call finish there before starting several sessions.
+  own `build/`.
 - The tool limits itself to 1 GB of memory (`MEMORY_LIMIT`; about 100 MB is normal). A `MemoryError`
   is a bug in the tool: fix it, do not raise the limit.
 - "The game is not on a map" means the title screen, for example after a run that ended in a reset.

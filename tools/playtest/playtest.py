@@ -146,7 +146,8 @@ def prepare_library():
         if not os.path.exists(link):
             if os.path.islink(link):
                 os.unlink(link)
-            os.symlink(os.path.join(CORE18, name), link)
+            with contextlib.suppress(FileExistsError):  # another session was faster
+                os.symlink(os.path.join(CORE18, name), link)
     shim, src = os.path.join(libs, 'shim.so'), os.path.join(HERE, 'shim.c')
     if not os.path.exists(shim) or os.path.getmtime(shim) < os.path.getmtime(src):
         # The snap forgot to package this header; the sibling one is equivalent.
@@ -154,9 +155,11 @@ def prepare_library():
         os.makedirs(stub, exist_ok=True)
         with open(os.path.join(stub, 'dllexports.h'), 'w') as f:
             f.write('#include <mgba/dllexports.h>\n')
+        fresh = f'{shim}.{os.getpid()}'  # sessions started together must not load a half-written file
         subprocess.run(['gcc', '-O2', '-shared', '-fPIC', '-D_GNU_SOURCE', '-isystem', SNAP + '/include',
-                        '-isystem', os.path.dirname(stub), src, '-o', shim,
+                        '-isystem', os.path.dirname(stub), src, '-o', fresh,
                         '-L' + SNAP_LIB, '-lmgba', '-Wl,--allow-shlib-undefined'], check=True)
+        os.replace(fresh, shim)
     path = libs + ':' + SNAP_LIB
     if os.environ.get('PLAYTEST_LIBS') != path:  # the loader only reads this at startup
         env = dict(os.environ, PLAYTEST_LIBS=path, LD_LIBRARY_PATH=path)

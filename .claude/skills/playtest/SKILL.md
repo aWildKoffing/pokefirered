@@ -1,6 +1,6 @@
 ---
 name: playtest
-description: Build pokefirered and play-test it headlessly as a player (walk, talk, battle, use menus, take screenshots, read game state). Use after changing maps, scripts, text, battle or UI code, or whenever asked to run, play, screenshot or verify the game.
+description: Build pokefirered and play-test it headlessly as a player (walk, talk, battle, use menus, take screenshots, read game state). Use after changing maps, scripts, text, battle or UI code, or whenever asked to run, play, screenshot or verify the game, and always for difficulty, balance or player experience. To force one rare state by editing memory, use rigged-testing instead.
 ---
 
 # Build, play, verify
@@ -39,11 +39,35 @@ Three rules are built into the tool. Do not work around them:
   old one, with more power after accuracy, where neither has special mechanics (Bubble to
   Water Gun). It logs those.
 
+### Never rig a playtest
+
+`rig.py`, next to this tool, edits the game's memory: HP, levels, items, money, flags, position. It is
+for a different job, checking that one rule works (skill `rigged-testing`), and **it is off limits in a
+playtest run**. The purpose of a run is to feel the balance and the player's experience, and one free
+item, healed Pokemon or skipped walk makes everything after it worthless as evidence.
+
+You will be tempted when a run is slow, stuck, broke or lost. Those moments are the findings:
+
+| In a run, when | Do | Not |
+| --- | --- | --- |
+| money or medicine runs out | log it, then earn, sell or go without | `give`, `money` |
+| the team is too weak | log it, then `train` within the limit, or lose | `mon ... level=`, `hp=` |
+| a leader keeps winning | log the losses, change the team or plan | `foe hp=`, a badge flag |
+| the walk is long, or the way is blocked | walk, or report the block | `warp`, `flag` |
+| you want to know why something happened | log the question for after the run | `peek`, `foe` |
+
+Use `rig.py` only when both are true: the question is whether a specific rule, screen or fix works,
+and no playtest result depends on the answer. If such a question comes up in a run, finish or pause the
+run, then test it in a separate `rig.py` session from a copy of a save. Never carry a rigged save back;
+the tool refuses it. If the user asks for a playtest, the answer is always this tool. If you are not
+sure which one is meant, ask.
+
 When extending `playtest.py`:
 - Add a command for a chore that keeps costing steps and that any player would do the same way.
 - Do not add scripted routes, story walkthroughs, fixed teams or shopping lists, boss
   strategies, or a command that plays a whole section of the game.
 - If a command meets a major decision, make it stop and report instead of choosing.
+- Never add a command that writes to the game's memory. Those belong in `rig.py`.
 
 ## The loop
 
@@ -215,7 +239,7 @@ When extending `playtest.py`:
 **Host**
 - Needs the `mgba` and `core18` snaps, `gcc` and `arm-none-eabi-nm`. The C shim is
   compiled on first use into `build/playtest/lib`. For parallel runs, give each its own tree with its
-  own `build/`, and let one call finish there before starting several sessions.
+  own `build/`.
 - The tool limits itself to 1 GB of memory (`MEMORY_LIMIT`; about 100 MB is normal). A `MemoryError`
   is a bug in the tool: fix it, do not raise the limit.
 - "The game is not on a map" means the title screen, for example after a run that ended in a reset.

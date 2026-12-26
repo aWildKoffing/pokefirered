@@ -146,7 +146,8 @@ def prepare_library():
         if not os.path.exists(link):
             if os.path.islink(link):
                 os.unlink(link)
-            os.symlink(os.path.join(CORE18, name), link)
+            with contextlib.suppress(FileExistsError):  # another session was faster
+                os.symlink(os.path.join(CORE18, name), link)
     shim, src = os.path.join(libs, 'shim.so'), os.path.join(HERE, 'shim.c')
     if not os.path.exists(shim) or os.path.getmtime(shim) < os.path.getmtime(src):
         # The snap forgot to package this header; the sibling one is equivalent.
@@ -154,9 +155,11 @@ def prepare_library():
         os.makedirs(stub, exist_ok=True)
         with open(os.path.join(stub, 'dllexports.h'), 'w') as f:
             f.write('#include <mgba/dllexports.h>\n')
+        fresh = f'{shim}.{os.getpid()}'  # sessions started together must not load a half-written file
         subprocess.run(['gcc', '-O2', '-shared', '-fPIC', '-D_GNU_SOURCE', '-isystem', SNAP + '/include',
-                        '-isystem', os.path.dirname(stub), src, '-o', shim,
+                        '-isystem', os.path.dirname(stub), src, '-o', fresh,
                         '-L' + SNAP_LIB, '-lmgba', '-Wl,--allow-shlib-undefined'], check=True)
+        os.replace(fresh, shim)
     path = libs + ':' + SNAP_LIB
     if os.environ.get('PLAYTEST_LIBS') != path:  # the loader only reads this at startup
         env = dict(os.environ, PLAYTEST_LIBS=path, LD_LIBRARY_PATH=path)
@@ -175,6 +178,8 @@ def load_charmap():
 
 
 class Game:
+    rigged = False  # rig.py sets this
+
     def __init__(self, session):
         if not os.path.exists(ROM) or not os.path.exists(ELF):
             die('no ROM; run `make -j` first')
@@ -3024,6 +3029,8 @@ def main():
         name, g.session = g.session, 'main'  # any session may start from the run's saves
         path = first[1] if '/' in first[1] else g.folder('saves', first[1].removesuffix('.sav') + '.sav')
         g.session = name
+        if '/rigged/' in os.path.realpath(path) and not g.rigged:
+            die('that save comes from a rigged test, so it cannot start a playtest')
         if not g.lib.pt_load_sav(g.core, path.encode()):
             die('could not load ' + first[1])
         g.resume()

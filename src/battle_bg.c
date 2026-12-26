@@ -6,6 +6,7 @@
 #include "decompress.h"
 #include "graphics.h"
 #include "link.h"
+#include "menu.h"
 #include "new_menu_helpers.h"
 #include "overworld.h"
 #include "text_window.h"
@@ -214,12 +215,12 @@ static const struct WindowTemplate sStandardBattleWindowTemplates[] = {
     },
     [B_WIN_MOVE_TYPE] = {
         .bg = 0,
-        .tilemapLeft = 21,
+        .tilemapLeft = 24,
         .tilemapTop = 57,
-        .width = 8,
+        .width = 5,
         .height = 2,
         .paletteNum = 5,
-        .baseBlock = 0x296
+        .baseBlock = 0x29c
     },
     [B_WIN_PP_REMAINING] = {
         .bg = 0,
@@ -230,14 +231,14 @@ static const struct WindowTemplate sStandardBattleWindowTemplates[] = {
         .paletteNum = 5,
         .baseBlock = 0x2a6
     },
-    [B_WIN_DUMMY] = {
+    [B_WIN_MOVE_SPLIT] = {
         .bg = 0,
-        .tilemapLeft = 25,
+        .tilemapLeft = 21,
         .tilemapTop = 57,
-        .width = 0,
-        .height = 0,
-        .paletteNum = 5,
-        .baseBlock = 0x2b0
+        .width = 3,
+        .height = 2,
+        .paletteNum = 12,
+        .baseBlock = 0x296
     },
     [B_WIN_SWITCH_PROMPT] = {
         .bg = 0,
@@ -698,6 +699,7 @@ void LoadBattleMenuWindowGfx(void)
     gPlttBufferUnfaded[BG_PLTT_ID(5) + 14] = RGB(31, 31, 31);
     gPlttBufferUnfaded[BG_PLTT_ID(5) + 15] = RGB( 26,  26,  25);
     CpuCopy16(&gPlttBufferUnfaded[BG_PLTT_ID(5) + 12], &gPlttBufferFaded[BG_PLTT_ID(5) + 12], PLTT_SIZEOF(4));
+    ListMenuLoadStdPalAt(BG_PLTT_ID(12), 1); // For B_WIN_MOVE_SPLIT
 
     if (gBattleTypeFlags & (BATTLE_TYPE_FIRST_BATTLE | BATTLE_TYPE_POKEDUDE))
     {

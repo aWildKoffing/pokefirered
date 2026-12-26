@@ -1530,7 +1530,6 @@ static void PrintTitle(void)
 
 static void DrawMoveInfoLabels(void)
 {
-    BlitMenuInfoIcon(WIN_MOVE_INFO_LABELS, MENU_INFO_ICON_TYPE, 0, 0);
     BlitMenuInfoIcon(WIN_MOVE_INFO_LABELS, MENU_INFO_ICON_POWER, 0, 12);
     BlitMenuInfoIcon(WIN_MOVE_INFO_LABELS, MENU_INFO_ICON_ACCURACY, 0, 24);
     BlitMenuInfoIcon(WIN_MOVE_INFO_LABELS, MENU_INFO_ICON_PP, 0, 36);
@@ -1544,16 +1543,19 @@ static void PrintMoveInfo(u16 itemId)
     const u8 * str;
 
     FillWindowPixelRect(WIN_MOVE_INFO, 0, 0, 0, 40, 48);
+    FillWindowPixelRect(WIN_MOVE_INFO_LABELS, 0, 0, 0, 40, 12);
     if (itemId == ITEM_NONE)
     {
+        BlitMenuInfoIcon(WIN_MOVE_INFO_LABELS, MENU_INFO_ICON_TYPE, 0, 0);
         for (i = 0; i < 4; i++)
             TMCase_Print(WIN_MOVE_INFO, FONT_NORMAL_COPY_2, gText_ThreeHyphens, 7, 12 * i, 0, 0, TEXT_SKIP_DRAW, COLOR_MOVE_INFO);
         CopyWindowToVram(WIN_MOVE_INFO, COPYWIN_GFX);
     }
     else
     {
-        // Draw type icon
+        // Draw split and type icons
         move = ItemIdToBattleMoveId(itemId);
+        BlitMenuInfoIcon(WIN_MOVE_INFO_LABELS, MENU_INFO_ICON_SPLIT + MOVE_SPLIT(move), 7, 0);
         BlitMenuInfoIcon(WIN_MOVE_INFO, gBattleMoves[move].type + 1, 0, 0);
 
         // Print power
@@ -1582,6 +1584,7 @@ static void PrintMoveInfo(u16 itemId)
 
         CopyWindowToVram(WIN_MOVE_INFO, COPYWIN_GFX);
     }
+    CopyWindowToVram(WIN_MOVE_INFO_LABELS, COPYWIN_GFX);
 }
 
 static void PlaceHMTileInWindow(u8 windowId, u8 x, u8 y)

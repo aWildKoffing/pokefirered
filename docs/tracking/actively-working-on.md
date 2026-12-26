@@ -231,3 +231,45 @@ Format per entry:
 - Remaining:
   - Not tested: a playthrough past Koga, or with the other nine. Link play is out of scope (user decision, 2026-12-25): partners see Red or Leaf, and in link rooms other players are drawn as your character.
 - Last updated: 2026-12-25
+
+## [AW-19] Tool for player character art
+- Source: ad-hoc (user request, 2026-12-25), follow-up of AW-18
+- Status: Needs testing
+- Context (branch feature/player-character-tool, off dev b5e66a4f6; commit c006a16c1, PR https://github.com/aWildKoffing/pokefirered/pull/46):
+  - `tools/player_characters/player_characters.py` turns the local scripts that made AW-18's map art into one tool. `make` builds a character's map sprites, palettes and credits run from settings in `characters.py`; `look`, `check` and `sheet` help to write the settings and review the result, and `save` puts a character into a copy of a .sav for testing. Usage: tools/player_characters/README.md.
+  - `.claude/skills/player-characters/SKILL.md`: the workflow, what the user's reviews of AW-18 taught about back sprites, and how to check a throw in the game.
+  - Has settings for the seven characters made that way. Brendan, May and the boy Cooltrainer were made differently, so they only have `check` and `sheet`. Portraits and back sprites stay hand-drawn.
+  - No game code or art changed.
+  - Verified: `make` reproduces all 77 files of the seven characters exactly. `check --rom` finds no problems in the ten characters, and all 770 map frames match the built ROM. Planted mistakes (missing file, wrong size, wrong palette, too many colors, empty frame, changed pixel against the ROM, no recolorable clothes) are all reported. A trial Picnicker, not kept, got every map frame from 12 lines of settings. Saves made with `save` load, and show the character on the Trainer Card, in a trainer, a wild and a Safari battle.
+- Remaining:
+  - Not tested: the credits settings with a new head, and using the tool for a character that goes into the game.
+- Last updated: 2026-12-25
+
+## [AW-20] Show move category (physical/special/status) in UI
+- Source: PF-16
+- Status: Needs testing
+- Context (branch feature/move-split-ui, off dev fed8dab44; commits 00f66b3e7 and 8f4b0683e, PR https://github.com/aWildKoffing/pokefirered/pull/48):
+  - Three 24x12 badges, in the free space of graphics/interface/menu_info.png and the type badges' palette: burst on red = physical, rings on blue = special, two-tone circle on grey = status. `MENU_INFO_ICON_SPLIT + MOVE_SPLIT(move)` (include/menu.h:17, src/list_menu.c:79) draws them with `BlitMenuInfoIcon`.
+  - Summary screen: the badge is to the right of POWER on the move details page (src/pokemon_summary_screen.c:2897), so it also shows when choosing a move to forget.
+  - Battle: the badge replaces the "TYPE/" label in front of the type name (src/battle_controller_player.c:1422). It uses the former zero-size `B_WIN_DUMMY` window, now `B_WIN_MOVE_SPLIT`, and 3 tiles taken from `B_WIN_MOVE_TYPE` (src/battle_bg.c:216, 234). The palette goes in BG slot 12, which no battle code loads (src/battle_bg.c:702).
+  - TM Case and move relearner (added at the user's request, 2026-12-25): the badge replaces the TYPE label, which the user chose from a mockup (src/tm_case.c:1558, src/learn_move.c:819). The label comes back on CLOSE and CANCEL.
+  - Verified by screenshot (saves/surf.sav of the local run 2026-12-25-c4-hard, and a new game): all three badges on both screens, no badge on CANCEL, the fifth move when learning a TM. In battle: moving the cursor, cancelling a move swap, after a move animation, after returning from the bag, the first rival battle (its own controller), and both Pokémon of a double battle.
+  - Verified by screenshot: all three badges in the TM Case, CLOSE, and the badge with the USE/GIVE/EXIT menu open. In the relearner, physical and status badges, CANCEL, and the way through the move replacement screen, using the Two Island script from a temporary NPC edit that is removed again.
+- Remaining:
+  - User review of the badge art, and of dropping the "TYPE/" label in battle.
+  - Not tested: link battles, the old man's and the Poké Dude's battles, Transform, and a special move in the relearner's list.
+- Last updated: 2026-12-25
+
+## [AW-21] Tools and a skill for NPC characters
+- Source: ad-hoc (user request, 2026-12-25), follow-up of AW-12
+- Status: Needs testing
+- Context (branch feature/npc-character-tool, off dev fed8dab44; commit 2c952deb2, PR https://github.com/aWildKoffing/pokefirered/pull/47):
+  - `tools/npc_characters/npc_characters.py` turns the local scripts of AW-12 into one tool. `add` makes the code changes for a map sprite, a portrait and a palette of its own; `gallery` and `look` compare and read official art; `check` finds mistakes in the art, the code and the ROM; `frames` finds the walking frames in screenshots. It uses the drawing functions of tools/player_characters.
+  - `tools/npc_characters/teams.py` designs a trainer's team from the game's own data: levels on a map, moves of a species, coverage and weaknesses, balanced suggestions. Usage of both: tools/npc_characters/README.md.
+  - `.claude/skills/npc-characters/SKILL.md`: the workflow, what the user's reviews of five characters taught, script examples to copy, and how to test.
+  - docs/adding_overworld_sprites.md points to the tool, and its line numbers are up to date.
+  - No game code or art changed.
+  - Verified: `check --rom` finds no problems in the five characters and their seven portraits. Two throwaway characters, one with a palette of its own, were drawn with the tool's functions, added, built without warnings, and seen in the emulator: all 12 walking frames each from 90 screenshots, text color, reflection, and a portrait in battle. They are removed again. Six planted mistakes were all reported. `teams.py check` gives the same coverage and weaknesses for Yang's team as the analysis made when it was designed.
+- Remaining:
+  - Not tested: using the skill for a character that goes into the game.
+- Last updated: 2026-12-25

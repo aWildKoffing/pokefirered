@@ -55,12 +55,6 @@ Format per entry:
 - Dependencies: None. Note: wild held items in rare encounter slots (AW-7) use existing items only; that is not this work.
 - Added: 2026-09-11
 
-## [PF-16] Show move category (physical/special/status) in UI
-- Objective: Show each move's split, as modern games do, on the summary screen move details and in the battle move-selection window. Today no UI reads `.split` (pokemon_summary_screen.c, battle_controller_player.c).
-- Priority: Low
-- Dependencies: AW-1 (PF-4 split). Needs 3 category icons/graphics and a free spot in each layout.
-- Added: 2026-12-20
-
 ## [PF-17] Make WEATHER_DROUGHT work as a harsh-sunlight map weather
 - Objective: Any map set to `WEATHER_DROUGHT` looks bright and hot, with Emerald's pulsing brightness, and its battles start in harsh sunlight. First targets: Cinnabar Gym (currently `WEATHER_SUNNY`, which does nothing) and Viridian Gym (originally drought; see BG-2).
 - Priority: Low (cosmetic and gym flavour; raise it if the gym designs depend on sun)

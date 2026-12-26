@@ -278,7 +278,7 @@ Format per entry:
 - Source: PF-14
 - Status: In progress
 - Objective (from PF-14): Audit item list; add newer-gen hold items (e.g. Black Sludge). Priority: Med. Wild held items in rare encounter slots are AW-7.
-- Context (branch feature/black-sludge, off dev fed8dab44; commits 538a3d462, 0a7416072 and 4ff795f8e):
+- Context (branch feature/black-sludge, off dev fed8dab44; commits 538a3d462, 0a7416072 and 4ff795f8e, PR https://github.com/aWildKoffing/pokefirered/pull/51):
   - Black Sludge (`ITEM_BLACK_SLUDGE`, 226) was half finished since 333c6c7f8: it showed the Leftovers icon, and its effect on other types was wrong (from reading the code, not reproduced: it ran a move's Toxic script after every move and never set the status).
   - Effect (src/battle_util.c:2626): at the end of each turn, Poison types regain 1/16 of their max HP, sharing the Leftovers code. Every other type except Steel loses 1/8 (`BattleScript_ItemHurtTurnDmg`, data/battle_scripts_1.s:4331). These are the numbers of the later games. Steel types are immune, unlike in the later games (user decision, 2026-12-25). The first version also exempted the Immunity ability; that is gone, as in the later games.
   - Icon: graphics/items/icons/black_sludge.png is now 24x24 with 16 colors, cut from the 32x32 sprite without changing its colors, and has its own palette (graphics/items/icon_palettes/black_sludge.pal). The description says it damages other types but Steel.

@@ -31,8 +31,9 @@ Format per entry:
   - Flareon from an Eevee caught at L14 and given a Fire Stone on the first visit to Celadon (L23) has no Fire attack: Ember was at 16, Flame Wheel comes at 36.
   - Wild Vulpix at L20 on Route 8 knows Tail Whip, Roar, Quick Attack and Will-O-Wisp. Ember (L1) has been pushed out, so it has no Fire attack until Flamethrower at 29.
   - So neither early Fire type could attack with Fire before Erika. Growlithe, met on Route 7 at L21, keeps Ember (read from the table, not caught).
+- Playtest notes from a Nuzlocke run to badge 5 (played, 2026-12-27 on 72ddfc776; run folder (local, gitignored) `playtests/2026-12-27-nuzlocke-2`): a Vulpix caught at L21 on Route 7 again had no Fire attack until Flamethrower at 29, so it was raised eight levels without one.
 - Remaining: Balance pass through playtesting. Hoenn species learnsets not yet covered by this pass; decide whether they're in scope. PF-9 (TM learnsets) is still open. The user will fill some of the gaps above personally (2026-12-25).
-- Last updated: 2026-12-25
+- Last updated: 2026-12-27
 
 ## [AW-5] Rival cast: first appearances + canon rival rework
 - Source: SL-1
@@ -61,12 +62,16 @@ Format per entry:
   - Champion (ace 63): won first try by both, at L56-61 (25 turns) and by L52-56 with two of its five already fainted (28 turns). He used Full Restore three times in a row on Alakazam at 2-8% HP.
 - Playtest: Nick (played, 2026-12-25 on b5e66a4f6, run folder (local, gitignored) `playtests/2026-12-25-c5-normal-treecko`): asked first, then battled with a Nidorino L24 in the lead. His Beldum L20 lost in 5 turns, and he gave the Scope Lens. One win; the loss gift was not seen in play. Brittany and Ben were beaten in the same game.
   - Cerulean, S.S. Anne and Pokémon Tower (played, 2026-12-25; run folder (local, gitignored) `playtests/2026-12-25-c5-normal-treecko`, Treecko player): each won first try, at party averages of L18, L25 and L34 against aces of L18, L24 and L33, with no, one and no faint.
+- Playtest: late canon rival in Hard Mode (played, 2026-12-27 on 72ddfc776; run folders (local, gitignored) `playtests/2026-12-27-hard-e4-1` and `-2`, two teams that differ in one member):
+  - Route 22, late: won first try by both, at L47-52 (14 turns) and L44-52 (20 turns).
+  - Champion: reached by one team, won first try at L54-59 (15 turns).
+- Playtest: Champion rematch (rigged, 2026-12-27 on 72ddfc776; `FLAG_SYS_CAN_LINK_WITH_RS`, HP and position set in memory, so nothing about difficulty): the Totodile player's rematch ran from the intro to the Hall of Fame, six Pokémon at L72-75. The Torchic player's started and showed all six of his Pokémon, but was not finished.
 - Remaining:
   - Jer has no trainer yet.
   - Yang says he may go to the Seafoam Islands. No encounter there exists.
-  - Canon rival variants for Pokémon Tower, Silph, Route 22 (late), Champion and Champion rematch were added in e84cfc3cf (BG-5). Difficulty of the Champion rematch is untested; Silph, Route 22 and the Champion are in the playtest below.
+  - Canon rival variants for Pokémon Tower, Silph, Route 22 (late), Champion and Champion rematch were added in e84cfc3cf (BG-5). Difficulty of the Champion rematch is untested (it needs the Sevii Islands story, data/maps/PokemonLeague_ChampionsRoom/scripts.inc:60); Silph, Route 22 and the Champion are in the playtest below.
   - Trainer-ID capacity is resolved by AW-10: 53 IDs are free (747-799).
-- Last updated: 2026-12-25
+- Last updated: 2026-12-27
 
 ## [AW-7] Early-game progression & content rebalance
 - Source: ad-hoc
@@ -111,8 +116,14 @@ Format per entry:
     - Party average minus trainers' ace: +0.8 on Route 9, +2.6 on Route 10, -0.4 in Rock Tunnel, +3.0 on Route 8, +1.7 to +2.5 on Routes 12-14, +0.8 on Route 15, +3.9 and +3.3 on Routes 16 and 17, +1.8 in the Fuchsia Gym.
     - Found in the Nuzlocke run (played, 2026-12-25, `playtests/2026-12-25-c6-nuzlocke-honest-2`): Lea and Jed on Route 16 (Rapidash and Ninetales L36, a double battle; L29 in the original game) stand on the way to the house with Fly and can be met before Erika, whose cap in Hard and Nuzlocke Mode is 31. They killed a L31 Fearow and a L22 Sandslash there. They stay as they are (user decision, 2026-12-25).
     - Wild levels: 478 wild Pokémon in the grass and caves of 32 maps, all inside the tables, including Routes 9 (5, L17-18), 12 (L28-32), 13 (L30-34) and 17 (22, L32-36), which had not been met before. Super Rod: Route 12 L28-32 (4), Route 13 L29-33 (3), Fuchsia L32-33 (2), all in range.
-- Remaining: Not met in play: the Good Rod, surfing on Route 12, in Fuchsia and in the Safari Zone, most of the Seafoam Islands, the Power Plant. Playtest the balance of the new Route 21 table. Sevii Islands 1-3 trainers average L36-38. Beyond Giovanni see BR-6.
-- Last updated: 2026-12-25
+  - Hard Mode, Blaine again after leaders stopped healing (played, 2026-12-27 on 72ddfc776; run folders (local, gitignored) `playtests/2026-12-27-hard-blaine-1` to `-4`): 3 wins in 7 tries at L46-50 without a Water type (first tries 1 of 4, second tries 2 of 3). While he healed it was 0 of 4. The teams are copies of saves, so a small sample.
+  - Hard Mode, Route 22 to the Champion (played, 2026-12-27 on 72ddfc776; run folders (local, gitignored) `playtests/2026-12-27-hard-e4-1` and `-2`): two teams that share Charizard, Marowak, Persian and Victreebel, with Golduck or Lapras as the fifth. First Hard Mode game taken to the Hall of Fame, at 29:36 of play time.
+    - Victory Road: 24 trainer battles, none lost.
+    - Won / tries: Lorelei 4 of 6 (both teams lost the first), Bruno 4 of 4, Agatha 4 of 4, Lance 1 of 4, Champion 1 of 1.
+    - First tries at L50-58. After losing to Lance both teams trained to L54 or more in Victory Road (133 and 148 wild battles, about 90 and 105 minutes of play time). One then beat him, the other lost again and was stopped there.
+  - Wild levels, the places not met before (played, 2026-12-27 on 72ddfc776; run folder (local, gitignored) `playtests/2026-12-27-coverage`): 122 wild Pokémon in 20 combinations of area and method, all inside the tables. Surfing on Routes 12, 19, 20 and 21 North, in Pallet, Fuchsia and the Safari Zone; Good Rod on Routes 12, 20 and 21 South, in Pallet, Fuchsia and the Safari Zone; Seafoam Islands 1F to B4F (caves); Route 21 North grass (L36-39); Power Plant (L30-38).
+- Remaining: Not met in play: surfing in the Seafoam Islands (B3F and B4F, behind the boulder puzzle) and in Cinnabar, Route 21 South grass. Playtest the balance of the new Route 21 table. Sevii Islands 1-3 trainers average L36-38. Beyond Giovanni see BR-6.
+- Last updated: 2026-12-27
 
 ## [AW-8] QoL batch
 - Source: ad-hoc
@@ -158,7 +169,7 @@ Format per entry:
 
 ## [AW-15] Nuzlocke Mode
 - Source: PF-7
-- Status: In progress (rules implemented and checked in the emulator; played to Erika, not to Koga)
+- Status: In progress (rules implemented and checked in the emulator; played through Koga)
 - Context (branch feature/nuzlocke-mode):
   - Third option in the bedroom's mode menu (data/maps/PalletTown_PlayersHouse_2F/scripts.inc:46). It sets `FLAG_SYS_HARD_MODE` and `FLAG_SYS_NUZLOCKE_MODE` (include/constants/flags.h:1380), so every Hard Mode rule (AW-11) applies. The rules live in src/nuzlocke.c.
   - In Hard Mode, and so here too, gym leaders, the Elite Four and the Champion no longer restore HP with items (user decision, 2026-12-25; `IsHealingBlockedForBoss`, src/battle_ai_switch_items.c:566, 4897451d3 and e0518be99). Leaders still use Full Heals, and all other trainers still heal. Verified in the emulator with HP set in memory, before and after the change: Giovanni, Bruno and the Champion in Hard Mode, Erika in this mode. The balance run below was played before it.
@@ -200,11 +211,19 @@ Format per entry:
   - Nick: a loss was a normal whiteout, the party stayed dead, a Pokémon came out of the PC, and he could be battled again.
   - Four Island Day Care: a Butterfree at L24 with 60,000 steps set grew by exactly 1, to the cap of 25.
   - Double battle (Route 8, Eli and Anne): a partner at the cap got no experience while the other one did; a Pokémon that fainted there stayed dead after a Center.
+- Playtest, balance (played, 2026-12-27 on 72ddfc776; run folders (local, gitignored) `playtests/2026-12-27-nuzlocke-1` and `-2`): two new runs with a safer autopilot (002e83180, 885fedd69). Each has one reload, after a fault of the tool.
+  - Run 1, Mudkip: one badge. Misty's Starmie killed the three that fought her, and a repeated move of the tester lost the rest of the party on Route 25.
+  - Run 2, Bulbasaur: five badges, the first run past Erika and through Koga. Stopped there by choice, at 23:52, with Ninetales L42 and Girafarig L41 left of the main team. 214 trainer battles, none lost.
+  - All five leaders fell at the first try with nobody lost: Brock 6 turns, Misty 8, Lt. Surge 4, Erika 6, Koga 8. So did the four rival battles (one death) and Giovanni in the Hideout.
+  - The Fuchsia Gym trainers were harder than Koga: Kirk's Electrode L38 (Explosion) killed Venusaur at full HP and Edgar's Ursaring L40 killed Dodrio at 98 of 106 HP. Koga was then beaten by the two that were left.
+  - Seven Pokémon died: one against a rival, five against other trainers, one to a wild Weezing (Route 15). Two of them were mistakes of the tester (Geodude, Venusaur) and one was sacrificed.
+  - Training for the five gyms took about 9.4 of the 23.9 hours of play time, 3.2 of them for Erika.
+  - The experience stop held in all 1,442 battles outside gyms.
 - Remaining:
-  - Play past Erika, through Koga at least.
+  - Not played: Sabrina and later.
   - Not handled: dead Pokémon can still use field moves (kept on purpose, so that nobody gets stuck without Surf), and can be left at the Day Care or traded by link. Gifts and trades are free. Pokémon at the Day Care don't count as left when a run ends, so the save is erased even if a living one is there (user decision, 2026-12-24); Eggs don't count either. A reset or power-off between the lost battle and the erasing (a few seconds) still avoids it. Mail held by the first party member is lost in the whiteout swap. Trainer Tower and link battles don't kill.
   - Not tested: mail, Trainer Tower.
-- Last updated: 2026-12-25
+- Last updated: 2026-12-27
 
 ## [AW-18] More playable characters
 - Source: PF-19

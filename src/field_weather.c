@@ -900,6 +900,15 @@ void ApplyWeatherGammaShiftToPal(u8 paletteIndex)
     ApplyGammaShift(paletteIndex, 1, gWeatherPtr->gammaIndex);
 }
 
+// Redraws every palette from its unfaded colors, as the current weather shows them outside of screen fades.
+void ApplyWeatherToAllPals(void)
+{
+    if (gWeatherPtr->currWeather == WEATHER_FOG_HORIZONTAL)
+        ApplyFogBlend(0, RGB_BLACK);
+    else
+        ApplyGammaShift(0, 32, gWeatherPtr->gammaIndex);
+}
+
 static u8 IsWeatherFadingIn(void)
 {
     if (gWeatherPtr->palProcessingState == WEATHER_PAL_STATE_SCREEN_FADING_IN)
@@ -911,6 +920,7 @@ static u8 IsWeatherFadingIn(void)
 void LoadCustomWeatherSpritePalette(const u16 *palette)
 {
     LoadPalette(palette, OBJ_PLTT_ID(gWeatherPtr->weatherPicSpritePalIndex), PLTT_SIZE_4BPP);
+    ApplyGlobalFieldPaletteTint(gWeatherPtr->weatherPicSpritePalIndex);
     UpdateSpritePaletteWithWeather(gWeatherPtr->weatherPicSpritePalIndex);
 }
 
@@ -1156,18 +1166,4 @@ void PreservePaletteInWeather(u8 preservedPalIndex)
 void ResetPreservedPalettesInWeather(void)
 {
     sPaletteGammaTypes = sBasePaletteGammaTypes;
-}
-
-void SlightlyDarkenPalsInWeather(u16 *palbuf, u16 *unused, u32 size)
-{
-    switch (gWeatherPtr->currWeather)
-    {
-    case WEATHER_RAIN:
-    case WEATHER_SNOW:
-    case WEATHER_RAIN_THUNDERSTORM:
-    case WEATHER_SHADE:
-    case WEATHER_DOWNPOUR:
-        BlendPalettesAt(palbuf, RGB_BLACK, 3, size);
-        break;
-    }
 }

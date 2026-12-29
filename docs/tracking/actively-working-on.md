@@ -313,3 +313,25 @@ Format per entry:
   - Then implement in this order: wild holders, shop, item balls, gifts.
   - Playtest the balance from a save before Celadon.
 - Last updated: 2026-12-25
+
+## [AW-24] Make WEATHER_DROUGHT work as a harsh-sunlight map weather
+- Source: PF-17
+- Status: Needs testing (works in the emulator; waiting for the user's look and the decisions below)
+- Objective (from PF-17): any map set to `WEATHER_DROUGHT` looks bright and hot, with Emerald's pulsing brightness, and its battles start in harsh sunlight. Priority: Low. This is the proper fix for BG-2.
+- Context (branch claude/brave-kalam-5464d3, off dev 72ddfc776):
+  - Colour tables: `sDroughtWeatherColors` (src/field_weather.c:131), six tables of 8 KiB, copied from pokeemerald's graphics/weather/drought/colors_0.bin to colors_5.bin. pokeemerald's loose graphics/weather/drought0.bin to drought5.bin are different files that its code does not use. ROM data grows by 48 KiB; EWRAM is unchanged (261,068 B).
+  - Filled in the parts FireRed left empty: the drought branch of `ApplyGammaShift` (src/field_weather.c:499), the lookup in `ApplyDroughtGammaShiftWithBlend` (:612) and `LoadDroughtWeatherPalette` (:917), whose empty body was the hang of BG-2.
+  - Cinnabar Gym is now `WEATHER_DROUGHT` (data/maps/CinnabarIsland_Gym/map.json:8, was `WEATHER_SUNNY`), so all its battles, Blaine's too, have permanent sun. Viridian Gym is still `WEATHER_NONE`.
+  - Out of scope, unchanged: the `StartDroughtWeatherBlend` flash (Groudon cutscene) and `WEATHER_SUNNY`.
+  - Verified in the emulator (rigged: HP, stats, moves, flags and position set in memory), with the palettes compared to the tables on every frame:
+    - Cinnabar Gym: entering by the door, leaving by the mat, the exit blocker, a quiz with its text and yes/no boxes, the Start menu, the bag and back, a trainer battle and back, and whiting out. No hang and no wrong colour, and every fade is smooth. The old code with the same map setting hangs.
+    - Battles open with "The sunlight is strong." Against the same battle on the old build: Water Gun about x0.5, Flamethrower about x1.5, Solar Beam in one turn, Chlorophyll moves first.
+    - With temporary ROM copies: Viridian Gym (entry, exit blocker) and Route 1 (outdoors, walking in grass, a wild battle in sun and fleeing).
+  - Known faults (verified):
+    - After CONTINUE on a save made in a drought map, the tint is missing for up to about 35 frames while the quest log recap ends. `RestoreScreenAfterPlayback` (src/quest_log.c:1244) writes the colours itself, and `SlightlyDarkenPalsInWeather` (src/field_weather.c:1161), which allows for shade and rain there, has no case for drought. Cosmetic.
+    - A script that fades out and in without reloading the map tints it twice, because `FadeScreen` keeps the tinted colours. Cinnabar Gym has no such script. Viridian Gym has one, when Giovanni leaves (data/maps/ViridianCity_Gym/scripts.inc:10): the room stays washed out until the map is reloaded.
+- Remaining:
+  - User decision: Viridian Gym back to drought or not. If so, fix the double tint first.
+  - User decision: fix the CONTINUE fault or accept it.
+  - Not tested: Blaine's own battle and the gym's difficulty with sun, real hardware, link play.
+- Last updated: 2026-12-29

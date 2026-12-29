@@ -110,6 +110,8 @@ class Rig(pt.Game):
         if unknown or not fields:
             raise pt.Stop('set hp, status, level, ' + ', '.join(STATS))
         base, live = self.sym[party] + slot * 100, None if battler is None else self.sym['gBattleMons'] + battler * 0x58
+        if self.in_battle() and not self.get('H', base, 86):  # HP would bring it back between two opponents
+            return print('  not changed: that Pokemon has fainted')
         if 'level' in fields:
             if party != 'gPlayerParty' or self.in_battle():
                 raise pt.Stop('level works for the party only, outside battle')

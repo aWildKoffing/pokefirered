@@ -1075,6 +1075,7 @@ Common_ShowEasyChatScreen::
 	.include "data/scripts/set_gym_trainers.inc"
 	.include "data/scripts/gym_exit_blocker.inc"
 	.include "data/scripts/gym_level_cap.inc"
+	.include "data/scripts/karate_master.inc"
 	.include "data/scripts/bag_full.inc"
 
 @ Unused

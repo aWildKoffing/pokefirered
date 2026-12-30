@@ -4,4 +4,5 @@ DiglettsCave_B1F_MapScripts::
 
 DiglettsCave_B1F_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_DIGLETTS_CAVE_B1F
+	call KarateMaster_EventScript_HideUntilDojoDone
 	end

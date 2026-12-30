@@ -274,3 +274,20 @@ Format per entry:
   - Then implement in this order: wild holders, shop, item balls, gifts.
   - Playtest the balance from a save before Celadon.
 - Last updated: 2026-12-25
+
+## [AW-25] Karate Master Koichi's rematch for the other Hitmon
+- Source: PF-11 (story: SL-4)
+- Status: Needs testing (works; the location is temporary, and the difficulty has not been played)
+- Context: after the player takes a Hitmon in the Fighting Dojo, Koichi leaves with the other one. He can be found in a cave and challenged again, and gives that Hitmon when he loses. Verified facts, unless marked:
+  - Dojo (data/maps/SaffronCity_Dojo): once a Hitmon is received, Koichi speaks, then he and the other ball disappear in a fade. All three objects now use `FLAG_GOT_HITMON_FROM_DOJO` as their flag. `FLAG_HIDE_DOJO_HITMONLEE_BALL` became `FLAG_TOOK_HITMONLEE_FROM_DOJO`, which remembers the choice. Hideki and Mike mention that he left. The unreachable lines "Better not get greedy" and "Stay and train at karate with us" are gone.
+  - Rematch: everything is in data/scripts/karate_master.inc, and its header says how to move him to another map (one object event, one call in OnTransition). For testing he stands in Diglett's Cave B1F at (79,72), beside the Vermilion ladder.
+  - Teams (src/data/trainer_parties.h): Medicham L70, Machamp L70, and the other Hitmon at L72, all with a Black Belt and custom moves. `TRAINER_KOICHI_REMATCH_HITMONLEE` and `_HITMONCHAN` (747, 748); 51 trainer IDs are left. He uses no items, as Hard Mode bosses do not heal either.
+  - Reward: the Hitmon at L72 with the moves of its level (not his custom moves) and no item, to the party or the PC. If both are full he keeps it and offers it again without another battle.
+  - Saves from before this change work: he has left the Dojo, and the right Hitmon is offered.
+- Tested (rigged, 2026-12-29: warps, and Lapras's stats raised to win the rematch): both choices, nickname yes and no, reward to party and PC, all boxes full and then one slot free, declining, losing, talking again, not in the cave before the Dojo is done, and a save made with the old build.
+- One rematch with the autopilot and a Hard Mode Champion party (L54-59, not rigged apart from the warp) was lost to Medicham alone. That is one battle, not a balance result.
+- Remaining:
+  - Move him to Mt. Silver (PF-1) or the reworked Cerulean Cave once one of them exists (user, 2026-12-29).
+  - Play the rematch with a party of the level expected there, then settle his levels and the level of the gift.
+  - AW-23's plan has Koichi give the Expert Belt in the Dojo after the Hitmon is taken. He is gone by then, so the belt needs another moment: his farewell, or the rematch.
+- Last updated: 2026-12-29

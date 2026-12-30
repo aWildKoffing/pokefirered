@@ -318,7 +318,7 @@ Format per entry:
 - Source: PF-17
 - Status: Needs testing (works in the emulator; waiting for the user's look)
 - Objective (from PF-17): any map set to `WEATHER_DROUGHT` looks bright and hot, with Emerald's pulsing brightness, and its battles start in harsh sunlight. Priority: Low. This is the proper fix for BG-2.
-- Context (branch claude/brave-kalam-5464d3, off dev 72ddfc776; commit 0fdfe4262, and the quest log fix in the commit after it):
+- Context (branch claude/brave-kalam-5464d3, off dev 72ddfc776; commits 0fdfe4262 and 029e18305, PR https://github.com/aWildKoffing/pokefirered/pull/54):
   - Colour tables: `sDroughtWeatherColors` (src/field_weather.c:131), six tables of 8 KiB, copied from pokeemerald's graphics/weather/drought/colors_0.bin to colors_5.bin. pokeemerald's loose graphics/weather/drought0.bin to drought5.bin are different files that its code does not use. ROM data grows by 48 KiB; EWRAM is unchanged (261,068 B).
   - Filled in the parts FireRed left empty: the drought branch of `ApplyGammaShift` (src/field_weather.c:499), the lookup in `ApplyDroughtGammaShiftWithBlend` (:612) and `LoadDroughtWeatherPalette` (:927), whose empty body was the hang of BG-2.
   - Cinnabar Gym is now `WEATHER_DROUGHT` (data/maps/CinnabarIsland_Gym/map.json:8, was `WEATHER_SUNNY`), so all its battles, Blaine's too, have permanent sun. Viridian Gym stays `WEATHER_NONE` (user decision, 2026-12-29: drought does not suit it).

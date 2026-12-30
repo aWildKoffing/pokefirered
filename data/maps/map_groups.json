@@ -42,7 +42,8 @@
     "gMapGroup_IndoorFiveIslandRoute",
     "gMapGroup_IndoorTwoIslandRoute",
     "gMapGroup_IndoorSixIslandRoute",
-    "gMapGroup_IndoorSevenIslandRoute"
+    "gMapGroup_IndoorSevenIslandRoute",
+    "gMapGroup_MtSilver"
   ],
   "gMapGroup_Link": [
     "BattleColosseum_2P",
@@ -304,7 +305,9 @@
     "SevenIsland_TrainerTower",
     "SevenIsland_SevaultCanyon_Entrance",
     "SevenIsland_SevaultCanyon",
-    "SevenIsland_TanobyRuins"
+    "SevenIsland_TanobyRuins",
+    "Route28",
+    "MtSilver_Exterior"
   ],
   "gMapGroup_IndoorPallet": [
     "PalletTown_PlayersHouse_1F",
@@ -406,7 +409,8 @@
   ],
   "gMapGroup_IndoorIndigoPlateau": [
     "IndigoPlateau_PokemonCenter_1F",
-    "IndigoPlateau_PokemonCenter_2F"
+    "IndigoPlateau_PokemonCenter_2F",
+    "MtSilver_PokemonCenter_1F"
   ],
   "gMapGroup_IndoorSaffron": [
     "SaffronCity_CopycatsHouse_1F",
@@ -554,5 +558,15 @@
   ],
   "gMapGroup_IndoorSevenIslandRoute": [
     "SevenIsland_SevaultCanyon_House"
+  ],
+  "gMapGroup_MtSilver": [
+    "MtSilver_Cave_1F",
+    "MtSilver_LowerMountainside",
+    "MtSilver_Cave_ItemChamber",
+    "MtSilver_Cave_HotSpring",
+    "MtSilver_Cave_2F",
+    "MtSilver_UpperMountainside",
+    "MtSilver_Cave_3F",
+    "MtSilver_Summit"
   ]
 }

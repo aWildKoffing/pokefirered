@@ -274,3 +274,25 @@ Format per entry:
   - Then implement in this order: wild holders, shop, item balls, gifts.
   - Playtest the balance from a save before Celadon.
 - Last updated: 2026-12-25
+
+## [AW-24] Mt Silver post-E4 area
+- Source: PF-1
+- Status: Needs testing (difficulty playtest); summit boss not decided
+- Context: Route 28 and Mt. Silver, laid out after HeartGold/SoulSilver. The connections, warps and item positions of the original were read from pret/pokeheartgold. Rock Climb walls are stairs.
+  - Way in: a new west door in the Route 22 gatehouse (`Route22_NorthEntrance`, one column wider, so its events moved by x+1). A guard stands on the exit until `FLAG_SYS_GAME_CLEAR`.
+  - Maps (11): `Route28`, `MtSilver_Exterior`, `MtSilver_PokemonCenter_1F` (no second floor), and in the new group `gMapGroup_MtSilver` the cave 1F/2F/3F, item chamber, hot spring, lower and upper mountainside, and summit. They have a group of their own because `mapNum` is an s8 and `gMapGroup_Dungeons` would pass 127.
+  - As in Gen 4, the way up goes in and out of the mountain: 1F and the lower mountainside meet at 3 doors, 2F and the upper mountainside at 6.
+  - Changed from Gen 4: Moltres's chamber is a hot spring that heals, behind the lake and waterfall of 1F (Moltres is on Mt. Ember here). 2F and 3F have ice to slide on. One-way ledges make the way down shorter. Snow from 2F up.
+  - Needs no HM to reach the summit. Surf, Waterfall and Rock Smash open the hot spring, the lake shore and a room on 2F.
+  - Encounters: L50-54 on Route 28 up to L61-66 on the summit. Larvitar in the cave (30% in the item chamber), Pupitar higher up, Tyranitar 2% on the summit, Dratini line and Lapras in the water and on 3F. FireRed and LeafGreen tables are the same.
+  - Items: 17 item balls (flags 0x1FF-0x20F) and 9 hidden items (0x4A7-0x4AF, the last free hidden item flags). The best: Lucky Egg (item chamber), Sacred Ash (hot spring), PP Max (2F crater).
+  - Tilesets: `gTileset_MtSilver` (snow, built on General's rock tiles) and `gTileset_MtSilverCave` (silver palettes on Rock Tunnel's tiles).
+  - Town map, Fly, respawn and Pokédex areas: three new map sections after `MAPSEC_SPECIAL_AREA`. `InitRegionMap` (src/region_map.c) looked for every section from One Island on in the Sevii lists and would never have stopped, so it now leaves these out. In Nuzlocke Mode, Route 28, Mt. Silver and the cave give one encounter each.
+  - Engine fix: `WEATHER_SNOW` never showed snow, because `WaitSnowflakeSprite` (src/field_weather_effects.c) waited on a timer that nothing counted up. No other map uses this weather.
+  - Verified in the game (rigged, 2026-12-30): the whole way from the gatehouse to the summit and back on foot; both sides of the guard; the old Route 22 and Route 23 doors of the gatehouse; ice, Waterfall up and down, the hot spring, an item ball and a hidden item; wild battles in grass, cave and by fishing; nurse, respawn after a loss, town map and Fly.
+  - Verified by a search over the map data: every item and door can be reached, and no spot traps the player.
+- Remaining:
+  - Who waits at the summit (Red's place in Gen 4). The platform is empty but for a sign. SL-1 keeps a post-game hook open for Nick.
+  - Difficulty: levels are a first guess against the Champion's L63 and have not been played.
+  - Snow in battle: hail would fit the summit, as in Gen 4. `ABILITYEFFECT_SWITCH_IN_WEATHER` (src/battle_util.c) has no case for it.
+- Last updated: 2026-12-30

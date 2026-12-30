@@ -1,11 +1,20 @@
 @ Karate Master Koichi, training in a cave with the Hitmon that the player did not choose in the Fighting Dojo.
 @ To move him to another map:
 @  - move his object event, which uses KarateMaster_EventScript_Koichi and FLAG_TEMP_A
-@  - call KarateMaster_EventScript_HideUntilDojoDone in that map's OnTransition script, and remove the old call
-KarateMaster_EventScript_HideUntilDojoDone::
-	goto_if_set FLAG_GOT_HITMON_FROM_DOJO, KarateMaster_EventScript_HideEnd
+@  - move the item ball LOCALID_KOICHI_EXPERT_BELT to the same tile. It appears when he leaves
+@  - call KarateMaster_EventScript_OnTransition in that map's OnTransition script, and remove the old call
+KarateMaster_EventScript_OnTransition::
+	call_if_unset FLAG_GOT_HITMON_FROM_DOJO, KarateMaster_EventScript_HideKoichi
+	call_if_set FLAG_GOT_HITMON_FROM_KOICHI_REMATCH, KarateMaster_EventScript_HideKoichi
+	call_if_unset FLAG_GOT_HITMON_FROM_KOICHI_REMATCH, KarateMaster_EventScript_HideExpertBelt
+	return
+
+KarateMaster_EventScript_HideKoichi::
 	setflag FLAG_TEMP_A
-KarateMaster_EventScript_HideEnd::
+	return
+
+KarateMaster_EventScript_HideExpertBelt::
+	setflag FLAG_HIDE_KOICHI_EXPERT_BELT
 	return
 
 KarateMaster_EventScript_Koichi::
@@ -14,7 +23,6 @@ KarateMaster_EventScript_Koichi::
 	setvar VAR_TEMP_1, SPECIES_HITMONLEE
 	call_if_set FLAG_TOOK_HITMONLEE_FROM_DOJO, KarateMaster_EventScript_SetHitmonchan
 	bufferspeciesname STR_VAR_1, VAR_TEMP_1
-	goto_if_set FLAG_GOT_HITMON_FROM_KOICHI_REMATCH, KarateMaster_EventScript_AlreadyGotHitmon
 	goto_if_defeated TRAINER_KOICHI_REMATCH_HITMONLEE, KarateMaster_EventScript_GiveHitmon
 	goto_if_defeated TRAINER_KOICHI_REMATCH_HITMONCHAN, KarateMaster_EventScript_GiveHitmon
 	msgbox KarateMaster_Text_Challenge, MSGBOX_YESNO
@@ -54,10 +62,10 @@ KarateMaster_EventScript_GiveHitmon::
 
 KarateMaster_EventScript_ReceivedHitmonParty::
 	call KarateMaster_EventScript_ReceivedHitmon
-	goto_if_eq VAR_RESULT, NO, KarateMaster_EventScript_AlreadyGotHitmon
+	goto_if_eq VAR_RESULT, NO, KarateMaster_EventScript_LeaveExpertBelt
 	call EventScript_GetGiftMonPartySlot
 	call EventScript_ChangePokemonNickname
-	goto KarateMaster_EventScript_AlreadyGotHitmon
+	goto KarateMaster_EventScript_LeaveExpertBelt
 	end
 
 KarateMaster_EventScript_ReceivedHitmonPC::
@@ -66,7 +74,7 @@ KarateMaster_EventScript_ReceivedHitmonPC::
 	call EventScript_NameReceivedBoxMon
 KarateMaster_EventScript_TransferredHitmonToPC::
 	call EventScript_TransferredToPC
-	goto KarateMaster_EventScript_AlreadyGotHitmon
+	goto KarateMaster_EventScript_LeaveExpertBelt
 	end
 
 KarateMaster_EventScript_ReceivedHitmon::
@@ -79,11 +87,22 @@ KarateMaster_EventScript_ReceivedHitmon::
 	msgbox Text_GiveNicknameToThisMon, MSGBOX_YESNO
 	return
 
-KarateMaster_EventScript_AlreadyGotHitmon::
+KarateMaster_EventScript_LeaveExpertBelt::
 	textcolor NPC_TEXT_COLOR_MALE
-	bufferspeciesname STR_VAR_1, VAR_TEMP_1
-	msgbox KarateMaster_Text_AfterHitmon
+	msgbox KarateMaster_Text_LeaveExpertBelt
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	addobject LOCALID_KOICHI_EXPERT_BELT
+	clearflag FLAG_HIDE_KOICHI_EXPERT_BELT
+	playse SE_EXIT
+	delay 25
+	fadescreen FADE_FROM_BLACK
 	release
+	end
+
+KarateMaster_EventScript_ItemExpertBelt::
+	finditem ITEM_EXPERT_BELT
 	end
 
 KarateMaster_Text_Challenge::
@@ -107,7 +126,8 @@ KarateMaster_Text_TakeHitmon::
 	.string "{STR_VAR_1} has found a TRAINER\n"
 	.string "worthy of it. Please, take it!$"
 
-KarateMaster_Text_AfterHitmon::
-	.string "This cave is my DOJO now.\p"
-	.string "Train {STR_VAR_1} well!\n"
-	.string "Fwaaa!$"
+KarateMaster_Text_LeaveExpertBelt::
+	.string "Now I will begin my training anew,\n"
+	.string "from nothing!\p"
+	.string "I have no more need of this belt.\n"
+	.string "Hwaaa!$"

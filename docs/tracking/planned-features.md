@@ -43,12 +43,6 @@ Format per entry:
 - Dependencies: None
 - Added: 2026-09-11
 
-## [PF-13] Review/tweak/add abilities
-- Objective: Audit current abilities, tweak as needed, add new ones.
-- Priority: Med
-- Dependencies: None
-- Added: 2026-09-11
-
 ## [PF-17] Make WEATHER_DROUGHT work as a harsh-sunlight map weather
 - Objective: Any map set to `WEATHER_DROUGHT` looks bright and hot, with Emerald's pulsing brightness, and its battles start in harsh sunlight. First targets: Cinnabar Gym (currently `WEATHER_SUNNY`, which does nothing) and Viridian Gym (originally drought; see BG-2).
 - Priority: Low (cosmetic and gym flavour; raise it if the gym designs depend on sun)

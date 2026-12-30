@@ -274,3 +274,27 @@ Format per entry:
   - Then implement in this order: wild holders, shop, item balls, gifts.
   - Playtest the balance from a save before Celadon.
 - Last updated: 2026-12-25
+
+## [AW-26] Review/tweak/add abilities
+- Source: PF-13
+- Status: Needs testing (balance playtest)
+- Objective (from PF-13): Audit current abilities, tweak as needed, add new ones. Priority: Med.
+- Context (branch claude/friendly-wiles-05531a, commit 00437857a, off dev 5b41c92c0). The review, with what was left out and why, is in [ability-review.md](ability-review.md).
+  - Decisions: hidden abilities are not added (user, 2026-12-30). Which abilities to add was left to Claude: 11 from Gen 4, as the second ability of 26 species whose own were mostly weak. Seven relatives have their ability in both slots, so that no evolution ends without one.
+  - Damage: Technician, Iron Fist and Reckless (src/pokemon.c:2533, :2645), Super Luck and Sniper (src/battle_script_commands.c:1226, :1268), Adaptability, Scrappy, Filter, Solid Rock and Tinted Lens (:1336-1370).
+  - Sturdy also survives any hit from full HP with 1 HP, as in Gen 5 (user, 2026-12-30): `CheckFocusItem` (src/battle_script_commands.c:1672). It acts before a Focus Sash, which is then kept, and only stops the first hit of a multi-hit move. 17 species, also for trainers whose first ability it is.
+  - Magic Guard: end of turn, Rough Skin, Black Sludge and Sticky Barb (src/battle_util.c:798-891, :2007, :2686, :2951), Life Orb, Spikes, sandstorm and hail (src/battle_script_commands.c:4550, :5216, :7528), recoil, crash and Liquid Ooze (data/battle_scripts_1.s). The enemy AI does not poison, burn or seed such a target (data/battle_ai_scripts.s).
+  - Raised to Platinum's values: Rough Skin 1/16 to 1/8, Effect Spore 10% to 30% (src/battle_util.c:2002, :2018).
+  - Pokemon in existing saves keep their ability. New ones of these species have the new one half of the time.
+  - Story trainers' Pokemon have the first ability by default, because their personality value is always even (src/battle_main.c). The user wanted some to have the new ones, and a nature override like the one for moves (2026-12-30). Entries in src/data/trainer_parties.h now take two optional fields, in all four party formats: `.abilityNum = 1` for the second ability and `.nature = TRAINER_MON_NATURE(NATURE_X)` (include/battle.h:72, `ApplyTrainerMonOverrides` in src/battle_main.c:1541). They use a byte that was padding, so the entries are not larger.
+  - `.abilityNum = 1` is set on 16 Pokemon of bosses from the Rocket Hideout on, chosen by Claude where it suits their moves: Giovanni's Persian and Kangaskhan (Hideout and Silph Co.), Koichi's Hitmonlee and Hitmonchan, Koga's Venomoth, Yang's Scizor, Sabrina's Mr. Mime, Bruno's Onix, Hitmonchan and Hitmonlee, and in the rematches Bruno's Steelix (both) and Hitmonchan and Lance's Kingdra. Left alone: Brock's Onix and Lt. Surge's Magnemite (Sturdy would mostly punish players who brought the right type) and the Eevee of Brittany's first battle.
+  - No trainer has a nature set yet.
+- Verified in the emulator (rigged: moves, types, abilities, items, HP and status set in memory): each ability against the same turn without it, including cases where it must do nothing; all sources of damage that Magic Guard stops, and that attacks and Struggle still hurt; Spikes with a Clefairy of either ability; names and descriptions on the summary screen. 200 random turns with old abilities against the build before: 193 the same. The other 7 were recoil, crash or Liquid Ooze moves, where one more ability check in the script shifts the random numbers; the damage ranges are the same. The ability tests and the 200 turns were repeated after the changes to Sturdy and the trainers, with the same results; the Spikes test was not.
+- Verified in the emulator (rigged), Sturdy: from full HP and below it, single hits, Double Kick, fixed damage, Self-Destruct, recoil moves, False Swipe, Endure, Horn Drill, with and without a Focus Sash, for both sides, and its description on the summary screen.
+- Verified in the emulator (rigged: a trainer's party copied over Koga's in the ROM), overrides: all 25 natures in each of the four party formats, with both abilities; gender, level, moves and items unchanged. The 16 Pokemon above get their ability and keep their old nature and stats. In the ROM, no other trainer's party changed.
+- Remaining:
+  - Not tested: double and link battles, the AI against Magic Guard, a real evolution of an Eevee or Tyrogue with the second ability, balance in a played run (also of the 16 boss Pokemon and Sturdy). The AI does not know that Sturdy survives a hit from full HP, nor does it for a Focus Sash.
+  - Numel, Camerupt, Absol and Illumise cannot be obtained yet (see BR-4).
+  - Choose natures for trainers' Pokemon.
+  - Decided 2026-12-30 (user): no Drizzle for Pelipper and no Drought for Torkoal.
+- Last updated: 2026-12-30

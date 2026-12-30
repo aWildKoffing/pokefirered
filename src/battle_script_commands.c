@@ -1223,6 +1223,7 @@ static void Cmd_critcalc(void)
                 + (gBattleMoves[gCurrentMove].effect == EFFECT_BLAZE_KICK)
                 + (gBattleMoves[gCurrentMove].effect == EFFECT_POISON_TAIL)
                 + (holdEffect == HOLD_EFFECT_SCOPE_LENS)
+                + (gBattleMons[gBattlerAttacker].ability == ABILITY_SUPER_LUCK)
                 + 2 * (holdEffect == HOLD_EFFECT_LUCKY_PUNCH && gBattleMons[gBattlerAttacker].species == SPECIES_CHANSEY)
                 + 2 * (holdEffect == HOLD_EFFECT_STICK && (gBattleMons[gBattlerAttacker].species == SPECIES_FARFETCHD || gBattleMons[gBattlerAttacker].species == SPECIES_AIPOM) );
 
@@ -1263,6 +1264,9 @@ static void Cmd_damagecalc(void)
                                             sideStatus, gDynamicBasePower,
                                             gBattleStruct->dynamicMoveType, gBattlerAttacker, gBattlerTarget);
     gBattleMoveDamage = gBattleMoveDamage * gCritMultiplier * gBattleScripting.dmgMultiplier;
+    // Applied here because gCritMultiplier has to stay 2 for the rest of the code to see a critical hit
+    if (gCritMultiplier == 2 && gBattleMons[gBattlerAttacker].ability == ABILITY_SNIPER)
+        gBattleMoveDamage = gBattleMoveDamage * 15 / 10;
     ApplyAttackerItemBoost(gBattlerAttacker, gChosenMove);
 
     if (gStatuses3[gBattlerAttacker] & STATUS3_CHARGED_UP && gBattleMoves[gCurrentMove].type == TYPE_ELECTRIC)
@@ -1328,10 +1332,40 @@ static void ModulateDmgByType(u8 multiplier)
                                          && TYPE_EFFECT_MULTIPLIER(i) == TYPE_MUL_NO_EFFECT \
                                          && GetBattlerHoldEffect(defender) == HOLD_EFFECT_IRON_BALL)
 
-static void ApplyExpertBelt(u8 attacker)
+// Whether the Ghost type's immunities, which are last in the type chart, are skipped
+#define IGNORES_GHOST_IMMUNITY(attacker, defender)(gBattleMons[defender].status2 & STATUS2_FORESIGHT \
+                                                || gBattleMons[attacker].ability == ABILITY_SCRAPPY)
+
+static void ApplySameTypeBoost(u8 attacker, u8 moveType)
 {
-    if (GetBattlerHoldEffect(attacker) == HOLD_EFFECT_EXPERT_BELT)
-        gBattleMoveDamage = gBattleMoveDamage * (100 + GetBattlerHoldEffectParam(attacker)) / 100;
+    if (!IS_BATTLER_OF_TYPE(attacker, moveType))
+        return;
+
+    if (gBattleMons[attacker].ability == ABILITY_ADAPTABILITY)
+        gBattleMoveDamage *= 2;
+    else
+        gBattleMoveDamage = gBattleMoveDamage * 15 / 10;
+}
+
+// Items and abilities that depend on how effective the move is
+static void ApplyEffectivenessBoosts(u8 attacker, u8 defender, u16 move, u8 moveResultFlags)
+{
+    if (!gBattleMoves[move].power)
+        return;
+
+    if (moveResultFlags & MOVE_RESULT_SUPER_EFFECTIVE)
+    {
+        if (gBattleMons[defender].ability == ABILITY_FILTER || gBattleMons[defender].ability == ABILITY_SOLID_ROCK)
+        {
+            gBattleMoveDamage = gBattleMoveDamage * 3 / 4;
+            if (gBattleMoveDamage == 0)
+                gBattleMoveDamage = 1;
+        }
+        if (GetBattlerHoldEffect(attacker) == HOLD_EFFECT_EXPERT_BELT)
+            gBattleMoveDamage = gBattleMoveDamage * (100 + GetBattlerHoldEffectParam(attacker)) / 100;
+    }
+    if (moveResultFlags & MOVE_RESULT_NOT_VERY_EFFECTIVE && gBattleMons[attacker].ability == ABILITY_TINTED_LENS)
+        gBattleMoveDamage *= 2;
 }
 
 static void Cmd_typecalc(void)
@@ -1348,11 +1382,7 @@ static void Cmd_typecalc(void)
     GET_MOVE_TYPE(gCurrentMove, moveType);
 
     // check stab
-    if (IS_BATTLER_OF_TYPE(gBattlerAttacker, moveType))
-    {
-        gBattleMoveDamage = gBattleMoveDamage * 15;
-        gBattleMoveDamage = gBattleMoveDamage / 10;
-    }
+    ApplySameTypeBoost(gBattlerAttacker, moveType);
 
     if (gBattleMons[gBattlerTarget].ability == ABILITY_LEVITATE && moveType == TYPE_GROUND
      && GetBattlerHoldEffect(gBattlerTarget) != HOLD_EFFECT_IRON_BALL)
@@ -1370,7 +1400,7 @@ static void Cmd_typecalc(void)
         {
             if (TYPE_EFFECT_ATK_TYPE(i) == TYPE_FORESIGHT)
             {
-                if (gBattleMons[gBattlerTarget].status2 & STATUS2_FORESIGHT)
+                if (IGNORES_GHOST_IMMUNITY(gBattlerAttacker, gBattlerTarget))
                     break;
                 i += 3;
                 continue;
@@ -1400,8 +1430,7 @@ static void Cmd_typecalc(void)
         gBattleCommunication[MISS_TYPE] = B_MSG_AVOIDED_DMG;
         RecordAbilityBattle(gBattlerTarget, gLastUsedAbility);
     }
-    if (gMoveResultFlags & MOVE_RESULT_SUPER_EFFECTIVE && gBattleMoves[gCurrentMove].power)
-        ApplyExpertBelt(gBattlerAttacker);
+    ApplyEffectivenessBoosts(gBattlerAttacker, gBattlerTarget, gCurrentMove, gMoveResultFlags);
     if (gMoveResultFlags & MOVE_RESULT_DOESNT_AFFECT_FOE)
         gProtectStructs[gBattlerAttacker].targetNotAffected = 1;
 
@@ -1432,7 +1461,7 @@ static void CheckWonderGuardAndLevitate(void)
     {
         if (TYPE_EFFECT_ATK_TYPE(i) == TYPE_FORESIGHT)
         {
-            if (gBattleMons[gBattlerTarget].status2 & STATUS2_FORESIGHT)
+            if (IGNORES_GHOST_IMMUNITY(gBattlerAttacker, gBattlerTarget))
                 break;
             i += 3;
             continue;
@@ -1531,11 +1560,7 @@ u8 TypeCalc(u16 move, u8 attacker, u8 defender)
     moveType = gBattleMoves[move].type;
 
     // check stab
-    if (IS_BATTLER_OF_TYPE(attacker, moveType))
-    {
-        gBattleMoveDamage = gBattleMoveDamage * 15;
-        gBattleMoveDamage = gBattleMoveDamage / 10;
-    }
+    ApplySameTypeBoost(attacker, moveType);
 
     if (gBattleMons[defender].ability == ABILITY_LEVITATE && moveType == TYPE_GROUND
      && GetBattlerHoldEffect(defender) != HOLD_EFFECT_IRON_BALL)
@@ -1548,7 +1573,7 @@ u8 TypeCalc(u16 move, u8 attacker, u8 defender)
         {
             if (TYPE_EFFECT_ATK_TYPE(i) == TYPE_FORESIGHT)
             {
-                if (gBattleMons[defender].status2 & STATUS2_FORESIGHT)
+                if (IGNORES_GHOST_IMMUNITY(attacker, defender))
                     break;
                 i += 3;
                 continue;
@@ -1575,8 +1600,7 @@ u8 TypeCalc(u16 move, u8 attacker, u8 defender)
     {
         flags |= MOVE_RESULT_MISSED;
     }
-    if (flags & MOVE_RESULT_SUPER_EFFECTIVE && gBattleMoves[move].power)
-        ApplyExpertBelt(attacker);
+    ApplyEffectivenessBoosts(attacker, defender, move, flags);
     return flags;
 }
 
@@ -1644,10 +1668,24 @@ static void Unused_ApplyRandomDmgMultiplier(void)
     ApplyRandomDmgMultiplier();
 }
 
-// Checks whether the target's Focus Band or Focus Sash would save it from fainting
+// Checks whether the target's Sturdy, Focus Band or Focus Sash would save it from fainting
 static void CheckFocusItem(u8 holdEffect, u8 param)
 {
-    if (holdEffect == HOLD_EFFECT_FOCUS_BAND)
+    // Clear Sturdy's flags, so that the next hit of a multi-hit move can make the target faint
+    if (gSpecialStatuses[gBattlerTarget].sturdied)
+    {
+        gSpecialStatuses[gBattlerTarget].sturdied = FALSE;
+        gSpecialStatuses[gBattlerTarget].focusBanded = FALSE;
+    }
+
+    if (gBattleMons[gBattlerTarget].ability == ABILITY_STURDY
+     && gBattleMons[gBattlerTarget].hp == gBattleMons[gBattlerTarget].maxHP
+     && gBattleMoves[gCurrentMove].effect != EFFECT_FALSE_SWIPE)
+    {
+        gSpecialStatuses[gBattlerTarget].sturdied = TRUE;
+        gSpecialStatuses[gBattlerTarget].focusBanded = TRUE;
+    }
+    else if (holdEffect == HOLD_EFFECT_FOCUS_BAND)
     {
         if ((Random() % 100) < param)
         {
@@ -1666,6 +1704,12 @@ static void CheckFocusItem(u8 holdEffect, u8 param)
 
 static const u8 *GetFocusItemScript(void)
 {
+    if (gSpecialStatuses[gBattlerTarget].sturdied)
+    {
+        gLastUsedAbility = ABILITY_STURDY;
+        RecordAbilityBattle(gBattlerTarget, ABILITY_STURDY);
+        return BattleScript_SturdyActivates;
+    }
     if (GetBattlerHoldEffect(gBattlerTarget) == HOLD_EFFECT_FOCUS_SASH)
         return BattleScript_FocusSashActivates;
     return BattleScript_FocusBandActivates;
@@ -4248,14 +4292,14 @@ static void Cmd_moveend(void)
             }
             gBattleScripting.moveendState++;
             break;
-        case MOVEEND_FOCUS_SASH: // focus sash used up by a multi-hit move (resultmessage handles the other moves)
+        case MOVEEND_FOCUS_SASH: // sturdy, or focus sash used up, by a multi-hit move (resultmessage handles the other moves)
             if (gMoveResultFlags & MOVE_RESULT_FOE_HUNG_ON
-                && GetBattlerHoldEffect(gBattlerTarget) == HOLD_EFFECT_FOCUS_SASH)
+                && (gSpecialStatuses[gBattlerTarget].sturdied || GetBattlerHoldEffect(gBattlerTarget) == HOLD_EFFECT_FOCUS_SASH))
             {
                 gMoveResultFlags &= ~MOVE_RESULT_FOE_HUNG_ON;
                 gLastUsedItem = gBattleMons[gBattlerTarget].item;
                 BattleScriptPushCursor();
-                gBattlescriptCurrInstr = BattleScript_FocusSashActivates;
+                gBattlescriptCurrInstr = GetFocusItemScript();
                 effect = TRUE;
             }
             gBattleScripting.moveendState++;
@@ -4503,6 +4547,7 @@ static void Cmd_moveend(void)
         case MOVEEND_ATTACKER_ITEMS: // life orb and metronome, once the move is done with all targets
             if (holdEffectAtk == HOLD_EFFECT_LIFE_ORB
                 && gBattleMons[gBattlerAttacker].hp != 0
+                && gBattleMons[gBattlerAttacker].ability != ABILITY_MAGIC_GUARD
                 && !IS_MOVE_STATUS(gCurrentMove)
                 && AttackerDealtDamage())
             {
@@ -4561,7 +4606,7 @@ static void Cmd_typecalc2(void)
         {
             if (TYPE_EFFECT_ATK_TYPE(i) == TYPE_FORESIGHT)
             {
-                if (gBattleMons[gBattlerTarget].status2 & STATUS2_FORESIGHT)
+                if (IGNORES_GHOST_IMMUNITY(gBattlerAttacker, gBattlerTarget))
                 {
                     break;
                 }
@@ -5168,6 +5213,7 @@ static void Cmd_switchineffects(void)
 
     if (!(gSideStatuses[GetBattlerSide(gActiveBattler)] & SIDE_STATUS_SPIKES_DAMAGED)
         && (gSideStatuses[GetBattlerSide(gActiveBattler)] & SIDE_STATUS_SPIKES)
+        && gBattleMons[gActiveBattler].ability != ABILITY_MAGIC_GUARD
         && IsBattlerGrounded(gActiveBattler))
     {
         u8 spikesDmg;
@@ -7479,7 +7525,7 @@ static void Cmd_weatherdamage(void)
         gBattleMoveDamage = 0;
     }
 
-    if (gAbsentBattlerFlags & gBitTable[gBattlerAttacker])
+    if (gAbsentBattlerFlags & gBitTable[gBattlerAttacker] || gBattleMons[gBattlerAttacker].ability == ABILITY_MAGIC_GUARD)
         gBattleMoveDamage = 0;
 
     gBattlescriptCurrInstr++;

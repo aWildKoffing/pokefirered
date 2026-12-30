@@ -3067,12 +3067,14 @@ static const struct TrainerMonItemDefaultMoves sParty_BlackBeltKoichi[] = {
     {
         .iv = 100,
         .lvl = 43,
+        .abilityNum = 1,
         .species = SPECIES_HITMONLEE,
         .heldItem = ITEM_BLACK_BELT,
     },
     {
         .iv = 100,
         .lvl = 43,
+        .abilityNum = 1,
         .species = SPECIES_HITMONCHAN,
         .heldItem = ITEM_BLACK_BELT,
     },
@@ -3816,11 +3818,13 @@ static const struct TrainerMonNoItemDefaultMoves sParty_BossGiovanni[] = {
     {
         .iv = 250,
         .lvl = 34,
+        .abilityNum = 1,
         .species = SPECIES_PERSIAN,
     },
     {
         .iv = 250,
         .lvl = 35,
+        .abilityNum = 1,
         .species = SPECIES_KANGASKHAN,
     },
 };
@@ -3834,11 +3838,13 @@ static const struct TrainerMonNoItemDefaultMoves sParty_BossGiovanni2[] = {
     {
         .iv = 250,
         .lvl = 40,
+        .abilityNum = 1,
         .species = SPECIES_KANGASKHAN,
     },
     {
         .iv = 250,
         .lvl = 41,
+        .abilityNum = 1,
         .species = SPECIES_PERSIAN,
     },
     {
@@ -5011,6 +5017,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourBruno[] = {
     {
         .iv = 255,
         .lvl = 54,
+        .abilityNum = 1,
         .species = SPECIES_ONIX,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_EARTHQUAKE, MOVE_ROCK_TOMB, MOVE_IRON_TAIL, MOVE_DRAGON_BREATH},
@@ -5018,6 +5025,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourBruno[] = {
     {
         .iv = 255,
         .lvl = 53,
+        .abilityNum = 1,
         .species = SPECIES_HITMONCHAN,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_SKY_UPPERCUT, MOVE_MACH_PUNCH, MOVE_THUNDER_PUNCH, MOVE_ICE_PUNCH},
@@ -5025,6 +5033,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourBruno[] = {
     {
         .iv = 255,
         .lvl = 53,
+        .abilityNum = 1,
         .species = SPECIES_HITMONLEE,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_HI_JUMP_KICK, MOVE_ROCK_TOMB, MOVE_THIEF, MOVE_FACADE},
@@ -5243,6 +5252,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_LeaderKoga[] = {
     {
         .iv = 80,
         .lvl = 38,
+        .abilityNum = 1,
         .species = SPECIES_VENOMOTH,
         .moves = {MOVE_SLEEP_POWDER, MOVE_PSYBEAM, MOVE_SUPERSONIC, MOVE_SILVER_WIND},
     },
@@ -5297,6 +5307,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_LeaderSabrina[] = {
     {
         .iv = 80,
         .lvl = 40,
+        .abilityNum = 1,
         .species = SPECIES_MR_MIME,
         .moves = {MOVE_BARRIER, MOVE_PSYBEAM, MOVE_BATON_PASS, MOVE_CALM_MIND},
     },
@@ -11040,6 +11051,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourBruno2[] = {
     {
         .iv = 255,
         .lvl = 65,
+        .abilityNum = 1,
         .species = SPECIES_STEELIX,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_EARTHQUAKE, MOVE_IRON_TAIL, MOVE_CRUNCH, MOVE_ROCK_TOMB},
@@ -11047,6 +11059,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourBruno2[] = {
     {
         .iv = 255,
         .lvl = 65,
+        .abilityNum = 1,
         .species = SPECIES_HITMONCHAN,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_SKY_UPPERCUT, MOVE_MACH_PUNCH, MOVE_ROCK_SLIDE, MOVE_COUNTER},
@@ -11061,6 +11074,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourBruno2[] = {
     {
         .iv = 255,
         .lvl = 66,
+        .abilityNum = 1,
         .species = SPECIES_STEELIX,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_EARTHQUAKE, MOVE_IRON_TAIL, MOVE_CRUNCH, MOVE_DRAGON_BREATH},
@@ -11130,6 +11144,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourLance2[] = {
     {
         .iv = 255,
         .lvl = 66,
+        .abilityNum = 1,
         .species = SPECIES_KINGDRA,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_HYPER_BEAM, MOVE_DRAGON_DANCE, MOVE_SURF, MOVE_ICE_BEAM},
@@ -11626,6 +11641,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_ChallengerYangRoute19[] =
     {
         .iv = 100,
         .lvl = 45,
+        .abilityNum = 1,
         .species = SPECIES_SCIZOR,
         .moves = {MOVE_STEEL_WING, MOVE_AERIAL_ACE, MOVE_SLASH, MOVE_SWORDS_DANCE},
     },

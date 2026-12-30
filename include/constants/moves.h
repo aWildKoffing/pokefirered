@@ -357,7 +357,21 @@
 #define MOVE_DOOM_DESIRE 353
 #define MOVE_PSYCHO_BOOST 354
 #define MOVE_X_SCISSOR 355
-#define MOVES_COUNT 356
+#define MOVE_FLARE_BLITZ 356
+#define MOVE_AQUA_TAIL 357
+#define MOVE_DISCHARGE 358
+#define MOVE_POISON_JAB 359
+#define MOVE_EARTH_POWER 360
+#define MOVE_AIR_SLASH 361
+#define MOVE_BRAVE_BIRD 362
+#define MOVE_BUG_BUZZ 363
+#define MOVE_DRAGON_PULSE 364
+#define MOVE_DARK_PULSE 365
+#define MOVE_NIGHT_SLASH 366
+#define MOVE_FLASH_CANNON 367
+#define MOVE_ICE_FANG 368
+#define MOVE_BUG_BITE 369
+#define MOVES_COUNT 370
 
 // Used for checks for moves affected by Disable, Mimic, etc.
 #define MOVE_UNAVAILABLE 0xFFFF

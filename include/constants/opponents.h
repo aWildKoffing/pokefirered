@@ -755,8 +755,10 @@
 #define TRAINER_NICK_CERULEAN                    744
 #define TRAINER_BEN_MT_MOON                      745
 #define TRAINER_YANG_ROUTE19                     746
+// 747 and 748 are used by Koichi's rematches on a branch that is not merged yet
+#define TRAINER_NICK_MT_SILVER                   749
 
-#define NUM_TRAINERS                             747
+#define NUM_TRAINERS                             750
 #define MAX_TRAINERS_COUNT                       800
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_H

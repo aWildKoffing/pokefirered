@@ -164,7 +164,7 @@ Format per entry:
   - Steps for adding more sprites, portraits and classes are in docs/adding_overworld_sprites.md.
   - Verified: builds without warnings. In the emulator, all nine frames and the mirrored right-facing ones match the PNG for all five sprites, and dialogue is blue for the Admin, Nick, Ben and Yang, and red for Brittany. Tested with temporary map edits in the Cerulean Pokémon Center, Viridian Forest, Cerulean City and Viridian City, since reverted. Yang's reflection in Viridian's pond has the right colors, and his colors are kept after closing the bag. Brittany's challenge in Viridian Forest was played from being spotted to the end of the battle, by temporarily clearing her trainer flag. The Admin's portrait, title and prize money were checked in a full battle by temporarily giving them to a Cerulean Gym trainer, since reverted. Nick's Cerulean battle was played to the end, and his second portrait was checked in the same battle. Ben's Mt. Moon battle was played to the end, and his second portrait and Yang's were checked there through temporary swaps, since reverted.
 - Remaining:
-  - Later battles for the second portraits of Nick and Ben.
+  - A later battle for Ben's second portrait. Nick's is used on Mt. Silver (AW-24).
 - Last updated: 2026-12-24
 
 ## [AW-18] More playable characters
@@ -277,7 +277,7 @@ Format per entry:
 
 ## [AW-24] Mt Silver post-E4 area
 - Source: PF-1
-- Status: Needs testing (difficulty playtest); summit boss not decided
+- Status: Needs testing (difficulty playtest); Nick is at the summit for now
 - Context: Route 28 and Mt. Silver, laid out after HeartGold/SoulSilver. The connections, warps and item positions of the original were read from pret/pokeheartgold. Rock Climb walls are stairs.
   - Way in: a new west door in the Route 22 gatehouse (`Route22_NorthEntrance`, one column wider, so its events moved by x+1). A guard stands on the exit until `FLAG_SYS_GAME_CLEAR`.
   - Maps (11): `Route28`, `MtSilver_Exterior`, `MtSilver_PokemonCenter_1F` (no second floor), and in the new group `gMapGroup_MtSilver` the cave 1F/2F/3F, item chamber, hot spring, lower and upper mountainside, and summit. They have a group of their own because `mapNum` is an s8 and `gMapGroup_Dungeons` would pass 127.
@@ -291,8 +291,13 @@ Format per entry:
   - Engine fix: `WEATHER_SNOW` never showed snow, because `WaitSnowflakeSprite` (src/field_weather_effects.c) waited on a timer that nothing counted up. No other map uses this weather.
   - Verified in the game (rigged, 2026-12-30): the whole way from the gatehouse to the summit and back on foot; both sides of the guard; the old Route 22 and Route 23 doors of the gatehouse; ice, Waterfall up and down, the hot spring, an item ball and a hidden item; wild battles in grass, cave and by fishing; nurse, respawn after a loss, town map and Fly.
   - Verified by a search over the map data: every item and door can be reached, and no spot traps the player.
+  - Nick waits at the summit (15,7), in Red's place, as the user asked 2026-12-30: `TRAINER_NICK_MT_SILVER` (749; 747 and 748 are taken by the unmerged `claude/dreamy-ellis-7c25ea`), with his second portrait. The species are the user's; levels, moves and held items are a first draft (`sParty_ChallengerNickMtSilver`, src/data/trainer_parties.h): Tauros 75, Scizor 75, Walrein 75, Machamp 76, Charizard 76, Metagross 78, above the rival's rematch (L72-75).
+    - He asks before the battle, and mentions his Beldum if he was battled in Cerulean. A loss is a normal whiteout, and he can be tried again. Once beaten he stays and only talks; there is no rematch. He uses no items, so Hard Mode needs no exception for him.
+    - He is a PKMN TRAINER, not a CHAMPION: for that class the battle text prints the rival's name (src/battle_message.c:2095). `GetBattleBGM` (src/pokemon.c) gives him the Champion's music by trainer ID.
+    - His lines leave his past open (SL-1, SL-2).
+    - Verified in the game (rigged: warped to the summit): both greetings, no, a win with a party set to L100, a loss, talking again after the win, and after leaving and returning. The loss was one autopilot battle with a party of five at L54-59 that had just beaten the Champion.
 - Remaining:
-  - Who waits at the summit (Red's place in Gen 4). The platform is empty but for a sign. SL-1 keeps a post-game hook open for Nick.
+  - The summit battle may change: the user chose Nick "for now" (2026-12-30).
   - Difficulty: levels are a first guess against the Champion's L63 and have not been played.
   - Snow in battle: hail would fit the summit, as in Gen 4. `ABILITYEFFECT_SWITCH_IN_WEATHER` (src/battle_util.c) has no case for it.
 - Last updated: 2026-12-30

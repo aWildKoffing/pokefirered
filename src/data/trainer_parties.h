@@ -11630,3 +11630,48 @@ static const struct TrainerMonNoItemCustomMoves sParty_ChallengerYangRoute19[] =
         .moves = {MOVE_STEEL_WING, MOVE_AERIAL_ACE, MOVE_SLASH, MOVE_SWORDS_DANCE},
     },
 };
+
+static const struct TrainerMonItemCustomMoves sParty_ChallengerNickMtSilver[] = {
+    {
+        .iv = 255,
+        .lvl = 75,
+        .species = SPECIES_TAUROS,
+        .heldItem = ITEM_SILK_SCARF,
+        .moves = {MOVE_DOUBLE_EDGE, MOVE_EARTHQUAKE, MOVE_MEGAHORN, MOVE_IRON_TAIL},
+    },
+    {
+        .iv = 255,
+        .lvl = 75,
+        .species = SPECIES_SCIZOR,
+        .heldItem = ITEM_LUM_BERRY,
+        .moves = {MOVE_X_SCISSOR, MOVE_STEEL_WING, MOVE_AERIAL_ACE, MOVE_SWORDS_DANCE},
+    },
+    {
+        .iv = 255,
+        .lvl = 75,
+        .species = SPECIES_WALREIN,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_SURF, MOVE_ICE_BEAM, MOVE_BODY_SLAM, MOVE_EARTHQUAKE},
+    },
+    {
+        .iv = 255,
+        .lvl = 76,
+        .species = SPECIES_MACHAMP,
+        .heldItem = ITEM_BLACK_BELT,
+        .moves = {MOVE_CROSS_CHOP, MOVE_EARTHQUAKE, MOVE_ROCK_SLIDE, MOVE_FACADE},
+    },
+    {
+        .iv = 255,
+        .lvl = 76,
+        .species = SPECIES_CHARIZARD,
+        .heldItem = ITEM_CHARCOAL,
+        .moves = {MOVE_FLAMETHROWER, MOVE_DRAGON_CLAW, MOVE_EARTHQUAKE, MOVE_AERIAL_ACE},
+    },
+    {
+        .iv = 255,
+        .lvl = 78,
+        .species = SPECIES_METAGROSS,
+        .heldItem = ITEM_SITRUS_BERRY,
+        .moves = {MOVE_METEOR_MASH, MOVE_EARTHQUAKE, MOVE_PSYCHIC, MOVE_SHADOW_BALL},
+    },
+};

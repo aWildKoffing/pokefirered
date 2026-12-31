@@ -277,7 +277,7 @@ Format per entry:
 
 ## [AW-24] Mt Silver post-E4 area
 - Source: PF-1
-- Status: Needs testing (difficulty playtest); Nick is at the summit for now
+- Status: Playtested; open decisions below. Nick is at the summit for now
 - Context: Route 28 and Mt. Silver, laid out after HeartGold/SoulSilver. The connections, warps and item positions of the original were read from pret/pokeheartgold. Rock Climb walls are stairs.
   - Way in: a new west door in the Route 22 gatehouse (`Route22_NorthEntrance`, one column wider, so its events moved by x+1). A guard stands on the exit until `FLAG_SYS_GAME_CLEAR`.
   - Maps (11): `Route28`, `MtSilver_Exterior`, `MtSilver_PokemonCenter_1F` (no second floor), and in the new group `gMapGroup_MtSilver` the cave 1F/2F/3F, item chamber, hot spring, lower and upper mountainside, and summit. They have a group of their own because `mapNum` is an s8 and `gMapGroup_Dungeons` would pass 127.
@@ -298,7 +298,14 @@ Format per entry:
     - Verified in the game (rigged: warped to the summit): both greetings, no, a win with a party set to L100, a loss, talking again after the win, and after leaving and returning. The loss was one autopilot battle with a party of five at L54-59 that had just beaten the Champion.
   - Battles on the snow maps (upper mountainside and summit) start with hail, as the user asked 2026-12-31: a `WEATHER_SNOW` case in `ABILITYEFFECT_SWITCH_IN_WEATHER` (src/battle_util.c). It lasts the whole battle through the new `B_WEATHER_HAIL_PERMANENT` (include/constants/battle.h); before, all hail ran on a turn counter. Weather from a Pokémon's ability or move replaces it, and it does not come back when that ends, like the other map weathers.
     - Verified in the game (rigged): 15 turns of hail against Nick; Sunny Day and Sand Stream replace it (Sand Stream with a test ROM that gave it to Lapras); a wild battle on the upper mountainside has it, one in the cave does not.
+- Playtest (played, 2026-12-31; three saves from just after the Champion; (local, gitignored) `playtests/2026-12-31-REPORT-mtsilver.md`):
+  - Bug found and fixed: the nurse corrupted memory when no other Pokémon Center had been visited since power-on, because the map did not run `CableClub_OnResume`, which resets the Union Room player name. It happened in all three runs, and in none after the fix.
+  - Climb: easy. All three teams (L52-62) reached the summit first try with nine wild battles each and nobody fainting. The ice puzzles were solved from the map data.
+  - Nick: lost to at L53-66 (8 tries, 5 of them on autopilot), beaten at L68-71 by both teams that got there: Hard Mode with five and no items (20 turns, two left), and Normal Mode with three, 4 Revives and a Full Restore (16 turns, on the last possible hit). His Tauros one-shots teams around L60.
+  - Training from the Champion to that level took 6 h of play time with three Pokémon and 11 h with five.
+  - No shop near: without Fly, the closest with Revives is Cinnabar, because Victory Road's boulders are back in place.
 - Remaining:
   - The summit battle may change: the user chose Nick "for now" (2026-12-30).
-  - Difficulty: levels are a first guess against the Champion's L63 and have not been played.
+  - Decide after the playtest: whether the climb should be harder, whether the 6-11 hours of training before Nick are wanted, and whether the Pokémon Center should have a shop.
+  - Not played: the hot spring, the side rooms and most items; a player who does not know the maps.
 - Last updated: 2026-12-31

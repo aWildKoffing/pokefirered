@@ -3863,30 +3863,35 @@ static const struct TrainerMonNoItemCustomMoves sParty_LeaderGiovanni[] = {
     {
         .iv = 250,
         .lvl = 50,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .species = SPECIES_DONPHAN,
         .moves = {MOVE_DOUBLE_EDGE, MOVE_SANDSTORM, MOVE_FLAIL, MOVE_EARTHQUAKE},
     },
     {
         .iv = 250,
         .lvl = 50,
+        .nature = TRAINER_MON_NATURE(NATURE_JOLLY),
         .species = SPECIES_TAUROS,
         .moves = {MOVE_BODY_SLAM, MOVE_IRON_TAIL, MOVE_FIRE_BLAST, MOVE_EARTHQUAKE},
     },
     {
         .iv = 250,
         .lvl = 52,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .species = SPECIES_NIDOQUEEN,
         .moves = {MOVE_BODY_SLAM, MOVE_TOXIC, MOVE_SUPERPOWER, MOVE_EARTHQUAKE},
     },
     {
         .iv = 250,
         .lvl = 52,
+        .nature = TRAINER_MON_NATURE(NATURE_HASTY),
         .species = SPECIES_NIDOKING,
         .moves = {MOVE_THUNDERBOLT, MOVE_TOXIC, MOVE_MEGAHORN, MOVE_EARTHQUAKE},
     },
     {
         .iv = 250,
         .lvl = 55,
+        .nature = TRAINER_MON_NATURE(NATURE_BRAVE),
         .species = SPECIES_RHYDON,
         .moves = {MOVE_FIRE_BLAST, MOVE_ROCK_BLAST, MOVE_THUNDERBOLT, MOVE_EARTHQUAKE},
     },
@@ -4972,6 +4977,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourLorelei[] = {
     {
         .iv = 255,
         .lvl = 52,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .species = SPECIES_CLOYSTER,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_SPIKES, MOVE_SUPERSONIC, MOVE_HAIL, MOVE_DIVE},
@@ -4979,6 +4985,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourLorelei[] = {
     {
         .iv = 255,
         .lvl = 52,
+        .nature = TRAINER_MON_NATURE(NATURE_MODEST),
         .species = SPECIES_DEWGONG,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_ICE_BEAM, MOVE_SURF, MOVE_HAIL, MOVE_SAFEGUARD},
@@ -4986,6 +4993,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourLorelei[] = {
     {
         .iv = 255,
         .lvl = 53,
+        .nature = TRAINER_MON_NATURE(NATURE_BOLD),
         .species = SPECIES_SLOWBRO,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_ICE_BEAM, MOVE_SURF, MOVE_AMNESIA, MOVE_YAWN},
@@ -4993,6 +5001,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourLorelei[] = {
     {
         .iv = 255,
         .lvl = 53,
+        .nature = TRAINER_MON_NATURE(NATURE_BRAVE),
         .species = SPECIES_PILOSWINE,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_ICE_BEAM, MOVE_HAIL, MOVE_MIST, MOVE_EARTHQUAKE},
@@ -5000,6 +5009,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourLorelei[] = {
     {
         .iv = 255,
         .lvl = 54,
+        .nature = TRAINER_MON_NATURE(NATURE_HASTY),
         .species = SPECIES_JYNX,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_ICE_PUNCH, MOVE_PSYCHIC, MOVE_LOVELY_KISS, MOVE_SHADOW_BALL},
@@ -5007,6 +5017,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourLorelei[] = {
     {
         .iv = 255,
         .lvl = 54,
+        .nature = TRAINER_MON_NATURE(NATURE_QUIET),
         .species = SPECIES_LAPRAS,
         .heldItem = ITEM_SITRUS_BERRY,
         .moves = {MOVE_CONFUSE_RAY, MOVE_ICE_BEAM, MOVE_SURF, MOVE_BODY_SLAM},
@@ -5017,6 +5028,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourBruno[] = {
     {
         .iv = 255,
         .lvl = 54,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .abilityNum = 1,
         .species = SPECIES_ONIX,
         .heldItem = ITEM_NONE,
@@ -5025,6 +5037,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourBruno[] = {
     {
         .iv = 255,
         .lvl = 53,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .abilityNum = 1,
         .species = SPECIES_HITMONCHAN,
         .heldItem = ITEM_NONE,
@@ -5033,6 +5046,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourBruno[] = {
     {
         .iv = 255,
         .lvl = 53,
+        .nature = TRAINER_MON_NATURE(NATURE_JOLLY),
         .abilityNum = 1,
         .species = SPECIES_HITMONLEE,
         .heldItem = ITEM_NONE,
@@ -5041,6 +5055,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourBruno[] = {
     {
         .iv = 255,
         .lvl = 54,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .species = SPECIES_HERACROSS,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_MEGAHORN, MOVE_BRICK_BREAK, MOVE_BULK_UP, MOVE_ROCK_TOMB},
@@ -5048,6 +5063,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourBruno[] = {
     {
         .iv = 255,
         .lvl = 55,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .species = SPECIES_POLIWRATH,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_BULK_UP, MOVE_BRICK_BREAK, MOVE_BODY_SLAM, MOVE_WATERFALL},
@@ -5055,6 +5071,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourBruno[] = {
     {
         .iv = 255,
         .lvl = 56,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .species = SPECIES_MACHAMP,
         .heldItem = ITEM_SITRUS_BERRY,
         .moves = {MOVE_CROSS_CHOP, MOVE_BULK_UP, MOVE_SCARY_FACE, MOVE_ROCK_TOMB},
@@ -5065,6 +5082,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourAgatha[] = {
     {
         .iv = 255,
         .lvl = 54,
+        .nature = TRAINER_MON_NATURE(NATURE_BRAVE),
         .species = SPECIES_ARIADOS,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_LEECH_LIFE, MOVE_SLUDGE_BOMB, MOVE_TOXIC, MOVE_DOUBLE_TEAM},
@@ -5072,6 +5090,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourAgatha[] = {
     {
         .iv = 255,
         .lvl = 54,
+        .nature = TRAINER_MON_NATURE(NATURE_HASTY),
         .species = SPECIES_HOUNDOOM,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_FLAMETHROWER, MOVE_CRUNCH, MOVE_TOXIC, MOVE_DOUBLE_TEAM},
@@ -5079,6 +5098,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourAgatha[] = {
     {
         .iv = 255,
         .lvl = 55,
+        .nature = TRAINER_MON_NATURE(NATURE_HASTY),
         .species = SPECIES_GOLBAT,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_CONFUSE_RAY, MOVE_POISON_FANG, MOVE_AIR_CUTTER, MOVE_GIGA_DRAIN},
@@ -5086,6 +5106,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourAgatha[] = {
     {
         .iv = 255,
         .lvl = 55,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_MISDREAVUS,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_CONFUSE_RAY, MOVE_PAIN_SPLIT, MOVE_SHADOW_BALL, MOVE_THUNDERBOLT},
@@ -5093,6 +5114,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourAgatha[] = {
     {
         .iv = 255,
         .lvl = 56,
+        .nature = TRAINER_MON_NATURE(NATURE_HASTY),
         .species = SPECIES_ARBOK,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_SLUDGE_BOMB, MOVE_TOXIC, MOVE_IRON_TAIL, MOVE_BITE},
@@ -5100,6 +5122,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourAgatha[] = {
     {
         .iv = 255,
         .lvl = 58,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_GENGAR,
         .heldItem = ITEM_SITRUS_BERRY,
         .moves = {MOVE_SHADOW_BALL, MOVE_SLUDGE_BOMB, MOVE_HYPNOSIS, MOVE_NIGHTMARE},
@@ -5110,6 +5133,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourLance[] = {
     {
         .iv = 255,
         .lvl = 54,
+        .nature = TRAINER_MON_NATURE(NATURE_MODEST),
         .species = SPECIES_DRAGONAIR,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_THUNDERBOLT, MOVE_FLAMETHROWER, MOVE_ICE_BEAM, MOVE_TOXIC},
@@ -5117,6 +5141,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourLance[] = {
     {
         .iv = 255,
         .lvl = 55,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_DRAGONITE,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_WATERFALL, MOVE_WING_ATTACK, MOVE_THUNDERBOLT, MOVE_DRAGON_CLAW},
@@ -5124,6 +5149,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourLance[] = {
     {
         .iv = 255,
         .lvl = 55,
+        .nature = TRAINER_MON_NATURE(NATURE_HASTY),
         .species = SPECIES_CHARIZARD,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_FLAMETHROWER, MOVE_EARTHQUAKE, MOVE_STEEL_WING, MOVE_DRAGON_CLAW},
@@ -5131,6 +5157,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourLance[] = {
     {
         .iv = 255,
         .lvl = 56,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .species = SPECIES_GYARADOS,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_DRAGON_DANCE, MOVE_WATERFALL, MOVE_EARTHQUAKE, MOVE_BITE},
@@ -5138,6 +5165,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourLance[] = {
     {
         .iv = 255,
         .lvl = 58,
+        .nature = TRAINER_MON_NATURE(NATURE_HASTY),
         .species = SPECIES_AERODACTYL,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_HYPER_BEAM, MOVE_ANCIENT_POWER, MOVE_WING_ATTACK, MOVE_FIRE_BLAST},
@@ -5145,6 +5173,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourLance[] = {
     {
         .iv = 255,
         .lvl = 60,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_DRAGONITE,
         .heldItem = ITEM_SITRUS_BERRY,
         .moves = {MOVE_HYPER_BEAM, MOVE_THUNDERBOLT, MOVE_OUTRAGE, MOVE_WING_ATTACK},
@@ -5155,12 +5184,14 @@ static const struct TrainerMonNoItemCustomMoves sParty_LeaderBrock[] = {
     {
         .iv = 10,
         .lvl = 12,
+        .nature = TRAINER_MON_NATURE(NATURE_IMPISH),
         .species = SPECIES_OMANYTE,
         .moves = {MOVE_CONSTRICT, MOVE_WITHDRAW, MOVE_ROCK_TOMB, MOVE_SANDSTORM},
     },
     {
         .iv = 20,
         .lvl = 14,
+        .nature = TRAINER_MON_NATURE(NATURE_IMPISH),
         .species = SPECIES_ONIX,
         .moves = {MOVE_TACKLE, MOVE_BIND, MOVE_ROCK_TOMB, MOVE_SANDSTORM},
     },
@@ -5170,18 +5201,21 @@ static const struct TrainerMonNoItemCustomMoves sParty_LeaderMisty[] = {
     {
         .iv = 20,
         .lvl = 19,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_STARYU,
         .moves = {MOVE_SWIFT, MOVE_CAMOUFLAGE, MOVE_RECOVER, MOVE_WATER_PULSE},
     },
     {
         .iv = 20,
         .lvl = 19,
+        .nature = TRAINER_MON_NATURE(NATURE_RELAXED),
         .species = SPECIES_WOOPER,
         .moves = {MOVE_WATER_PULSE, MOVE_RAIN_DANCE, MOVE_SLAM, MOVE_MUD_SHOT},
     },
     {
         .iv = 40,
         .lvl = 21,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_STARMIE,
         .moves = {MOVE_SWIFT, MOVE_RECOVER, MOVE_RAPID_SPIN, MOVE_WATER_PULSE},
     },
@@ -5191,6 +5225,7 @@ static const struct TrainerMonItemCustomMoves sParty_LeaderLtSurge[] = {
     {
         .iv = 40,
         .lvl = 23,
+        .nature = TRAINER_MON_NATURE(NATURE_MODEST),
         .species = SPECIES_MAGNEMITE,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_SONIC_BOOM, MOVE_SUPERSONIC, MOVE_METAL_SOUND, MOVE_SHOCK_WAVE},
@@ -5198,6 +5233,7 @@ static const struct TrainerMonItemCustomMoves sParty_LeaderLtSurge[] = {
     {
         .iv = 40,
         .lvl = 23,
+        .nature = TRAINER_MON_NATURE(NATURE_QUIET),
         .species = SPECIES_FLAAFFY,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_ROCK_SMASH, MOVE_THUNDER_WAVE, MOVE_TACKLE, MOVE_SHOCK_WAVE},
@@ -5205,6 +5241,7 @@ static const struct TrainerMonItemCustomMoves sParty_LeaderLtSurge[] = {
     {
         .iv = 60,
         .lvl = 26,
+        .nature = TRAINER_MON_NATURE(NATURE_NAIVE),
         .species = SPECIES_RAICHU,
         .heldItem = ITEM_LANSAT_BERRY,
         .moves = {MOVE_QUICK_ATTACK, MOVE_THUNDER_WAVE, MOVE_DOUBLE_TEAM, MOVE_THUNDERBOLT},
@@ -5215,6 +5252,7 @@ static const struct TrainerMonItemCustomMoves sParty_LeaderErika[] = {
     {
         .iv = 60,
         .lvl = 31,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .species = SPECIES_PARASECT,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_SPORE, MOVE_LEECH_LIFE, MOVE_SLASH, MOVE_DIG},
@@ -5222,6 +5260,7 @@ static const struct TrainerMonItemCustomMoves sParty_LeaderErika[] = {
     {
         .iv = 60,
         .lvl = 30,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_JUMPLUFF,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_SYNTHESIS, MOVE_LEECH_SEED, MOVE_COTTON_SPORE, MOVE_GIGA_DRAIN},
@@ -5229,6 +5268,7 @@ static const struct TrainerMonItemCustomMoves sParty_LeaderErika[] = {
     {
         .iv = 80,
         .lvl = 29,
+        .nature = TRAINER_MON_NATURE(NATURE_MODEST),
         .species = SPECIES_VILEPLUME,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_SLEEP_POWDER, MOVE_ACID, MOVE_STUN_SPORE, MOVE_GIGA_DRAIN},
@@ -5236,6 +5276,7 @@ static const struct TrainerMonItemCustomMoves sParty_LeaderErika[] = {
     {
         .iv = 80,
         .lvl = 32,
+        .nature = TRAINER_MON_NATURE(NATURE_MODEST),
         .species = SPECIES_TANGELA,
         .heldItem = ITEM_MIRACLE_SEED,
         .moves = {MOVE_SLEEP_POWDER, MOVE_GROWTH, MOVE_INGRAIN, MOVE_GIGA_DRAIN},
@@ -5246,12 +5287,14 @@ static const struct TrainerMonNoItemCustomMoves sParty_LeaderKoga[] = {
     {
         .iv = 80,
         .lvl = 39,
+        .nature = TRAINER_MON_NATURE(NATURE_HASTY),
         .species = SPECIES_QWILFISH,
         .moves = {MOVE_SPIKES, MOVE_PIN_MISSILE, MOVE_SURF, MOVE_TOXIC},
     },
     {
         .iv = 80,
         .lvl = 38,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .abilityNum = 1,
         .species = SPECIES_VENOMOTH,
         .moves = {MOVE_SLEEP_POWDER, MOVE_PSYBEAM, MOVE_SUPERSONIC, MOVE_SILVER_WIND},
@@ -5259,12 +5302,14 @@ static const struct TrainerMonNoItemCustomMoves sParty_LeaderKoga[] = {
     {
         .iv = 100,
         .lvl = 40,
+        .nature = TRAINER_MON_NATURE(NATURE_CALM),
         .species = SPECIES_MUK,
         .moves = {MOVE_MINIMIZE, MOVE_SLUDGE, MOVE_ACID_ARMOR, MOVE_TOXIC},
     },
     {
         .iv = 100,
         .lvl = 44,
+        .nature = TRAINER_MON_NATURE(NATURE_RELAXED),
         .species = SPECIES_WEEZING,
         .moves = {MOVE_SLUDGE, MOVE_TOXIC, MOVE_SMOKESCREEN, MOVE_EXPLOSION},
     },
@@ -5274,24 +5319,28 @@ static const struct TrainerMonNoItemCustomMoves sParty_LeaderBlaine[] = {
     {
         .iv = 100,
         .lvl = 47,
+        .nature = TRAINER_MON_NATURE(NATURE_HASTY),
         .species = SPECIES_MAGMAR,
         .moves = {MOVE_FLAMETHROWER, MOVE_SUNNY_DAY, MOVE_CONFUSE_RAY, MOVE_THUNDER_PUNCH},
     },
     {
         .iv = 100,
         .lvl = 47,
+        .nature = TRAINER_MON_NATURE(NATURE_HASTY),
         .species = SPECIES_HOUNDOOM,
         .moves = {MOVE_FLAMETHROWER, MOVE_FAINT_ATTACK, MOVE_SOLAR_BEAM, MOVE_SUNNY_DAY},
     },
     {
         .iv = 120,
         .lvl = 49,
+        .nature = TRAINER_MON_NATURE(NATURE_HASTY),
         .species = SPECIES_RAPIDASH,
         .moves = {MOVE_STOMP, MOVE_BOUNCE, MOVE_SOLAR_BEAM, MOVE_FIRE_BLAST},
     },
     {
         .iv = 120,
         .lvl = 52,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_ARCANINE,
         .moves = {MOVE_BITE, MOVE_TAKE_DOWN, MOVE_EXTREME_SPEED, MOVE_FLAMETHROWER},
     },
@@ -5301,12 +5350,14 @@ static const struct TrainerMonNoItemCustomMoves sParty_LeaderSabrina[] = {
     {
         .iv = 80,
         .lvl = 40,
+        .nature = TRAINER_MON_NATURE(NATURE_HASTY),
         .species = SPECIES_JYNX,
         .moves = {MOVE_ICE_PUNCH, MOVE_LOVELY_KISS, MOVE_CONFUSION, MOVE_CALM_MIND},
     },
     {
         .iv = 80,
         .lvl = 40,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .abilityNum = 1,
         .species = SPECIES_MR_MIME,
         .moves = {MOVE_BARRIER, MOVE_PSYBEAM, MOVE_BATON_PASS, MOVE_CALM_MIND},
@@ -5314,12 +5365,14 @@ static const struct TrainerMonNoItemCustomMoves sParty_LeaderSabrina[] = {
     {
         .iv = 100,
         .lvl = 42,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_ESPEON,
         .moves = {MOVE_PSYBEAM, MOVE_SAND_ATTACK, MOVE_QUICK_ATTACK, MOVE_CALM_MIND},
     },
     {
         .iv = 60,
         .lvl = 46,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_ALAKAZAM,
         .moves = {MOVE_PSYCHIC, MOVE_RECOVER, MOVE_FUTURE_SIGHT, MOVE_CALM_MIND},
     },
@@ -6482,6 +6535,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstSquirtle[] = {
     {
         .iv = 255,
         .lvl = 59,
+        .nature = TRAINER_MON_NATURE(NATURE_JOLLY),
         .species = SPECIES_PIDGEOT,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_AERIAL_ACE, MOVE_FEATHER_DANCE, MOVE_SAND_ATTACK, MOVE_WHIRLWIND},
@@ -6489,6 +6543,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstSquirtle[] = {
     {
         .iv = 255,
         .lvl = 57,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_ALAKAZAM,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_PSYCHIC, MOVE_FUTURE_SIGHT, MOVE_RECOVER, MOVE_REFLECT},
@@ -6496,6 +6551,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstSquirtle[] = {
     {
         .iv = 255,
         .lvl = 59,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .species = SPECIES_RHYDON,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_TAKE_DOWN, MOVE_EARTHQUAKE, MOVE_ROCK_TOMB, MOVE_SCARY_FACE},
@@ -6503,6 +6559,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstSquirtle[] = {
     {
         .iv = 255,
         .lvl = 59,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_ARCANINE,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_EXTREME_SPEED, MOVE_FLAMETHROWER, MOVE_ROAR, MOVE_BITE},
@@ -6510,6 +6567,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstSquirtle[] = {
     {
         .iv = 255,
         .lvl = 61,
+        .nature = TRAINER_MON_NATURE(NATURE_QUIET),
         .species = SPECIES_EXEGGUTOR,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_GIGA_DRAIN, MOVE_EGG_BOMB, MOVE_SLEEP_POWDER, MOVE_LIGHT_SCREEN},
@@ -6517,6 +6575,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstSquirtle[] = {
     {
         .iv = 255,
         .lvl = 63,
+        .nature = TRAINER_MON_NATURE(NATURE_MILD),
         .species = SPECIES_BLASTOISE,
         .heldItem = ITEM_SITRUS_BERRY,
         .moves = {MOVE_HYDRO_PUMP, MOVE_RAIN_DANCE, MOVE_SKULL_BASH, MOVE_BITE},
@@ -6527,6 +6586,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstTotodile[] = {
     {
         .iv = 255,
         .lvl = 59,
+        .nature = TRAINER_MON_NATURE(NATURE_JOLLY),
         .species = SPECIES_PIDGEOT,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_AERIAL_ACE, MOVE_FEATHER_DANCE, MOVE_SAND_ATTACK, MOVE_WHIRLWIND},
@@ -6534,6 +6594,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstTotodile[] = {
     {
         .iv = 255,
         .lvl = 57,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_ALAKAZAM,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_PSYCHIC, MOVE_FUTURE_SIGHT, MOVE_RECOVER, MOVE_REFLECT},
@@ -6541,6 +6602,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstTotodile[] = {
     {
         .iv = 255,
         .lvl = 59,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .species = SPECIES_RHYDON,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_TAKE_DOWN, MOVE_EARTHQUAKE, MOVE_ROCK_TOMB, MOVE_SCARY_FACE},
@@ -6548,6 +6610,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstTotodile[] = {
     {
         .iv = 255,
         .lvl = 59,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_ARCANINE,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_EXTREME_SPEED, MOVE_FLAMETHROWER, MOVE_ROAR, MOVE_BITE},
@@ -6555,6 +6618,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstTotodile[] = {
     {
         .iv = 255,
         .lvl = 61,
+        .nature = TRAINER_MON_NATURE(NATURE_QUIET),
         .species = SPECIES_EXEGGUTOR,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_GIGA_DRAIN, MOVE_EGG_BOMB, MOVE_SLEEP_POWDER, MOVE_LIGHT_SCREEN},
@@ -6562,6 +6626,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstTotodile[] = {
     {
         .iv = 255,
         .lvl = 63,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_FERALIGATR,
         .heldItem = ITEM_SITRUS_BERRY,
         .moves = {MOVE_HYDRO_PUMP, MOVE_RAIN_DANCE, MOVE_SLASH, MOVE_BITE},
@@ -6572,6 +6637,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstMudkip[] = {
     {
         .iv = 255,
         .lvl = 59,
+        .nature = TRAINER_MON_NATURE(NATURE_JOLLY),
         .species = SPECIES_PIDGEOT,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_AERIAL_ACE, MOVE_FEATHER_DANCE, MOVE_SAND_ATTACK, MOVE_WHIRLWIND},
@@ -6579,6 +6645,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstMudkip[] = {
     {
         .iv = 255,
         .lvl = 57,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_ALAKAZAM,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_PSYCHIC, MOVE_FUTURE_SIGHT, MOVE_RECOVER, MOVE_REFLECT},
@@ -6586,6 +6653,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstMudkip[] = {
     {
         .iv = 255,
         .lvl = 59,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .species = SPECIES_RHYDON,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_TAKE_DOWN, MOVE_EARTHQUAKE, MOVE_ROCK_TOMB, MOVE_SCARY_FACE},
@@ -6593,6 +6661,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstMudkip[] = {
     {
         .iv = 255,
         .lvl = 59,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_ARCANINE,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_EXTREME_SPEED, MOVE_FLAMETHROWER, MOVE_ROAR, MOVE_BITE},
@@ -6600,6 +6669,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstMudkip[] = {
     {
         .iv = 255,
         .lvl = 61,
+        .nature = TRAINER_MON_NATURE(NATURE_QUIET),
         .species = SPECIES_EXEGGUTOR,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_GIGA_DRAIN, MOVE_EGG_BOMB, MOVE_SLEEP_POWDER, MOVE_LIGHT_SCREEN},
@@ -6607,6 +6677,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstMudkip[] = {
     {
         .iv = 255,
         .lvl = 63,
+        .nature = TRAINER_MON_NATURE(NATURE_BRAVE),
         .species = SPECIES_SWAMPERT,
         .heldItem = ITEM_SITRUS_BERRY,
         .moves = {MOVE_MUDDY_WATER, MOVE_EARTHQUAKE, MOVE_TAKE_DOWN, MOVE_ROCK_TOMB},
@@ -6617,6 +6688,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstBulbasaur[] = 
     {
         .iv = 255,
         .lvl = 59,
+        .nature = TRAINER_MON_NATURE(NATURE_JOLLY),
         .species = SPECIES_PIDGEOT,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_AERIAL_ACE, MOVE_FEATHER_DANCE, MOVE_SAND_ATTACK, MOVE_WHIRLWIND},
@@ -6624,6 +6696,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstBulbasaur[] = 
     {
         .iv = 255,
         .lvl = 57,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_ALAKAZAM,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_PSYCHIC, MOVE_FUTURE_SIGHT, MOVE_RECOVER, MOVE_REFLECT},
@@ -6631,6 +6704,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstBulbasaur[] = 
     {
         .iv = 255,
         .lvl = 59,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .species = SPECIES_RHYDON,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_TAKE_DOWN, MOVE_EARTHQUAKE, MOVE_ROCK_TOMB, MOVE_SCARY_FACE},
@@ -6638,6 +6712,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstBulbasaur[] = 
     {
         .iv = 255,
         .lvl = 59,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_GYARADOS,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_HYDRO_PUMP, MOVE_DRAGON_RAGE, MOVE_BITE, MOVE_THRASH},
@@ -6645,6 +6720,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstBulbasaur[] = 
     {
         .iv = 255,
         .lvl = 61,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_ARCANINE,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_EXTREME_SPEED, MOVE_FLAMETHROWER, MOVE_ROAR, MOVE_BITE},
@@ -6652,6 +6728,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstBulbasaur[] = 
     {
         .iv = 255,
         .lvl = 63,
+        .nature = TRAINER_MON_NATURE(NATURE_MODEST),
         .species = SPECIES_VENUSAUR,
         .heldItem = ITEM_SITRUS_BERRY,
         .moves = {MOVE_SOLAR_BEAM, MOVE_SYNTHESIS, MOVE_SUNNY_DAY, MOVE_GROWTH},
@@ -6662,6 +6739,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstChikorita[] = 
     {
         .iv = 255,
         .lvl = 59,
+        .nature = TRAINER_MON_NATURE(NATURE_JOLLY),
         .species = SPECIES_PIDGEOT,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_AERIAL_ACE, MOVE_FEATHER_DANCE, MOVE_SAND_ATTACK, MOVE_WHIRLWIND},
@@ -6669,6 +6747,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstChikorita[] = 
     {
         .iv = 255,
         .lvl = 57,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_ALAKAZAM,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_PSYCHIC, MOVE_FUTURE_SIGHT, MOVE_RECOVER, MOVE_REFLECT},
@@ -6676,6 +6755,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstChikorita[] = 
     {
         .iv = 255,
         .lvl = 59,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .species = SPECIES_RHYDON,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_TAKE_DOWN, MOVE_EARTHQUAKE, MOVE_ROCK_TOMB, MOVE_SCARY_FACE},
@@ -6683,6 +6763,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstChikorita[] = 
     {
         .iv = 255,
         .lvl = 59,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_GYARADOS,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_HYDRO_PUMP, MOVE_DRAGON_RAGE, MOVE_BITE, MOVE_THRASH},
@@ -6690,6 +6771,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstChikorita[] = 
     {
         .iv = 255,
         .lvl = 61,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_ARCANINE,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_EXTREME_SPEED, MOVE_FLAMETHROWER, MOVE_ROAR, MOVE_BITE},
@@ -6697,6 +6779,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstChikorita[] = 
     {
         .iv = 255,
         .lvl = 63,
+        .nature = TRAINER_MON_NATURE(NATURE_MILD),
         .species = SPECIES_MEGANIUM,
         .heldItem = ITEM_SITRUS_BERRY,
         .moves = {MOVE_SOLAR_BEAM, MOVE_SUNNY_DAY, MOVE_SYNTHESIS, MOVE_BODY_SLAM},
@@ -6707,6 +6790,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstTreecko[] = {
     {
         .iv = 255,
         .lvl = 59,
+        .nature = TRAINER_MON_NATURE(NATURE_JOLLY),
         .species = SPECIES_PIDGEOT,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_AERIAL_ACE, MOVE_FEATHER_DANCE, MOVE_SAND_ATTACK, MOVE_WHIRLWIND},
@@ -6714,6 +6798,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstTreecko[] = {
     {
         .iv = 255,
         .lvl = 57,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_ALAKAZAM,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_PSYCHIC, MOVE_FUTURE_SIGHT, MOVE_RECOVER, MOVE_REFLECT},
@@ -6721,6 +6806,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstTreecko[] = {
     {
         .iv = 255,
         .lvl = 59,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .species = SPECIES_RHYDON,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_TAKE_DOWN, MOVE_EARTHQUAKE, MOVE_ROCK_TOMB, MOVE_SCARY_FACE},
@@ -6728,6 +6814,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstTreecko[] = {
     {
         .iv = 255,
         .lvl = 59,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_GYARADOS,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_HYDRO_PUMP, MOVE_DRAGON_RAGE, MOVE_BITE, MOVE_THRASH},
@@ -6735,6 +6822,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstTreecko[] = {
     {
         .iv = 255,
         .lvl = 61,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_ARCANINE,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_EXTREME_SPEED, MOVE_FLAMETHROWER, MOVE_ROAR, MOVE_BITE},
@@ -6742,6 +6830,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstTreecko[] = {
     {
         .iv = 255,
         .lvl = 63,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .species = SPECIES_SCEPTILE,
         .heldItem = ITEM_SITRUS_BERRY,
         .moves = {MOVE_LEAF_BLADE, MOVE_AERIAL_ACE, MOVE_SLAM, MOVE_AGILITY},
@@ -6752,6 +6841,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstCharmander[] =
     {
         .iv = 255,
         .lvl = 59,
+        .nature = TRAINER_MON_NATURE(NATURE_JOLLY),
         .species = SPECIES_PIDGEOT,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_AERIAL_ACE, MOVE_FEATHER_DANCE, MOVE_SAND_ATTACK, MOVE_WHIRLWIND},
@@ -6759,6 +6849,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstCharmander[] =
     {
         .iv = 255,
         .lvl = 57,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_ALAKAZAM,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_PSYCHIC, MOVE_FUTURE_SIGHT, MOVE_RECOVER, MOVE_REFLECT},
@@ -6766,6 +6857,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstCharmander[] =
     {
         .iv = 255,
         .lvl = 59,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .species = SPECIES_RHYDON,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_TAKE_DOWN, MOVE_EARTHQUAKE, MOVE_ROCK_TOMB, MOVE_SCARY_FACE},
@@ -6773,6 +6865,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstCharmander[] =
     {
         .iv = 255,
         .lvl = 59,
+        .nature = TRAINER_MON_NATURE(NATURE_QUIET),
         .species = SPECIES_EXEGGUTOR,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_GIGA_DRAIN, MOVE_EGG_BOMB, MOVE_SLEEP_POWDER, MOVE_LIGHT_SCREEN},
@@ -6780,6 +6873,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstCharmander[] =
     {
         .iv = 255,
         .lvl = 61,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_GYARADOS,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_HYDRO_PUMP, MOVE_DRAGON_RAGE, MOVE_BITE, MOVE_THRASH},
@@ -6787,6 +6881,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstCharmander[] =
     {
         .iv = 255,
         .lvl = 63,
+        .nature = TRAINER_MON_NATURE(NATURE_HASTY),
         .species = SPECIES_CHARIZARD,
         .heldItem = ITEM_SITRUS_BERRY,
         .moves = {MOVE_FIRE_BLAST, MOVE_AERIAL_ACE, MOVE_SLASH, MOVE_FIRE_SPIN},
@@ -6797,6 +6892,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstCyndaquil[] = 
     {
         .iv = 255,
         .lvl = 59,
+        .nature = TRAINER_MON_NATURE(NATURE_JOLLY),
         .species = SPECIES_PIDGEOT,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_AERIAL_ACE, MOVE_FEATHER_DANCE, MOVE_SAND_ATTACK, MOVE_WHIRLWIND},
@@ -6804,6 +6900,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstCyndaquil[] = 
     {
         .iv = 255,
         .lvl = 57,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_ALAKAZAM,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_PSYCHIC, MOVE_FUTURE_SIGHT, MOVE_RECOVER, MOVE_REFLECT},
@@ -6811,6 +6908,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstCyndaquil[] = 
     {
         .iv = 255,
         .lvl = 59,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .species = SPECIES_RHYDON,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_TAKE_DOWN, MOVE_EARTHQUAKE, MOVE_ROCK_TOMB, MOVE_SCARY_FACE},
@@ -6818,6 +6916,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstCyndaquil[] = 
     {
         .iv = 255,
         .lvl = 59,
+        .nature = TRAINER_MON_NATURE(NATURE_QUIET),
         .species = SPECIES_EXEGGUTOR,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_GIGA_DRAIN, MOVE_EGG_BOMB, MOVE_SLEEP_POWDER, MOVE_LIGHT_SCREEN},
@@ -6825,6 +6924,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstCyndaquil[] = 
     {
         .iv = 255,
         .lvl = 61,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_GYARADOS,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_HYDRO_PUMP, MOVE_DRAGON_RAGE, MOVE_BITE, MOVE_THRASH},
@@ -6832,6 +6932,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstCyndaquil[] = 
     {
         .iv = 255,
         .lvl = 63,
+        .nature = TRAINER_MON_NATURE(NATURE_HASTY),
         .species = SPECIES_TYPHLOSION,
         .heldItem = ITEM_SITRUS_BERRY,
         .moves = {MOVE_FIRE_BLAST, MOVE_AERIAL_ACE, MOVE_QUICK_ATTACK, MOVE_MUD_SHOT},
@@ -6842,6 +6943,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstTorchic[] = {
     {
         .iv = 255,
         .lvl = 59,
+        .nature = TRAINER_MON_NATURE(NATURE_JOLLY),
         .species = SPECIES_PIDGEOT,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_AERIAL_ACE, MOVE_FEATHER_DANCE, MOVE_SAND_ATTACK, MOVE_WHIRLWIND},
@@ -6849,6 +6951,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstTorchic[] = {
     {
         .iv = 255,
         .lvl = 57,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_ALAKAZAM,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_PSYCHIC, MOVE_FUTURE_SIGHT, MOVE_RECOVER, MOVE_REFLECT},
@@ -6856,6 +6959,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstTorchic[] = {
     {
         .iv = 255,
         .lvl = 59,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .species = SPECIES_RHYDON,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_TAKE_DOWN, MOVE_EARTHQUAKE, MOVE_ROCK_TOMB, MOVE_SCARY_FACE},
@@ -6863,6 +6967,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstTorchic[] = {
     {
         .iv = 255,
         .lvl = 59,
+        .nature = TRAINER_MON_NATURE(NATURE_QUIET),
         .species = SPECIES_EXEGGUTOR,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_GIGA_DRAIN, MOVE_EGG_BOMB, MOVE_SLEEP_POWDER, MOVE_LIGHT_SCREEN},
@@ -6870,6 +6975,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstTorchic[] = {
     {
         .iv = 255,
         .lvl = 61,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_GYARADOS,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_HYDRO_PUMP, MOVE_DRAGON_RAGE, MOVE_BITE, MOVE_THRASH},
@@ -6877,6 +6983,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionFirstTorchic[] = {
     {
         .iv = 255,
         .lvl = 63,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .species = SPECIES_BLAZIKEN,
         .heldItem = ITEM_SITRUS_BERRY,
         .moves = {MOVE_BLAZE_KICK, MOVE_SKY_UPPERCUT, MOVE_SLASH, MOVE_BULK_UP},
@@ -11013,6 +11120,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourLorelei2[] = {
     {
         .iv = 255,
         .lvl = 64,
+        .nature = TRAINER_MON_NATURE(NATURE_MODEST),
         .species = SPECIES_DEWGONG,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_ICE_BEAM, MOVE_SURF, MOVE_SIGNAL_BEAM, MOVE_DOUBLE_TEAM},
@@ -11020,6 +11128,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourLorelei2[] = {
     {
         .iv = 255,
         .lvl = 63,
+        .nature = TRAINER_MON_NATURE(NATURE_MODEST),
         .species = SPECIES_CLOYSTER,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_ICE_BEAM, MOVE_SURF, MOVE_SUPERSONIC, MOVE_RAIN_DANCE},
@@ -11027,6 +11136,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourLorelei2[] = {
     {
         .iv = 255,
         .lvl = 63,
+        .nature = TRAINER_MON_NATURE(NATURE_BRAVE),
         .species = SPECIES_PILOSWINE,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_BLIZZARD, MOVE_EARTHQUAKE, MOVE_DOUBLE_EDGE, MOVE_ROCK_SLIDE},
@@ -11034,6 +11144,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourLorelei2[] = {
     {
         .iv = 255,
         .lvl = 66,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_JYNX,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_ICE_BEAM, MOVE_PSYCHIC, MOVE_LOVELY_KISS, MOVE_ATTRACT},
@@ -11041,6 +11152,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourLorelei2[] = {
     {
         .iv = 255,
         .lvl = 66,
+        .nature = TRAINER_MON_NATURE(NATURE_MODEST),
         .species = SPECIES_LAPRAS,
         .heldItem = ITEM_CHERI_BERRY,
         .moves = {MOVE_ICE_BEAM, MOVE_SURF, MOVE_PSYCHIC, MOVE_THUNDER},
@@ -11051,6 +11163,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourBruno2[] = {
     {
         .iv = 255,
         .lvl = 65,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .abilityNum = 1,
         .species = SPECIES_STEELIX,
         .heldItem = ITEM_NONE,
@@ -11059,6 +11172,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourBruno2[] = {
     {
         .iv = 255,
         .lvl = 65,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .abilityNum = 1,
         .species = SPECIES_HITMONCHAN,
         .heldItem = ITEM_NONE,
@@ -11067,6 +11181,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourBruno2[] = {
     {
         .iv = 255,
         .lvl = 65,
+        .nature = TRAINER_MON_NATURE(NATURE_JOLLY),
         .species = SPECIES_HITMONLEE,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_MEGA_KICK, MOVE_FORESIGHT, MOVE_EARTHQUAKE, MOVE_ROCK_SLIDE},
@@ -11074,6 +11189,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourBruno2[] = {
     {
         .iv = 255,
         .lvl = 66,
+        .nature = TRAINER_MON_NATURE(NATURE_BRAVE),
         .abilityNum = 1,
         .species = SPECIES_STEELIX,
         .heldItem = ITEM_NONE,
@@ -11082,6 +11198,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourBruno2[] = {
     {
         .iv = 255,
         .lvl = 68,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .species = SPECIES_MACHAMP,
         .heldItem = ITEM_PERSIM_BERRY,
         .moves = {MOVE_CROSS_CHOP, MOVE_EARTHQUAKE, MOVE_BRICK_BREAK, MOVE_ROCK_SLIDE},
@@ -11092,6 +11209,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourAgatha2[] = {
     {
         .iv = 255,
         .lvl = 66,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_GENGAR,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_SHADOW_BALL, MOVE_PSYCHIC, MOVE_CONFUSE_RAY, MOVE_HYPNOSIS},
@@ -11099,6 +11217,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourAgatha2[] = {
     {
         .iv = 255,
         .lvl = 66,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_CROBAT,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_SLUDGE_BOMB, MOVE_AIR_CUTTER, MOVE_SHADOW_BALL, MOVE_CONFUSE_RAY},
@@ -11106,6 +11225,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourAgatha2[] = {
     {
         .iv = 255,
         .lvl = 65,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_MISDREAVUS,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_SHADOW_BALL, MOVE_PSYCHIC, MOVE_THUNDERBOLT, MOVE_ATTRACT},
@@ -11113,6 +11233,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourAgatha2[] = {
     {
         .iv = 255,
         .lvl = 68,
+        .nature = TRAINER_MON_NATURE(NATURE_HASTY),
         .species = SPECIES_ARBOK,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_SLUDGE_BOMB, MOVE_EARTHQUAKE, MOVE_GIGA_DRAIN, MOVE_DOUBLE_TEAM},
@@ -11120,6 +11241,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourAgatha2[] = {
     {
         .iv = 255,
         .lvl = 70,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_GENGAR,
         .heldItem = ITEM_CHESTO_BERRY,
         .moves = {MOVE_SHADOW_BALL, MOVE_PSYCHIC, MOVE_THUNDERBOLT, MOVE_SLUDGE_BOMB},
@@ -11130,6 +11252,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourLance2[] = {
     {
         .iv = 255,
         .lvl = 68,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_GYARADOS,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_HYPER_BEAM, MOVE_DRAGON_DANCE, MOVE_EARTHQUAKE, MOVE_THUNDER_WAVE},
@@ -11137,6 +11260,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourLance2[] = {
     {
         .iv = 255,
         .lvl = 66,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_DRAGONITE,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_HYPER_BEAM, MOVE_EARTHQUAKE, MOVE_DRAGON_CLAW, MOVE_FLAMETHROWER},
@@ -11144,6 +11268,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourLance2[] = {
     {
         .iv = 255,
         .lvl = 66,
+        .nature = TRAINER_MON_NATURE(NATURE_MODEST),
         .abilityNum = 1,
         .species = SPECIES_KINGDRA,
         .heldItem = ITEM_NONE,
@@ -11152,6 +11277,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourLance2[] = {
     {
         .iv = 255,
         .lvl = 70,
+        .nature = TRAINER_MON_NATURE(NATURE_HASTY),
         .species = SPECIES_AERODACTYL,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_HYPER_BEAM, MOVE_ANCIENT_POWER, MOVE_AERIAL_ACE, MOVE_EARTHQUAKE},
@@ -11159,6 +11285,7 @@ static const struct TrainerMonItemCustomMoves sParty_EliteFourLance2[] = {
     {
         .iv = 255,
         .lvl = 72,
+        .nature = TRAINER_MON_NATURE(NATURE_MILD),
         .species = SPECIES_DRAGONITE,
         .heldItem = ITEM_PERSIM_BERRY,
         .moves = {MOVE_HYPER_BEAM, MOVE_OUTRAGE, MOVE_THUNDERBOLT, MOVE_ICE_BEAM},
@@ -11169,6 +11296,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchSquirtle[] =
     {
         .iv = 255,
         .lvl = 72,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .species = SPECIES_HERACROSS,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_MEGAHORN, MOVE_EARTHQUAKE, MOVE_COUNTER, MOVE_ROCK_TOMB},
@@ -11176,6 +11304,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchSquirtle[] =
     {
         .iv = 255,
         .lvl = 73,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_ALAKAZAM,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_PSYCHIC, MOVE_SHADOW_BALL, MOVE_CALM_MIND, MOVE_REFLECT},
@@ -11183,6 +11312,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchSquirtle[] =
     {
         .iv = 255,
         .lvl = 72,
+        .nature = TRAINER_MON_NATURE(NATURE_NAUGHTY),
         .species = SPECIES_TYRANITAR,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_CRUNCH, MOVE_EARTHQUAKE, MOVE_THUNDERBOLT, MOVE_AERIAL_ACE},
@@ -11190,6 +11320,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchSquirtle[] =
     {
         .iv = 255,
         .lvl = 73,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_ARCANINE,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_EXTREME_SPEED, MOVE_OVERHEAT, MOVE_AERIAL_ACE, MOVE_IRON_TAIL},
@@ -11197,6 +11328,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchSquirtle[] =
     {
         .iv = 255,
         .lvl = 73,
+        .nature = TRAINER_MON_NATURE(NATURE_MODEST),
         .species = SPECIES_EXEGGUTOR,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_GIGA_DRAIN, MOVE_PSYCHIC, MOVE_SLEEP_POWDER, MOVE_LIGHT_SCREEN},
@@ -11204,6 +11336,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchSquirtle[] =
     {
         .iv = 255,
         .lvl = 75,
+        .nature = TRAINER_MON_NATURE(NATURE_MILD),
         .species = SPECIES_BLASTOISE,
         .heldItem = ITEM_SITRUS_BERRY,
         .moves = {MOVE_HYDRO_PUMP, MOVE_ICE_BEAM, MOVE_EARTHQUAKE, MOVE_RAIN_DANCE},
@@ -11214,6 +11347,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchTotodile[] =
     {
         .iv = 255,
         .lvl = 72,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .species = SPECIES_HERACROSS,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_MEGAHORN, MOVE_EARTHQUAKE, MOVE_COUNTER, MOVE_ROCK_TOMB},
@@ -11221,6 +11355,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchTotodile[] =
     {
         .iv = 255,
         .lvl = 73,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_ALAKAZAM,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_PSYCHIC, MOVE_SHADOW_BALL, MOVE_CALM_MIND, MOVE_REFLECT},
@@ -11228,6 +11363,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchTotodile[] =
     {
         .iv = 255,
         .lvl = 72,
+        .nature = TRAINER_MON_NATURE(NATURE_NAUGHTY),
         .species = SPECIES_TYRANITAR,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_CRUNCH, MOVE_EARTHQUAKE, MOVE_THUNDERBOLT, MOVE_AERIAL_ACE},
@@ -11235,6 +11371,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchTotodile[] =
     {
         .iv = 255,
         .lvl = 73,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_ARCANINE,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_EXTREME_SPEED, MOVE_OVERHEAT, MOVE_AERIAL_ACE, MOVE_IRON_TAIL},
@@ -11242,6 +11379,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchTotodile[] =
     {
         .iv = 255,
         .lvl = 73,
+        .nature = TRAINER_MON_NATURE(NATURE_MODEST),
         .species = SPECIES_EXEGGUTOR,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_GIGA_DRAIN, MOVE_PSYCHIC, MOVE_SLEEP_POWDER, MOVE_LIGHT_SCREEN},
@@ -11249,6 +11387,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchTotodile[] =
     {
         .iv = 255,
         .lvl = 75,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_FERALIGATR,
         .heldItem = ITEM_SITRUS_BERRY,
         .moves = {MOVE_HYDRO_PUMP, MOVE_ICE_BEAM, MOVE_EARTHQUAKE, MOVE_CRUNCH},
@@ -11259,6 +11398,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchMudkip[] = {
     {
         .iv = 255,
         .lvl = 72,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .species = SPECIES_HERACROSS,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_MEGAHORN, MOVE_EARTHQUAKE, MOVE_COUNTER, MOVE_ROCK_TOMB},
@@ -11266,6 +11406,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchMudkip[] = {
     {
         .iv = 255,
         .lvl = 73,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_ALAKAZAM,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_PSYCHIC, MOVE_SHADOW_BALL, MOVE_CALM_MIND, MOVE_REFLECT},
@@ -11273,6 +11414,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchMudkip[] = {
     {
         .iv = 255,
         .lvl = 72,
+        .nature = TRAINER_MON_NATURE(NATURE_NAUGHTY),
         .species = SPECIES_TYRANITAR,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_CRUNCH, MOVE_EARTHQUAKE, MOVE_THUNDERBOLT, MOVE_AERIAL_ACE},
@@ -11280,6 +11422,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchMudkip[] = {
     {
         .iv = 255,
         .lvl = 73,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_ARCANINE,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_EXTREME_SPEED, MOVE_OVERHEAT, MOVE_AERIAL_ACE, MOVE_IRON_TAIL},
@@ -11287,6 +11430,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchMudkip[] = {
     {
         .iv = 255,
         .lvl = 73,
+        .nature = TRAINER_MON_NATURE(NATURE_MODEST),
         .species = SPECIES_EXEGGUTOR,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_GIGA_DRAIN, MOVE_PSYCHIC, MOVE_SLEEP_POWDER, MOVE_LIGHT_SCREEN},
@@ -11294,6 +11438,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchMudkip[] = {
     {
         .iv = 255,
         .lvl = 75,
+        .nature = TRAINER_MON_NATURE(NATURE_BRAVE),
         .species = SPECIES_SWAMPERT,
         .heldItem = ITEM_SITRUS_BERRY,
         .moves = {MOVE_SURF, MOVE_EARTHQUAKE, MOVE_ICE_BEAM, MOVE_ROCK_SLIDE},
@@ -11304,6 +11449,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchBulbasaur[] 
     {
         .iv = 255,
         .lvl = 72,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .species = SPECIES_HERACROSS,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_MEGAHORN, MOVE_EARTHQUAKE, MOVE_COUNTER, MOVE_ROCK_TOMB},
@@ -11311,6 +11457,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchBulbasaur[] 
     {
         .iv = 255,
         .lvl = 73,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_ALAKAZAM,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_PSYCHIC, MOVE_SHADOW_BALL, MOVE_CALM_MIND, MOVE_REFLECT},
@@ -11318,6 +11465,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchBulbasaur[] 
     {
         .iv = 255,
         .lvl = 72,
+        .nature = TRAINER_MON_NATURE(NATURE_NAUGHTY),
         .species = SPECIES_TYRANITAR,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_CRUNCH, MOVE_EARTHQUAKE, MOVE_THUNDERBOLT, MOVE_AERIAL_ACE},
@@ -11325,6 +11473,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchBulbasaur[] 
     {
         .iv = 255,
         .lvl = 73,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_GYARADOS,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_HYDRO_PUMP, MOVE_DRAGON_DANCE, MOVE_EARTHQUAKE, MOVE_HYPER_BEAM},
@@ -11332,6 +11481,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchBulbasaur[] 
     {
         .iv = 255,
         .lvl = 73,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_ARCANINE,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_EXTREME_SPEED, MOVE_OVERHEAT, MOVE_AERIAL_ACE, MOVE_IRON_TAIL},
@@ -11339,6 +11489,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchBulbasaur[] 
     {
         .iv = 255,
         .lvl = 75,
+        .nature = TRAINER_MON_NATURE(NATURE_MILD),
         .species = SPECIES_VENUSAUR,
         .heldItem = ITEM_SITRUS_BERRY,
         .moves = {MOVE_SOLAR_BEAM, MOVE_SLUDGE_BOMB, MOVE_EARTHQUAKE, MOVE_SUNNY_DAY},
@@ -11349,6 +11500,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchChikorita[] 
     {
         .iv = 255,
         .lvl = 72,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .species = SPECIES_HERACROSS,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_MEGAHORN, MOVE_EARTHQUAKE, MOVE_COUNTER, MOVE_ROCK_TOMB},
@@ -11356,6 +11508,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchChikorita[] 
     {
         .iv = 255,
         .lvl = 73,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_ALAKAZAM,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_PSYCHIC, MOVE_SHADOW_BALL, MOVE_CALM_MIND, MOVE_REFLECT},
@@ -11363,6 +11516,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchChikorita[] 
     {
         .iv = 255,
         .lvl = 72,
+        .nature = TRAINER_MON_NATURE(NATURE_NAUGHTY),
         .species = SPECIES_TYRANITAR,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_CRUNCH, MOVE_EARTHQUAKE, MOVE_THUNDERBOLT, MOVE_AERIAL_ACE},
@@ -11370,6 +11524,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchChikorita[] 
     {
         .iv = 255,
         .lvl = 73,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_GYARADOS,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_HYDRO_PUMP, MOVE_DRAGON_DANCE, MOVE_EARTHQUAKE, MOVE_HYPER_BEAM},
@@ -11377,6 +11532,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchChikorita[] 
     {
         .iv = 255,
         .lvl = 73,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_ARCANINE,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_EXTREME_SPEED, MOVE_OVERHEAT, MOVE_AERIAL_ACE, MOVE_IRON_TAIL},
@@ -11384,6 +11540,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchChikorita[] 
     {
         .iv = 255,
         .lvl = 75,
+        .nature = TRAINER_MON_NATURE(NATURE_MILD),
         .species = SPECIES_MEGANIUM,
         .heldItem = ITEM_SITRUS_BERRY,
         .moves = {MOVE_SOLAR_BEAM, MOVE_SUNNY_DAY, MOVE_EARTHQUAKE, MOVE_BODY_SLAM},
@@ -11394,6 +11551,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchTreecko[] = 
     {
         .iv = 255,
         .lvl = 72,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .species = SPECIES_HERACROSS,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_MEGAHORN, MOVE_EARTHQUAKE, MOVE_COUNTER, MOVE_ROCK_TOMB},
@@ -11401,6 +11559,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchTreecko[] = 
     {
         .iv = 255,
         .lvl = 73,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_ALAKAZAM,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_PSYCHIC, MOVE_SHADOW_BALL, MOVE_CALM_MIND, MOVE_REFLECT},
@@ -11408,6 +11567,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchTreecko[] = 
     {
         .iv = 255,
         .lvl = 72,
+        .nature = TRAINER_MON_NATURE(NATURE_NAUGHTY),
         .species = SPECIES_TYRANITAR,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_CRUNCH, MOVE_EARTHQUAKE, MOVE_THUNDERBOLT, MOVE_AERIAL_ACE},
@@ -11415,6 +11575,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchTreecko[] = 
     {
         .iv = 255,
         .lvl = 73,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_GYARADOS,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_HYDRO_PUMP, MOVE_DRAGON_DANCE, MOVE_EARTHQUAKE, MOVE_HYPER_BEAM},
@@ -11422,6 +11583,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchTreecko[] = 
     {
         .iv = 255,
         .lvl = 73,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_ARCANINE,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_EXTREME_SPEED, MOVE_OVERHEAT, MOVE_AERIAL_ACE, MOVE_IRON_TAIL},
@@ -11429,6 +11591,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchTreecko[] = 
     {
         .iv = 255,
         .lvl = 75,
+        .nature = TRAINER_MON_NATURE(NATURE_JOLLY),
         .species = SPECIES_SCEPTILE,
         .heldItem = ITEM_SITRUS_BERRY,
         .moves = {MOVE_LEAF_BLADE, MOVE_DRAGON_CLAW, MOVE_EARTHQUAKE, MOVE_AERIAL_ACE},
@@ -11439,6 +11602,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchCharmander[]
     {
         .iv = 255,
         .lvl = 72,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .species = SPECIES_HERACROSS,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_MEGAHORN, MOVE_EARTHQUAKE, MOVE_COUNTER, MOVE_ROCK_TOMB},
@@ -11446,6 +11610,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchCharmander[]
     {
         .iv = 255,
         .lvl = 73,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_ALAKAZAM,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_PSYCHIC, MOVE_SHADOW_BALL, MOVE_CALM_MIND, MOVE_REFLECT},
@@ -11453,6 +11618,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchCharmander[]
     {
         .iv = 255,
         .lvl = 72,
+        .nature = TRAINER_MON_NATURE(NATURE_NAUGHTY),
         .species = SPECIES_TYRANITAR,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_CRUNCH, MOVE_EARTHQUAKE, MOVE_THUNDERBOLT, MOVE_AERIAL_ACE},
@@ -11460,6 +11626,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchCharmander[]
     {
         .iv = 255,
         .lvl = 73,
+        .nature = TRAINER_MON_NATURE(NATURE_MODEST),
         .species = SPECIES_EXEGGUTOR,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_GIGA_DRAIN, MOVE_PSYCHIC, MOVE_SLEEP_POWDER, MOVE_LIGHT_SCREEN},
@@ -11467,6 +11634,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchCharmander[]
     {
         .iv = 255,
         .lvl = 73,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_GYARADOS,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_HYDRO_PUMP, MOVE_DRAGON_DANCE, MOVE_EARTHQUAKE, MOVE_HYPER_BEAM},
@@ -11474,6 +11642,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchCharmander[]
     {
         .iv = 255,
         .lvl = 75,
+        .nature = TRAINER_MON_NATURE(NATURE_HASTY),
         .species = SPECIES_CHARIZARD,
         .heldItem = ITEM_SITRUS_BERRY,
         .moves = {MOVE_FIRE_BLAST, MOVE_DRAGON_CLAW, MOVE_AERIAL_ACE, MOVE_EARTHQUAKE},
@@ -11484,6 +11653,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchCyndaquil[] 
     {
         .iv = 255,
         .lvl = 72,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .species = SPECIES_HERACROSS,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_MEGAHORN, MOVE_EARTHQUAKE, MOVE_COUNTER, MOVE_ROCK_TOMB},
@@ -11491,6 +11661,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchCyndaquil[] 
     {
         .iv = 255,
         .lvl = 73,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_ALAKAZAM,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_PSYCHIC, MOVE_SHADOW_BALL, MOVE_CALM_MIND, MOVE_REFLECT},
@@ -11498,6 +11669,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchCyndaquil[] 
     {
         .iv = 255,
         .lvl = 72,
+        .nature = TRAINER_MON_NATURE(NATURE_NAUGHTY),
         .species = SPECIES_TYRANITAR,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_CRUNCH, MOVE_EARTHQUAKE, MOVE_THUNDERBOLT, MOVE_AERIAL_ACE},
@@ -11505,6 +11677,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchCyndaquil[] 
     {
         .iv = 255,
         .lvl = 73,
+        .nature = TRAINER_MON_NATURE(NATURE_MODEST),
         .species = SPECIES_EXEGGUTOR,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_GIGA_DRAIN, MOVE_PSYCHIC, MOVE_SLEEP_POWDER, MOVE_LIGHT_SCREEN},
@@ -11512,6 +11685,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchCyndaquil[] 
     {
         .iv = 255,
         .lvl = 73,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_GYARADOS,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_HYDRO_PUMP, MOVE_DRAGON_DANCE, MOVE_EARTHQUAKE, MOVE_HYPER_BEAM},
@@ -11519,6 +11693,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchCyndaquil[] 
     {
         .iv = 255,
         .lvl = 75,
+        .nature = TRAINER_MON_NATURE(NATURE_HASTY),
         .species = SPECIES_TYPHLOSION,
         .heldItem = ITEM_SITRUS_BERRY,
         .moves = {MOVE_FIRE_BLAST, MOVE_EARTHQUAKE, MOVE_ROCK_SLIDE, MOVE_AERIAL_ACE},
@@ -11529,6 +11704,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchTorchic[] = 
     {
         .iv = 255,
         .lvl = 72,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .species = SPECIES_HERACROSS,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_MEGAHORN, MOVE_EARTHQUAKE, MOVE_COUNTER, MOVE_ROCK_TOMB},
@@ -11536,6 +11712,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchTorchic[] = 
     {
         .iv = 255,
         .lvl = 73,
+        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_ALAKAZAM,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_PSYCHIC, MOVE_SHADOW_BALL, MOVE_CALM_MIND, MOVE_REFLECT},
@@ -11543,6 +11720,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchTorchic[] = 
     {
         .iv = 255,
         .lvl = 72,
+        .nature = TRAINER_MON_NATURE(NATURE_NAUGHTY),
         .species = SPECIES_TYRANITAR,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_CRUNCH, MOVE_EARTHQUAKE, MOVE_THUNDERBOLT, MOVE_AERIAL_ACE},
@@ -11550,6 +11728,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchTorchic[] = 
     {
         .iv = 255,
         .lvl = 73,
+        .nature = TRAINER_MON_NATURE(NATURE_MODEST),
         .species = SPECIES_EXEGGUTOR,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_GIGA_DRAIN, MOVE_PSYCHIC, MOVE_SLEEP_POWDER, MOVE_LIGHT_SCREEN},
@@ -11557,6 +11736,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchTorchic[] = 
     {
         .iv = 255,
         .lvl = 73,
+        .nature = TRAINER_MON_NATURE(NATURE_LONELY),
         .species = SPECIES_GYARADOS,
         .heldItem = ITEM_NONE,
         .moves = {MOVE_HYDRO_PUMP, MOVE_DRAGON_DANCE, MOVE_EARTHQUAKE, MOVE_HYPER_BEAM},
@@ -11564,6 +11744,7 @@ static const struct TrainerMonItemCustomMoves sParty_ChampionRematchTorchic[] = 
     {
         .iv = 255,
         .lvl = 75,
+        .nature = TRAINER_MON_NATURE(NATURE_ADAMANT),
         .species = SPECIES_BLAZIKEN,
         .heldItem = ITEM_SITRUS_BERRY,
         .moves = {MOVE_BLAZE_KICK, MOVE_SKY_UPPERCUT, MOVE_EARTHQUAKE, MOVE_ROCK_SLIDE},

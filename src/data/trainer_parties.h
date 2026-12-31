@@ -5201,21 +5201,18 @@ static const struct TrainerMonNoItemCustomMoves sParty_LeaderMisty[] = {
     {
         .iv = 20,
         .lvl = 19,
-        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_STARYU,
         .moves = {MOVE_SWIFT, MOVE_CAMOUFLAGE, MOVE_RECOVER, MOVE_WATER_PULSE},
     },
     {
         .iv = 20,
         .lvl = 19,
-        .nature = TRAINER_MON_NATURE(NATURE_RELAXED),
         .species = SPECIES_WOOPER,
         .moves = {MOVE_WATER_PULSE, MOVE_RAIN_DANCE, MOVE_SLAM, MOVE_MUD_SHOT},
     },
     {
         .iv = 40,
         .lvl = 21,
-        .nature = TRAINER_MON_NATURE(NATURE_TIMID),
         .species = SPECIES_STARMIE,
         .moves = {MOVE_SWIFT, MOVE_RECOVER, MOVE_RAPID_SPIN, MOVE_WATER_PULSE},
     },

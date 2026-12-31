@@ -25,6 +25,12 @@ const u32 gBallPal_Nest[] = INCBIN_U32("graphics/interface/ball/nest.gbapal.lz")
 const u32 gBallGfx_Repeat[] = INCBIN_U32("graphics/interface/ball/repeat.4bpp.lz");
 const u32 gBallPal_Repeat[] = INCBIN_U32("graphics/interface/ball/repeat.gbapal.lz");
 
+const u32 gBallGfx_Dusk[] = INCBIN_U32("graphics/interface/ball/dusk.4bpp.lz");
+const u32 gBallPal_Dusk[] = INCBIN_U32("graphics/interface/ball/dusk.gbapal.lz");
+
+const u32 gBallGfx_Quick[] = INCBIN_U32("graphics/interface/ball/quick.4bpp.lz");
+const u32 gBallPal_Quick[] = INCBIN_U32("graphics/interface/ball/quick.gbapal.lz");
+
 const u32 gBallGfx_Timer[] = INCBIN_U32("graphics/interface/ball/timer.4bpp.lz");
 const u32 gBallPal_Timer[] = INCBIN_U32("graphics/interface/ball/timer.gbapal.lz");
 

@@ -3109,6 +3109,37 @@ u32 GetMonData3(struct Pokemon *mon, s32 field, u8 *data)
     return ret;
 }
 
+// A Pokemon stores its ball in 4 bits, which holds the item IDs up to the Premier Ball (12).
+// The balls after it are stored as 13 and 14.
+#define STORED_DUSK_BALL  13
+#define STORED_QUICK_BALL 14
+
+static u8 ItemIdToStoredBall(u8 itemId)
+{
+    switch (itemId)
+    {
+    case ITEM_DUSK_BALL:
+        return STORED_DUSK_BALL;
+    case ITEM_QUICK_BALL:
+        return STORED_QUICK_BALL;
+    default:
+        return itemId;
+    }
+}
+
+static u8 StoredBallToItemId(u8 storedBall)
+{
+    switch (storedBall)
+    {
+    case STORED_DUSK_BALL:
+        return ITEM_DUSK_BALL;
+    case STORED_QUICK_BALL:
+        return ITEM_QUICK_BALL;
+    default:
+        return storedBall;
+    }
+}
+
 u32 GetMonData2(struct Pokemon *mon, s32 field) __attribute__((alias("GetMonData3")));
 
 /* GameFreak called GetBoxMonData with either 2 or 3 arguments, for type
@@ -3298,7 +3329,7 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
         retVal = substruct3->metGame;
         break;
     case MON_DATA_POKEBALL:
-        retVal = substruct3->pokeball;
+        retVal = StoredBallToItemId(substruct3->pokeball);
         break;
     case MON_DATA_OT_GENDER:
         retVal = substruct3->otGender;
@@ -3702,7 +3733,7 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
         break;
     case MON_DATA_POKEBALL:
     {
-        u8 pokeball = *data;
+        u8 pokeball = ItemIdToStoredBall(*data);
         substruct3->pokeball = pokeball;
         break;
     }

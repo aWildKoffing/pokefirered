@@ -35,6 +35,8 @@ MtSilver_PokemonCenter_2F_EventScript_BallClerk::
 	.align 2
 MtSilver_PokemonCenter_2F_BallItems::
 	.2byte ITEM_ULTRA_BALL
+	.2byte ITEM_DUSK_BALL
+	.2byte ITEM_QUICK_BALL
 	.2byte ITEM_TIMER_BALL
 	.2byte ITEM_PREMIER_BALL
 	.2byte ITEM_LUXURY_BALL

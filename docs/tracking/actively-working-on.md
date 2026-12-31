@@ -298,28 +298,9 @@ Format per entry:
   - Not tested: Blaine's own battle and the gym's difficulty with sun, real hardware, link play.
 - Last updated: 2026-12-29
 
-## [AW-25] Karate Master Koichi's rematch for the other Hitmon
-- Source: PF-11 (story: SL-4)
-- Status: Done, waiting for the user's OK to remove this entry
-- Context (commit 4bef9a6ba; the Expert Belt came after it): after the player takes a Hitmon in the Fighting Dojo, Koichi leaves with the other one. He can be found in a cave and challenged again, and gives that Hitmon and leaves when he loses. Verified facts, unless marked:
-  - Dojo (data/maps/SaffronCity_Dojo): once a Hitmon is received, Koichi speaks, then he and the other ball disappear in a fade. All three objects now use `FLAG_GOT_HITMON_FROM_DOJO` as their flag. `FLAG_HIDE_DOJO_HITMONLEE_BALL` became `FLAG_TOOK_HITMONLEE_FROM_DOJO`, which remembers the choice. Hideki and Mike mention that he left. The unreachable lines "Better not get greedy" and "Stay and train at karate with us" are gone.
-  - Rematch: everything is in data/scripts/karate_master.inc, and its header says how to move him to another map (two object events, one call in OnTransition). Since 2026-12-31 he stands in Mt. Silver Cave 3F at (10,7), in the room before the summit (AW-26). Until then he was in Diglett's Cave B1F for testing; that map is as it was before.
-  - Teams (src/data/trainer_parties.h): Medicham L70, Machamp L70, and the other Hitmon at L72, all with a Black Belt and custom moves. `TRAINER_KOICHI_REMATCH_HITMONLEE` and `_HITMONCHAN` (747, 748); 51 trainer IDs were left (48 after AW-26). He uses no items, as Hard Mode bosses do not heal either.
-  - Reward: the Hitmon at L72 with the moves of its level (not his custom moves) and no item, to the party or the PC. If both are full he keeps it and offers it again without another battle.
-  - Expert Belt (user, 2026-12-30): after giving the Hitmon he says he will start his training over and no longer needs the belt, then leaves for good in a fade. An item ball with the belt is left on his tile. `FLAG_HIDE_KOICHI_EXPERT_BELT` (0x07F) hides the ball until then and after the pickup. HeartGold and SoulSilver have the belt at Mt. Silver (Serebii), so a post-game place fits.
-  - Saves from before this change work: he has left the Dojo, and the right Hitmon is offered.
-- Tested (rigged, 2026-12-29: warps, and Lapras's stats raised to win the rematch): both choices, nickname yes and no, reward to party and PC, all boxes full and then one slot free, declining, losing, not in the cave before the Dojo is done, and a save made with the old build. On 2026-12-30: after the reward he is gone and the ball is on his tile, with and without a nickname, and still after leaving and returning; the belt can be taken once; with all boxes full he stays until he can give the Hitmon; a save whose rematch was won before the belt was added also gets the ball.
-- Tested in Mt. Silver (rigged, 2026-12-31): not there before the Dojo is done, the battle, the gift, his leaving, and picking up the belt.
-- Played on 2026-12-31 (AW-26's second playtest), by hand and without items in battle: beaten at L66-67 with two of five left, and at L68-71 with three of five. Both teams did the Dojo first.
-- Not tested: picking up the belt with a full bag (it uses the shared item ball script).
-- One rematch with the autopilot and a Hard Mode Champion party (L54-59, not rigged apart from the warp) was lost to Medicham alone. That is one battle, not a balance result.
-- Remaining:
-  - Nothing open. The user confirmed his levels on 2026-12-31.
-- Last updated: 2026-12-31
-
 ## [AW-26] Mt Silver post-E4 area
 - Source: PF-1
-- Status: Playtested; open decisions below. Nick is at the summit for now
+- Status: Playtested. Nick is at the summit for now
 - Context (commits up to 2026-12-31 call this entry AW-24; that number went to the drought weather, merged first): Route 28 and Mt. Silver, laid out after HeartGold/SoulSilver. The connections, warps and item positions of the original were read from pret/pokeheartgold. Rock Climb walls are stairs.
   - Way in: a new west door in the Route 22 gatehouse (`Route22_NorthEntrance`, one column wider, so its events moved by x+1). A guard stands on the exit until `FLAG_SYS_GAME_CLEAR`.
   - Maps (11): `Route28`, `MtSilver_Exterior`, `MtSilver_PokemonCenter_1F` (no second floor), and in the new group `gMapGroup_MtSilver` the cave 1F/2F/3F, item chamber, hot spring, lower and upper mountainside, and summit. They have a group of their own because `mapNum` is an s8 and `gMapGroup_Dungeons` would pass 127.
@@ -343,15 +324,19 @@ Format per entry:
   - Trainers on the way up, as the user asked 2026-12-31 to make the climb harder:
     - `TRAINER_COOLTRAINER_SVEN` (750), Lower Mountainside (13,27), L60-62: Breloom, Manectric, Altaria, Aggron, Milotic.
     - `TRAINER_COOLTRAINER_MIRA` (751), Upper Mountainside (16,23), L65-67, made for the hail: Sneasel, Glalie, Piloswine, Starmie, Lapras.
-    - Koichi on 3F (AW-25), L70-72. He asks first, so he can be passed.
+    - Koichi on 3F (data/scripts/karate_master.inc; was AW-25, done), L70-72. He asks first, so he can be passed.
     - Verified by a search over the map data: Sven and Mira cannot be avoided on the way up, and none of the three blocks the way up or down. Verified in the game (rigged): Sven sees the player from every row, and both speak, battle and talk afterwards.
-  - The Pokémon Center is a larger lodge with a shop, as the user asked 2026-12-31:
-    - Outside: 7 tiles wide with two floors (others are 5 wide with one), from General's own building tiles. 14 metatiles were added at the end of `sevii_islands_123` (0x39D-0x3AA).
-    - Inside: 21x12 (was 15x10). The nurse moved to (11,2), so `SetWhiteoutRespawnWarpAndHealerNpc` (src/heal_location.c) has a case for this map.
-    - The clerk sells Full Restore, Revive, Elixir, Ultra Ball and Escape Rope (the user's list).
-    - Escape Rope and Dig lead to the foot of the mountain and also work on the mountainsides and the summit. Before, they led to the last mountainside door: `UpdateEscapeWarp` (src/overworld.c) now leaves out `gMapGroup_MtSilver`, as it does Viridian Forest.
-    - A save made inside the old, smaller Center (only in this branch) keeps its old walls until the map is reloaded, and the test tool found no way out. Leave the Center before updating.
-    - Verified in the game (rigged): all five items bought, healing, respawn after a loss, the exit, and Escape Rope from the lower and upper mountainside, the summit and 2F, and from Diglett's Cave as before.
+  - The Pokémon Center is a lodge with three floors, as the user asked 2026-12-31:
+    - Outside: 7 tiles wide with three rows of windows (others are 5 wide with one), from General's own building tiles. 15 metatiles were added at the end of `sevii_islands_123` (0x39D-0x3AB).
+    - 1F (21x12): the nurse, at (11,2), so `SetWhiteoutRespawnWarpAndHealerNpc` (src/heal_location.c) has a case for this map. 2F (17x14): the healing clerk (Full Restore, Revive, Elixir) and the ball clerk (Ultra, Dusk, Quick, Timer, Premier, Luxury). 3F: the usual link counters, with the layout and scripts of every other Center's 2F.
+    - Selling Escape Ropes was dropped by the user, and with it an exception that led them to the foot of the mountain. They lead to the last door outdoors, as everywhere.
+    - A save made inside an older version of the Center (only in this branch) keeps its old walls until the map is reloaded, and the test tool found no way out. Leave the Center before updating.
+    - Verified in the game (rigged): both escalators up and down, both clerks, the link attendant and her first-visit tutorial, healing, respawn after a loss, the exit.
+  - New items for the ball clerk: `ITEM_DUSK_BALL` (52) and `ITEM_QUICK_BALL` (53), ¥1,000 each, with their own art.
+    - Catch rate as in Gen 4 (`Cmd_handleballthrow`, src/battle_script_commands.c): Dusk x3.5 on maps of type underground (there is no clock, so no bonus at night), Quick x4 on the first turn; otherwise x1.
+    - A Pokémon stores its ball in 4 bits, so the two are saved as 13 and 14 (`ItemIdToStoredBall`, src/pokemon.c). Only 15 is left for another ball.
+    - Verified in the game (rigged, foes at 1 HP): Dusk in a cave 6 of 6 caught and Quick on turn one 6 of 6; Dusk outdoors 4 of 12 and Quick on turn two 3 of 12, about what x1 gives. Bag, shop, throw, send-out and summary screen show the right ball, also after saving and loading.
+    - Not tested: trading such a Pokémon by link.
 - Playtest (played, 2026-12-31; three saves from just after the Champion; (local, gitignored) `playtests/2026-12-31-REPORT-mtsilver.md`):
   - Bug found and fixed: the nurse corrupted memory when no other Pokémon Center had been visited since power-on, because the map did not run `CableClub_OnResume`, which resets the Union Room player name. It happened in all three runs, and in none after the fix.
   - Climb: easy. All three teams (L52-62) reached the summit first try with nine wild battles each and nobody fainting. The ice puzzles were solved from the map data.
@@ -362,9 +347,8 @@ Format per entry:
   - Sven: beat one team four times at L53-60. Two others won with L54-63, both badly worn. L66-70 beat him without a faint.
   - Mira: beat teams at L54-63 three times. L65-66 won with one of three left, L66-67 with two of five, L68-70 without a faint.
   - Koichi: beaten at L66-67 with two of five left, and at L68-71 with three of five.
-  - Not measured: whether the training before Nick is shorter now.
+  - Not measured: whether the training before Nick is shorter now. The user keeps it as it is (2026-12-31).
 - Remaining:
   - The summit battle may change: the user chose Nick "for now" (2026-12-30).
-  - Decide after the playtest: whether the 6-11 hours of training before Nick are wanted.
   - Not played: the hot spring, the side rooms and most items; a player who does not know the maps.
 - Last updated: 2026-12-31

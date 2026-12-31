@@ -39,5 +39,5 @@ Format per entry:
 - Summary: Beaten by Sabrina's Gym and then by the player, Karate Master Koichi can no longer bear the dishonor of his fallen Dojo. He takes the Hitmon the player did not choose and trains with it in solitude, deep in a cave. When the player finds and beats him again, he feels no dishonor, hands the Hitmon over, and leaves to start his training anew, with his belt left behind.
 - Motivation: Makes the second Hitmon obtainable through a strong late battle, and gives the Dojo's story an ending.
 - Status: Implemented (the cave is Mt. Silver Cave 3F, since 2026-12-31)
-- Implementation notes: AW-25.
+- Implementation notes: data/scripts/karate_master.inc (AW-25, done and removed 2026-12-31).
 - Added: 2026-12-29

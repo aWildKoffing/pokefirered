@@ -409,5 +409,5 @@ Format per entry:
   - Verified in the game (rigged: warps, levels, HMs and items given): both boulder gates, both ledges out, the waterfalls of Mt. Moon and B2F, the tunnel both ways, Oil on the dark floors, 1F to 2F to 1F, B1F to B2F, a hole of each kind and the ladder back, an item ball, wild Pokémon on all eight maps, fishing, surfing, Rock Smash, Mewtwo caught or beaten (gone for good) and fled from (back on return), the three hidden items, Escape Rope back to the side the player came in from, and the town map with a control.
 - Remaining:
   - Difficulty and pacing have not been played. Encounter tables and items are a first draft; the user will tweak them.
-  - Not tested: Dig, item balls other than three, and the pit's other two holes (same warp target).
+  - Not tested: Dig, item balls other than two (B4F Max Revive, Mt. Moon B3F Moon Stone), and the pit's other two holes (same warp target).
 - Last updated: 2026-12-31

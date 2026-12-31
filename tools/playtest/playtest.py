@@ -121,6 +121,7 @@ PP_ITEMS = {'ETHER', 'MAX ETHER', 'PP UP', 'PP MAX'}  # these ask which move to 
 POTIONS_PER_BATTLE, POTIONS_PER_MON = 3, 1
 # Battles that the player, not the autopilot, fights turn by turn.
 KEY_CLASSES = ('LEADER', 'BOSS', 'ELITE_FOUR', 'RIVAL_EARLY', 'RIVAL_LATE', 'CHAMPION', 'CHALLENGER')
+KEY_TRAINERS = ('NICK_MT_SILVER',)  # the same, for trainers whose class is an ordinary one
 # Attacks with at most a side effect. One may replace a weaker one of its type unasked.
 PLAIN_EFFECTS = {0, 2, 3, 4, 5, 6, 17, 31, 34, 36, 43, *range(68, 74), 76, 125, 138, 139, 140, 146, 149, 150, 200, 202, 209}
 MIN_SWAP_PP = 10  # an attack with fewer PP is a trade-off, so it is never swapped in unasked
@@ -216,6 +217,8 @@ class Game:
         self.leader_class = int(re.search(r'#define TRAINER_CLASS_LEADER\s+(\d+)', open(os.path.join(ROOT, 'include/constants/trainers.h')).read())[1])
         self.key_classes = {int(m[1]) for m in re.finditer(r'#define TRAINER_CLASS_(?:%s)\s+(\d+)' % '|'.join(KEY_CLASSES),
                                                            open(os.path.join(ROOT, 'include/constants/trainers.h')).read())}
+        self.key_trainers = {int(m[1]) for m in re.finditer(r'#define TRAINER_(?:%s)\s+(\d+)' % '|'.join(KEY_TRAINERS),
+                                                            open(os.path.join(ROOT, 'include/constants/opponents.h')).read())}
         # The system flags follow the trainer flags, so they move with the number of trainers.
         self.sys_flags = 0x500 + int(re.search(r'#define MAX_TRAINERS_COUNT\s+(\d+)', open(os.path.join(ROOT, 'include/constants/opponents.h')).read())[1])
         # Builds with a physical/special split store it in each move; otherwise the type decides.
@@ -1129,8 +1132,9 @@ class Game:
 
     def key_battle(self):
         """Whether this is a rival or gym leader."""
+        trainer = self.get('H', 'gTrainerBattleOpponent_A')
         return bool(self.get('I', 'gBattleTypeFlags') & 8) \
-            and self.get('B', 'gTrainers', self.get('H', 'gTrainerBattleOpponent_A') * 40 + 1) in self.key_classes
+            and (trainer in self.key_trainers or self.get('B', 'gTrainers', trainer * 40 + 1) in self.key_classes)
 
     def brief(self):
         """The battle in a few lines, with only what the screens show."""

@@ -294,10 +294,15 @@ Format per entry:
 - Verified in the emulator (rigged), Sturdy: from full HP and below it, single hits, Double Kick, fixed damage, Self-Destruct, recoil moves, False Swipe, Endure, Horn Drill, with and without a Focus Sash, for both sides, and its description on the summary screen.
 - Verified in the emulator (rigged: a trainer's party copied over Koga's in the ROM), overrides: all 25 natures in each of the four party formats, with both abilities; gender, level, moves and items unchanged. The 16 Pokemon above get their ability and keep their old nature and stats. In the ROM, no other trainer's party changed.
 - Verified in the emulator (same rigged setup), natures: the 109 Pokemon in the 22 parties of the leaders, Elite Four and Champion (Kanto starters) have the chosen nature, with the same gender, ability, level, moves, items and HP as before. The 12 Johto and Hoenn starter parties of the Champion were checked in the ROM only.
+- Playtest of the boss natures in Hard Mode (played from older saves, 2026-12-31; run folder (local, gitignored) `playtests/2026-12-31-boss-natures`): the same teams and strategy against this build and the one just before the natures, with the build hidden until each boss was finished. Won / tries, new and old natures:
+  - Misty, Oddish or Bellsprout L19-20 and one partner: 6 of 15 and 10 of 15. With Flaaffy L19, Meowth and Bellsprout: 3 of 6 and 3 of 6; Flaaffy fainted every time and Bellsprout finished all six wins, because Misty switches Wooper in against Electric moves and Starmie beats Flaaffy. With an L18 Oddish without a strong Grass attack: 1 of 2 and 0 of 2. Small sample, not proven (p = 0.45).
+  - Blaine: 3 of 4 and 2 of 4. Lance: 1 of 4 and 1 of 4. No sign that they got harder.
+  - Lowering Starmie's `.iv` does nothing useful: 40 is only 4 IVs. Rigged check at L21, `.iv` 40 against 0: Sp. Atk 47 and 47, Speed 59 and 58, HP 57 and 56. Her nature matters more: Sp. Atk 42 before (Careful), 47 now (Timid).
 - Remaining:
+  - User decision: Misty's natures. The user wants properly levelled counters (Flaaffy, Bellsprout, Oddish) to do well against her (2026-12-31).
   - Not tested: double and link battles, the AI against Magic Guard, a real evolution of an Eevee or Tyrogue with the second ability, balance in a played run (also of the 16 boss Pokemon and Sturdy). The AI does not know that Sturdy survives a hit from full HP, nor does it for a Focus Sash.
   - Numel, Camerupt, Absol and Illumise cannot be obtained yet (see BR-4).
-  - Playtest the bosses with their natures, first in Hard Mode. Misty, Koga, Blaine, Lorelei and Lance took the most tries in earlier playtests (see AW-7).
+  - The other bosses with their natures are not playtested, Koga and Lorelei first (they took the most tries after these three, see AW-7).
   - User decision: natures for rivals, challengers and admins.
   - Decided 2026-12-30 (user): no Drizzle for Pelipper and no Drought for Torkoal.
 - Last updated: 2026-12-31

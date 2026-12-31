@@ -11631,6 +11631,54 @@ static const struct TrainerMonNoItemCustomMoves sParty_ChallengerYangRoute19[] =
     },
 };
 
+static const struct TrainerMonItemCustomMoves sParty_KoichiRematchHitmonlee[] = {
+    {
+        .iv = 255,
+        .lvl = 70,
+        .species = SPECIES_MEDICHAM,
+        .heldItem = ITEM_BLACK_BELT,
+        .moves = {MOVE_HI_JUMP_KICK, MOVE_ICE_PUNCH, MOVE_THUNDER_PUNCH, MOVE_FIRE_PUNCH},
+    },
+    {
+        .iv = 255,
+        .lvl = 70,
+        .species = SPECIES_MACHAMP,
+        .heldItem = ITEM_BLACK_BELT,
+        .moves = {MOVE_CROSS_CHOP, MOVE_EARTHQUAKE, MOVE_ROCK_SLIDE, MOVE_BULK_UP},
+    },
+    {
+        .iv = 255,
+        .lvl = 72,
+        .species = SPECIES_HITMONLEE,
+        .heldItem = ITEM_BLACK_BELT,
+        .moves = {MOVE_HI_JUMP_KICK, MOVE_BLAZE_KICK, MOVE_EARTHQUAKE, MOVE_ROCK_SLIDE},
+    },
+};
+
+static const struct TrainerMonItemCustomMoves sParty_KoichiRematchHitmonchan[] = {
+    {
+        .iv = 255,
+        .lvl = 70,
+        .species = SPECIES_MEDICHAM,
+        .heldItem = ITEM_BLACK_BELT,
+        .moves = {MOVE_HI_JUMP_KICK, MOVE_ICE_PUNCH, MOVE_THUNDER_PUNCH, MOVE_FIRE_PUNCH},
+    },
+    {
+        .iv = 255,
+        .lvl = 70,
+        .species = SPECIES_MACHAMP,
+        .heldItem = ITEM_BLACK_BELT,
+        .moves = {MOVE_CROSS_CHOP, MOVE_EARTHQUAKE, MOVE_ROCK_SLIDE, MOVE_BULK_UP},
+    },
+    {
+        .iv = 255,
+        .lvl = 72,
+        .species = SPECIES_HITMONCHAN,
+        .heldItem = ITEM_BLACK_BELT,
+        .moves = {MOVE_SKY_UPPERCUT, MOVE_MACH_PUNCH, MOVE_ICE_PUNCH, MOVE_EARTHQUAKE},
+    },
+};
+
 static const struct TrainerMonItemCustomMoves sParty_ChallengerNickMtSilver[] = {
     {
         .iv = 255,

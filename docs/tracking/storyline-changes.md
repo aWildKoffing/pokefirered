@@ -34,3 +34,10 @@ Format per entry:
 - Status: Implemented
 - Implementation notes: AW-12. The other warehouse Admin (`TRAINER_TEAM_ROCKET_ADMIN`, female) is still unnamed.
 - Added: 2026-12-23
+
+## [SL-4] The Karate Master leaves his Dojo
+- Summary: Beaten by Sabrina's Gym and then by the player, Karate Master Koichi can no longer bear the dishonor of his fallen Dojo. He takes the Hitmon the player did not choose and trains with it in solitude, deep in a cave. When the player finds and beats him again, he feels no dishonor, hands the Hitmon over, and leaves to start his training anew, with his belt left behind.
+- Motivation: Makes the second Hitmon obtainable through a strong late battle, and gives the Dojo's story an ending.
+- Status: Implemented (the cave is temporary: Mt. Silver or the reworked Cerulean Cave later)
+- Implementation notes: AW-25.
+- Added: 2026-12-29

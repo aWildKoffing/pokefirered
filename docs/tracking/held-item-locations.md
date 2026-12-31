@@ -1,6 +1,6 @@
 # Held item locations
 
-Plan for AW-23: where the player gets the 32 held items added in AW-22. Status: first draft (2026-12-25), nothing implemented. Every place below is a proposal until the user approves it.
+Plan for AW-23: where the player gets the 32 held items added in AW-22. Status: first draft (2026-12-25), only the Expert Belt implemented (AW-25). Every other place below is a proposal until the user approves it.
 
 The current state described here was checked in the source at 0dad2bd1c. How well the plan plays is a hypothesis until it is tested.
 
@@ -32,7 +32,6 @@ The current state described here was checked in the source at 0dad2bd1c. How wel
 | Fuchsia | Safari Zone and Fuchsia City | Destiny Knot | gift, small errand |
 | After Koga | Fuchsia City | Toxic Orb | gift |
 | After Koga | Celadon Dept. Store 4F | Choice Scarf | shop |
-| Saffron* | Fighting Dojo | Expert Belt | gift |
 | Saffron* | Silph Co. 9F | Focus Sash (first) | item ball |
 | Saffron* | Silph Co. 10F | Choice Specs | gift |
 | Before Blaine | Seafoam Islands B3F | Icy Rock | item ball |
@@ -42,10 +41,11 @@ The current state described here was checked in the source at 0dad2bd1c. How wel
 | 8 badges | Victory Road 2F | Smooth Rock | item ball |
 | 8 badges | Victory Road 1F | Focus Sash (second) | item ball |
 | 8 badges | Victory Road 3F | Life Orb | item ball |
+| Post-game (temporarily Diglett's Cave B1F) | Rematch with Karate Master Koichi | Expert Belt | item ball |
 
-\* The Dojo and Silph Co. can be done before Koga (AW-7). Their trainers average L39-41, about the level of the Fuchsia Gym, so a player who gets these items early has earned them. If that is too early, the Belt and the Specs can wait for `FLAG_DEFEATED_KOGA`.
+\* The Dojo and Silph Co. can be done before Koga (AW-7). Their trainers average L39-41, about the level of the Fuchsia Gym, so a player who gets these items early has earned them. If that is too early, the Specs can wait for `FLAG_DEFEATED_KOGA`.
 
-That is all 32: 7 wild, 6 gifts, 8 pickups (Focus Sash twice, so 9 item balls or hidden items) and 11 from the shop.
+That is all 32: 7 wild, 5 gifts, 9 pickups (Focus Sash twice, so 10 item balls or hidden items) and 11 from the shop.
 
 ## Wild Pokémon
 
@@ -75,7 +75,6 @@ Each needs its own "received" flag, and follows Nick's gifts in Cerulean for a f
 | Iron Ball | The landowner in Vermilion, whose Machop stamps the ground flat, (36,10), `VermilionCity_EventScript_OldMan2` | none | He used it to weigh Machop down, but Machop no longer needs it |
 | Destiny Knot | Erik in Fuchsia, (37,17), `FuchsiaCity_EventScript_Erik` | talk to Sara first, in the rest house of the Safari Zone Center | The two are looking for each other. Tell Erik where she is and he gives the red string he bought for her |
 | Toxic Orb | Koga's daughter in Fuchsia, (40,6), `FuchsiaCity_EventScript_Lass` | Koga beaten | She trains with poison. She is hidden until the post-game today (`FLAG_HIDE_POSTGAME_GOSSIPERS`), so that hide flag has to go. She also adds a Fame Checker entry, which would then come earlier |
-| Expert Belt | Karate Master Koichi in the Fighting Dojo, (6,5) | beaten, and Hitmonlee or Hitmonchan taken | "Stay and train with us" becomes: take my old belt. Fits a rematch later (PF-11) |
 | Choice Specs | The frightened worker on Silph Co. 10F, (10,17), `SilphCo_10F_EventScript_WorkerF` | Rockets gone (`VAR_MAP_SCENE_SILPH_CO_11F` 1 or more; the script already checks it) | She asks the player to keep her crying a secret, and gives the prototype glasses as thanks |
 | Metronome | The Metronome tutor in the Cinnabar Lab, (5,4), `EventScript_MetronomeTutor` | none, also if the player turns the move down | "That's the sound of a METRONOME" |
 
@@ -94,6 +93,7 @@ A new item ball needs an object in map.json, a `finditem` script in data/scripts
 | Smooth Rock | Victory Road 2F | item ball | Near Sandstorm (TM37 at (14,13)) |
 | Focus Sash (second) | Victory Road 1F | item ball | A last one for the League |
 | Life Orb | Victory Road 3F | item ball | The strongest item in the plan, so as late as possible |
+| Expert Belt | Where Karate Master Koichi stood | item ball | **Implemented** (user, 2026-12-30; AW-25). He leaves it behind after his rematch. If he is moved to another map, it moves too |
 
 - Flags: more than 600 flags are still unnamed in include/constants/flags.h, and the last hidden item uses number 190 of its block. Which ones to use is settled when implementing. No change to the save layout is needed.
 - BR-6 may rebuild Victory Road. The three items there would move with it.

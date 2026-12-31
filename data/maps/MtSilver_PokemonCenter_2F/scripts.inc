@@ -15,8 +15,10 @@ MtSilver_PokemonCenter_2F_EventScript_HealingClerk::
 	.align 2
 MtSilver_PokemonCenter_2F_HealingItems::
 	.2byte ITEM_FULL_RESTORE
+	.2byte ITEM_MAX_POTION
 	.2byte ITEM_REVIVE
 	.2byte ITEM_ELIXIR
+	.2byte ITEM_MAX_REPEL
 	.2byte ITEM_NONE
 	release
 	end
@@ -38,6 +40,7 @@ MtSilver_PokemonCenter_2F_BallItems::
 	.2byte ITEM_DUSK_BALL
 	.2byte ITEM_QUICK_BALL
 	.2byte ITEM_TIMER_BALL
+	.2byte ITEM_DIVE_BALL
 	.2byte ITEM_PREMIER_BALL
 	.2byte ITEM_LUXURY_BALL
 	.2byte ITEM_NONE

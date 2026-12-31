@@ -9,6 +9,7 @@
 #include "overworld.h"
 #include "field_fadetransition.h"
 #include "field_weather.h"
+#include "fieldmap.h"
 #include "event_object_movement.h"
 #include "event_object_lock.h"
 #include "field_player_avatar.h"
@@ -128,7 +129,6 @@ static void Task_QuestLogScene_SavedGame(u8);
 static void Task_WaitAtEndOfQuestLog(u8);
 static void Task_EndQuestLog(u8);
 static bool8 RestoreScreenAfterPlayback(u8);
-static void QL_SlightlyDarkenSomePals(void);
 static void TogglePlaybackStateForOverworldLock(u8);
 static void ResetActions(u8, struct QuestLogAction *, u16);
 static bool8 RecordHeadAtEndOfEntryOrScriptContext2Enabled(void);
@@ -1192,7 +1192,6 @@ static void Task_EndQuestLog(u8 taskId)
     case 0:
         gDisableMapMusicChangeOnMapLoad = 0;
         Overworld_PlaySpecialMapMusic();
-        QL_SlightlyDarkenSomePals();
         FillWindowPixelRect(sWindowIds[WIN_TOP_BAR],
                             0xF, 0, 0,
                             sWindowTemplates[WIN_TOP_BAR].width * 8,
@@ -1221,7 +1220,6 @@ static void Task_EndQuestLog(u8 taskId)
     default:
         if (sPlaybackControl.endMode == END_MODE_FINISH)
             ShowMapNamePopup(TRUE);
-        CpuCopy16(sPalettesBackup, gPlttBufferUnfaded, PLTT_SIZE);
         Free(sPalettesBackup);
         sPlaybackControl = (struct PlaybackControl){};
         ClearPlayerHeldMovementAndUnfreezeObjectEvents();
@@ -1248,8 +1246,10 @@ static bool8 RestoreScreenAfterPlayback(u8 taskId)
     if (tTimer > 15)
         return TRUE;
 
-    CopyPaletteInvertedTint(&gPlttBufferUnfaded[BG_PLTT_ID(0) + 1], &gPlttBufferFaded[BG_PLTT_ID(0) + 1], 0xDF, 15 - tTimer);
-    CopyPaletteInvertedTint(&gPlttBufferUnfaded[OBJ_PLTT_ID(0)], &gPlttBufferFaded[OBJ_PLTT_ID(0)], 0x100, 15 - tTimer);
+    // Only the map's own background palettes were backed up. The rest belong to the windows.
+    CopyPaletteInvertedTint(&sPalettesBackup[BG_PLTT_ID(0) + 1], &gPlttBufferUnfaded[BG_PLTT_ID(0) + 1], NUM_PALS_TOTAL * 16 - 1, 15 - tTimer);
+    CopyPaletteInvertedTint(&sPalettesBackup[OBJ_PLTT_ID(0)], &gPlttBufferUnfaded[OBJ_PLTT_ID(0)], 0x100, 15 - tTimer);
+    ApplyWeatherToAllPals();
     FillWindowPixelRect(sWindowIds[WIN_TOP_BAR],
                         0x00, 0,
                         sWindowTemplates[WIN_TOP_BAR].height * 8 - 1 - tTimer,
@@ -1262,19 +1262,6 @@ static bool8 RestoreScreenAfterPlayback(u8 taskId)
     CopyWindowToVram(sWindowIds[WIN_BOTTOM_BAR], COPYWIN_GFX);
     tTimer++;
     return FALSE;
-}
-
-static void QL_SlightlyDarkenSomePals(void)
-{
-    u16 *buffer = Alloc(PLTT_SIZE);
-    CpuCopy16(sPalettesBackup, buffer, PLTT_SIZE);
-    SlightlyDarkenPalsInWeather(sPalettesBackup, sPalettesBackup, 13 * 16);
-    SlightlyDarkenPalsInWeather(&sPalettesBackup[OBJ_PLTT_ID(1)], &sPalettesBackup[OBJ_PLTT_ID(1)], 1 * 16);
-    SlightlyDarkenPalsInWeather(&sPalettesBackup[OBJ_PLTT_ID(6)], &sPalettesBackup[OBJ_PLTT_ID(6)], 4 * 16);
-    SlightlyDarkenPalsInWeather(&sPalettesBackup[OBJ_PLTT_ID(11)], &sPalettesBackup[OBJ_PLTT_ID(11)], 5 * 16);
-    CpuCopy16(sPalettesBackup, gPlttBufferUnfaded, PLTT_SIZE);
-    CpuCopy16(buffer, sPalettesBackup, PLTT_SIZE);
-    Free(buffer);
 }
 
 void QL_FinishRecordingScene(void)

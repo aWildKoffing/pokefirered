@@ -1,0 +1,7 @@
+MtSilver_UpperMountainside_MapScripts::
+	.byte 0
+
+MtSilver_UpperMountainside_EventScript_Mira::
+	trainerbattle_single TRAINER_COOLTRAINER_MIRA, MtSilver_UpperMountainside_Text_MiraIntro, MtSilver_UpperMountainside_Text_MiraDefeat
+	msgbox MtSilver_UpperMountainside_Text_MiraPostBattle, MSGBOX_AUTOCLOSE
+	end

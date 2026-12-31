@@ -164,7 +164,7 @@ Format per entry:
   - Steps for adding more sprites, portraits and classes are in docs/adding_overworld_sprites.md.
   - Verified: builds without warnings. In the emulator, all nine frames and the mirrored right-facing ones match the PNG for all five sprites, and dialogue is blue for the Admin, Nick, Ben and Yang, and red for Brittany. Tested with temporary map edits in the Cerulean Pokémon Center, Viridian Forest, Cerulean City and Viridian City, since reverted. Yang's reflection in Viridian's pond has the right colors, and his colors are kept after closing the bag. Brittany's challenge in Viridian Forest was played from being spotted to the end of the battle, by temporarily clearing her trainer flag. The Admin's portrait, title and prize money were checked in a full battle by temporarily giving them to a Cerulean Gym trainer, since reverted. Nick's Cerulean battle was played to the end, and his second portrait was checked in the same battle. Ben's Mt. Moon battle was played to the end, and his second portrait and Yang's were checked there through temporary swaps, since reverted.
 - Remaining:
-  - Later battles for the second portraits of Nick and Ben.
+  - A later battle for Ben's second portrait. Nick's is used on Mt. Silver (AW-27).
 - Last updated: 2026-12-24
 
 ## [AW-18] More playable characters
@@ -275,28 +275,125 @@ Format per entry:
   - Playtest the balance from a save before Celadon.
 - Last updated: 2026-12-25
 
-## [AW-25] Karate Master Koichi's rematch for the other Hitmon
-- Source: PF-11 (story: SL-4)
-- Status: Needs testing (works; the location is temporary, and the difficulty has not been played)
-- Context (commit 4bef9a6ba; the Expert Belt came after it): after the player takes a Hitmon in the Fighting Dojo, Koichi leaves with the other one. He can be found in a cave and challenged again, and gives that Hitmon and leaves when he loses. Verified facts, unless marked:
-  - Dojo (data/maps/SaffronCity_Dojo): once a Hitmon is received, Koichi speaks, then he and the other ball disappear in a fade. All three objects now use `FLAG_GOT_HITMON_FROM_DOJO` as their flag. `FLAG_HIDE_DOJO_HITMONLEE_BALL` became `FLAG_TOOK_HITMONLEE_FROM_DOJO`, which remembers the choice. Hideki and Mike mention that he left. The unreachable lines "Better not get greedy" and "Stay and train at karate with us" are gone.
-  - Rematch: everything is in data/scripts/karate_master.inc, and its header says how to move him to another map (two object events, one call in OnTransition). For testing he stands in Diglett's Cave B1F at (79,72), beside the Vermilion ladder.
-  - Teams (src/data/trainer_parties.h): Medicham L70, Machamp L70, and the other Hitmon at L72, all with a Black Belt and custom moves. `TRAINER_KOICHI_REMATCH_HITMONLEE` and `_HITMONCHAN` (747, 748); 51 trainer IDs are left. He uses no items, as Hard Mode bosses do not heal either.
-  - Reward: the Hitmon at L72 with the moves of its level (not his custom moves) and no item, to the party or the PC. If both are full he keeps it and offers it again without another battle.
-  - Expert Belt (user, 2026-12-30): after giving the Hitmon he says he will start his training over and no longer needs the belt, then leaves for good in a fade. An item ball with the belt is left on his tile. `FLAG_HIDE_KOICHI_EXPERT_BELT` (0x07F) hides the ball until then and after the pickup. HeartGold and SoulSilver have the belt at Mt. Silver (Serebii), so a post-game place fits.
-  - Saves from before this change work: he has left the Dojo, and the right Hitmon is offered.
-- Tested (rigged, 2026-12-29: warps, and Lapras's stats raised to win the rematch): both choices, nickname yes and no, reward to party and PC, all boxes full and then one slot free, declining, losing, not in the cave before the Dojo is done, and a save made with the old build. On 2026-12-30: after the reward he is gone and the ball is on his tile, with and without a nickname, and still after leaving and returning; the belt can be taken once; with all boxes full he stays until he can give the Hitmon; a save whose rematch was won before the belt was added also gets the ball.
-- Not tested: picking up the belt with a full bag (it uses the shared item ball script).
-- One rematch with the autopilot and a Hard Mode Champion party (L54-59, not rigged apart from the warp) was lost to Medicham alone. That is one battle, not a balance result.
+## [AW-24] Make WEATHER_DROUGHT work as a harsh-sunlight map weather
+- Source: PF-17
+- Status: Needs testing (works in the emulator; waiting for the user's look)
+- Objective (from PF-17): any map set to `WEATHER_DROUGHT` looks bright and hot, with Emerald's pulsing brightness, and its battles start in harsh sunlight. Priority: Low. This is the proper fix for BG-2.
+- Context (branch claude/brave-kalam-5464d3, off dev 72ddfc776; commits 0fdfe4262 and 029e18305, PR https://github.com/aWildKoffing/pokefirered/pull/54):
+  - Colour tables: `sDroughtWeatherColors` (src/field_weather.c:131), six tables of 8 KiB, copied from pokeemerald's graphics/weather/drought/colors_0.bin to colors_5.bin. pokeemerald's loose graphics/weather/drought0.bin to drought5.bin are different files that its code does not use. ROM data grows by 48 KiB; EWRAM is unchanged (261,068 B).
+  - Filled in the parts FireRed left empty: the drought branch of `ApplyGammaShift` (src/field_weather.c:499), the lookup in `ApplyDroughtGammaShiftWithBlend` (:612) and `LoadDroughtWeatherPalette` (:927), whose empty body was the hang of BG-2.
+  - Cinnabar Gym is now `WEATHER_DROUGHT` (data/maps/CinnabarIsland_Gym/map.json:8, was `WEATHER_SUNNY`), so all its battles, Blaine's too, have permanent sun. Viridian Gym stays `WEATHER_NONE` (user decision, 2026-12-29: drought does not suit it).
+  - Out of scope, unchanged: the `StartDroughtWeatherBlend` flash (Groudon cutscene) and `WEATHER_SUNNY`.
+  - Verified in the emulator (rigged: HP, stats, moves, flags and position set in memory), with the palettes compared to the tables on every frame:
+    - Cinnabar Gym: entering by the door, leaving by the mat, the exit blocker, a quiz with its text and yes/no boxes, the Start menu, the bag and back, a trainer battle and back, and whiting out. No hang and no wrong colour, and every fade is smooth. The old code with the same map setting hangs.
+    - Battles open with "The sunlight is strong." Against the same battle on the old build: Water Gun about x0.5, Flamethrower about x1.5, Solar Beam in one turn, Chlorophyll moves first.
+    - With temporary ROM copies: Viridian Gym (entry, exit blocker) and Route 1 (outdoors, walking in grass, a wild battle in sun and fleeing).
+  - Quest log fix (user request, 2026-12-29). After CONTINUE, the end of the recap wrote untinted colours to the screen in every weather. `RestoreScreenAfterPlayback` (src/quest_log.c:1242) now fades the map's own colours back in and lets the weather tint them on each frame (`ApplyWeatherToAllPals`, src/field_weather.c:904). This replaces `SlightlyDarkenPalsInWeather`, which only came close for rain, snow and shade.
+    - Drought: the tint dropped out for up to about 35 frames, and the recap's banner lost its palette while sliding away.
+    - Sandstorm and clouds (Pewter Gym, Routes 4 and 6): their sprites kept the default weather palette until the next reload, so the sand turned blue. `LoadCustomWeatherSpritePalette` (src/field_weather.c:920) now also saves its palette for the end of the recap.
+    - Rain, thunder, downpour, snow and shade (Cerulean and Celadon Gym, Viridian Forest and others): the weather sprite palette stayed up to 6/31 off until the next reload.
+    - Verified in the emulator, on every frame and against the palettes after a normal reload, both skipping the recap and watching it: weathers 0 to 14 on Route 1 (temporary ROM copies), and Pewter, Cerulean, Celadon and Cinnabar Gym, Routes 4 and 6, Viridian Forest and Pokemon Tower 5F as they are. The old build failed in all of those except clear, sunny, both fogs, ash and both underwater weathers. Text boxes are untinted after a recap.
+  - Known fault (verified, no map is affected): a script that fades out and in without reloading the map tints it twice in drought, because `FadeScreen` keeps the tinted colours. Fix this before giving such a map drought. Viridian Gym has one, when Giovanni leaves (data/maps/ViridianCity_Gym/scripts.inc:10).
 - Remaining:
-  - Move him to Mt. Silver (PF-1) or the reworked Cerulean Cave once one of them exists (user, 2026-12-29).
-  - Play the rematch with a party of the level expected there, then settle his levels and the level of the gift.
-- Last updated: 2026-12-30
+  - Not tested: Blaine's own battle and the gym's difficulty with sun, real hardware, link play.
+- Last updated: 2026-12-29
 
-## [AW-27] Cerulean Cave rework and the Mt. Moon tunnel
+## [AW-26] Review/tweak/add abilities
+- Source: PF-13
+- Status: Needs testing (balance playtest)
+- Objective (from PF-13): Audit current abilities, tweak as needed, add new ones. Priority: Med.
+- Context (branch claude/friendly-wiles-05531a, commit 00437857a, off dev 5b41c92c0; dev 68c047377 merged in on 2026-12-31; PR https://github.com/aWildKoffing/pokefirered/pull/56). The review, with what was left out and why, is in [ability-review.md](ability-review.md).
+  - Decisions: hidden abilities are not added (user, 2026-12-30). Which abilities to add was left to Claude: 11 from Gen 4, as the second ability of 26 species whose own were mostly weak. Seven relatives have their ability in both slots, so that no evolution ends without one.
+  - Damage: Technician, Iron Fist and Reckless (src/pokemon.c:2533, :2645), Super Luck and Sniper (src/battle_script_commands.c:1226, :1268), Adaptability, Scrappy, Filter, Solid Rock and Tinted Lens (:1336-1370).
+  - Sturdy also survives any hit from full HP with 1 HP, as in Gen 5 (user, 2026-12-30): `CheckFocusItem` (src/battle_script_commands.c:1672). It acts before a Focus Sash, which is then kept, and only stops the first hit of a multi-hit move. 17 species, also for trainers whose first ability it is.
+  - Magic Guard: end of turn, Rough Skin, Black Sludge and Sticky Barb (src/battle_util.c:798-891, :2007, :2686, :2951), Life Orb, Spikes, sandstorm and hail (src/battle_script_commands.c:4550, :5216, :7528), recoil, crash and Liquid Ooze (data/battle_scripts_1.s). The enemy AI does not poison, burn or seed such a target (data/battle_ai_scripts.s).
+  - Raised to Platinum's values: Rough Skin 1/16 to 1/8, Effect Spore 10% to 30% (src/battle_util.c:2002, :2018).
+  - Pokemon in existing saves keep their ability. New ones of these species have the new one half of the time.
+  - Story trainers' Pokemon have the first ability by default, because their personality value is always even (src/battle_main.c). The user wanted some to have the new ones, and a nature override like the one for moves (2026-12-30). Entries in src/data/trainer_parties.h now take two optional fields, in all four party formats: `.abilityNum = 1` for the second ability and `.nature = TRAINER_MON_NATURE(NATURE_X)` (include/battle.h:72, `ApplyTrainerMonOverrides` in src/battle_main.c:1541). They use a byte that was padding, so the entries are not larger.
+  - `.abilityNum = 1` is set on 16 Pokemon of bosses from the Rocket Hideout on, chosen by Claude where it suits their moves: Giovanni's Persian and Kangaskhan (Hideout and Silph Co.), Koichi's Hitmonlee and Hitmonchan, Koga's Venomoth, Yang's Scizor, Sabrina's Mr. Mime, Bruno's Onix, Hitmonchan and Hitmonlee, and in the rematches Bruno's Steelix (both) and Hitmonchan and Lance's Kingdra. Left alone: Brock's Onix and Lt. Surge's Magnemite (Sturdy would mostly punish players who brought the right type) and the Eevee of Brittany's first battle.
+  - Natures for all gym leaders except Misty, the Elite Four and the Champion, rematches and starter variants included (987cb6840; asked for by the user 2026-12-31, chosen by Claude): 178 entries in 33 parties. Misty had them too, until the playtest below (fadfdb374, user decision 2026-12-31): her three Pokemon are back to the natures that follow from the names, Starmie Careful. Before, they followed from the names, and many were bad (Bruno's Machamp Timid). Rules: never lower a stat that its attacks use, Speed for fast ones, power for slow ones, and Speed is only lowered at base 61 or less. The physical or special split is per move here. Three exceptions, where the move is weak filler: Tauros's Fire Blast, Onix's Dragon Breath (Bruno) and Espeon's Quick Attack. Brock's two got the defensive Impish.
+  - Other trainers (rivals, Giovanni in the Hideout and Silph Co., Koichi, Yang and the other challengers, admins) have no nature set. The Hitmons of Koichi's rematch (AW-25) also have no `.abilityNum`, unlike those of his first battle.
+- Verified in the emulator (rigged: moves, types, abilities, items, HP and status set in memory): each ability against the same turn without it, including cases where it must do nothing; all sources of damage that Magic Guard stops, and that attacks and Struggle still hurt; Spikes with a Clefairy of either ability; names and descriptions on the summary screen. 200 random turns with old abilities against the build before: 193 the same. The other 7 were recoil, crash or Liquid Ooze moves, where one more ability check in the script shifts the random numbers; the damage ranges are the same. The ability tests and the 200 turns were repeated after the changes to Sturdy and the trainers, with the same results; the Spikes test was not.
+- Verified in the emulator (rigged), Sturdy: from full HP and below it, single hits, Double Kick, fixed damage, Self-Destruct, recoil moves, False Swipe, Endure, Horn Drill, with and without a Focus Sash, for both sides, and its description on the summary screen.
+- Verified in the emulator (rigged: a trainer's party copied over Koga's in the ROM), overrides: all 25 natures in each of the four party formats, with both abilities; gender, level, moves and items unchanged. The 16 Pokemon above get their ability and keep their old nature and stats. In the ROM, no other trainer's party changed.
+- Verified in the emulator (same rigged setup), natures: the 109 Pokemon in the 22 parties of the leaders, Elite Four and Champion (Kanto starters) had the chosen nature, with the same gender, ability, level, moves, items and HP as before. After the change to Misty, her party in battle is the same as before the natures. The 12 Johto and Hoenn starter parties of the Champion were checked in the ROM only.
+- Playtest of the boss natures in Hard Mode (played from older saves, 2026-12-31; run folder (local, gitignored) `playtests/2026-12-31-boss-natures`): the same teams and strategy against this build and the one just before the natures, with the build hidden until each boss was finished. Won / tries, new and old natures:
+  - Misty, Oddish or Bellsprout L19-20 and one partner: 6 of 15 and 10 of 15. With Flaaffy L19, Meowth and Bellsprout: 3 of 6 and 3 of 6; Flaaffy fainted every time and Bellsprout finished all six wins, because Misty switches Wooper in against Electric moves and Starmie beats Flaaffy. With an L18 Oddish without a strong Grass attack: 1 of 2 and 0 of 2. Small sample, not proven (p = 0.45).
+  - Blaine: 3 of 4 and 2 of 4. Lance: 1 of 4 and 1 of 4. No sign that they got harder. The Blaine battles were without the harsh sunlight that his gym has since AW-24.
+  - Lowering Starmie's `.iv` does nothing useful: 40 is only 4 IVs. Rigged check at L21, `.iv` 40 against 0: Sp. Atk 47 and 47, Speed 59 and 58, HP 57 and 56. Her nature matters more: Sp. Atk 42 with the old one (Careful), 47 with the one tested (Timid).
+- Verified after merging dev (2026-12-31): it builds, the parties in the ROM have the same 106 changed entries as before the merge (of the first 747 trainers, so without Koichi's rematch), and in the emulator (rigged: flags, warps, HP) Blaine's Magmar is Hasty and his battle has permanent sun, and Koichi's rematch runs to its end.
+- Remaining:
+  - The user wants properly levelled counters (Flaaffy, Bellsprout, Oddish) to do well against Misty (2026-12-31). Flaaffy does not, with either set of natures. Idea, not decided: a weaker move than Water Pulse on Starmie.
+  - Not tested: double and link battles, the AI against Magic Guard, a real evolution of an Eevee or Tyrogue with the second ability, balance in a played run (also of the 16 boss Pokemon and Sturdy). The AI does not know that Sturdy survives a hit from full HP, nor does it for a Focus Sash.
+  - Numel, Camerupt, Absol and Illumise cannot be obtained yet (see BR-4).
+  - Blaine with his new natures and the sun together (AW-24) is not playtested: his Fire moves are now about 1.5 times as strong, and Water moves half.
+  - The other bosses with their natures are not playtested, Koga and Lorelei first (they took the most tries after these three, see AW-7).
+  - User decision: natures for rivals, challengers and admins, and the second ability for the Hitmons of Koichi's rematch.
+  - Decided 2026-12-30 (user): no Drizzle for Pelipper and no Drought for Torkoal.
+- Last updated: 2026-12-31
+
+## [AW-27] Mt Silver post-E4 area
+- Source: PF-1
+- Status: Playtested. Nick is at the summit for now
+- Context (older commits call this entry AW-24 and AW-26; both numbers went to work that was merged first): Route 28 and Mt. Silver, laid out after HeartGold/SoulSilver. The connections, warps and item positions of the original were read from pret/pokeheartgold. Rock Climb walls are stairs.
+  - Way in: a new west door in the Route 22 gatehouse (`Route22_NorthEntrance`, one column wider, so its events moved by x+1). A guard stands on the exit until `FLAG_SYS_GAME_CLEAR`.
+  - Maps (11): `Route28`, `MtSilver_Exterior`, `MtSilver_PokemonCenter_1F` (no second floor), and in the new group `gMapGroup_MtSilver` the cave 1F/2F/3F, item chamber, hot spring, lower and upper mountainside, and summit. They have a group of their own because `mapNum` is an s8 and `gMapGroup_Dungeons` would pass 127.
+  - As in Gen 4, the way up goes in and out of the mountain: 1F and the lower mountainside meet at 3 doors, 2F and the upper mountainside at 6.
+  - Changed from Gen 4: Moltres's chamber is a hot spring that heals, behind the lake and waterfall of 1F (Moltres is on Mt. Ember here). 2F and 3F have ice to slide on. One-way ledges make the way down shorter. Snow from 2F up.
+  - Needs no HM to reach the summit. Surf, Waterfall and Rock Smash open the hot spring, the lake shore and a room on 2F.
+  - Encounters: L50-54 on Route 28 up to L61-66 on the summit. Larvitar in the cave (30% in the item chamber), Pupitar higher up, Tyranitar 2% on the summit, Dratini line and Lapras in the water and on 3F. FireRed and LeafGreen tables are the same.
+  - Items: 17 item balls (flags 0x1FF-0x20F) and 9 hidden items (0x4A7-0x4AF, the last free hidden item flags). The best: Lucky Egg (item chamber), Sacred Ash (hot spring), PP Max (2F crater).
+  - Tilesets: `gTileset_MtSilver` (snow, built on General's rock tiles) and `gTileset_MtSilverCave` (silver palettes on Rock Tunnel's tiles).
+  - Town map, Fly, respawn and Pokédex areas: three new map sections after `MAPSEC_SPECIAL_AREA`. `InitRegionMap` (src/region_map.c) looked for every section from One Island on in the Sevii lists and would never have stopped, so it now leaves these out. In Nuzlocke Mode, Route 28, Mt. Silver and the cave give one encounter each.
+  - Engine fix: `WEATHER_SNOW` never showed snow, because `WaitSnowflakeSprite` (src/field_weather_effects.c) waited on a timer that nothing counted up. No other map uses this weather.
+  - Verified in the game (rigged, 2026-12-30): the whole way from the gatehouse to the summit and back on foot; both sides of the guard; the old Route 22 and Route 23 doors of the gatehouse; ice, Waterfall up and down, the hot spring, an item ball and a hidden item; wild battles in grass, cave and by fishing; nurse, respawn after a loss, town map and Fly.
+  - Verified by a search over the map data: every item and door can be reached, and no spot traps the player.
+  - Nick waits at the summit (15,7), in Red's place, as the user asked 2026-12-30: `TRAINER_NICK_MT_SILVER` (749), with his second portrait. The species are the user's; levels, moves and held items are a first draft (`sParty_ChallengerNickMtSilver`, src/data/trainer_parties.h): Tauros 75, Scizor 75, Walrein 75, Machamp 76, Charizard 76, Metagross 78, above the rival's rematch (L72-75).
+    - He asks before the battle, and mentions his Beldum if he was battled in Cerulean. A loss is a normal whiteout, and he can be tried again. Once beaten he stays and only talks; there is no rematch. He uses no items, so Hard Mode needs no exception for him.
+    - He is a PKMN TRAINER, not a CHAMPION: for that class the battle text prints the rival's name (src/battle_message.c:2095). `GetBattleBGM` (src/pokemon.c) gives him the Champion's music by trainer ID.
+    - His lines leave his past open (SL-1, SL-2).
+    - Verified in the game (rigged: warped to the summit): both greetings, no, a win with a party set to L100, a loss, talking again after the win, and after leaving and returning. The loss was one autopilot battle with a party of five at L54-59 that had just beaten the Champion.
+  - Battles on the snow maps (upper mountainside and summit) start with hail, as the user asked 2026-12-31: a `WEATHER_SNOW` case in `ABILITYEFFECT_SWITCH_IN_WEATHER` (src/battle_util.c). It lasts the whole battle through the new `B_WEATHER_HAIL_PERMANENT` (include/constants/battle.h); before, all hail ran on a turn counter. Weather from a Pokémon's ability or move replaces it, and it does not come back when that ends, like the other map weathers.
+    - Verified in the game (rigged): 15 turns of hail against Nick; Sunny Day and Sand Stream replace it (Sand Stream with a test ROM that gave it to Lapras); a wild battle on the upper mountainside has it, one in the cave does not.
+  - Trainers on the way up, as the user asked 2026-12-31 to make the climb harder:
+    - `TRAINER_COOLTRAINER_SVEN` (750), Lower Mountainside (13,27), L60-62: Breloom, Manectric, Altaria, Aggron, Milotic.
+    - `TRAINER_COOLTRAINER_MIRA` (751), Upper Mountainside (16,23), L65-67, made for the hail: Sneasel, Glalie, Piloswine, Starmie, Lapras.
+    - Koichi on 3F (data/scripts/karate_master.inc; was AW-25, done), L70-72. He asks first, so he can be passed.
+    - Verified by a search over the map data: Sven and Mira cannot be avoided on the way up, and none of the three blocks the way up or down. Verified in the game (rigged): Sven sees the player from every row, and both speak, battle and talk afterwards.
+  - The Pokémon Center is a lodge with three floors, as the user asked 2026-12-31:
+    - Outside: 7 tiles wide with three rows of windows (others are 5 wide with one), from General's own building tiles. 15 metatiles were added at the end of `sevii_islands_123` (0x39D-0x3AB).
+    - 1F (21x12): the nurse, at (11,2), so `SetWhiteoutRespawnWarpAndHealerNpc` (src/heal_location.c) has a case for this map. 2F (17x14): the healing clerk (Full Restore, Max Potion, Revive, Elixir, Max Repel) and the ball clerk (Ultra, Dusk, Quick, Timer, Dive, Premier, Luxury). 3F: the usual link counters, with the layout and scripts of every other Center's 2F.
+    - No Oil, because no floor here is dark (the user wanted it only then, 2026-12-31).
+    - The Dive Ball now has x3.5 on Pokémon met by surfing or fishing, as in Gen 4 (user, 2026-12-31). Before, it only worked on maps of type `MAP_TYPE_UNDERWATER`, and there are none. `gIsFishingEncounter` (src/battle_setup.c) is cleared at the start of every battle and set by `FishingWildEncounter`. The description says so too.
+      - Verified in the game (rigged, foes at 1 HP): surfing 9 of 9 caught, fishing 8 of 9, on land 3 of 9. In a land battle right after a fishing battle the flag is clear.
+    - Selling Escape Ropes was dropped by the user, and with it an exception that led them to the foot of the mountain. They lead to the last door outdoors, as everywhere.
+    - A save made inside an older version of the Center (only in this branch) keeps its old walls until the map is reloaded, and the test tool found no way out. Leave the Center before updating.
+    - Verified in the game (rigged): both escalators up and down, both clerks, the link attendant and her first-visit tutorial, healing, respawn after a loss, the exit.
+  - New items for the ball clerk: `ITEM_DUSK_BALL` (52) and `ITEM_QUICK_BALL` (53), ¥1,000 each, with their own art.
+    - Catch rate as in Gen 4 (`Cmd_handleballthrow`, src/battle_script_commands.c): Dusk x3.5 on maps of type underground (there is no clock, so no bonus at night), Quick x4 on the first turn; otherwise x1.
+    - A Pokémon stores its ball in 4 bits, so the two are saved as 13 and 14 (`ItemIdToStoredBall`, src/pokemon.c). Only 15 is left for another ball.
+    - Verified in the game (rigged, foes at 1 HP): Dusk in a cave 6 of 6 caught and Quick on turn one 6 of 6; Dusk outdoors 4 of 12 and Quick on turn two 3 of 12, about what x1 gives. Bag, shop, throw, send-out and summary screen show the right ball, also after saving and loading.
+    - Not tested: trading such a Pokémon by link.
+- Playtest (played, 2026-12-31; three saves from just after the Champion; (local, gitignored) `playtests/2026-12-31-REPORT-mtsilver.md`):
+  - Bug found and fixed: the nurse corrupted memory when no other Pokémon Center had been visited since power-on, because the map did not run `CableClub_OnResume`, which resets the Union Room player name. It happened in all three runs, and in none after the fix.
+  - Climb: easy. All three teams (L52-62) reached the summit first try with nine wild battles each and nobody fainting. The ice puzzles were solved from the map data.
+  - Nick: lost to at L53-66 (8 tries, 5 of them on autopilot), beaten at L68-71 by both teams that got there: Hard Mode with five and no items (20 turns, two left), and Normal Mode with three, 4 Revives and a Full Restore (16 turns, on the last possible hit). His Tauros one-shots teams around L60.
+  - Training from the Champion to that level took 6 h of play time with three Pokémon and 11 h with five.
+  - No shop near: without Fly, the closest with Revives was Cinnabar, because Victory Road's boulders are back in place. The Center has a shop since.
+- Second playtest, with the trainers (played, 2026-12-31; same report). Sven and Mira were fought by the autopilot, Koichi by hand.
+  - Sven: beat one team four times at L53-60. Two others won with L54-63, both badly worn. L66-70 beat him without a faint.
+  - Mira: beat teams at L54-63 three times. L65-66 won with one of three left, L66-67 with two of five, L68-70 without a faint.
+  - Koichi: beaten at L66-67 with two of five left, and at L68-71 with three of five.
+  - Not measured: whether the training before Nick is shorter now. The user keeps it as it is (2026-12-31).
+- Remaining:
+  - The summit battle may change: the user chose Nick "for now" (2026-12-30).
+  - Not played: the hot spring, the side rooms and most items; a player who does not know the maps.
+- Last updated: 2026-12-31
+
+## [AW-28] Cerulean Cave rework and the Mt. Moon tunnel
 - Source: PF-2
 - Status: Needs testing (difficulty playtest)
-- Context: Six floors instead of three, and a tunnel from a new floor of Mt. Moon (ff4daaeda).
+- Context (older commits call this entry AW-27; that number went to Mt. Silver, which was merged first): Six floors instead of three, and a tunnel from a new floor of Mt. Moon (ff4daaeda).
   - Floors: 1F as before; 2F redrawn as a terrace over three lower rooms, in place of the rock maze; B1F as before, but Mewtwo's old place is now a ladder down; B2F (river, waterfall), B3F (five holes) and B4F (lake, Mewtwo's island) are new. B2F to B4F, the tunnel and Mt. Moon B3F are dark: Flash or Oil lights them.
   - B3F: holes 7,5 and 10,24 lead to Mewtwo's lake; the other three drop into a closed pit with a Max Revive and a ladder back. Pressing A at a hole tells them apart (sound of water or none).
   - Water source: the river runs from Mt. Moon B3F through the tunnel and B2F to the spring over B4F.
@@ -304,13 +401,13 @@ Format per entry:
   - From Cerulean City only Surf (and light) is needed to reach Mewtwo. Strength, Rock Smash and Waterfall open items and short cuts.
   - Timing: HM07 is on Four Island, which opens with the Rainbow Pass, after Celio's Ruby. The guard in Cerulean leaves only after the Sapphire, so Mt. Moon can lead to Mewtwo a little earlier than the front door. The user chose to leave it so (2026-12-31).
   - Wild levels (grass table): Mt. Moon B3F 41-47, tunnel 50-55, 1F 48-52, 2F 50-54, B1F 53-57, B2F 56-60, B3F 59-63, B4F 62-67; Mewtwo stays at 70. Species follow Red and Blue's Cerulean Cave, with Psychic types and fully evolved Pokémon further down. Sudowoodo and Shuckle by Rock Smash. LeafGreen tables: only for the new maps.
-  - Items: 15 item balls (flags 0x210-0x21E) and 3 hidden items (hidden flags 0x28, 0x2B, 0x2C). Chosen not to clash with the flags of the unmerged Mt. Silver branch.
-  - Maps are in a new group, `gMapGroup_CeruleanCaveDepths`: `mapNum` is an s8 (include/global.h:397) and `gMapGroup_Dungeons` already has 123 maps. The Mt. Silver branch also adds a group at the end, so expect a small merge conflict in data/maps/map_groups.json.
+  - Items: 15 item balls (flags 0x210-0x21E) and 3 hidden items (hidden flags 0x28, 0x2B, 0x2C). They follow the flags of Mt. Silver (AW-27).
+  - Maps are in a new group, `gMapGroup_CeruleanCaveDepths`: `mapNum` is an s8 (include/global.h:397) and `gMapGroup_Dungeons` already has 123 maps. It comes after `gMapGroup_MtSilver`.
   - Tileset: `gTileset_CeruleanCave` got the side tunnel mouths of `gTileset_Cave`, with the same metatile IDs (0x308-0x30B).
   - Code: the town map shows Cerulean Cave once the player has been inside, even before Celio is done (src/region_map.c:2949, 3602). The new floors count as dungeons in the help system (src/help_system.c).
   - Verified by a search over the map files: every new item is reachable with all HMs, and no spot traps the player with any of the HM sets tried (none, Surf only, all; from both entrances).
   - Verified in the game (rigged: warps, levels, HMs and items given): both boulder gates, both ledges out, the waterfalls of Mt. Moon and B2F, the tunnel both ways, Oil on the dark floors, 1F to 2F to 1F, B1F to B2F, a hole of each kind and the ladder back, an item ball, wild Pokémon on all eight maps, fishing, surfing, Rock Smash, Mewtwo caught or beaten (gone for good) and fled from (back on return), the three hidden items, Escape Rope back to the side the player came in from, and the town map with a control.
 - Remaining:
   - Difficulty and pacing have not been played. Encounter tables and items are a first draft; the user will tweak them.
-  - Not tested: Dig, item balls other than one, and the pit's other two holes (same warp target).
+  - Not tested: Dig, item balls other than three, and the pit's other two holes (same warp target).
 - Last updated: 2026-12-31

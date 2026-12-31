@@ -1459,6 +1459,23 @@ const u8 gStatStageRatios[MAX_STAT_STAGE + 1][2] =
 
 static const u8 sText_GameFreak[] = _("ゲーフリ");
 
+// Moves that Iron Fist powers up
+static const u16 sPunchingMoves[] =
+{
+    MOVE_ICE_PUNCH,
+    MOVE_FIRE_PUNCH,
+    MOVE_THUNDER_PUNCH,
+    MOVE_MACH_PUNCH,
+    MOVE_FOCUS_PUNCH,
+    MOVE_DIZZY_PUNCH,
+    MOVE_DYNAMIC_PUNCH,
+    MOVE_MEGA_PUNCH,
+    MOVE_COMET_PUNCH,
+    MOVE_METEOR_MASH,
+    MOVE_SHADOW_PUNCH,
+    MOVE_SKY_UPPERCUT,
+};
+
 static const u8 sHoldEffectToType[][2] = 
 {
     {HOLD_EFFECT_BUG_POWER, TYPE_BUG},
@@ -2477,6 +2494,18 @@ static void DeleteFirstMoveAndGiveMoveToBoxMon(struct BoxPokemon *boxMon, u16 mo
 #define ShouldGetStatBadgeBoost(flag, battler)\
     (!(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_EREADER_TRAINER)) && FlagGet(flag) && GetBattlerSide(battler) == B_SIDE_PLAYER)
 
+static bool8 IsPunchingMove(u16 move)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sPunchingMoves); i++)
+    {
+        if (sPunchingMoves[i] == move)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *defender, u32 move, u16 sideStatus, u16 powerOverride, u8 typeOverride, u8 battlerIdAtk, u8 battlerIdDef)
 {
     u32 i;
@@ -2499,6 +2528,11 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
         type = gBattleMoves[move].type;
     else
         type = typeOverride & DYNAMIC_TYPE_MASK;
+
+    // Confusion damage, where the attacker is also the defender, is not boosted
+    if (attacker->ability == ABILITY_TECHNICIAN && gBattleMovePower <= 60
+     && move != MOVE_STRUGGLE && battlerIdAtk != battlerIdDef)
+        gBattleMovePower = (150 * gBattleMovePower) / 100;
 
     attack = attacker->attack;
     defense = defender->defense;
@@ -2607,6 +2641,14 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
         gBattleMovePower = (150 * gBattleMovePower) / 100;
     if (type == TYPE_BUG && attacker->ability == ABILITY_SWARM && attacker->hp <= (attacker->maxHP / 3))
         gBattleMovePower = (150 * gBattleMovePower) / 100;
+
+    if (attacker->ability == ABILITY_IRON_FIST && IsPunchingMove(move))
+        gBattleMovePower = (120 * gBattleMovePower) / 100;
+    if (attacker->ability == ABILITY_RECKLESS && move != MOVE_STRUGGLE
+     && (gBattleMoves[move].effect == EFFECT_RECOIL
+      || gBattleMoves[move].effect == EFFECT_DOUBLE_EDGE
+      || gBattleMoves[move].effect == EFFECT_RECOIL_IF_MISS))
+        gBattleMovePower = (120 * gBattleMovePower) / 100;
 
     // Self-destruct / Explosion cut defense in half
     if (gBattleMoves[gCurrentMove].effect == EFFECT_EXPLOSION)
@@ -3109,6 +3151,37 @@ u32 GetMonData3(struct Pokemon *mon, s32 field, u8 *data)
     return ret;
 }
 
+// A Pokemon stores its ball in 4 bits, which holds the item IDs up to the Premier Ball (12).
+// The balls after it are stored as 13 and 14.
+#define STORED_DUSK_BALL  13
+#define STORED_QUICK_BALL 14
+
+static u8 ItemIdToStoredBall(u8 itemId)
+{
+    switch (itemId)
+    {
+    case ITEM_DUSK_BALL:
+        return STORED_DUSK_BALL;
+    case ITEM_QUICK_BALL:
+        return STORED_QUICK_BALL;
+    default:
+        return itemId;
+    }
+}
+
+static u8 StoredBallToItemId(u8 storedBall)
+{
+    switch (storedBall)
+    {
+    case STORED_DUSK_BALL:
+        return ITEM_DUSK_BALL;
+    case STORED_QUICK_BALL:
+        return ITEM_QUICK_BALL;
+    default:
+        return storedBall;
+    }
+}
+
 u32 GetMonData2(struct Pokemon *mon, s32 field) __attribute__((alias("GetMonData3")));
 
 /* GameFreak called GetBoxMonData with either 2 or 3 arguments, for type
@@ -3298,7 +3371,7 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
         retVal = substruct3->metGame;
         break;
     case MON_DATA_POKEBALL:
-        retVal = substruct3->pokeball;
+        retVal = StoredBallToItemId(substruct3->pokeball);
         break;
     case MON_DATA_OT_GENDER:
         retVal = substruct3->otGender;
@@ -3702,7 +3775,7 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
         break;
     case MON_DATA_POKEBALL:
     {
-        u8 pokeball = *data;
+        u8 pokeball = ItemIdToStoredBall(*data);
         substruct3->pokeball = pokeball;
         break;
     }
@@ -6013,6 +6086,9 @@ static u16 GetBattleBGM(void)
         return MUS_RS_VS_TRAINER;
     if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
     {
+        if (gTrainerBattleOpponent_A == TRAINER_NICK_MT_SILVER)
+            return MUS_VS_CHAMPION;
+
         switch (gTrainers[gTrainerBattleOpponent_A].trainerClass)
         {
         case TRAINER_CLASS_CHAMPION:

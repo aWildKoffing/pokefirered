@@ -5,7 +5,7 @@
 #define WEATHER_SUNNY_CLOUDS       1   // unused
 #define WEATHER_SUNNY              2
 #define WEATHER_RAIN               3   // unused
-#define WEATHER_SNOW               4   // unused
+#define WEATHER_SNOW               4
 #define WEATHER_RAIN_THUNDERSTORM  5   // unused
 #define WEATHER_FOG_HORIZONTAL     6
 #define WEATHER_VOLCANIC_ASH       7   // unused
@@ -13,7 +13,7 @@
 #define WEATHER_FOG_DIAGONAL       9   // unused
 #define WEATHER_UNDERWATER         10  // unused
 #define WEATHER_SHADE              11
-#define WEATHER_DROUGHT            12  // unused and broken in overworld
+#define WEATHER_DROUGHT            12  // harsh sunlight, also in battle
 #define WEATHER_DOWNPOUR           13  // unused
 #define WEATHER_UNDERWATER_BUBBLES 14  // unused
 #define WEATHER_ABNORMAL           15  // unused

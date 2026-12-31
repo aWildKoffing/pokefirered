@@ -18,7 +18,7 @@ Format per entry:
 - Summary: Introduce recurring challenger characters — Brittany (fun rival), Jer (her younger brother), Nick (mysterious ex-champion, older brother to Jer/Brittany), Ben (competitive second rival), Yang — who reappear as challengers throughout the game.
 - Motivation: Deepen rivalry/narrative beyond the single canon rival; sets up post-game narrative hooks via Nick.
 - Status: In progress
-- Implementation notes: SL-2 is an early breadcrumb for Nick's arc. AW-5 tracks the work: Brittany (Viridian Forest), Nick (Cerulean), Ben (Mt Moon) and Yang (Route 19, after Koga) have first encounters. Yang then leaves for the Seafoam Islands. Jer is not yet implemented. Trainer-ID headroom is resolved by AW-10 (53 IDs free).
+- Implementation notes: SL-2 is an early breadcrumb for Nick's arc. AW-5 tracks the work: Brittany (Viridian Forest), Nick (Cerulean), Ben (Mt Moon) and Yang (Route 19, after Koga) have first encounters. Yang then leaves for the Seafoam Islands. Nick waits at the summit of Mt. Silver after the Elite Four (AW-27), for now; his lines do not explain his past. Jer is not yet implemented. Trainer-ID headroom is resolved by AW-10 (53 IDs free).
 - Added: 2026-09-11
 
 ## [SL-2] Viridian PC old man hints Nick is a former champion
@@ -38,6 +38,6 @@ Format per entry:
 ## [SL-4] The Karate Master leaves his Dojo
 - Summary: Beaten by Sabrina's Gym and then by the player, Karate Master Koichi can no longer bear the dishonor of his fallen Dojo. He takes the Hitmon the player did not choose and trains with it in solitude, deep in a cave. When the player finds and beats him again, he feels no dishonor, hands the Hitmon over, and leaves to start his training anew, with his belt left behind.
 - Motivation: Makes the second Hitmon obtainable through a strong late battle, and gives the Dojo's story an ending.
-- Status: Implemented (the cave is temporary: Mt. Silver or the reworked Cerulean Cave later)
-- Implementation notes: AW-25.
+- Status: Implemented (the cave is Mt. Silver Cave 3F, since 2026-12-31)
+- Implementation notes: data/scripts/karate_master.inc (AW-25, done and removed 2026-12-31).
 - Added: 2026-12-29

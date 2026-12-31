@@ -18,7 +18,7 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_POLICEMAN",
-      "x": 8,
+      "x": 9,
       "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -28,22 +28,30 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route22_NorthEntrance_EventScript_BoulderBadgeGuard",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MT_SILVER_GUARD",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_POLICEMAN",
+      "x": 1,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route22_NorthEntrance_EventScript_MtSilverGuard",
+      "flag": "0"
     }
   ],
   "warp_events": [
     {
-      "x": 7,
+      "x": 8,
       "y": 1,
       "elevation": 3,
       "dest_map": "MAP_ROUTE23",
       "dest_warp_id": "2"
-    },
-    {
-      "x": 6,
-      "y": 10,
-      "elevation": 3,
-      "dest_map": "MAP_ROUTE22",
-      "dest_warp_id": "0"
     },
     {
       "x": 7,
@@ -58,12 +66,26 @@
       "elevation": 3,
       "dest_map": "MAP_ROUTE22",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 9,
+      "y": 10,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE22",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "elevation": 3,
+      "dest_map": "MAP_ROUTE28",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [
     {
       "type": "trigger",
-      "x": 7,
+      "x": 8,
       "y": 2,
       "elevation": 3,
       "var": "VAR_MAP_SCENE_ROUTE23",

@@ -68,10 +68,15 @@ enum {
 // For the second argument of GetMoveTarget, when no target override is needed
 #define NO_TARGET_OVERRIDE 0
 
+// For the optional .nature of a trainer's Pokemon. Without it, the nature depends on the names of the trainer and the species.
+#define TRAINER_MON_NATURE(nature) ((nature) + 1)
+
 struct TrainerMonNoItemDefaultMoves
 {
     u16 iv;
     u8 lvl;
+    u8 nature:5;     // see TRAINER_MON_NATURE
+    u8 abilityNum:1; // 1 for the species' second ability
     u16 species;
 };
 
@@ -79,6 +84,8 @@ struct TrainerMonItemDefaultMoves
 {
     u16 iv;
     u8 lvl;
+    u8 nature:5;     // see TRAINER_MON_NATURE
+    u8 abilityNum:1; // 1 for the species' second ability
     u16 species;
     u16 heldItem;
 };
@@ -87,6 +94,8 @@ struct TrainerMonNoItemCustomMoves
 {
     u16 iv;
     u8 lvl;
+    u8 nature:5;     // see TRAINER_MON_NATURE
+    u8 abilityNum:1; // 1 for the species' second ability
     u16 species;
     u16 moves[MAX_MON_MOVES];
 };
@@ -95,6 +104,8 @@ struct TrainerMonItemCustomMoves
 {
     u16 iv;
     u8 lvl;
+    u8 nature:5;     // see TRAINER_MON_NATURE
+    u8 abilityNum:1; // 1 for the species' second ability
     u16 species;
     u16 heldItem;
     u16 moves[MAX_MON_MOVES];
@@ -239,6 +250,7 @@ struct SpecialStatus
     u8 faintedHasReplacement:1;
     u8 focusBanded:1;
     u8 infatuated:1;              // For Destiny Knot
+    u8 sturdied:1;                // focusBanded was set by Sturdy
     u8 field1[2];
     s32 dmg;
     s32 physicalDmg;

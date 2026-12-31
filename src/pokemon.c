@@ -1459,6 +1459,23 @@ const u8 gStatStageRatios[MAX_STAT_STAGE + 1][2] =
 
 static const u8 sText_GameFreak[] = _("ゲーフリ");
 
+// Moves that Iron Fist powers up
+static const u16 sPunchingMoves[] =
+{
+    MOVE_ICE_PUNCH,
+    MOVE_FIRE_PUNCH,
+    MOVE_THUNDER_PUNCH,
+    MOVE_MACH_PUNCH,
+    MOVE_FOCUS_PUNCH,
+    MOVE_DIZZY_PUNCH,
+    MOVE_DYNAMIC_PUNCH,
+    MOVE_MEGA_PUNCH,
+    MOVE_COMET_PUNCH,
+    MOVE_METEOR_MASH,
+    MOVE_SHADOW_PUNCH,
+    MOVE_SKY_UPPERCUT,
+};
+
 static const u8 sHoldEffectToType[][2] = 
 {
     {HOLD_EFFECT_BUG_POWER, TYPE_BUG},
@@ -2477,6 +2494,18 @@ static void DeleteFirstMoveAndGiveMoveToBoxMon(struct BoxPokemon *boxMon, u16 mo
 #define ShouldGetStatBadgeBoost(flag, battler)\
     (!(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_EREADER_TRAINER)) && FlagGet(flag) && GetBattlerSide(battler) == B_SIDE_PLAYER)
 
+static bool8 IsPunchingMove(u16 move)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sPunchingMoves); i++)
+    {
+        if (sPunchingMoves[i] == move)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *defender, u32 move, u16 sideStatus, u16 powerOverride, u8 typeOverride, u8 battlerIdAtk, u8 battlerIdDef)
 {
     u32 i;
@@ -2499,6 +2528,11 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
         type = gBattleMoves[move].type;
     else
         type = typeOverride & DYNAMIC_TYPE_MASK;
+
+    // Confusion damage, where the attacker is also the defender, is not boosted
+    if (attacker->ability == ABILITY_TECHNICIAN && gBattleMovePower <= 60
+     && move != MOVE_STRUGGLE && battlerIdAtk != battlerIdDef)
+        gBattleMovePower = (150 * gBattleMovePower) / 100;
 
     attack = attacker->attack;
     defense = defender->defense;
@@ -2607,6 +2641,14 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
         gBattleMovePower = (150 * gBattleMovePower) / 100;
     if (type == TYPE_BUG && attacker->ability == ABILITY_SWARM && attacker->hp <= (attacker->maxHP / 3))
         gBattleMovePower = (150 * gBattleMovePower) / 100;
+
+    if (attacker->ability == ABILITY_IRON_FIST && IsPunchingMove(move))
+        gBattleMovePower = (120 * gBattleMovePower) / 100;
+    if (attacker->ability == ABILITY_RECKLESS && move != MOVE_STRUGGLE
+     && (gBattleMoves[move].effect == EFFECT_RECOIL
+      || gBattleMoves[move].effect == EFFECT_DOUBLE_EDGE
+      || gBattleMoves[move].effect == EFFECT_RECOIL_IF_MISS))
+        gBattleMovePower = (120 * gBattleMovePower) / 100;
 
     // Self-destruct / Explosion cut defense in half
     if (gBattleMoves[gCurrentMove].effect == EFFECT_EXPLOSION)

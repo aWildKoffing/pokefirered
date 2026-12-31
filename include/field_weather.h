@@ -132,7 +132,6 @@ u8 GetSav1Weather(void);
 
 void DoCurrentWeather(void);
 void SetSavedWeatherFromCurrMapHeader(void);
-void SlightlyDarkenPalsInWeather(u16 *, u16 *, u32);
 void PlayRainStoppingSoundEffect(void);
 bool8 IsWeatherNotFadingIn(void);
 void SetWeatherScreenFadeOut(void);
@@ -157,6 +156,7 @@ void SetRainStrengthFromSoundEffect(u16 soundEffect);
 void WeatherShiftGammaIfPalStateIdle(s8 gammaIndex);
 void WeatherBeginGammaFade(u8 gammaIndex, u8 gammaTargetIndex, u8 gammaStepDelay);
 void ApplyWeatherGammaShiftToPal(u8 paletteIndex);
+void ApplyWeatherToAllPals(void);
 void StartWeather(void);
 void ResumePausedWeather(void);
 void FadeSelectedPals(u8 mode, s8 delay, u32 selectedPalettes);

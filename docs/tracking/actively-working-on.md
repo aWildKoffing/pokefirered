@@ -31,6 +31,7 @@ Format per entry:
   - Flareon from an Eevee caught at L14 and given a Fire Stone on the first visit to Celadon (L23) has no Fire attack: Ember was at 16, Flame Wheel comes at 36.
   - Wild Vulpix at L20 on Route 8 knows Tail Whip, Roar, Quick Attack and Will-O-Wisp. Ember (L1) has been pushed out, so it has no Fire attack until Flamethrower at 29.
   - So neither early Fire type could attack with Fire before Erika. Growlithe, met on Route 7 at L21, keeps Ember (read from the table, not caught).
+- Playtest notes from a Nuzlocke run to badge 5 (played, 2026-12-27 on 72ddfc776; run folder (local, gitignored) `playtests/2026-12-27-nuzlocke-2`): a Vulpix caught at L21 on Route 7 again had no Fire attack until Flamethrower at 29, so it was raised eight levels without one.
 - Second pass, all Kanto and Johto species (2026-12-30, commit d9e2612ed): 188 of 251 learnsets changed in src/data/pokemon/level_up_learnsets.h, using Gen 4 as a guide. Checked against Serebii's Gen 4 Pokédex on 2026-12-30: of 231 moves added to a species, 204 can be learned by it in Gen 4 (level-up, pre-evolution, TM, tutor or egg) and 27 cannot. The user reviewed the list on 2026-12-30: X-Scissor on Spinarak and Ariados became Bug Bite, Bubble Beam on Vaporeon was cut, and these 27 stay: Butterfree Air Slash; Clefairy and Clefable Body Slam and Hyper Voice; Farfetch'd Brave Bird; Doduo Magnitude; Dodrio Magnitude and Earthquake; Voltorb and Electrode Discharge; Exeggcute Extrasensory and Magical Leaf; Exeggutor Extrasensory; Flareon Flare Blitz; Chikorita and Bayleef Petal Dance; Sentret and Furret Body Slam; Togetic Air Slash; Dunsparce Body Slam; Sneasel Night Slash; Remoraid and Octillery Hydro Pump; Delibird Drill Peck; Mantine Air Slash; Phanpy Magnitude.
   - The playtest gaps above are filled for Ampharos (Shock Wave 28), Jumpluff (Mega Drain 28, Giga Drain 40), Houndoom (Flamethrower 35), Cubone (Bone Club 6), Flareon (Flame Wheel 27) and Vulpix (keeps Ember until Flamethrower at 26). Feraligatr's is shorter: Aqua Tail at 38. Treecko's line is untouched, as Hoenn is the second phase.
   - Rule for stone, held item and friendship evolutions: the evolved form learns a move at the same level as the pre-evolution or later. Evolving only teaches moves of exactly the current level (`MonTryLearningNewMove`, src/pokemon.c:2384), so an earlier level loses the move for good. Weak or replaced moves are left out on purpose, such as Growl and Take Down on the Eevee evolutions.
@@ -40,7 +41,7 @@ Format per entry:
   - Fixed on the way: Yawn was missing from the easy chat word list, because its length was not raised when X-Scissor was added.
   - Verified by script over all 251 species, wild encounters and trainers: the only wild Kanto and Johto species left without an attack are Abra, Ditto, Magikarp, Smeargle and Wobbuffet.
   - Verified in the emulator (rigged): all 14 moves deal the expected damage, animate and end the turn; recoil works; descriptions fit. Eevee with a Fire Stone at 26 learns Flame Wheel at 27, and Jigglypuff with a Moon Stone at 30 learns Body Slam at 34. Spinarak learns Bug Bite at 23 and Ariados at 24 (moved from 43 and 47 on 2026-12-31).
-- Side effect to watch: trainers without custom moves use these learnsets. Of their 845 species and level pairs, 178 have a best attack at least 20 power stronger or weaker than before, nearly all stronger, mostly from level 35 up.
+- Side effect to watch: trainers without custom moves use these learnsets. Of their 839 species and level pairs (with dev merged in on 2026-12-31), 176 have a best attack at least 20 power stronger or weaker than before, nearly all stronger, mostly from level 35 up.
 - Remaining: Balance playtest of the second pass, above all trainers from Koga on. Second phase: Hoenn species. PF-9 (TM learnsets) is still open; the new moves are not in any TM. Forretress has no strong same-type attack (Pin Missile, Flash Cannon with low Sp. Atk).
 - Last updated: 2026-12-31
 
@@ -71,12 +72,16 @@ Format per entry:
   - Champion (ace 63): won first try by both, at L56-61 (25 turns) and by L52-56 with two of its five already fainted (28 turns). He used Full Restore three times in a row on Alakazam at 2-8% HP.
 - Playtest: Nick (played, 2026-12-25 on b5e66a4f6, run folder (local, gitignored) `playtests/2026-12-25-c5-normal-treecko`): asked first, then battled with a Nidorino L24 in the lead. His Beldum L20 lost in 5 turns, and he gave the Scope Lens. One win; the loss gift was not seen in play. Brittany and Ben were beaten in the same game.
   - Cerulean, S.S. Anne and Pokémon Tower (played, 2026-12-25; run folder (local, gitignored) `playtests/2026-12-25-c5-normal-treecko`, Treecko player): each won first try, at party averages of L18, L25 and L34 against aces of L18, L24 and L33, with no, one and no faint.
+- Playtest: late canon rival in Hard Mode (played, 2026-12-27 on 72ddfc776; run folders (local, gitignored) `playtests/2026-12-27-hard-e4-1` and `-2`, two teams that differ in one member):
+  - Route 22, late: won first try by both, at L47-52 (14 turns) and L44-52 (20 turns).
+  - Champion: reached by one team, won first try at L54-59 (15 turns).
+- Playtest: Champion rematch (rigged, 2026-12-27 on 72ddfc776; `FLAG_SYS_CAN_LINK_WITH_RS`, HP and position set in memory, so nothing about difficulty): the Totodile player's rematch ran from the intro to the Hall of Fame, six Pokémon at L72-75. The Torchic player's started and showed all six of his Pokémon, but was not finished.
 - Remaining:
   - Jer has no trainer yet.
   - Yang says he may go to the Seafoam Islands. No encounter there exists.
-  - Canon rival variants for Pokémon Tower, Silph, Route 22 (late), Champion and Champion rematch were added in e84cfc3cf (BG-5). Difficulty of the Champion rematch is untested; Silph, Route 22 and the Champion are in the playtest below.
+  - Canon rival variants for Pokémon Tower, Silph, Route 22 (late), Champion and Champion rematch were added in e84cfc3cf (BG-5). Difficulty of the Champion rematch is untested (it needs the Sevii Islands story, data/maps/PokemonLeague_ChampionsRoom/scripts.inc:60); Silph, Route 22 and the Champion are in the playtest below.
   - Trainer-ID capacity is resolved by AW-10: 53 IDs are free (747-799).
-- Last updated: 2026-12-25
+- Last updated: 2026-12-27
 
 ## [AW-7] Early-game progression & content rebalance
 - Source: ad-hoc
@@ -121,8 +126,14 @@ Format per entry:
     - Party average minus trainers' ace: +0.8 on Route 9, +2.6 on Route 10, -0.4 in Rock Tunnel, +3.0 on Route 8, +1.7 to +2.5 on Routes 12-14, +0.8 on Route 15, +3.9 and +3.3 on Routes 16 and 17, +1.8 in the Fuchsia Gym.
     - Found in the Nuzlocke run (played, 2026-12-25, `playtests/2026-12-25-c6-nuzlocke-honest-2`): Lea and Jed on Route 16 (Rapidash and Ninetales L36, a double battle; L29 in the original game) stand on the way to the house with Fly and can be met before Erika, whose cap in Hard and Nuzlocke Mode is 31. They killed a L31 Fearow and a L22 Sandslash there. They stay as they are (user decision, 2026-12-25).
     - Wild levels: 478 wild Pokémon in the grass and caves of 32 maps, all inside the tables, including Routes 9 (5, L17-18), 12 (L28-32), 13 (L30-34) and 17 (22, L32-36), which had not been met before. Super Rod: Route 12 L28-32 (4), Route 13 L29-33 (3), Fuchsia L32-33 (2), all in range.
-- Remaining: Not met in play: the Good Rod, surfing on Route 12, in Fuchsia and in the Safari Zone, most of the Seafoam Islands, the Power Plant. Playtest the balance of the new Route 21 table. Sevii Islands 1-3 trainers average L36-38. Beyond Giovanni see BR-6.
-- Last updated: 2026-12-25
+  - Hard Mode, Blaine again after leaders stopped healing (played, 2026-12-27 on 72ddfc776; run folders (local, gitignored) `playtests/2026-12-27-hard-blaine-1` to `-4`): 3 wins in 7 tries at L46-50 without a Water type (first tries 1 of 4, second tries 2 of 3). While he healed it was 0 of 4. The teams are copies of saves, so a small sample.
+  - Hard Mode, Route 22 to the Champion (played, 2026-12-27 on 72ddfc776; run folders (local, gitignored) `playtests/2026-12-27-hard-e4-1` and `-2`): two teams that share Charizard, Marowak, Persian and Victreebel, with Golduck or Lapras as the fifth. First Hard Mode game taken to the Hall of Fame, at 29:36 of play time.
+    - Victory Road: 24 trainer battles, none lost.
+    - Won / tries: Lorelei 4 of 6 (both teams lost the first), Bruno 4 of 4, Agatha 4 of 4, Lance 1 of 4, Champion 1 of 1.
+    - First tries at L50-58. After losing to Lance both teams trained to L54 or more in Victory Road (133 and 148 wild battles, about 90 and 105 minutes of play time). One then beat him, the other lost again and was stopped there.
+  - Wild levels, the places not met before (played, 2026-12-27 on 72ddfc776; run folder (local, gitignored) `playtests/2026-12-27-coverage`): 122 wild Pokémon in 20 combinations of area and method, all inside the tables. Surfing on Routes 12, 19, 20 and 21 North, in Pallet, Fuchsia and the Safari Zone; Good Rod on Routes 12, 20 and 21 South, in Pallet, Fuchsia and the Safari Zone; Seafoam Islands 1F to B4F (caves); Route 21 North grass (L36-39); Power Plant (L30-38).
+- Remaining: Not met in play: surfing in the Seafoam Islands (B3F and B4F, behind the boulder puzzle) and in Cinnabar, Route 21 South grass. Playtest the balance of the new Route 21 table. Sevii Islands 1-3 trainers average L36-38. Beyond Giovanni see BR-6.
+- Last updated: 2026-12-27
 
 ## [AW-8] QoL batch
 - Source: ad-hoc
@@ -165,56 +176,6 @@ Format per entry:
 - Remaining:
   - Later battles for the second portraits of Nick and Ben.
 - Last updated: 2026-12-24
-
-## [AW-15] Nuzlocke Mode
-- Source: PF-7
-- Status: In progress (rules implemented and checked in the emulator; played to Erika, not to Koga)
-- Context (branch feature/nuzlocke-mode):
-  - Third option in the bedroom's mode menu (data/maps/PalletTown_PlayersHouse_2F/scripts.inc:46). It sets `FLAG_SYS_HARD_MODE` and `FLAG_SYS_NUZLOCKE_MODE` (include/constants/flags.h:1380), so every Hard Mode rule (AW-11) applies. The rules live in src/nuzlocke.c.
-  - In Hard Mode, and so here too, gym leaders, the Elite Four and the Champion no longer restore HP with items (user decision, 2026-12-25; `IsHealingBlockedForBoss`, src/battle_ai_switch_items.c:566, 4897451d3 and e0518be99). Leaders still use Full Heals, and all other trainers still heal. Verified in the emulator with HP set in memory, before and after the change: Giovanni, Bruno and the Champion in Hard Mode, Erika in this mode. The balance run below was played before it.
-  - The rules start with the Pokédex, because Oak hands out the first Poké Balls with it (`IsNuzlockeActive`, src/nuzlocke.c:16). Losing the lab battle, or fainting on Route 1 before that, has no lasting effect.
-  - One encounter per area (spec, user 2026-12-24). An area is the "met at" name on the summary screen (`GetCurrentRegionMapSectionId`), so grass, water, fishing and all floors under one name share it. The first wild Pokémon uses it up whether it is caught or not. A species already caught in the Pokédex only uses it up if it is caught again, which the player may choose to do (user decision, 2026-12-24; `NuzlockeRegisterCatch`, src/battle_script_commands.c). Shiny Pokémon can always be caught and never use up an area. Static Pokémon (Snorlax, the legendaries) follow the area rule like any other (user decision, 2026-12-24). Used areas are stored in 16 bytes of the save that were unused (`nuzlockeAreasUsed`, include/global.h:820), so the save layout is the same.
-  - In a used area, balls are refused, and not used up, from the bag (src/item_use.c:769) and in the Safari Zone (src/battle_main.c:3236). Tower ghosts don't count, because they can't be caught.
-  - Death is permanent. A Pokémon at 0 HP after a battle or from poison gets a flag in its own data (`isDead`, include/pokemon.h:115; 1 of 4 unused bits), which stays with it in the PC and the save. Pokémon Centers, Revives, Rare Candies and the PC leave it at 0 HP, and it can't be given in an in-game trade.
-  - Whiteout: the first living Pokémon found in the PC swaps places with the first party member (`NuzlockeReplaceLostParty`, src/nuzlocke.c:112). With none left, the run is over: the game erases the save, says so, and resets to the title screen (user decision, 2026-12-24; src/field_screen_effect.c:423). The whole cartridge save is erased, Hall of Fame included, before the message, so a reset can't prevent it. A run that was never saved erases nothing, because the save then belongs to another game (`gDifferentSaveFile`). The mode's description in the bedroom warns about it.
-  - Nick (Cerulean) and Yang (Route 19) heal the party after a loss in the other modes. Here such a loss is a normal whiteout, and they can be battled again.
-  - Experience stops at the next gym's level cap (user decision, 2026-12-25; `NuzlockeLimitExpGain`, src/nuzlocke.c:167). Before, a run could be locked out for good: the few Pokémon left passed the cap (AW-11), and nothing else could be raised.
-    - The cap is the lowest one among the leaders not beaten yet (`GetNextGymLevelCap`, src/field_specials.c:2653), so it follows the trainer data. There is none inside the gym of an unbeaten leader, or after the eighth badge.
-    - A gain that would pass the cap is cut to land on it. A Pokémon at the cap gets nothing and its share is lost, as at L100 (user decision). Rare Candies have no effect and are not used up. The Day Care stops at the cap too.
-    - The officials still check levels (user decision). Beating a later gym first can therefore still leave the party over the cap of an earlier one, such as Koga before Erika, and so can a wild Pokémon caught above it.
-    - Hard Mode is unchanged. There, no experience at the cap was rejected (AW-11).
-    - Verified in the emulator, with foe levels, candies and Day Care steps set in memory: a large gain cut to L13, nothing after that, a partner's share halved, normal experience in Pewter Gym up to L14, L20 as the next cap after Brock, candies below and at the cap, the Route 5 Day Care below the cap (stops at 31, Erika's) and above it (no gain), and Hard Mode without the stop.
-  - The playtest tool's `intro` takes `NUZLOCKE`, and its `heal` accepts dead Pokémon.
-  - Verified in the emulator, some cases with the flag, HP, poison or boxes set in memory: the menu and its text; a lost lab battle; encounters on Route 1 (first, second, duplicate, new species after a duplicate); on Route 15, running from a duplicate and catching one, and a shiny caught in a used and in an open area (made shiny in memory); in the Safari Zone, a refusal and a ball thrown at a duplicate; deaths from poison and in battle; healing at a Center; Revive, Rare Candy, Moon Stone and Super Potion on a dead Pokémon; PC deposit and withdrawal; save and reload; whiteout with and without Pokémon in the PC; the save erased at the end of a saved run, kept for a run that was never saved, and kept when the PC still has Pokémon; losing to Yang in this mode and in Hard Mode.
-- Playtest (2026-12-25, six runs; details in (local, gitignored) `playtests/2026-12-25-REPORT-nuzlocke.md`): none got past Mt. Moon, so Koga is untested. The rules themselves worked in normal play.
-- Playtest with the experience stop (2026-12-25 on 771676c14, three runs; details in (local, gitignored) `playtests/2026-12-25-REPORT-nuzlocke-2.md`):
-  - The stop works. In 987 battles nothing passed the cap outside a gym, and no run was refused at a gym for its levels. Brock was beaten in all three without a loss in the gym.
-  - None reached Koga: one ended at Ben (Mt. Moon), one after Misty, one at Lt. Surge with two badges. Each time, one strong and fast Pokémon killed the whole team (Porygon, Starmie, Raichu).
-  - After losing the main team, the PC fallback works but did not save a run: what is left is far below the next opponents, and most encounters are used.
-- Rechecked after merging dev 0889c6ec6 (AW-17), in the emulator with HP, poison and boxes set in memory: a new game with a colour in this mode; the end of a run with the save erased, and with the save kept for a run that was never saved; a whiteout with a full party of six and one Pokémon in the PC; 45 wild battles without experience for a Pokémon at the cap, while one below it grew.
-- Playtest, balance (played, 2026-12-25 on b5e66a4f6; run folder (local, gitignored) `playtests/2026-12-25-c6-nuzlocke-honest-2`): one new run, Treecko, no reloads, played until the last Pokémon died. It got three badges, one more than the best of the nine earlier runs, and ended after 28 hours of play time. One run, so a hint, not odds.
-  - Leaders: Brock (4 turns), Misty (6) and Lt. Surge (4) at the first try, nobody lost in those battles. Erika won in 25 turns; her last Pokémon had about 40% left. The rival won once on the S.S. Anne and lost the rematch.
-  - The answers were there for a prepared player: TM09 Bullet Seed from Mt. Moon for Misty; a Geodude from Mt. Moon with TM28 Dig, evolved to Graveler, for Lt. Surge.
-  - Losing the whole team was not the end. After the S.S. Anne only L7-15 were left in the PC. 264 wild battles, and 125 more for a Gyarados, brought them to L20-25; that team won the rematch and beat Lt. Surge. This differs from the three runs above. After Erika the same attempt failed: the team trained for it died to wild Pokémon.
-  - 20 Pokémon died: 8 against leaders and the rival, 6 against other trainers, 6 against wild Pokémon. A wild Pineco killed one at L22 and probably one at L27 (Route 6, L13-15; it learns Selfdestruct at L8).
-  - The experience stop held in all 1,976 battles outside gyms. Nobody was refused at a gate for a level.
-  - The Old Rod gave a Magikarp in Vermilion, on Route 12 and in Celadon. A species that was caught before may be caught again in each new area, so fishing keeps a losing run supplied. Two were raised to Gyarados.
-  - The end of the run works in normal play: the game reset to its intro, and the title screen then started a new game without offering a save.
-  - What went wrong through the tester or the tool, not the game: three encounters lost for lack of Poké Balls; a wrong `talk` opened the move menu, and the tool then played six turns against the rival by itself (fixed in 3ea20ef4a), which cost Pidgeotto; Magnitude (Geodude) and Wing Attack (Zubat) passed by; most deaths outside leader battles came with the autopilot. A careful player should get further.
-- Playtest, coverage (rigged, 2026-12-25 on b5e66a4f6; run folder (local, gitignored) `playtests/2026-12-25-c6-nuzlocke-coverage`, from `2026-12-25-nuzlocke-9-mudkip/before-VermilionGym` with memory edits and reloads; says nothing about difficulty). Everything worked as described above. "Open" and "closed" below are the game's own catch check, read from memory (`nuzlockeCatch`):
-  - Fishing and surfing: the first bite in Fuchsia was open and used the area up. After that a fishing and a surfing encounter there were closed.
-  - Static: Snorlax on Route 12 was open and used the route up; a surfing encounter there was then closed.
-  - Ghosts: a ghost on Pokémon Tower 3F (screenshot checked) did not use the Tower up. With the Silph Scope, a Misdreavus on the same floor did.
-  - Roaming: a Raikou on Route 15 was open in the unused area and closed in the used one. There a Poké Ball was refused with "You've already had your one encounter in this area" and stayed in the bag (screenshot checked).
-  - In-game trade (Route 11 gate): a dead Nidorino was refused as if it were the wrong species ("What?", screenshot checked) and stayed in the party; the same one alive was traded. The trade used up no area.
-  - Nick: a loss was a normal whiteout, the party stayed dead, a Pokémon came out of the PC, and he could be battled again.
-  - Four Island Day Care: a Butterfree at L24 with 60,000 steps set grew by exactly 1, to the cap of 25.
-  - Double battle (Route 8, Eli and Anne): a partner at the cap got no experience while the other one did; a Pokémon that fainted there stayed dead after a Center.
-- Remaining:
-  - Play past Erika, through Koga at least.
-  - Not handled: dead Pokémon can still use field moves (kept on purpose, so that nobody gets stuck without Surf), and can be left at the Day Care or traded by link. Gifts and trades are free. Pokémon at the Day Care don't count as left when a run ends, so the save is erased even if a living one is there (user decision, 2026-12-24); Eggs don't count either. A reset or power-off between the lost battle and the erasing (a few seconds) still avoids it. Mail held by the first party member is lost in the whiteout swap. Trainer Tower and link battles don't kill.
-  - Not tested: mail, Trainer Tower.
-- Last updated: 2026-12-25
 
 ## [AW-18] More playable characters
 - Source: PF-19
@@ -315,11 +276,86 @@ Format per entry:
 
 ## [AW-23] Locations for the new held items
 - Source: ad-hoc (user request, 2026-12-25), follow-up of AW-22
-- Status: In progress (planning; nothing implemented)
-- Context: the 32 held items of AW-22 cannot be obtained yet. The first plan is in [held-item-locations.md](held-item-locations.md): 7 items on wild Pokémon, 6 gifts, 8 as item balls or hidden items and 11 in a new counter in the Celadon Dept. Store. The strongest items come around Koga or later, shop prices are far above Platinum's because money was plentiful in the playtests, and Focus Sash is not sold.
+- Status: In progress (planning; only the Expert Belt is implemented, with AW-25)
+- Context: the 32 held items of AW-22 cannot be obtained yet. The first plan is in [held-item-locations.md](held-item-locations.md): 7 items on wild Pokémon, 5 gifts, 9 as item balls or hidden items and 11 in a new counter in the Celadon Dept. Store. The strongest items come around Koga or later, shop prices are far above Platinum's because money was plentiful in the playtests, and Focus Sash is not sold.
   - Based on every item ball, hidden item, Mart, gift and wild held item in the source at 0dad2bd1c, the money figures of the AW-14 playtest, and Platinum's wild holders.
 - Remaining:
   - User decisions, listed at the end of the plan: prices, Life Orb's place, number of Focus Sashes, Choice Band, Koga's daughter, the 50% slots, and whether PF-18 is done together with this.
   - Then implement in this order: wild holders, shop, item balls, gifts.
   - Playtest the balance from a save before Celadon.
 - Last updated: 2026-12-25
+
+## [AW-24] Make WEATHER_DROUGHT work as a harsh-sunlight map weather
+- Source: PF-17
+- Status: Needs testing (works in the emulator; waiting for the user's look)
+- Objective (from PF-17): any map set to `WEATHER_DROUGHT` looks bright and hot, with Emerald's pulsing brightness, and its battles start in harsh sunlight. Priority: Low. This is the proper fix for BG-2.
+- Context (branch claude/brave-kalam-5464d3, off dev 72ddfc776; commits 0fdfe4262 and 029e18305, PR https://github.com/aWildKoffing/pokefirered/pull/54):
+  - Colour tables: `sDroughtWeatherColors` (src/field_weather.c:131), six tables of 8 KiB, copied from pokeemerald's graphics/weather/drought/colors_0.bin to colors_5.bin. pokeemerald's loose graphics/weather/drought0.bin to drought5.bin are different files that its code does not use. ROM data grows by 48 KiB; EWRAM is unchanged (261,068 B).
+  - Filled in the parts FireRed left empty: the drought branch of `ApplyGammaShift` (src/field_weather.c:499), the lookup in `ApplyDroughtGammaShiftWithBlend` (:612) and `LoadDroughtWeatherPalette` (:927), whose empty body was the hang of BG-2.
+  - Cinnabar Gym is now `WEATHER_DROUGHT` (data/maps/CinnabarIsland_Gym/map.json:8, was `WEATHER_SUNNY`), so all its battles, Blaine's too, have permanent sun. Viridian Gym stays `WEATHER_NONE` (user decision, 2026-12-29: drought does not suit it).
+  - Out of scope, unchanged: the `StartDroughtWeatherBlend` flash (Groudon cutscene) and `WEATHER_SUNNY`.
+  - Verified in the emulator (rigged: HP, stats, moves, flags and position set in memory), with the palettes compared to the tables on every frame:
+    - Cinnabar Gym: entering by the door, leaving by the mat, the exit blocker, a quiz with its text and yes/no boxes, the Start menu, the bag and back, a trainer battle and back, and whiting out. No hang and no wrong colour, and every fade is smooth. The old code with the same map setting hangs.
+    - Battles open with "The sunlight is strong." Against the same battle on the old build: Water Gun about x0.5, Flamethrower about x1.5, Solar Beam in one turn, Chlorophyll moves first.
+    - With temporary ROM copies: Viridian Gym (entry, exit blocker) and Route 1 (outdoors, walking in grass, a wild battle in sun and fleeing).
+  - Quest log fix (user request, 2026-12-29). After CONTINUE, the end of the recap wrote untinted colours to the screen in every weather. `RestoreScreenAfterPlayback` (src/quest_log.c:1242) now fades the map's own colours back in and lets the weather tint them on each frame (`ApplyWeatherToAllPals`, src/field_weather.c:904). This replaces `SlightlyDarkenPalsInWeather`, which only came close for rain, snow and shade.
+    - Drought: the tint dropped out for up to about 35 frames, and the recap's banner lost its palette while sliding away.
+    - Sandstorm and clouds (Pewter Gym, Routes 4 and 6): their sprites kept the default weather palette until the next reload, so the sand turned blue. `LoadCustomWeatherSpritePalette` (src/field_weather.c:920) now also saves its palette for the end of the recap.
+    - Rain, thunder, downpour, snow and shade (Cerulean and Celadon Gym, Viridian Forest and others): the weather sprite palette stayed up to 6/31 off until the next reload.
+    - Verified in the emulator, on every frame and against the palettes after a normal reload, both skipping the recap and watching it: weathers 0 to 14 on Route 1 (temporary ROM copies), and Pewter, Cerulean, Celadon and Cinnabar Gym, Routes 4 and 6, Viridian Forest and Pokemon Tower 5F as they are. The old build failed in all of those except clear, sunny, both fogs, ash and both underwater weathers. Text boxes are untinted after a recap.
+  - Known fault (verified, no map is affected): a script that fades out and in without reloading the map tints it twice in drought, because `FadeScreen` keeps the tinted colours. Fix this before giving such a map drought. Viridian Gym has one, when Giovanni leaves (data/maps/ViridianCity_Gym/scripts.inc:10).
+- Remaining:
+  - Not tested: Blaine's own battle and the gym's difficulty with sun, real hardware, link play.
+- Last updated: 2026-12-29
+
+## [AW-25] Karate Master Koichi's rematch for the other Hitmon
+- Source: PF-11 (story: SL-4)
+- Status: Needs testing (works; the location is temporary, and the difficulty has not been played)
+- Context (commit 4bef9a6ba; the Expert Belt came after it): after the player takes a Hitmon in the Fighting Dojo, Koichi leaves with the other one. He can be found in a cave and challenged again, and gives that Hitmon and leaves when he loses. Verified facts, unless marked:
+  - Dojo (data/maps/SaffronCity_Dojo): once a Hitmon is received, Koichi speaks, then he and the other ball disappear in a fade. All three objects now use `FLAG_GOT_HITMON_FROM_DOJO` as their flag. `FLAG_HIDE_DOJO_HITMONLEE_BALL` became `FLAG_TOOK_HITMONLEE_FROM_DOJO`, which remembers the choice. Hideki and Mike mention that he left. The unreachable lines "Better not get greedy" and "Stay and train at karate with us" are gone.
+  - Rematch: everything is in data/scripts/karate_master.inc, and its header says how to move him to another map (two object events, one call in OnTransition). For testing he stands in Diglett's Cave B1F at (79,72), beside the Vermilion ladder.
+  - Teams (src/data/trainer_parties.h): Medicham L70, Machamp L70, and the other Hitmon at L72, all with a Black Belt and custom moves. `TRAINER_KOICHI_REMATCH_HITMONLEE` and `_HITMONCHAN` (747, 748); 51 trainer IDs are left. He uses no items, as Hard Mode bosses do not heal either.
+  - Reward: the Hitmon at L72 with the moves of its level (not his custom moves) and no item, to the party or the PC. If both are full he keeps it and offers it again without another battle.
+  - Expert Belt (user, 2026-12-30): after giving the Hitmon he says he will start his training over and no longer needs the belt, then leaves for good in a fade. An item ball with the belt is left on his tile. `FLAG_HIDE_KOICHI_EXPERT_BELT` (0x07F) hides the ball until then and after the pickup. HeartGold and SoulSilver have the belt at Mt. Silver (Serebii), so a post-game place fits.
+  - Saves from before this change work: he has left the Dojo, and the right Hitmon is offered.
+- Tested (rigged, 2026-12-29: warps, and Lapras's stats raised to win the rematch): both choices, nickname yes and no, reward to party and PC, all boxes full and then one slot free, declining, losing, not in the cave before the Dojo is done, and a save made with the old build. On 2026-12-30: after the reward he is gone and the ball is on his tile, with and without a nickname, and still after leaving and returning; the belt can be taken once; with all boxes full he stays until he can give the Hitmon; a save whose rematch was won before the belt was added also gets the ball.
+- Not tested: picking up the belt with a full bag (it uses the shared item ball script).
+- One rematch with the autopilot and a Hard Mode Champion party (L54-59, not rigged apart from the warp) was lost to Medicham alone. That is one battle, not a balance result.
+- Remaining:
+  - Move him to Mt. Silver (PF-1) or the reworked Cerulean Cave once one of them exists (user, 2026-12-29).
+  - Play the rematch with a party of the level expected there, then settle his levels and the level of the gift.
+- Last updated: 2026-12-30
+
+## [AW-26] Review/tweak/add abilities
+- Source: PF-13
+- Status: Needs testing (balance playtest)
+- Objective (from PF-13): Audit current abilities, tweak as needed, add new ones. Priority: Med.
+- Context (branch claude/friendly-wiles-05531a, commit 00437857a, off dev 5b41c92c0; dev 68c047377 merged in on 2026-12-31; PR https://github.com/aWildKoffing/pokefirered/pull/56). The review, with what was left out and why, is in [ability-review.md](ability-review.md).
+  - Decisions: hidden abilities are not added (user, 2026-12-30). Which abilities to add was left to Claude: 11 from Gen 4, as the second ability of 26 species whose own were mostly weak. Seven relatives have their ability in both slots, so that no evolution ends without one.
+  - Damage: Technician, Iron Fist and Reckless (src/pokemon.c:2533, :2645), Super Luck and Sniper (src/battle_script_commands.c:1226, :1268), Adaptability, Scrappy, Filter, Solid Rock and Tinted Lens (:1336-1370).
+  - Sturdy also survives any hit from full HP with 1 HP, as in Gen 5 (user, 2026-12-30): `CheckFocusItem` (src/battle_script_commands.c:1672). It acts before a Focus Sash, which is then kept, and only stops the first hit of a multi-hit move. 17 species, also for trainers whose first ability it is.
+  - Magic Guard: end of turn, Rough Skin, Black Sludge and Sticky Barb (src/battle_util.c:798-891, :2007, :2686, :2951), Life Orb, Spikes, sandstorm and hail (src/battle_script_commands.c:4550, :5216, :7528), recoil, crash and Liquid Ooze (data/battle_scripts_1.s). The enemy AI does not poison, burn or seed such a target (data/battle_ai_scripts.s).
+  - Raised to Platinum's values: Rough Skin 1/16 to 1/8, Effect Spore 10% to 30% (src/battle_util.c:2002, :2018).
+  - Pokemon in existing saves keep their ability. New ones of these species have the new one half of the time.
+  - Story trainers' Pokemon have the first ability by default, because their personality value is always even (src/battle_main.c). The user wanted some to have the new ones, and a nature override like the one for moves (2026-12-30). Entries in src/data/trainer_parties.h now take two optional fields, in all four party formats: `.abilityNum = 1` for the second ability and `.nature = TRAINER_MON_NATURE(NATURE_X)` (include/battle.h:72, `ApplyTrainerMonOverrides` in src/battle_main.c:1541). They use a byte that was padding, so the entries are not larger.
+  - `.abilityNum = 1` is set on 16 Pokemon of bosses from the Rocket Hideout on, chosen by Claude where it suits their moves: Giovanni's Persian and Kangaskhan (Hideout and Silph Co.), Koichi's Hitmonlee and Hitmonchan, Koga's Venomoth, Yang's Scizor, Sabrina's Mr. Mime, Bruno's Onix, Hitmonchan and Hitmonlee, and in the rematches Bruno's Steelix (both) and Hitmonchan and Lance's Kingdra. Left alone: Brock's Onix and Lt. Surge's Magnemite (Sturdy would mostly punish players who brought the right type) and the Eevee of Brittany's first battle.
+  - Natures for all gym leaders except Misty, the Elite Four and the Champion, rematches and starter variants included (987cb6840; asked for by the user 2026-12-31, chosen by Claude): 178 entries in 33 parties. Misty had them too, until the playtest below (fadfdb374, user decision 2026-12-31): her three Pokemon are back to the natures that follow from the names, Starmie Careful. Before, they followed from the names, and many were bad (Bruno's Machamp Timid). Rules: never lower a stat that its attacks use, Speed for fast ones, power for slow ones, and Speed is only lowered at base 61 or less. The physical or special split is per move here. Three exceptions, where the move is weak filler: Tauros's Fire Blast, Onix's Dragon Breath (Bruno) and Espeon's Quick Attack. Brock's two got the defensive Impish.
+  - Other trainers (rivals, Giovanni in the Hideout and Silph Co., Koichi, Yang and the other challengers, admins) have no nature set. The Hitmons of Koichi's rematch (AW-25) also have no `.abilityNum`, unlike those of his first battle.
+- Verified in the emulator (rigged: moves, types, abilities, items, HP and status set in memory): each ability against the same turn without it, including cases where it must do nothing; all sources of damage that Magic Guard stops, and that attacks and Struggle still hurt; Spikes with a Clefairy of either ability; names and descriptions on the summary screen. 200 random turns with old abilities against the build before: 193 the same. The other 7 were recoil, crash or Liquid Ooze moves, where one more ability check in the script shifts the random numbers; the damage ranges are the same. The ability tests and the 200 turns were repeated after the changes to Sturdy and the trainers, with the same results; the Spikes test was not.
+- Verified in the emulator (rigged), Sturdy: from full HP and below it, single hits, Double Kick, fixed damage, Self-Destruct, recoil moves, False Swipe, Endure, Horn Drill, with and without a Focus Sash, for both sides, and its description on the summary screen.
+- Verified in the emulator (rigged: a trainer's party copied over Koga's in the ROM), overrides: all 25 natures in each of the four party formats, with both abilities; gender, level, moves and items unchanged. The 16 Pokemon above get their ability and keep their old nature and stats. In the ROM, no other trainer's party changed.
+- Verified in the emulator (same rigged setup), natures: the 109 Pokemon in the 22 parties of the leaders, Elite Four and Champion (Kanto starters) had the chosen nature, with the same gender, ability, level, moves, items and HP as before. After the change to Misty, her party in battle is the same as before the natures. The 12 Johto and Hoenn starter parties of the Champion were checked in the ROM only.
+- Playtest of the boss natures in Hard Mode (played from older saves, 2026-12-31; run folder (local, gitignored) `playtests/2026-12-31-boss-natures`): the same teams and strategy against this build and the one just before the natures, with the build hidden until each boss was finished. Won / tries, new and old natures:
+  - Misty, Oddish or Bellsprout L19-20 and one partner: 6 of 15 and 10 of 15. With Flaaffy L19, Meowth and Bellsprout: 3 of 6 and 3 of 6; Flaaffy fainted every time and Bellsprout finished all six wins, because Misty switches Wooper in against Electric moves and Starmie beats Flaaffy. With an L18 Oddish without a strong Grass attack: 1 of 2 and 0 of 2. Small sample, not proven (p = 0.45).
+  - Blaine: 3 of 4 and 2 of 4. Lance: 1 of 4 and 1 of 4. No sign that they got harder. The Blaine battles were without the harsh sunlight that his gym has since AW-24.
+  - Lowering Starmie's `.iv` does nothing useful: 40 is only 4 IVs. Rigged check at L21, `.iv` 40 against 0: Sp. Atk 47 and 47, Speed 59 and 58, HP 57 and 56. Her nature matters more: Sp. Atk 42 with the old one (Careful), 47 with the one tested (Timid).
+- Verified after merging dev (2026-12-31): it builds, the parties in the ROM have the same 106 changed entries as before the merge (of the first 747 trainers, so without Koichi's rematch), and in the emulator (rigged: flags, warps, HP) Blaine's Magmar is Hasty and his battle has permanent sun, and Koichi's rematch runs to its end.
+- Remaining:
+  - The user wants properly levelled counters (Flaaffy, Bellsprout, Oddish) to do well against Misty (2026-12-31). Flaaffy does not, with either set of natures. Idea, not decided: a weaker move than Water Pulse on Starmie.
+  - Not tested: double and link battles, the AI against Magic Guard, a real evolution of an Eevee or Tyrogue with the second ability, balance in a played run (also of the 16 boss Pokemon and Sturdy). The AI does not know that Sturdy survives a hit from full HP, nor does it for a Focus Sash.
+  - Numel, Camerupt, Absol and Illumise cannot be obtained yet (see BR-4).
+  - Blaine with his new natures and the sun together (AW-24) is not playtested: his Fire moves are now about 1.5 times as strong, and Water moves half.
+  - The other bosses with their natures are not playtested, Koga and Lorelei first (they took the most tries after these three, see AW-7).
+  - User decision: natures for rivals, challengers and admins, and the second ability for the Hitmons of Koichi's rematch.
+  - Decided 2026-12-30 (user): no Drizzle for Pelipper and no Drought for Torkoal.
+- Last updated: 2026-12-31

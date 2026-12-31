@@ -669,3 +669,63 @@ SevenIsland_SevaultCanyon_House_EventScript_ItemLuckyPunch::
 SilphCo_4F_EventScript_ItemTM41::
 	finditem ITEM_TM41
 	end
+
+MtMoon_B3F_EventScript_ItemMoonStone::
+	finditem ITEM_MOON_STONE
+	end
+
+MtMoon_B3F_EventScript_ItemMaxEther::
+	finditem ITEM_MAX_ETHER
+	end
+
+MtMoon_B3F_EventScript_ItemRareCandy::
+	finditem ITEM_RARE_CANDY
+	end
+
+CeruleanCave_Tunnel_EventScript_ItemFullRestore::
+	finditem ITEM_FULL_RESTORE
+	end
+
+CeruleanCave_Tunnel_EventScript_ItemBigPearl::
+	finditem ITEM_BIG_PEARL
+	end
+
+CeruleanCave_Tunnel_EventScript_ItemPPUp::
+	finditem ITEM_PP_UP
+	end
+
+CeruleanCave_B2F_EventScript_ItemMaxRevive::
+	finditem ITEM_MAX_REVIVE
+	end
+
+CeruleanCave_B2F_EventScript_ItemUltraBall::
+	finditem ITEM_ULTRA_BALL
+	end
+
+CeruleanCave_B2F_EventScript_ItemNugget::
+	finditem ITEM_NUGGET
+	end
+
+CeruleanCave_B2F_EventScript_ItemMaxPotion::
+	finditem ITEM_MAX_POTION
+	end
+
+CeruleanCave_B3F_EventScript_ItemMaxElixir::
+	finditem ITEM_MAX_ELIXIR
+	end
+
+CeruleanCave_B3F_EventScript_ItemPPUp::
+	finditem ITEM_PP_UP
+	end
+
+CeruleanCave_B3F_EventScript_ItemFullRestore::
+	finditem ITEM_FULL_RESTORE
+	end
+
+CeruleanCave_B4F_EventScript_ItemPPMax::
+	finditem ITEM_PP_MAX
+	end
+
+CeruleanCave_B4F_EventScript_ItemMaxRevive::
+	finditem ITEM_MAX_REVIVE
+	end

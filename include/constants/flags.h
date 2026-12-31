@@ -547,21 +547,21 @@
 #define FLAG_0x20D               0x20D
 #define FLAG_0x20E               0x20E
 #define FLAG_0x20F               0x20F
-#define FLAG_0x210               0x210
-#define FLAG_0x211               0x211
-#define FLAG_0x212               0x212
-#define FLAG_0x213               0x213
-#define FLAG_0x214               0x214
-#define FLAG_0x215               0x215
-#define FLAG_0x216               0x216
-#define FLAG_0x217               0x217
-#define FLAG_0x218               0x218
-#define FLAG_0x219               0x219
-#define FLAG_0x21A               0x21A
-#define FLAG_0x21B               0x21B
-#define FLAG_0x21C               0x21C
-#define FLAG_0x21D               0x21D
-#define FLAG_0x21E               0x21E
+#define FLAG_HIDE_MT_MOON_B3F_MOON_STONE                        0x210
+#define FLAG_HIDE_MT_MOON_B3F_MAX_ETHER                         0x211
+#define FLAG_HIDE_MT_MOON_B3F_RARE_CANDY                        0x212
+#define FLAG_HIDE_CERULEAN_CAVE_TUNNEL_FULL_RESTORE             0x213
+#define FLAG_HIDE_CERULEAN_CAVE_TUNNEL_BIG_PEARL                0x214
+#define FLAG_HIDE_CERULEAN_CAVE_TUNNEL_PP_UP                    0x215
+#define FLAG_HIDE_CERULEAN_CAVE_B2F_MAX_REVIVE                  0x216
+#define FLAG_HIDE_CERULEAN_CAVE_B2F_ULTRA_BALL                  0x217
+#define FLAG_HIDE_CERULEAN_CAVE_B2F_NUGGET                      0x218
+#define FLAG_HIDE_CERULEAN_CAVE_B2F_MAX_POTION                  0x219
+#define FLAG_HIDE_CERULEAN_CAVE_B3F_MAX_ELIXIR                  0x21A
+#define FLAG_HIDE_CERULEAN_CAVE_B3F_PP_UP                       0x21B
+#define FLAG_HIDE_CERULEAN_CAVE_B3F_FULL_RESTORE                0x21C
+#define FLAG_HIDE_CERULEAN_CAVE_B4F_PP_MAX                      0x21D
+#define FLAG_HIDE_CERULEAN_CAVE_B4F_MAX_REVIVE                  0x21E
 #define FLAG_0x21F               0x21F
 #define FLAG_0x220               0x220
 #define FLAG_0x221               0x221
@@ -1069,11 +1069,11 @@
 #define FLAG_HIDDEN_ITEM_VICTORY_ROAD_1F_ULTRA_BALL                        (FLAG_HIDDEN_ITEMS_START +  37)
 #define FLAG_HIDDEN_ITEM_VICTORY_ROAD_1F_FULL_RESTORE                      (FLAG_HIDDEN_ITEMS_START +  38)
 #define FLAG_HIDDEN_ITEM_CERULEAN_CAVE_1F_ULTRA_BALL                       (FLAG_HIDDEN_ITEMS_START +  39)
-#define FLAG_HIDDEN_ITEM_UNUSED_0x28                                       (FLAG_HIDDEN_ITEMS_START +  40)
+#define FLAG_HIDDEN_ITEM_CERULEAN_CAVE_TUNNEL_STAR_PIECE                   (FLAG_HIDDEN_ITEMS_START +  40)
 #define FLAG_HIDDEN_ITEM_ROUTE11_ESCAPE_ROPE                               (FLAG_HIDDEN_ITEMS_START +  41)
 #define FLAG_HIDDEN_ITEM_ROUTE12_HYPER_POTION                              (FLAG_HIDDEN_ITEMS_START +  42)
-#define FLAG_HIDDEN_ITEM_UNUSED_0x2B                                       (FLAG_HIDDEN_ITEMS_START +  43)
-#define FLAG_HIDDEN_ITEM_UNUSED_0x2C                                       (FLAG_HIDDEN_ITEMS_START +  44)
+#define FLAG_HIDDEN_ITEM_CERULEAN_CAVE_B2F_MAX_ELIXIR                      (FLAG_HIDDEN_ITEMS_START +  43)
+#define FLAG_HIDDEN_ITEM_CERULEAN_CAVE_B4F_RARE_CANDY                      (FLAG_HIDDEN_ITEMS_START +  44)
 #define FLAG_HIDDEN_ITEM_UNUSED_0x2D                                       (FLAG_HIDDEN_ITEMS_START +  45)
 #define FLAG_HIDDEN_ITEM_UNUSED_0x2E                                       (FLAG_HIDDEN_ITEMS_START +  46)
 #define FLAG_HIDDEN_ITEM_CELADON_CITY_PP_UP                                (FLAG_HIDDEN_ITEMS_START +  47)

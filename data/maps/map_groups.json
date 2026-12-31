@@ -42,7 +42,8 @@
     "gMapGroup_IndoorFiveIslandRoute",
     "gMapGroup_IndoorTwoIslandRoute",
     "gMapGroup_IndoorSixIslandRoute",
-    "gMapGroup_IndoorSevenIslandRoute"
+    "gMapGroup_IndoorSevenIslandRoute",
+    "gMapGroup_CeruleanCaveDepths"
   ],
   "gMapGroup_Link": [
     "BattleColosseum_2P",
@@ -554,5 +555,12 @@
   ],
   "gMapGroup_IndoorSevenIslandRoute": [
     "SevenIsland_SevaultCanyon_House"
+  ],
+  "gMapGroup_CeruleanCaveDepths": [
+    "MtMoon_B3F",
+    "CeruleanCave_Tunnel",
+    "CeruleanCave_B2F",
+    "CeruleanCave_B3F",
+    "CeruleanCave_B4F"
   ]
 }

@@ -1536,6 +1536,18 @@ static void SpriteCB_UnusedDebugSprite_Step(struct Sprite *sprite)
     }
 }
 
+// Applies the optional nature and ability of a trainer's Pokemon, and keeps the rest.
+// The low byte decides the gender, so only its ability bit is changed.
+static u32 ApplyTrainerMonOverrides(u32 personality, u8 nature, u8 abilityNum)
+{
+    u8 newNature = nature != 0 ? nature - 1 : personality % NUM_NATURES;
+
+    personality |= abilityNum;
+    while (personality % NUM_NATURES != newNature)
+        personality += 0x100;
+    return personality;
+}
+
 static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 {
     u32 nameHash = 0;
@@ -1576,6 +1588,7 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
                     nameHash += gSpeciesNames[partyData[i].species][j];
 
                 personalityValue += nameHash << 8;
+                personalityValue = ApplyTrainerMonOverrides(personalityValue, partyData[i].nature, partyData[i].abilityNum);
                 fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
                 CreateMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
                 break;
@@ -1588,6 +1601,7 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
                     nameHash += gSpeciesNames[partyData[i].species][j];
 
                 personalityValue += nameHash << 8;
+                personalityValue = ApplyTrainerMonOverrides(personalityValue, partyData[i].nature, partyData[i].abilityNum);
                 fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
                 CreateMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
 
@@ -1606,6 +1620,7 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
                     nameHash += gSpeciesNames[partyData[i].species][j];
 
                 personalityValue += nameHash << 8;
+                personalityValue = ApplyTrainerMonOverrides(personalityValue, partyData[i].nature, partyData[i].abilityNum);
                 fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
                 CreateMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
 
@@ -1620,6 +1635,7 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
                     nameHash += gSpeciesNames[partyData[i].species][j];
 
                 personalityValue += nameHash << 8;
+                personalityValue = ApplyTrainerMonOverrides(personalityValue, partyData[i].nature, partyData[i].abilityNum);
                 fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
                 CreateMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
                 SetMonData(&party[i], MON_DATA_HELD_ITEM, &partyData[i].heldItem);

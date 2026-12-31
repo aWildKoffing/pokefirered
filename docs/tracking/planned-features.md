@@ -37,12 +37,6 @@ Format per entry:
 - Dependencies: Overworld sprite/animation system
 - Added: 2026-09-11
 
-## [PF-13] Review/tweak/add abilities
-- Objective: Audit current abilities, tweak as needed, add new ones.
-- Priority: Med
-- Dependencies: None
-- Added: 2026-09-11
-
 ## [PF-18] Make held evolution items obtainable before the post-game
 - Objective: Let players find the items that BG-10 made usable (Metal Coat, Dragon Scale, Up-Grade, King's Rock) during the main story, from sources that fit each item.
 - Priority: Med

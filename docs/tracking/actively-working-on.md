@@ -39,10 +39,10 @@ Format per entry:
   - Moves from the first pass that were replaced: Poison Tail (Nidoqueen, Nidoking, Qwilfish), Mud Shot (Doduo, Dodrio), Dragon Breath (Gyarados), Poison Fang (Gligar), Air Cutter (Farfetch'd), Water Pulse (Mantine), Spark (Magnemite, Magneton).
   - Fixed on the way: Yawn was missing from the easy chat word list, because its length was not raised when X-Scissor was added.
   - Verified by script over all 251 species, wild encounters and trainers: the only wild Kanto and Johto species left without an attack are Abra, Ditto, Magikarp, Smeargle and Wobbuffet.
-  - Verified in the emulator (rigged): all 14 moves deal the expected damage, animate and end the turn; recoil works; descriptions fit. Eevee with a Fire Stone at 26 learns Flame Wheel at 27, and Jigglypuff with a Moon Stone at 30 learns Body Slam at 34. Spinarak learns Bug Bite at 43 and Ariados at 47.
-- Side effect to watch: trainers without custom moves use these learnsets. Of their 845 species and level pairs, 177 have a best attack at least 20 power stronger or weaker than before, nearly all stronger, mostly from level 35 up.
+  - Verified in the emulator (rigged): all 14 moves deal the expected damage, animate and end the turn; recoil works; descriptions fit. Eevee with a Fire Stone at 26 learns Flame Wheel at 27, and Jigglypuff with a Moon Stone at 30 learns Body Slam at 34. Spinarak learns Bug Bite at 23 and Ariados at 24 (moved from 43 and 47 on 2026-12-31).
+- Side effect to watch: trainers without custom moves use these learnsets. Of their 845 species and level pairs, 178 have a best attack at least 20 power stronger or weaker than before, nearly all stronger, mostly from level 35 up.
 - Remaining: Balance playtest of the second pass, above all trainers from Koga on. Second phase: Hoenn species. PF-9 (TM learnsets) is still open; the new moves are not in any TM. Forretress has no strong same-type attack (Pin Missile, Flash Cannon with low Sp. Atk).
-- Last updated: 2026-12-30
+- Last updated: 2026-12-31
 
 ## [AW-5] Rival cast: first appearances + canon rival rework
 - Source: SL-1

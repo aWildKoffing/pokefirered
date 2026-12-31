@@ -18,6 +18,7 @@
 #include "overworld.h"
 #include "party_menu.h"
 #include "trainer_pokemon_sprites.h"
+#include "field_player_avatar.h"
 #include "field_specials.h"
 #include "battle.h"
 #include "battle_message.h"
@@ -9769,7 +9770,9 @@ static void Cmd_handleballthrow(void)
                     ballMultiplier = 10;
                 break;
             case ITEM_DIVE_BALL:
-                if (GetCurrentMapType() == MAP_TYPE_UNDERWATER)
+                if (GetCurrentMapType() == MAP_TYPE_UNDERWATER
+                 || TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING)
+                 || gIsFishingEncounter)
                     ballMultiplier = 35;
                 else
                     ballMultiplier = 10;

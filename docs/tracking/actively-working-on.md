@@ -364,7 +364,8 @@ Format per entry:
     - Outside: 7 tiles wide with three rows of windows (others are 5 wide with one), from General's own building tiles. 15 metatiles were added at the end of `sevii_islands_123` (0x39D-0x3AB).
     - 1F (21x12): the nurse, at (11,2), so `SetWhiteoutRespawnWarpAndHealerNpc` (src/heal_location.c) has a case for this map. 2F (17x14): the healing clerk (Full Restore, Max Potion, Revive, Elixir, Max Repel) and the ball clerk (Ultra, Dusk, Quick, Timer, Dive, Premier, Luxury). 3F: the usual link counters, with the layout and scripts of every other Center's 2F.
     - No Oil, because no floor here is dark (the user wanted it only then, 2026-12-31).
-    - The Dive Ball has no bonus anywhere in this game: it asks for `MAP_TYPE_UNDERWATER` (src/battle_script_commands.c), and no map has it. In Gen 4 it also works on Pokémon met by surfing or fishing.
+    - The Dive Ball now has x3.5 on Pokémon met by surfing or fishing, as in Gen 4 (user, 2026-12-31). Before, it only worked on maps of type `MAP_TYPE_UNDERWATER`, and there are none. `gIsFishingEncounter` (src/battle_setup.c) is cleared at the start of every battle and set by `FishingWildEncounter`. The description says so too.
+      - Verified in the game (rigged, foes at 1 HP): surfing 9 of 9 caught, fishing 8 of 9, on land 3 of 9. In a land battle right after a fishing battle the flag is clear.
     - Selling Escape Ropes was dropped by the user, and with it an exception that led them to the foot of the mountain. They lead to the last door outdoors, as everywhere.
     - A save made inside an older version of the Center (only in this branch) keeps its old walls until the map is reloaded, and the test tool found no way out. Leave the Center before updating.
     - Verified in the game (rigged): both escalators up and down, both clerks, the link attendant and her first-visit tutorial, healing, respawn after a loss, the exit.

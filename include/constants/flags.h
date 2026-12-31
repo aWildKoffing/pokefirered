@@ -109,8 +109,8 @@
 #define FLAG_HIDE_ZAPDOS                                   0x05D
 #define FLAG_HIDE_TOWER_ROCKET_1                           0x05E
 #define FLAG_HIDE_CELADON_ROCKETS                          0x05F
-#define FLAG_HIDE_DOJO_HITMONLEE_BALL                      0x060
-#define FLAG_HIDE_DOJO_HITMONCHAN_BALL                     0x061
+#define FLAG_TOOK_HITMONLEE_FROM_DOJO                      0x060 // If unset, the player took Hitmonchan (see FLAG_GOT_HITMON_FROM_DOJO)
+#define FLAG_0x061                                         0x061 // Was FLAG_HIDE_DOJO_HITMONCHAN_BALL, so it can be set in older saves
 #define FLAG_HIDE_CINNABAR_BILL                            0x062
 #define FLAG_HIDE_UNION_ROOM_PLAYER_1                      0x063
 #define FLAG_HIDE_UNION_ROOM_PLAYER_2                      0x064
@@ -140,7 +140,7 @@
 #define FLAG_HIDE_TWO_ISLAND_BEAUTY                        0x07C
 #define FLAG_HIDE_TWO_ISLAND_SUPER_NERD                    0x07D
 #define FLAG_HIDE_THREE_ISLAND_ANTIBIKERS                  0x07E
-#define FLAG_0x07F                                         0x07F
+#define FLAG_HIDE_KOICHI_EXPERT_BELT                       0x07F
 #define FLAG_HIDE_ROUTE_16_SNORLAX                         0x080
 #define FLAG_HIDE_MEWTWO                                   0x081
 #define FLAG_HIDE_ARTICUNO                                 0x082
@@ -655,7 +655,7 @@
 #define FLAG_DID_SEELOR_TRADE                            0x276
 #define FLAG_0x277                                       0x277
 #define FLAG_GOT_HITMON_FROM_DOJO                        0x278
-#define FLAG_0x279                                       0x279
+#define FLAG_GOT_HITMON_FROM_KOICHI_REMATCH              0x279
 #define FLAG_SILPH_2F_DOOR_1                             0x27A
 #define FLAG_SILPH_2F_DOOR_2                             0x27B
 #define FLAG_SILPH_3F_DOOR_1                             0x27C

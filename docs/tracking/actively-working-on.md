@@ -266,14 +266,32 @@ Format per entry:
 
 ## [AW-23] Locations for the new held items
 - Source: ad-hoc (user request, 2026-12-25), follow-up of AW-22
-- Status: In progress (planning; nothing implemented)
-- Context: the 32 held items of AW-22 cannot be obtained yet. The first plan is in [held-item-locations.md](held-item-locations.md): 7 items on wild Pokémon, 6 gifts, 8 as item balls or hidden items and 11 in a new counter in the Celadon Dept. Store. The strongest items come around Koga or later, shop prices are far above Platinum's because money was plentiful in the playtests, and Focus Sash is not sold.
+- Status: In progress (planning; only the Expert Belt is implemented, with AW-25)
+- Context: the 32 held items of AW-22 cannot be obtained yet. The first plan is in [held-item-locations.md](held-item-locations.md): 7 items on wild Pokémon, 5 gifts, 9 as item balls or hidden items and 11 in a new counter in the Celadon Dept. Store. The strongest items come around Koga or later, shop prices are far above Platinum's because money was plentiful in the playtests, and Focus Sash is not sold.
   - Based on every item ball, hidden item, Mart, gift and wild held item in the source at 0dad2bd1c, the money figures of the AW-14 playtest, and Platinum's wild holders.
 - Remaining:
   - User decisions, listed at the end of the plan: prices, Life Orb's place, number of Focus Sashes, Choice Band, Koga's daughter, the 50% slots, and whether PF-18 is done together with this.
   - Then implement in this order: wild holders, shop, item balls, gifts.
   - Playtest the balance from a save before Celadon.
 - Last updated: 2026-12-25
+
+## [AW-25] Karate Master Koichi's rematch for the other Hitmon
+- Source: PF-11 (story: SL-4)
+- Status: Needs testing (works; the location is temporary, and the difficulty has not been played)
+- Context (commit 4bef9a6ba; the Expert Belt came after it): after the player takes a Hitmon in the Fighting Dojo, Koichi leaves with the other one. He can be found in a cave and challenged again, and gives that Hitmon and leaves when he loses. Verified facts, unless marked:
+  - Dojo (data/maps/SaffronCity_Dojo): once a Hitmon is received, Koichi speaks, then he and the other ball disappear in a fade. All three objects now use `FLAG_GOT_HITMON_FROM_DOJO` as their flag. `FLAG_HIDE_DOJO_HITMONLEE_BALL` became `FLAG_TOOK_HITMONLEE_FROM_DOJO`, which remembers the choice. Hideki and Mike mention that he left. The unreachable lines "Better not get greedy" and "Stay and train at karate with us" are gone.
+  - Rematch: everything is in data/scripts/karate_master.inc, and its header says how to move him to another map (two object events, one call in OnTransition). For testing he stands in Diglett's Cave B1F at (79,72), beside the Vermilion ladder.
+  - Teams (src/data/trainer_parties.h): Medicham L70, Machamp L70, and the other Hitmon at L72, all with a Black Belt and custom moves. `TRAINER_KOICHI_REMATCH_HITMONLEE` and `_HITMONCHAN` (747, 748); 51 trainer IDs are left. He uses no items, as Hard Mode bosses do not heal either.
+  - Reward: the Hitmon at L72 with the moves of its level (not his custom moves) and no item, to the party or the PC. If both are full he keeps it and offers it again without another battle.
+  - Expert Belt (user, 2026-12-30): after giving the Hitmon he says he will start his training over and no longer needs the belt, then leaves for good in a fade. An item ball with the belt is left on his tile. `FLAG_HIDE_KOICHI_EXPERT_BELT` (0x07F) hides the ball until then and after the pickup. HeartGold and SoulSilver have the belt at Mt. Silver (Serebii), so a post-game place fits.
+  - Saves from before this change work: he has left the Dojo, and the right Hitmon is offered.
+- Tested (rigged, 2026-12-29: warps, and Lapras's stats raised to win the rematch): both choices, nickname yes and no, reward to party and PC, all boxes full and then one slot free, declining, losing, not in the cave before the Dojo is done, and a save made with the old build. On 2026-12-30: after the reward he is gone and the ball is on his tile, with and without a nickname, and still after leaving and returning; the belt can be taken once; with all boxes full he stays until he can give the Hitmon; a save whose rematch was won before the belt was added also gets the ball.
+- Not tested: picking up the belt with a full bag (it uses the shared item ball script).
+- One rematch with the autopilot and a Hard Mode Champion party (L54-59, not rigged apart from the warp) was lost to Medicham alone. That is one battle, not a balance result.
+- Remaining:
+  - Move him to Mt. Silver (PF-1) or the reworked Cerulean Cave once one of them exists (user, 2026-12-29).
+  - Play the rematch with a party of the level expected there, then settle his levels and the level of the gift.
+- Last updated: 2026-12-30
 
 ## [AW-27] Cerulean Cave rework and the Mt. Moon tunnel
 - Source: PF-2
@@ -290,7 +308,7 @@ Format per entry:
   - Maps are in a new group, `gMapGroup_CeruleanCaveDepths`: `mapNum` is an s8 (include/global.h:397) and `gMapGroup_Dungeons` already has 123 maps. The Mt. Silver branch also adds a group at the end, so expect a small merge conflict in data/maps/map_groups.json.
   - Tileset: `gTileset_CeruleanCave` got the side tunnel mouths of `gTileset_Cave`, with the same metatile IDs (0x308-0x30B).
   - Code: the town map shows Cerulean Cave once the player has been inside, even before Celio is done (src/region_map.c:2949, 3602). The new floors count as dungeons in the help system (src/help_system.c).
-  - Verified by a search over the map files: every item is reachable, and no spot traps the player, with any of the HM sets tried (none, Surf only, all; from both entrances).
+  - Verified by a search over the map files: every new item is reachable with all HMs, and no spot traps the player with any of the HM sets tried (none, Surf only, all; from both entrances).
   - Verified in the game (rigged: warps, levels, HMs and items given): both boulder gates, both ledges out, the waterfalls of Mt. Moon and B2F, the tunnel both ways, Oil on the dark floors, 1F to 2F to 1F, B1F to B2F, a hole of each kind and the ladder back, an item ball, wild Pokémon on all eight maps, fishing, surfing, Rock Smash, Mewtwo caught or beaten (gone for good) and fled from (back on return), the three hidden items, Escape Rope back to the side the player came in from, and the town map with a control.
 - Remaining:
   - Difficulty and pacing have not been played. Encounter tables and items are a first draft; the user will tweak them.

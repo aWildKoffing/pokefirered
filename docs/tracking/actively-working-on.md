@@ -291,39 +291,50 @@ Format per entry:
   - Engine fix: `WEATHER_SNOW` never showed snow, because `WaitSnowflakeSprite` (src/field_weather_effects.c) waited on a timer that nothing counted up. No other map uses this weather.
   - Verified in the game (rigged, 2026-12-30): the whole way from the gatehouse to the summit and back on foot; both sides of the guard; the old Route 22 and Route 23 doors of the gatehouse; ice, Waterfall up and down, the hot spring, an item ball and a hidden item; wild battles in grass, cave and by fishing; nurse, respawn after a loss, town map and Fly.
   - Verified by a search over the map data: every item and door can be reached, and no spot traps the player.
-  - Nick waits at the summit (15,7), in Red's place, as the user asked 2026-12-30: `TRAINER_NICK_MT_SILVER` (749; 747 and 748 are taken by the unmerged `claude/dreamy-ellis-7c25ea`), with his second portrait. The species are the user's; levels, moves and held items are a first draft (`sParty_ChallengerNickMtSilver`, src/data/trainer_parties.h): Tauros 75, Scizor 75, Walrein 75, Machamp 76, Charizard 76, Metagross 78, above the rival's rematch (L72-75).
+  - Nick waits at the summit (15,7), in Red's place, as the user asked 2026-12-30: `TRAINER_NICK_MT_SILVER` (749), with his second portrait. The species are the user's; levels, moves and held items are a first draft (`sParty_ChallengerNickMtSilver`, src/data/trainer_parties.h): Tauros 75, Scizor 75, Walrein 75, Machamp 76, Charizard 76, Metagross 78, above the rival's rematch (L72-75).
     - He asks before the battle, and mentions his Beldum if he was battled in Cerulean. A loss is a normal whiteout, and he can be tried again. Once beaten he stays and only talks; there is no rematch. He uses no items, so Hard Mode needs no exception for him.
     - He is a PKMN TRAINER, not a CHAMPION: for that class the battle text prints the rival's name (src/battle_message.c:2095). `GetBattleBGM` (src/pokemon.c) gives him the Champion's music by trainer ID.
     - His lines leave his past open (SL-1, SL-2).
     - Verified in the game (rigged: warped to the summit): both greetings, no, a win with a party set to L100, a loss, talking again after the win, and after leaving and returning. The loss was one autopilot battle with a party of five at L54-59 that had just beaten the Champion.
   - Battles on the snow maps (upper mountainside and summit) start with hail, as the user asked 2026-12-31: a `WEATHER_SNOW` case in `ABILITYEFFECT_SWITCH_IN_WEATHER` (src/battle_util.c). It lasts the whole battle through the new `B_WEATHER_HAIL_PERMANENT` (include/constants/battle.h); before, all hail ran on a turn counter. Weather from a Pokémon's ability or move replaces it, and it does not come back when that ends, like the other map weathers.
     - Verified in the game (rigged): 15 turns of hail against Nick; Sunny Day and Sand Stream replace it (Sand Stream with a test ROM that gave it to Lapras); a wild battle on the upper mountainside has it, one in the cave does not.
+  - Trainers on the way up, as the user asked 2026-12-31 to make the climb harder:
+    - `TRAINER_COOLTRAINER_SVEN` (750), Lower Mountainside (13,27), L60-62: Breloom, Manectric, Altaria, Aggron, Milotic.
+    - `TRAINER_COOLTRAINER_MIRA` (751), Upper Mountainside (16,23), L65-67, made for the hail: Sneasel, Glalie, Piloswine, Starmie, Lapras.
+    - Koichi on 3F (AW-25), L70-72. He asks first, so he can be passed.
+    - Verified by a search over the map data: Sven and Mira cannot be avoided on the way up, and none of the three blocks the way up or down. Verified in the game (rigged): Sven sees the player from every row, and both speak, battle and talk afterwards.
 - Playtest (played, 2026-12-31; three saves from just after the Champion; (local, gitignored) `playtests/2026-12-31-REPORT-mtsilver.md`):
   - Bug found and fixed: the nurse corrupted memory when no other Pokémon Center had been visited since power-on, because the map did not run `CableClub_OnResume`, which resets the Union Room player name. It happened in all three runs, and in none after the fix.
   - Climb: easy. All three teams (L52-62) reached the summit first try with nine wild battles each and nobody fainting. The ice puzzles were solved from the map data.
   - Nick: lost to at L53-66 (8 tries, 5 of them on autopilot), beaten at L68-71 by both teams that got there: Hard Mode with five and no items (20 turns, two left), and Normal Mode with three, 4 Revives and a Full Restore (16 turns, on the last possible hit). His Tauros one-shots teams around L60.
   - Training from the Champion to that level took 6 h of play time with three Pokémon and 11 h with five.
   - No shop near: without Fly, the closest with Revives is Cinnabar, because Victory Road's boulders are back in place.
+- Second playtest, with the trainers (played, 2026-12-31; same report). Sven and Mira were fought by the autopilot, Koichi by hand.
+  - Sven: beat one team four times at L53-60. Two others won with L54-63, both badly worn. L66-70 beat him without a faint.
+  - Mira: beat teams at L54-63 three times. L65-66 won with one of three left, L66-67 with two of five, L68-70 without a faint.
+  - Koichi: beaten at L66-67 with two of five left, and at L68-71 with three of five.
+  - Not measured: whether the training before Nick is shorter now.
 - Remaining:
   - The summit battle may change: the user chose Nick "for now" (2026-12-30).
-  - Decide after the playtest: whether the climb should be harder, whether the 6-11 hours of training before Nick are wanted, and whether the Pokémon Center should have a shop.
+  - Decide after the playtest: whether the 6-11 hours of training before Nick are wanted, and whether the Pokémon Center should have a shop.
   - Not played: the hot spring, the side rooms and most items; a player who does not know the maps.
 - Last updated: 2026-12-31
 
 ## [AW-25] Karate Master Koichi's rematch for the other Hitmon
 - Source: PF-11 (story: SL-4)
-- Status: Needs testing (works; the location is temporary, and the difficulty has not been played)
+- Status: Moved to Mt. Silver and playtested; levels to be confirmed by the user
 - Context (commit 4bef9a6ba; the Expert Belt came after it): after the player takes a Hitmon in the Fighting Dojo, Koichi leaves with the other one. He can be found in a cave and challenged again, and gives that Hitmon and leaves when he loses. Verified facts, unless marked:
   - Dojo (data/maps/SaffronCity_Dojo): once a Hitmon is received, Koichi speaks, then he and the other ball disappear in a fade. All three objects now use `FLAG_GOT_HITMON_FROM_DOJO` as their flag. `FLAG_HIDE_DOJO_HITMONLEE_BALL` became `FLAG_TOOK_HITMONLEE_FROM_DOJO`, which remembers the choice. Hideki and Mike mention that he left. The unreachable lines "Better not get greedy" and "Stay and train at karate with us" are gone.
-  - Rematch: everything is in data/scripts/karate_master.inc, and its header says how to move him to another map (two object events, one call in OnTransition). For testing he stands in Diglett's Cave B1F at (79,72), beside the Vermilion ladder.
-  - Teams (src/data/trainer_parties.h): Medicham L70, Machamp L70, and the other Hitmon at L72, all with a Black Belt and custom moves. `TRAINER_KOICHI_REMATCH_HITMONLEE` and `_HITMONCHAN` (747, 748); 51 trainer IDs are left. He uses no items, as Hard Mode bosses do not heal either.
+  - Rematch: everything is in data/scripts/karate_master.inc, and its header says how to move him to another map (two object events, one call in OnTransition). Since 2026-12-31 he stands in Mt. Silver Cave 3F at (10,7), in the room before the summit (AW-24). Until then he was in Diglett's Cave B1F for testing; that map is as it was before.
+  - Teams (src/data/trainer_parties.h): Medicham L70, Machamp L70, and the other Hitmon at L72, all with a Black Belt and custom moves. `TRAINER_KOICHI_REMATCH_HITMONLEE` and `_HITMONCHAN` (747, 748); 51 trainer IDs were left (48 after AW-24). He uses no items, as Hard Mode bosses do not heal either.
   - Reward: the Hitmon at L72 with the moves of its level (not his custom moves) and no item, to the party or the PC. If both are full he keeps it and offers it again without another battle.
   - Expert Belt (user, 2026-12-30): after giving the Hitmon he says he will start his training over and no longer needs the belt, then leaves for good in a fade. An item ball with the belt is left on his tile. `FLAG_HIDE_KOICHI_EXPERT_BELT` (0x07F) hides the ball until then and after the pickup. HeartGold and SoulSilver have the belt at Mt. Silver (Serebii), so a post-game place fits.
   - Saves from before this change work: he has left the Dojo, and the right Hitmon is offered.
 - Tested (rigged, 2026-12-29: warps, and Lapras's stats raised to win the rematch): both choices, nickname yes and no, reward to party and PC, all boxes full and then one slot free, declining, losing, not in the cave before the Dojo is done, and a save made with the old build. On 2026-12-30: after the reward he is gone and the ball is on his tile, with and without a nickname, and still after leaving and returning; the belt can be taken once; with all boxes full he stays until he can give the Hitmon; a save whose rematch was won before the belt was added also gets the ball.
+- Tested in Mt. Silver (rigged, 2026-12-31): not there before the Dojo is done, the battle, the gift, his leaving, and picking up the belt.
+- Played on 2026-12-31 (AW-24's second playtest), by hand and without items in battle: beaten at L66-67 with two of five left, and at L68-71 with three of five. Both teams did the Dojo first.
 - Not tested: picking up the belt with a full bag (it uses the shared item ball script).
 - One rematch with the autopilot and a Hard Mode Champion party (L54-59, not rigged apart from the warp) was lost to Medicham alone. That is one battle, not a balance result.
 - Remaining:
-  - Move him to Mt. Silver (PF-1) or the reworked Cerulean Cave once one of them exists (user, 2026-12-29).
-  - Play the rematch with a party of the level expected there, then settle his levels and the level of the gift.
-- Last updated: 2026-12-30
+  - Settle his levels and the level of the gift (user).
+- Last updated: 2026-12-31

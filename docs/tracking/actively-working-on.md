@@ -297,7 +297,7 @@ Format per entry:
 - Remaining:
   - Not tested: double and link battles, the AI against Magic Guard, a real evolution of an Eevee or Tyrogue with the second ability, balance in a played run (also of the 16 boss Pokemon and Sturdy). The AI does not know that Sturdy survives a hit from full HP, nor does it for a Focus Sash.
   - Numel, Camerupt, Absol and Illumise cannot be obtained yet (see BR-4).
-  - Playtest the bosses with their natures, first in Hard Mode: Misty, Blaine, Lorelei and Lance were already the hardest there (see AW-7).
+  - Playtest the bosses with their natures, first in Hard Mode. Misty, Koga, Blaine, Lorelei and Lance took the most tries in earlier playtests (see AW-7).
   - User decision: natures for rivals, challengers and admins.
   - Decided 2026-12-30 (user): no Drizzle for Pelipper and no Drought for Torkoal.
 - Last updated: 2026-12-31

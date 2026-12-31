@@ -296,8 +296,9 @@ Format per entry:
     - He is a PKMN TRAINER, not a CHAMPION: for that class the battle text prints the rival's name (src/battle_message.c:2095). `GetBattleBGM` (src/pokemon.c) gives him the Champion's music by trainer ID.
     - His lines leave his past open (SL-1, SL-2).
     - Verified in the game (rigged: warped to the summit): both greetings, no, a win with a party set to L100, a loss, talking again after the win, and after leaving and returning. The loss was one autopilot battle with a party of five at L54-59 that had just beaten the Champion.
+  - Battles on the snow maps (upper mountainside and summit) start with hail, as the user asked 2026-12-31: a `WEATHER_SNOW` case in `ABILITYEFFECT_SWITCH_IN_WEATHER` (src/battle_util.c). It lasts the whole battle through the new `B_WEATHER_HAIL_PERMANENT` (include/constants/battle.h); before, all hail ran on a turn counter. Weather from a Pokémon's ability or move replaces it, and it does not come back when that ends, like the other map weathers.
+    - Verified in the game (rigged): 15 turns of hail against Nick; Sunny Day and Sand Stream replace it (Sand Stream with a test ROM that gave it to Lapras); a wild battle on the upper mountainside has it, one in the cave does not.
 - Remaining:
   - The summit battle may change: the user chose Nick "for now" (2026-12-30).
   - Difficulty: levels are a first guess against the Champion's L63 and have not been played.
-  - Snow in battle: hail would fit the summit, as in Gen 4. `ABILITYEFFECT_SWITCH_IN_WEATHER` (src/battle_util.c) has no case for it.
-- Last updated: 2026-12-30
+- Last updated: 2026-12-31

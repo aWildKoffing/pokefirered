@@ -266,8 +266,8 @@ Format per entry:
 
 ## [AW-23] Locations for the new held items
 - Source: ad-hoc (user request, 2026-12-25), follow-up of AW-22
-- Status: In progress (planning; nothing implemented)
-- Context: the 32 held items of AW-22 cannot be obtained yet. The first plan is in [held-item-locations.md](held-item-locations.md): 7 items on wild Pokémon, 6 gifts, 8 as item balls or hidden items and 11 in a new counter in the Celadon Dept. Store. The strongest items come around Koga or later, shop prices are far above Platinum's because money was plentiful in the playtests, and Focus Sash is not sold.
+- Status: In progress (planning; only the Expert Belt is implemented, with AW-25)
+- Context: the 32 held items of AW-22 cannot be obtained yet. The first plan is in [held-item-locations.md](held-item-locations.md): 7 items on wild Pokémon, 5 gifts, 9 as item balls or hidden items and 11 in a new counter in the Celadon Dept. Store. The strongest items come around Koga or later, shop prices are far above Platinum's because money was plentiful in the playtests, and Focus Sash is not sold.
   - Based on every item ball, hidden item, Mart, gift and wild held item in the source at 0dad2bd1c, the money figures of the AW-14 playtest, and Platinum's wild holders.
 - Remaining:
   - User decisions, listed at the end of the plan: prices, Life Orb's place, number of Focus Sashes, Choice Band, Koga's daughter, the 50% slots, and whether PF-18 is done together with this.
@@ -275,11 +275,52 @@ Format per entry:
   - Playtest the balance from a save before Celadon.
 - Last updated: 2026-12-25
 
+## [AW-24] Make WEATHER_DROUGHT work as a harsh-sunlight map weather
+- Source: PF-17
+- Status: Needs testing (works in the emulator; waiting for the user's look)
+- Objective (from PF-17): any map set to `WEATHER_DROUGHT` looks bright and hot, with Emerald's pulsing brightness, and its battles start in harsh sunlight. Priority: Low. This is the proper fix for BG-2.
+- Context (branch claude/brave-kalam-5464d3, off dev 72ddfc776; commits 0fdfe4262 and 029e18305, PR https://github.com/aWildKoffing/pokefirered/pull/54):
+  - Colour tables: `sDroughtWeatherColors` (src/field_weather.c:131), six tables of 8 KiB, copied from pokeemerald's graphics/weather/drought/colors_0.bin to colors_5.bin. pokeemerald's loose graphics/weather/drought0.bin to drought5.bin are different files that its code does not use. ROM data grows by 48 KiB; EWRAM is unchanged (261,068 B).
+  - Filled in the parts FireRed left empty: the drought branch of `ApplyGammaShift` (src/field_weather.c:499), the lookup in `ApplyDroughtGammaShiftWithBlend` (:612) and `LoadDroughtWeatherPalette` (:927), whose empty body was the hang of BG-2.
+  - Cinnabar Gym is now `WEATHER_DROUGHT` (data/maps/CinnabarIsland_Gym/map.json:8, was `WEATHER_SUNNY`), so all its battles, Blaine's too, have permanent sun. Viridian Gym stays `WEATHER_NONE` (user decision, 2026-12-29: drought does not suit it).
+  - Out of scope, unchanged: the `StartDroughtWeatherBlend` flash (Groudon cutscene) and `WEATHER_SUNNY`.
+  - Verified in the emulator (rigged: HP, stats, moves, flags and position set in memory), with the palettes compared to the tables on every frame:
+    - Cinnabar Gym: entering by the door, leaving by the mat, the exit blocker, a quiz with its text and yes/no boxes, the Start menu, the bag and back, a trainer battle and back, and whiting out. No hang and no wrong colour, and every fade is smooth. The old code with the same map setting hangs.
+    - Battles open with "The sunlight is strong." Against the same battle on the old build: Water Gun about x0.5, Flamethrower about x1.5, Solar Beam in one turn, Chlorophyll moves first.
+    - With temporary ROM copies: Viridian Gym (entry, exit blocker) and Route 1 (outdoors, walking in grass, a wild battle in sun and fleeing).
+  - Quest log fix (user request, 2026-12-29). After CONTINUE, the end of the recap wrote untinted colours to the screen in every weather. `RestoreScreenAfterPlayback` (src/quest_log.c:1242) now fades the map's own colours back in and lets the weather tint them on each frame (`ApplyWeatherToAllPals`, src/field_weather.c:904). This replaces `SlightlyDarkenPalsInWeather`, which only came close for rain, snow and shade.
+    - Drought: the tint dropped out for up to about 35 frames, and the recap's banner lost its palette while sliding away.
+    - Sandstorm and clouds (Pewter Gym, Routes 4 and 6): their sprites kept the default weather palette until the next reload, so the sand turned blue. `LoadCustomWeatherSpritePalette` (src/field_weather.c:920) now also saves its palette for the end of the recap.
+    - Rain, thunder, downpour, snow and shade (Cerulean and Celadon Gym, Viridian Forest and others): the weather sprite palette stayed up to 6/31 off until the next reload.
+    - Verified in the emulator, on every frame and against the palettes after a normal reload, both skipping the recap and watching it: weathers 0 to 14 on Route 1 (temporary ROM copies), and Pewter, Cerulean, Celadon and Cinnabar Gym, Routes 4 and 6, Viridian Forest and Pokemon Tower 5F as they are. The old build failed in all of those except clear, sunny, both fogs, ash and both underwater weathers. Text boxes are untinted after a recap.
+  - Known fault (verified, no map is affected): a script that fades out and in without reloading the map tints it twice in drought, because `FadeScreen` keeps the tinted colours. Fix this before giving such a map drought. Viridian Gym has one, when Giovanni leaves (data/maps/ViridianCity_Gym/scripts.inc:10).
+- Remaining:
+  - Not tested: Blaine's own battle and the gym's difficulty with sun, real hardware, link play.
+- Last updated: 2026-12-29
+
+## [AW-25] Karate Master Koichi's rematch for the other Hitmon
+- Source: PF-11 (story: SL-4)
+- Status: Needs testing (works; the location is temporary, and the difficulty has not been played)
+- Context (commit 4bef9a6ba; the Expert Belt came after it): after the player takes a Hitmon in the Fighting Dojo, Koichi leaves with the other one. He can be found in a cave and challenged again, and gives that Hitmon and leaves when he loses. Verified facts, unless marked:
+  - Dojo (data/maps/SaffronCity_Dojo): once a Hitmon is received, Koichi speaks, then he and the other ball disappear in a fade. All three objects now use `FLAG_GOT_HITMON_FROM_DOJO` as their flag. `FLAG_HIDE_DOJO_HITMONLEE_BALL` became `FLAG_TOOK_HITMONLEE_FROM_DOJO`, which remembers the choice. Hideki and Mike mention that he left. The unreachable lines "Better not get greedy" and "Stay and train at karate with us" are gone.
+  - Rematch: everything is in data/scripts/karate_master.inc, and its header says how to move him to another map (two object events, one call in OnTransition). For testing he stands in Diglett's Cave B1F at (79,72), beside the Vermilion ladder.
+  - Teams (src/data/trainer_parties.h): Medicham L70, Machamp L70, and the other Hitmon at L72, all with a Black Belt and custom moves. `TRAINER_KOICHI_REMATCH_HITMONLEE` and `_HITMONCHAN` (747, 748); 51 trainer IDs are left. He uses no items, as Hard Mode bosses do not heal either.
+  - Reward: the Hitmon at L72 with the moves of its level (not his custom moves) and no item, to the party or the PC. If both are full he keeps it and offers it again without another battle.
+  - Expert Belt (user, 2026-12-30): after giving the Hitmon he says he will start his training over and no longer needs the belt, then leaves for good in a fade. An item ball with the belt is left on his tile. `FLAG_HIDE_KOICHI_EXPERT_BELT` (0x07F) hides the ball until then and after the pickup. HeartGold and SoulSilver have the belt at Mt. Silver (Serebii), so a post-game place fits.
+  - Saves from before this change work: he has left the Dojo, and the right Hitmon is offered.
+- Tested (rigged, 2026-12-29: warps, and Lapras's stats raised to win the rematch): both choices, nickname yes and no, reward to party and PC, all boxes full and then one slot free, declining, losing, not in the cave before the Dojo is done, and a save made with the old build. On 2026-12-30: after the reward he is gone and the ball is on his tile, with and without a nickname, and still after leaving and returning; the belt can be taken once; with all boxes full he stays until he can give the Hitmon; a save whose rematch was won before the belt was added also gets the ball.
+- Not tested: picking up the belt with a full bag (it uses the shared item ball script).
+- One rematch with the autopilot and a Hard Mode Champion party (L54-59, not rigged apart from the warp) was lost to Medicham alone. That is one battle, not a balance result.
+- Remaining:
+  - Move him to Mt. Silver (PF-1) or the reworked Cerulean Cave once one of them exists (user, 2026-12-29).
+  - Play the rematch with a party of the level expected there, then settle his levels and the level of the gift.
+- Last updated: 2026-12-30
+
 ## [AW-26] Review/tweak/add abilities
 - Source: PF-13
 - Status: Needs testing (balance playtest)
 - Objective (from PF-13): Audit current abilities, tweak as needed, add new ones. Priority: Med.
-- Context (branch claude/friendly-wiles-05531a, commit 00437857a, off dev 5b41c92c0). The review, with what was left out and why, is in [ability-review.md](ability-review.md).
+- Context (branch claude/friendly-wiles-05531a, commit 00437857a, off dev 5b41c92c0; dev 68c047377 merged in on 2026-12-31; PR https://github.com/aWildKoffing/pokefirered/pull/56). The review, with what was left out and why, is in [ability-review.md](ability-review.md).
   - Decisions: hidden abilities are not added (user, 2026-12-30). Which abilities to add was left to Claude: 11 from Gen 4, as the second ability of 26 species whose own were mostly weak. Seven relatives have their ability in both slots, so that no evolution ends without one.
   - Damage: Technician, Iron Fist and Reckless (src/pokemon.c:2533, :2645), Super Luck and Sniper (src/battle_script_commands.c:1226, :1268), Adaptability, Scrappy, Filter, Solid Rock and Tinted Lens (:1336-1370).
   - Sturdy also survives any hit from full HP with 1 HP, as in Gen 5 (user, 2026-12-30): `CheckFocusItem` (src/battle_script_commands.c:1672). It acts before a Focus Sash, which is then kept, and only stops the first hit of a multi-hit move. 17 species, also for trainers whose first ability it is.
@@ -289,20 +330,22 @@ Format per entry:
   - Story trainers' Pokemon have the first ability by default, because their personality value is always even (src/battle_main.c). The user wanted some to have the new ones, and a nature override like the one for moves (2026-12-30). Entries in src/data/trainer_parties.h now take two optional fields, in all four party formats: `.abilityNum = 1` for the second ability and `.nature = TRAINER_MON_NATURE(NATURE_X)` (include/battle.h:72, `ApplyTrainerMonOverrides` in src/battle_main.c:1541). They use a byte that was padding, so the entries are not larger.
   - `.abilityNum = 1` is set on 16 Pokemon of bosses from the Rocket Hideout on, chosen by Claude where it suits their moves: Giovanni's Persian and Kangaskhan (Hideout and Silph Co.), Koichi's Hitmonlee and Hitmonchan, Koga's Venomoth, Yang's Scizor, Sabrina's Mr. Mime, Bruno's Onix, Hitmonchan and Hitmonlee, and in the rematches Bruno's Steelix (both) and Hitmonchan and Lance's Kingdra. Left alone: Brock's Onix and Lt. Surge's Magnemite (Sturdy would mostly punish players who brought the right type) and the Eevee of Brittany's first battle.
   - Natures for all gym leaders except Misty, the Elite Four and the Champion, rematches and starter variants included (987cb6840; asked for by the user 2026-12-31, chosen by Claude): 178 entries in 33 parties. Misty had them too, until the playtest below (fadfdb374, user decision 2026-12-31): her three Pokemon are back to the natures that follow from the names, Starmie Careful. Before, they followed from the names, and many were bad (Bruno's Machamp Timid). Rules: never lower a stat that its attacks use, Speed for fast ones, power for slow ones, and Speed is only lowered at base 61 or less. The physical or special split is per move here. Three exceptions, where the move is weak filler: Tauros's Fire Blast, Onix's Dragon Breath (Bruno) and Espeon's Quick Attack. Brock's two got the defensive Impish.
-  - Other trainers (rivals, Giovanni in the Hideout and Silph Co., Koichi, Yang and the other challengers, admins) have no nature set.
+  - Other trainers (rivals, Giovanni in the Hideout and Silph Co., Koichi, Yang and the other challengers, admins) have no nature set. The Hitmons of Koichi's rematch (AW-25) also have no `.abilityNum`, unlike those of his first battle.
 - Verified in the emulator (rigged: moves, types, abilities, items, HP and status set in memory): each ability against the same turn without it, including cases where it must do nothing; all sources of damage that Magic Guard stops, and that attacks and Struggle still hurt; Spikes with a Clefairy of either ability; names and descriptions on the summary screen. 200 random turns with old abilities against the build before: 193 the same. The other 7 were recoil, crash or Liquid Ooze moves, where one more ability check in the script shifts the random numbers; the damage ranges are the same. The ability tests and the 200 turns were repeated after the changes to Sturdy and the trainers, with the same results; the Spikes test was not.
 - Verified in the emulator (rigged), Sturdy: from full HP and below it, single hits, Double Kick, fixed damage, Self-Destruct, recoil moves, False Swipe, Endure, Horn Drill, with and without a Focus Sash, for both sides, and its description on the summary screen.
 - Verified in the emulator (rigged: a trainer's party copied over Koga's in the ROM), overrides: all 25 natures in each of the four party formats, with both abilities; gender, level, moves and items unchanged. The 16 Pokemon above get their ability and keep their old nature and stats. In the ROM, no other trainer's party changed.
 - Verified in the emulator (same rigged setup), natures: the 109 Pokemon in the 22 parties of the leaders, Elite Four and Champion (Kanto starters) had the chosen nature, with the same gender, ability, level, moves, items and HP as before. After the change to Misty, her party in battle is the same as before the natures. The 12 Johto and Hoenn starter parties of the Champion were checked in the ROM only.
 - Playtest of the boss natures in Hard Mode (played from older saves, 2026-12-31; run folder (local, gitignored) `playtests/2026-12-31-boss-natures`): the same teams and strategy against this build and the one just before the natures, with the build hidden until each boss was finished. Won / tries, new and old natures:
   - Misty, Oddish or Bellsprout L19-20 and one partner: 6 of 15 and 10 of 15. With Flaaffy L19, Meowth and Bellsprout: 3 of 6 and 3 of 6; Flaaffy fainted every time and Bellsprout finished all six wins, because Misty switches Wooper in against Electric moves and Starmie beats Flaaffy. With an L18 Oddish without a strong Grass attack: 1 of 2 and 0 of 2. Small sample, not proven (p = 0.45).
-  - Blaine: 3 of 4 and 2 of 4. Lance: 1 of 4 and 1 of 4. No sign that they got harder.
+  - Blaine: 3 of 4 and 2 of 4. Lance: 1 of 4 and 1 of 4. No sign that they got harder. The Blaine battles were without the harsh sunlight that his gym has since AW-24.
   - Lowering Starmie's `.iv` does nothing useful: 40 is only 4 IVs. Rigged check at L21, `.iv` 40 against 0: Sp. Atk 47 and 47, Speed 59 and 58, HP 57 and 56. Her nature matters more: Sp. Atk 42 with the old one (Careful), 47 with the one tested (Timid).
+- Verified after merging dev (2026-12-31): it builds, the parties in the ROM have the same 106 changed entries as before the merge (of the first 747 trainers, so without Koichi's rematch), and in the emulator (rigged: flags, warps, HP) Blaine's Magmar is Hasty and his battle has permanent sun, and Koichi's rematch runs to its end.
 - Remaining:
   - The user wants properly levelled counters (Flaaffy, Bellsprout, Oddish) to do well against Misty (2026-12-31). Flaaffy does not, with either set of natures. Idea, not decided: a weaker move than Water Pulse on Starmie.
   - Not tested: double and link battles, the AI against Magic Guard, a real evolution of an Eevee or Tyrogue with the second ability, balance in a played run (also of the 16 boss Pokemon and Sturdy). The AI does not know that Sturdy survives a hit from full HP, nor does it for a Focus Sash.
   - Numel, Camerupt, Absol and Illumise cannot be obtained yet (see BR-4).
+  - Blaine with his new natures and the sun together (AW-24) is not playtested: his Fire moves are now about 1.5 times as strong, and Water moves half.
   - The other bosses with their natures are not playtested, Koga and Lorelei first (they took the most tries after these three, see AW-7).
-  - User decision: natures for rivals, challengers and admins.
+  - User decision: natures for rivals, challengers and admins, and the second ability for the Hitmons of Koichi's rematch.
   - Decided 2026-12-30 (user): no Drizzle for Pelipper and no Drought for Torkoal.
 - Last updated: 2026-12-31

@@ -274,3 +274,25 @@ Format per entry:
   - Then implement in this order: wild holders, shop, item balls, gifts.
   - Playtest the balance from a save before Celadon.
 - Last updated: 2026-12-25
+
+## [AW-27] Cerulean Cave rework and the Mt. Moon tunnel
+- Source: PF-2
+- Status: Needs testing (difficulty playtest)
+- Context: Six floors instead of three, and a tunnel from a new floor of Mt. Moon (ff4daaeda).
+  - Floors: 1F as before; 2F redrawn as a terrace over three lower rooms, in place of the rock maze; B1F as before, but Mewtwo's old place is now a ladder down; B2F (river, waterfall), B3F (five holes) and B4F (lake, Mewtwo's island) are new. B2F to B4F, the tunnel and Mt. Moon B3F are dark: Flash or Oil lights them.
+  - B3F: holes 7,5 and 10,24 lead to Mewtwo's lake; the other three drop into a closed pit with a Max Revive and a ladder back. Pressing A at a hole tells them apart (sound of water or none).
+  - Water source: the river runs from Mt. Moon B3F through the tunnel and B2F to the spring over B4F.
+  - Mt. Moon: the way down is in the corner of B2F (41,37), behind a Strength boulder. B3F needs Strength (two boulders) and Waterfall to reach the tunnel. One-way ledges lead back out, so nobody who comes from Cerulean Cave is shut in.
+  - From Cerulean City only Surf (and light) is needed to reach Mewtwo. Strength, Rock Smash and Waterfall open items and short cuts.
+  - Timing: HM07 is on Four Island, which opens with the Rainbow Pass, after Celio's Ruby. The guard in Cerulean leaves only after the Sapphire, so Mt. Moon can lead to Mewtwo a little earlier than the front door.
+  - Wild levels (grass table): Mt. Moon B3F 41-47, tunnel 50-55, 1F 48-52, 2F 50-54, B1F 53-57, B2F 56-60, B3F 59-63, B4F 62-67; Mewtwo stays at 70. Species follow Red and Blue's Cerulean Cave, with Psychic types and fully evolved Pokémon further down. Sudowoodo and Shuckle by Rock Smash. LeafGreen tables: only for the new maps.
+  - Items: 15 item balls (flags 0x210-0x21E) and 3 hidden items (hidden flags 0x28, 0x2B, 0x2C). Chosen not to clash with the flags of the unmerged Mt. Silver branch.
+  - Maps are in a new group, `gMapGroup_CeruleanCaveDepths`: `mapNum` is an s8 (include/global.h:397) and `gMapGroup_Dungeons` already has 123 maps. The Mt. Silver branch also adds a group at the end, so expect a small merge conflict in data/maps/map_groups.json.
+  - Tileset: `gTileset_CeruleanCave` got the side tunnel mouths of `gTileset_Cave`, with the same metatile IDs (0x308-0x30B).
+  - Code: the town map shows Cerulean Cave once the player has been inside, even before Celio is done (src/region_map.c:2949, 3602). The new floors count as dungeons in the help system (src/help_system.c).
+  - Verified by a search over the map files: every item is reachable, and no spot traps the player, with any of the HM sets tried (none, Surf only, all; from both entrances).
+  - Verified in the game (rigged: warps, levels, HMs and items given): both boulder gates, both ledges out, the waterfalls of Mt. Moon and B2F, the tunnel both ways, Oil on the dark floors, 1F to 2F to 1F, B1F to B2F, a hole of each kind and the ladder back, an item ball, wild Pokémon on all eight maps, fishing, surfing, Rock Smash, Mewtwo caught or beaten (gone for good) and fled from (back on return), the three hidden items, Escape Rope back to the side the player came in from, and the town map with a control.
+- Remaining:
+  - Difficulty and pacing have not been played. Encounter tables and items are a first draft; the user will tweak them.
+  - Not tested: Dig, item balls other than one, and the pit's other two holes (same warp target).
+- Last updated: 2026-12-31

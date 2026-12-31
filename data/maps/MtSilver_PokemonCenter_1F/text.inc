@@ -7,13 +7,6 @@ MtSilver_PokemonCenter_1F_Text_StairsWereCut::
     .string "You still have to go outside and\n"
     .string "back in again to get any higher!$"
 
-MtSilver_PokemonCenter_1F_Text_IceOnUpperFloors::
-    .string "It gets cold from the second floor\n"
-    .string "up. Whole rooms are frozen over.\p"
-    .string "Once you step on the ice, you slide\n"
-    .string "until something stops you.\l"
-    .string "Look at the rocks before you go!$"
-
 MtSilver_PokemonCenter_1F_Text_SteamBehindWaterfall::
     .string "There is a lake on the first floor,\n"
     .string "and a waterfall at the end of it.\p"

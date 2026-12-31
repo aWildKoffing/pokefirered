@@ -4512,6 +4512,18 @@
       "secondary_tileset": "gTileset_PokemonCenter",
       "border_filepath": "data/layouts/MtSilver_PokemonCenter_1F/border.bin",
       "blockdata_filepath": "data/layouts/MtSilver_PokemonCenter_1F/map.bin"
+    },
+    {
+      "id": "LAYOUT_MT_SILVER_POKEMON_CENTER_2F",
+      "name": "MtSilver_PokemonCenter_2F_Layout",
+      "width": 17,
+      "height": 14,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PokemonCenter",
+      "border_filepath": "data/layouts/MtSilver_PokemonCenter_2F/border.bin",
+      "blockdata_filepath": "data/layouts/MtSilver_PokemonCenter_2F/map.bin"
     }
   ]
 }

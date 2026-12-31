@@ -410,7 +410,9 @@
   "gMapGroup_IndoorIndigoPlateau": [
     "IndigoPlateau_PokemonCenter_1F",
     "IndigoPlateau_PokemonCenter_2F",
-    "MtSilver_PokemonCenter_1F"
+    "MtSilver_PokemonCenter_1F",
+    "MtSilver_PokemonCenter_2F",
+    "MtSilver_PokemonCenter_3F"
   ],
   "gMapGroup_IndoorSaffron": [
     "SaffronCity_CopycatsHouse_1F",

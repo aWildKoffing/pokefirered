@@ -19,7 +19,7 @@
       "local_id": "LOCALID_MT_SILVER_NURSE",
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_NURSE",
-      "x": 7,
+      "x": 11,
       "y": 2,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -33,8 +33,8 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_HIKER",
-      "x": 3,
-      "y": 5,
+      "x": 5,
+      "y": 7,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 1,
@@ -47,8 +47,8 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_F",
-      "x": 10,
-      "y": 6,
+      "x": 8,
+      "y": 9,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
       "movement_range_x": 1,
@@ -61,8 +61,8 @@
     {
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_1",
-      "x": 13,
-      "y": 6,
+      "x": 17,
+      "y": 7,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 1,
@@ -71,26 +71,40 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MtSilver_PokemonCenter_1F_EventScript_OldMan",
       "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CLERK",
+      "x": 0,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MtSilver_PokemonCenter_1F_EventScript_Clerk",
+      "flag": "0"
     }
   ],
   "warp_events": [
     {
-      "x": 6,
-      "y": 8,
+      "x": 10,
+      "y": 10,
       "elevation": 3,
       "dest_map": "MAP_MT_SILVER_EXTERIOR",
       "dest_warp_id": "1"
     },
     {
-      "x": 7,
-      "y": 8,
+      "x": 11,
+      "y": 10,
       "elevation": 3,
       "dest_map": "MAP_MT_SILVER_EXTERIOR",
       "dest_warp_id": "1"
     },
     {
-      "x": 8,
-      "y": 8,
+      "x": 12,
+      "y": 10,
       "elevation": 3,
       "dest_map": "MAP_MT_SILVER_EXTERIOR",
       "dest_warp_id": "1"

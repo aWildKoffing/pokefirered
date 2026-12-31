@@ -303,12 +303,19 @@ Format per entry:
     - `TRAINER_COOLTRAINER_MIRA` (751), Upper Mountainside (16,23), L65-67, made for the hail: Sneasel, Glalie, Piloswine, Starmie, Lapras.
     - Koichi on 3F (AW-25), L70-72. He asks first, so he can be passed.
     - Verified by a search over the map data: Sven and Mira cannot be avoided on the way up, and none of the three blocks the way up or down. Verified in the game (rigged): Sven sees the player from every row, and both speak, battle and talk afterwards.
+  - The Pokémon Center is a larger lodge with a shop, as the user asked 2026-12-31:
+    - Outside: 7 tiles wide with two floors (others are 5 wide with one), from General's own building tiles. 14 metatiles were added at the end of `sevii_islands_123` (0x39D-0x3AA).
+    - Inside: 21x12 (was 15x10). The nurse moved to (11,2), so `SetWhiteoutRespawnWarpAndHealerNpc` (src/heal_location.c) has a case for this map.
+    - The clerk sells Full Restore, Revive, Elixir, Ultra Ball and Escape Rope (the user's list).
+    - Escape Rope and Dig lead to the foot of the mountain and also work on the mountainsides and the summit. Before, they led to the last mountainside door: `UpdateEscapeWarp` (src/overworld.c) now leaves out `gMapGroup_MtSilver`, as it does Viridian Forest.
+    - A save made inside the old, smaller Center (only in this branch) keeps its old walls until the map is reloaded, and the test tool found no way out. Leave the Center before updating.
+    - Verified in the game (rigged): all five items bought, healing, respawn after a loss, the exit, and Escape Rope from the lower and upper mountainside, the summit and 2F, and from Diglett's Cave as before.
 - Playtest (played, 2026-12-31; three saves from just after the Champion; (local, gitignored) `playtests/2026-12-31-REPORT-mtsilver.md`):
   - Bug found and fixed: the nurse corrupted memory when no other Pokémon Center had been visited since power-on, because the map did not run `CableClub_OnResume`, which resets the Union Room player name. It happened in all three runs, and in none after the fix.
   - Climb: easy. All three teams (L52-62) reached the summit first try with nine wild battles each and nobody fainting. The ice puzzles were solved from the map data.
   - Nick: lost to at L53-66 (8 tries, 5 of them on autopilot), beaten at L68-71 by both teams that got there: Hard Mode with five and no items (20 turns, two left), and Normal Mode with three, 4 Revives and a Full Restore (16 turns, on the last possible hit). His Tauros one-shots teams around L60.
   - Training from the Champion to that level took 6 h of play time with three Pokémon and 11 h with five.
-  - No shop near: without Fly, the closest with Revives is Cinnabar, because Victory Road's boulders are back in place.
+  - No shop near: without Fly, the closest with Revives was Cinnabar, because Victory Road's boulders are back in place. The Center has a shop since.
 - Second playtest, with the trainers (played, 2026-12-31; same report). Sven and Mira were fought by the autopilot, Koichi by hand.
   - Sven: beat one team four times at L53-60. Two others won with L54-63, both badly worn. L66-70 beat him without a faint.
   - Mira: beat teams at L54-63 three times. L65-66 won with one of three left, L66-67 with two of five, L68-70 without a faint.
@@ -316,13 +323,13 @@ Format per entry:
   - Not measured: whether the training before Nick is shorter now.
 - Remaining:
   - The summit battle may change: the user chose Nick "for now" (2026-12-30).
-  - Decide after the playtest: whether the 6-11 hours of training before Nick are wanted, and whether the Pokémon Center should have a shop.
+  - Decide after the playtest: whether the 6-11 hours of training before Nick are wanted.
   - Not played: the hot spring, the side rooms and most items; a player who does not know the maps.
 - Last updated: 2026-12-31
 
 ## [AW-25] Karate Master Koichi's rematch for the other Hitmon
 - Source: PF-11 (story: SL-4)
-- Status: Moved to Mt. Silver and playtested; levels to be confirmed by the user
+- Status: Done, waiting for the user's OK to remove this entry
 - Context (commit 4bef9a6ba; the Expert Belt came after it): after the player takes a Hitmon in the Fighting Dojo, Koichi leaves with the other one. He can be found in a cave and challenged again, and gives that Hitmon and leaves when he loses. Verified facts, unless marked:
   - Dojo (data/maps/SaffronCity_Dojo): once a Hitmon is received, Koichi speaks, then he and the other ball disappear in a fade. All three objects now use `FLAG_GOT_HITMON_FROM_DOJO` as their flag. `FLAG_HIDE_DOJO_HITMONLEE_BALL` became `FLAG_TOOK_HITMONLEE_FROM_DOJO`, which remembers the choice. Hideki and Mike mention that he left. The unreachable lines "Better not get greedy" and "Stay and train at karate with us" are gone.
   - Rematch: everything is in data/scripts/karate_master.inc, and its header says how to move him to another map (two object events, one call in OnTransition). Since 2026-12-31 he stands in Mt. Silver Cave 3F at (10,7), in the room before the summit (AW-24). Until then he was in Diglett's Cave B1F for testing; that map is as it was before.
@@ -336,5 +343,5 @@ Format per entry:
 - Not tested: picking up the belt with a full bag (it uses the shared item ball script).
 - One rematch with the autopilot and a Hard Mode Champion party (L54-59, not rigged apart from the warp) was lost to Medicham alone. That is one battle, not a balance result.
 - Remaining:
-  - Settle his levels and the level of the gift (user).
+  - Nothing open. The user confirmed his levels on 2026-12-31.
 - Last updated: 2026-12-31

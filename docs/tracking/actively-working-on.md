@@ -31,8 +31,9 @@ Format per entry:
   - Flareon from an Eevee caught at L14 and given a Fire Stone on the first visit to Celadon (L23) has no Fire attack: Ember was at 16, Flame Wheel comes at 36.
   - Wild Vulpix at L20 on Route 8 knows Tail Whip, Roar, Quick Attack and Will-O-Wisp. Ember (L1) has been pushed out, so it has no Fire attack until Flamethrower at 29.
   - So neither early Fire type could attack with Fire before Erika. Growlithe, met on Route 7 at L21, keeps Ember (read from the table, not caught).
+- Playtest notes from a Nuzlocke run to badge 5 (played, 2026-12-27 on 72ddfc776; run folder (local, gitignored) `playtests/2026-12-27-nuzlocke-2`): a Vulpix caught at L21 on Route 7 again had no Fire attack until Flamethrower at 29, so it was raised eight levels without one.
 - Remaining: Balance pass through playtesting. Hoenn species learnsets not yet covered by this pass; decide whether they're in scope. PF-9 (TM learnsets) is still open. The user will fill some of the gaps above personally (2026-12-25).
-- Last updated: 2026-12-25
+- Last updated: 2026-12-27
 
 ## [AW-5] Rival cast: first appearances + canon rival rework
 - Source: SL-1
@@ -61,12 +62,16 @@ Format per entry:
   - Champion (ace 63): won first try by both, at L56-61 (25 turns) and by L52-56 with two of its five already fainted (28 turns). He used Full Restore three times in a row on Alakazam at 2-8% HP.
 - Playtest: Nick (played, 2026-12-25 on b5e66a4f6, run folder (local, gitignored) `playtests/2026-12-25-c5-normal-treecko`): asked first, then battled with a Nidorino L24 in the lead. His Beldum L20 lost in 5 turns, and he gave the Scope Lens. One win; the loss gift was not seen in play. Brittany and Ben were beaten in the same game.
   - Cerulean, S.S. Anne and Pokémon Tower (played, 2026-12-25; run folder (local, gitignored) `playtests/2026-12-25-c5-normal-treecko`, Treecko player): each won first try, at party averages of L18, L25 and L34 against aces of L18, L24 and L33, with no, one and no faint.
+- Playtest: late canon rival in Hard Mode (played, 2026-12-27 on 72ddfc776; run folders (local, gitignored) `playtests/2026-12-27-hard-e4-1` and `-2`, two teams that differ in one member):
+  - Route 22, late: won first try by both, at L47-52 (14 turns) and L44-52 (20 turns).
+  - Champion: reached by one team, won first try at L54-59 (15 turns).
+- Playtest: Champion rematch (rigged, 2026-12-27 on 72ddfc776; `FLAG_SYS_CAN_LINK_WITH_RS`, HP and position set in memory, so nothing about difficulty): the Totodile player's rematch ran from the intro to the Hall of Fame, six Pokémon at L72-75. The Torchic player's started and showed all six of his Pokémon, but was not finished.
 - Remaining:
   - Jer has no trainer yet.
   - Yang says he may go to the Seafoam Islands. No encounter there exists.
-  - Canon rival variants for Pokémon Tower, Silph, Route 22 (late), Champion and Champion rematch were added in e84cfc3cf (BG-5). Difficulty of the Champion rematch is untested; Silph, Route 22 and the Champion are in the playtest below.
+  - Canon rival variants for Pokémon Tower, Silph, Route 22 (late), Champion and Champion rematch were added in e84cfc3cf (BG-5). Difficulty of the Champion rematch is untested (it needs the Sevii Islands story, data/maps/PokemonLeague_ChampionsRoom/scripts.inc:60); Silph, Route 22 and the Champion are in the playtest below.
   - Trainer-ID capacity is resolved by AW-10: 53 IDs are free (747-799).
-- Last updated: 2026-12-25
+- Last updated: 2026-12-27
 
 ## [AW-7] Early-game progression & content rebalance
 - Source: ad-hoc
@@ -111,8 +116,14 @@ Format per entry:
     - Party average minus trainers' ace: +0.8 on Route 9, +2.6 on Route 10, -0.4 in Rock Tunnel, +3.0 on Route 8, +1.7 to +2.5 on Routes 12-14, +0.8 on Route 15, +3.9 and +3.3 on Routes 16 and 17, +1.8 in the Fuchsia Gym.
     - Found in the Nuzlocke run (played, 2026-12-25, `playtests/2026-12-25-c6-nuzlocke-honest-2`): Lea and Jed on Route 16 (Rapidash and Ninetales L36, a double battle; L29 in the original game) stand on the way to the house with Fly and can be met before Erika, whose cap in Hard and Nuzlocke Mode is 31. They killed a L31 Fearow and a L22 Sandslash there. They stay as they are (user decision, 2026-12-25).
     - Wild levels: 478 wild Pokémon in the grass and caves of 32 maps, all inside the tables, including Routes 9 (5, L17-18), 12 (L28-32), 13 (L30-34) and 17 (22, L32-36), which had not been met before. Super Rod: Route 12 L28-32 (4), Route 13 L29-33 (3), Fuchsia L32-33 (2), all in range.
-- Remaining: Not met in play: the Good Rod, surfing on Route 12, in Fuchsia and in the Safari Zone, most of the Seafoam Islands, the Power Plant. Playtest the balance of the new Route 21 table. Sevii Islands 1-3 trainers average L36-38. Beyond Giovanni see BR-6.
-- Last updated: 2026-12-25
+  - Hard Mode, Blaine again after leaders stopped healing (played, 2026-12-27 on 72ddfc776; run folders (local, gitignored) `playtests/2026-12-27-hard-blaine-1` to `-4`): 3 wins in 7 tries at L46-50 without a Water type (first tries 1 of 4, second tries 2 of 3). While he healed it was 0 of 4. The teams are copies of saves, so a small sample.
+  - Hard Mode, Route 22 to the Champion (played, 2026-12-27 on 72ddfc776; run folders (local, gitignored) `playtests/2026-12-27-hard-e4-1` and `-2`): two teams that share Charizard, Marowak, Persian and Victreebel, with Golduck or Lapras as the fifth. First Hard Mode game taken to the Hall of Fame, at 29:36 of play time.
+    - Victory Road: 24 trainer battles, none lost.
+    - Won / tries: Lorelei 4 of 6 (both teams lost the first), Bruno 4 of 4, Agatha 4 of 4, Lance 1 of 4, Champion 1 of 1.
+    - First tries at L50-58. After losing to Lance both teams trained to L54 or more in Victory Road (133 and 148 wild battles, about 90 and 105 minutes of play time). One then beat him, the other lost again and was stopped there.
+  - Wild levels, the places not met before (played, 2026-12-27 on 72ddfc776; run folder (local, gitignored) `playtests/2026-12-27-coverage`): 122 wild Pokémon in 20 combinations of area and method, all inside the tables. Surfing on Routes 12, 19, 20 and 21 North, in Pallet, Fuchsia and the Safari Zone; Good Rod on Routes 12, 20 and 21 South, in Pallet, Fuchsia and the Safari Zone; Seafoam Islands 1F to B4F (caves); Route 21 North grass (L36-39); Power Plant (L30-38).
+- Remaining: Not met in play: surfing in the Seafoam Islands (B3F and B4F, behind the boulder puzzle) and in Cinnabar, Route 21 South grass. Playtest the balance of the new Route 21 table. Sevii Islands 1-3 trainers average L36-38. Beyond Giovanni see BR-6.
+- Last updated: 2026-12-27
 
 ## [AW-8] QoL batch
 - Source: ad-hoc
@@ -155,56 +166,6 @@ Format per entry:
 - Remaining:
   - Later battles for the second portraits of Nick and Ben.
 - Last updated: 2026-12-24
-
-## [AW-15] Nuzlocke Mode
-- Source: PF-7
-- Status: In progress (rules implemented and checked in the emulator; played to Erika, not to Koga)
-- Context (branch feature/nuzlocke-mode):
-  - Third option in the bedroom's mode menu (data/maps/PalletTown_PlayersHouse_2F/scripts.inc:46). It sets `FLAG_SYS_HARD_MODE` and `FLAG_SYS_NUZLOCKE_MODE` (include/constants/flags.h:1380), so every Hard Mode rule (AW-11) applies. The rules live in src/nuzlocke.c.
-  - In Hard Mode, and so here too, gym leaders, the Elite Four and the Champion no longer restore HP with items (user decision, 2026-12-25; `IsHealingBlockedForBoss`, src/battle_ai_switch_items.c:566, 4897451d3 and e0518be99). Leaders still use Full Heals, and all other trainers still heal. Verified in the emulator with HP set in memory, before and after the change: Giovanni, Bruno and the Champion in Hard Mode, Erika in this mode. The balance run below was played before it.
-  - The rules start with the Pokédex, because Oak hands out the first Poké Balls with it (`IsNuzlockeActive`, src/nuzlocke.c:16). Losing the lab battle, or fainting on Route 1 before that, has no lasting effect.
-  - One encounter per area (spec, user 2026-12-24). An area is the "met at" name on the summary screen (`GetCurrentRegionMapSectionId`), so grass, water, fishing and all floors under one name share it. The first wild Pokémon uses it up whether it is caught or not. A species already caught in the Pokédex only uses it up if it is caught again, which the player may choose to do (user decision, 2026-12-24; `NuzlockeRegisterCatch`, src/battle_script_commands.c). Shiny Pokémon can always be caught and never use up an area. Static Pokémon (Snorlax, the legendaries) follow the area rule like any other (user decision, 2026-12-24). Used areas are stored in 16 bytes of the save that were unused (`nuzlockeAreasUsed`, include/global.h:820), so the save layout is the same.
-  - In a used area, balls are refused, and not used up, from the bag (src/item_use.c:769) and in the Safari Zone (src/battle_main.c:3236). Tower ghosts don't count, because they can't be caught.
-  - Death is permanent. A Pokémon at 0 HP after a battle or from poison gets a flag in its own data (`isDead`, include/pokemon.h:115; 1 of 4 unused bits), which stays with it in the PC and the save. Pokémon Centers, Revives, Rare Candies and the PC leave it at 0 HP, and it can't be given in an in-game trade.
-  - Whiteout: the first living Pokémon found in the PC swaps places with the first party member (`NuzlockeReplaceLostParty`, src/nuzlocke.c:112). With none left, the run is over: the game erases the save, says so, and resets to the title screen (user decision, 2026-12-24; src/field_screen_effect.c:423). The whole cartridge save is erased, Hall of Fame included, before the message, so a reset can't prevent it. A run that was never saved erases nothing, because the save then belongs to another game (`gDifferentSaveFile`). The mode's description in the bedroom warns about it.
-  - Nick (Cerulean) and Yang (Route 19) heal the party after a loss in the other modes. Here such a loss is a normal whiteout, and they can be battled again.
-  - Experience stops at the next gym's level cap (user decision, 2026-12-25; `NuzlockeLimitExpGain`, src/nuzlocke.c:167). Before, a run could be locked out for good: the few Pokémon left passed the cap (AW-11), and nothing else could be raised.
-    - The cap is the lowest one among the leaders not beaten yet (`GetNextGymLevelCap`, src/field_specials.c:2653), so it follows the trainer data. There is none inside the gym of an unbeaten leader, or after the eighth badge.
-    - A gain that would pass the cap is cut to land on it. A Pokémon at the cap gets nothing and its share is lost, as at L100 (user decision). Rare Candies have no effect and are not used up. The Day Care stops at the cap too.
-    - The officials still check levels (user decision). Beating a later gym first can therefore still leave the party over the cap of an earlier one, such as Koga before Erika, and so can a wild Pokémon caught above it.
-    - Hard Mode is unchanged. There, no experience at the cap was rejected (AW-11).
-    - Verified in the emulator, with foe levels, candies and Day Care steps set in memory: a large gain cut to L13, nothing after that, a partner's share halved, normal experience in Pewter Gym up to L14, L20 as the next cap after Brock, candies below and at the cap, the Route 5 Day Care below the cap (stops at 31, Erika's) and above it (no gain), and Hard Mode without the stop.
-  - The playtest tool's `intro` takes `NUZLOCKE`, and its `heal` accepts dead Pokémon.
-  - Verified in the emulator, some cases with the flag, HP, poison or boxes set in memory: the menu and its text; a lost lab battle; encounters on Route 1 (first, second, duplicate, new species after a duplicate); on Route 15, running from a duplicate and catching one, and a shiny caught in a used and in an open area (made shiny in memory); in the Safari Zone, a refusal and a ball thrown at a duplicate; deaths from poison and in battle; healing at a Center; Revive, Rare Candy, Moon Stone and Super Potion on a dead Pokémon; PC deposit and withdrawal; save and reload; whiteout with and without Pokémon in the PC; the save erased at the end of a saved run, kept for a run that was never saved, and kept when the PC still has Pokémon; losing to Yang in this mode and in Hard Mode.
-- Playtest (2026-12-25, six runs; details in (local, gitignored) `playtests/2026-12-25-REPORT-nuzlocke.md`): none got past Mt. Moon, so Koga is untested. The rules themselves worked in normal play.
-- Playtest with the experience stop (2026-12-25 on 771676c14, three runs; details in (local, gitignored) `playtests/2026-12-25-REPORT-nuzlocke-2.md`):
-  - The stop works. In 987 battles nothing passed the cap outside a gym, and no run was refused at a gym for its levels. Brock was beaten in all three without a loss in the gym.
-  - None reached Koga: one ended at Ben (Mt. Moon), one after Misty, one at Lt. Surge with two badges. Each time, one strong and fast Pokémon killed the whole team (Porygon, Starmie, Raichu).
-  - After losing the main team, the PC fallback works but did not save a run: what is left is far below the next opponents, and most encounters are used.
-- Rechecked after merging dev 0889c6ec6 (AW-17), in the emulator with HP, poison and boxes set in memory: a new game with a colour in this mode; the end of a run with the save erased, and with the save kept for a run that was never saved; a whiteout with a full party of six and one Pokémon in the PC; 45 wild battles without experience for a Pokémon at the cap, while one below it grew.
-- Playtest, balance (played, 2026-12-25 on b5e66a4f6; run folder (local, gitignored) `playtests/2026-12-25-c6-nuzlocke-honest-2`): one new run, Treecko, no reloads, played until the last Pokémon died. It got three badges, one more than the best of the nine earlier runs, and ended after 28 hours of play time. One run, so a hint, not odds.
-  - Leaders: Brock (4 turns), Misty (6) and Lt. Surge (4) at the first try, nobody lost in those battles. Erika won in 25 turns; her last Pokémon had about 40% left. The rival won once on the S.S. Anne and lost the rematch.
-  - The answers were there for a prepared player: TM09 Bullet Seed from Mt. Moon for Misty; a Geodude from Mt. Moon with TM28 Dig, evolved to Graveler, for Lt. Surge.
-  - Losing the whole team was not the end. After the S.S. Anne only L7-15 were left in the PC. 264 wild battles, and 125 more for a Gyarados, brought them to L20-25; that team won the rematch and beat Lt. Surge. This differs from the three runs above. After Erika the same attempt failed: the team trained for it died to wild Pokémon.
-  - 20 Pokémon died: 8 against leaders and the rival, 6 against other trainers, 6 against wild Pokémon. A wild Pineco killed one at L22 and probably one at L27 (Route 6, L13-15; it learns Selfdestruct at L8).
-  - The experience stop held in all 1,976 battles outside gyms. Nobody was refused at a gate for a level.
-  - The Old Rod gave a Magikarp in Vermilion, on Route 12 and in Celadon. A species that was caught before may be caught again in each new area, so fishing keeps a losing run supplied. Two were raised to Gyarados.
-  - The end of the run works in normal play: the game reset to its intro, and the title screen then started a new game without offering a save.
-  - What went wrong through the tester or the tool, not the game: three encounters lost for lack of Poké Balls; a wrong `talk` opened the move menu, and the tool then played six turns against the rival by itself (fixed in 3ea20ef4a), which cost Pidgeotto; Magnitude (Geodude) and Wing Attack (Zubat) passed by; most deaths outside leader battles came with the autopilot. A careful player should get further.
-- Playtest, coverage (rigged, 2026-12-25 on b5e66a4f6; run folder (local, gitignored) `playtests/2026-12-25-c6-nuzlocke-coverage`, from `2026-12-25-nuzlocke-9-mudkip/before-VermilionGym` with memory edits and reloads; says nothing about difficulty). Everything worked as described above. "Open" and "closed" below are the game's own catch check, read from memory (`nuzlockeCatch`):
-  - Fishing and surfing: the first bite in Fuchsia was open and used the area up. After that a fishing and a surfing encounter there were closed.
-  - Static: Snorlax on Route 12 was open and used the route up; a surfing encounter there was then closed.
-  - Ghosts: a ghost on Pokémon Tower 3F (screenshot checked) did not use the Tower up. With the Silph Scope, a Misdreavus on the same floor did.
-  - Roaming: a Raikou on Route 15 was open in the unused area and closed in the used one. There a Poké Ball was refused with "You've already had your one encounter in this area" and stayed in the bag (screenshot checked).
-  - In-game trade (Route 11 gate): a dead Nidorino was refused as if it were the wrong species ("What?", screenshot checked) and stayed in the party; the same one alive was traded. The trade used up no area.
-  - Nick: a loss was a normal whiteout, the party stayed dead, a Pokémon came out of the PC, and he could be battled again.
-  - Four Island Day Care: a Butterfree at L24 with 60,000 steps set grew by exactly 1, to the cap of 25.
-  - Double battle (Route 8, Eli and Anne): a partner at the cap got no experience while the other one did; a Pokémon that fainted there stayed dead after a Center.
-- Remaining:
-  - Play past Erika, through Koga at least.
-  - Not handled: dead Pokémon can still use field moves (kept on purpose, so that nobody gets stuck without Surf), and can be left at the Day Care or traded by link. Gifts and trades are free. Pokémon at the Day Care don't count as left when a run ends, so the save is erased even if a living one is there (user decision, 2026-12-24); Eggs don't count either. A reset or power-off between the lost battle and the erasing (a few seconds) still avoids it. Mail held by the first party member is lost in the whiteout swap. Trainer Tower and link battles don't kill.
-  - Not tested: mail, Trainer Tower.
-- Last updated: 2026-12-25
 
 ## [AW-18] More playable characters
 - Source: PF-19
@@ -305,8 +266,8 @@ Format per entry:
 
 ## [AW-23] Locations for the new held items
 - Source: ad-hoc (user request, 2026-12-25), follow-up of AW-22
-- Status: In progress (planning; nothing implemented)
-- Context: the 32 held items of AW-22 cannot be obtained yet. The first plan is in [held-item-locations.md](held-item-locations.md): 7 items on wild Pokémon, 6 gifts, 8 as item balls or hidden items and 11 in a new counter in the Celadon Dept. Store. The strongest items come around Koga or later, shop prices are far above Platinum's because money was plentiful in the playtests, and Focus Sash is not sold.
+- Status: In progress (planning; only the Expert Belt is implemented, with AW-25)
+- Context: the 32 held items of AW-22 cannot be obtained yet. The first plan is in [held-item-locations.md](held-item-locations.md): 7 items on wild Pokémon, 5 gifts, 9 as item balls or hidden items and 11 in a new counter in the Celadon Dept. Store. The strongest items come around Koga or later, shop prices are far above Platinum's because money was plentiful in the playtests, and Focus Sash is not sold.
   - Based on every item ball, hidden item, Mart, gift and wild held item in the source at 0dad2bd1c, the money figures of the AW-14 playtest, and Platinum's wild holders.
 - Remaining:
   - User decisions, listed at the end of the plan: prices, Life Orb's place, number of Focus Sashes, Choice Band, Koga's daughter, the 50% slots, and whether PF-18 is done together with this.
@@ -336,3 +297,21 @@ Format per entry:
 - Remaining:
   - Not tested: Blaine's own battle and the gym's difficulty with sun, real hardware, link play.
 - Last updated: 2026-12-29
+
+## [AW-25] Karate Master Koichi's rematch for the other Hitmon
+- Source: PF-11 (story: SL-4)
+- Status: Needs testing (works; the location is temporary, and the difficulty has not been played)
+- Context (commit 4bef9a6ba; the Expert Belt came after it): after the player takes a Hitmon in the Fighting Dojo, Koichi leaves with the other one. He can be found in a cave and challenged again, and gives that Hitmon and leaves when he loses. Verified facts, unless marked:
+  - Dojo (data/maps/SaffronCity_Dojo): once a Hitmon is received, Koichi speaks, then he and the other ball disappear in a fade. All three objects now use `FLAG_GOT_HITMON_FROM_DOJO` as their flag. `FLAG_HIDE_DOJO_HITMONLEE_BALL` became `FLAG_TOOK_HITMONLEE_FROM_DOJO`, which remembers the choice. Hideki and Mike mention that he left. The unreachable lines "Better not get greedy" and "Stay and train at karate with us" are gone.
+  - Rematch: everything is in data/scripts/karate_master.inc, and its header says how to move him to another map (two object events, one call in OnTransition). For testing he stands in Diglett's Cave B1F at (79,72), beside the Vermilion ladder.
+  - Teams (src/data/trainer_parties.h): Medicham L70, Machamp L70, and the other Hitmon at L72, all with a Black Belt and custom moves. `TRAINER_KOICHI_REMATCH_HITMONLEE` and `_HITMONCHAN` (747, 748); 51 trainer IDs are left. He uses no items, as Hard Mode bosses do not heal either.
+  - Reward: the Hitmon at L72 with the moves of its level (not his custom moves) and no item, to the party or the PC. If both are full he keeps it and offers it again without another battle.
+  - Expert Belt (user, 2026-12-30): after giving the Hitmon he says he will start his training over and no longer needs the belt, then leaves for good in a fade. An item ball with the belt is left on his tile. `FLAG_HIDE_KOICHI_EXPERT_BELT` (0x07F) hides the ball until then and after the pickup. HeartGold and SoulSilver have the belt at Mt. Silver (Serebii), so a post-game place fits.
+  - Saves from before this change work: he has left the Dojo, and the right Hitmon is offered.
+- Tested (rigged, 2026-12-29: warps, and Lapras's stats raised to win the rematch): both choices, nickname yes and no, reward to party and PC, all boxes full and then one slot free, declining, losing, not in the cave before the Dojo is done, and a save made with the old build. On 2026-12-30: after the reward he is gone and the ball is on his tile, with and without a nickname, and still after leaving and returning; the belt can be taken once; with all boxes full he stays until he can give the Hitmon; a save whose rematch was won before the belt was added also gets the ball.
+- Not tested: picking up the belt with a full bag (it uses the shared item ball script).
+- One rematch with the autopilot and a Hard Mode Champion party (L54-59, not rigged apart from the warp) was lost to Medicham alone. That is one battle, not a balance result.
+- Remaining:
+  - Move him to Mt. Silver (PF-1) or the reworked Cerulean Cave once one of them exists (user, 2026-12-29).
+  - Play the rematch with a party of the level expected there, then settle his levels and the level of the gift.
+- Last updated: 2026-12-30

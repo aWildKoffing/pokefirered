@@ -206,11 +206,11 @@ When extending `playtest.py`:
   adding a controller.
 - The best move is the strongest by power, type, accuracy and PP. It never picks
   status moves. In double battles it does not switch.
-- Chained commands run on past a `learn` offer, a faint or a loss. Where one of those is possible,
-  give one command per call, and never put `talk` in front of `fight` before a boss.
-- Known faults, not fixed: an evolution by stone accepts the move it offers; the autopilot leaves a
-  sleeping Pokemon in; `switch` fails after a faint in a double battle; `train` flees from everything
-  when only one fighter is left.
+- A chain stops at a move offer, a loss, a Nuzlocke death or a battle that waits for you. The rest of
+  the chain is not run, so read the last line. Still never put `talk` in front of `fight` before a boss.
+- Known faults, not fixed: `switch` fails after a faint in a double battle; `train` may flee from
+  everything when only one fighter is left; the type table ignores abilities until a move has failed
+  (Levitate is shown as x2); an easy swap can cost a useful side effect (Rock Tomb for Rock Throw).
 - If it gives up as "stuck", continue with `press` and `shot`. If a command hangs,
   `kill -USR1 PID` prints where it is; the session is only saved when a command ends.
 
@@ -232,7 +232,12 @@ When extending `playtest.py`:
 - Raise partners by leading with them (`lead`, `train`): a strong member takes over and both share experience.
   Raise the starter to about L9 first, and watch the gym's level cap.
 - In rival and leader battles, give one move per call. A queued second attack has cost a Pokemon.
-- Check the Poke Ball count before each new area, and the medicine before each gym.
+- `fight MOVE` plays one turn in every battle here, not only against bosses.
+- "X may die ... nobody is safe" comes once per opponent. Believe it over your own estimate: it counts
+  Selfdestruct and Explosion, which a species may know from its level. Put such a foe to sleep first.
+- Area without grass: `fish OLD_ROD` at the shore, or `hunt water` with Surf, then `throw`.
+- Check the Poke Ball count before each new area, and the medicine before each gym. After `heal` inside a
+  gym, check the HP too: it skips a member that misses slightly less than one Potion restores.
 - `train` stops when any member is poisoned, because poison kills for good here.
 - Save often (`save NAME`): the game erases its save when the run ends, but not the exported .sav.
 

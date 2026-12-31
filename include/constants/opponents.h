@@ -755,8 +755,10 @@
 #define TRAINER_NICK_CERULEAN                    744
 #define TRAINER_BEN_MT_MOON                      745
 #define TRAINER_YANG_ROUTE19                     746
+#define TRAINER_KOICHI_REMATCH_HITMONLEE         747
+#define TRAINER_KOICHI_REMATCH_HITMONCHAN        748
 
-#define NUM_TRAINERS                             747
+#define NUM_TRAINERS                             749
 #define MAX_TRAINERS_COUNT                       800
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_H

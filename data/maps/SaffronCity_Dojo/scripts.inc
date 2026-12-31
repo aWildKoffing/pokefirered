@@ -20,7 +20,6 @@ SaffronCity_Dojo_EventScript_TriggerMasterBattleRight::
 SaffronCity_Dojo_EventScript_HitmonleeBall::
 	lock
 	faceplayer
-	goto_if_set FLAG_GOT_HITMON_FROM_DOJO, SaffronCity_Dojo_EventScript_AlreadyGotHitmon
 	showmonpic SPECIES_HITMONLEE, 10, 3
 	setvar VAR_TEMP_1, SPECIES_HITMONLEE
 	applymovement LOCALID_KARATE_MASTER, Common_Movement_WalkInPlaceFasterUp
@@ -33,15 +32,9 @@ SaffronCity_Dojo_EventScript_HitmonleeBall::
 	release
 	end
 
-SaffronCity_Dojo_EventScript_AlreadyGotHitmon::
-	msgbox SaffronCity_Dojo_Text_BetterNotGetGreedy
-	release
-	end
-
 SaffronCity_Dojo_EventScript_HitmonchanBall::
 	lock
 	faceplayer
-	goto_if_set FLAG_GOT_HITMON_FROM_DOJO, SaffronCity_Dojo_EventScript_AlreadyGotHitmon
 	showmonpic SPECIES_HITMONCHAN, 10, 3
 	setvar VAR_TEMP_1, SPECIES_HITMONCHAN
 	applymovement LOCALID_KARATE_MASTER, Common_Movement_WalkInPlaceFasterUp
@@ -65,6 +58,7 @@ SaffronCity_Dojo_EventScript_GiveHitmon::
 
 SaffronCity_Dojo_EventScript_ReceivedHitmonParty::
 	removeobject VAR_LAST_TALKED
+	call_if_eq VAR_TEMP_1, SPECIES_HITMONLEE, SaffronCity_Dojo_EventScript_SetTookHitmonlee
 	bufferspeciesname STR_VAR_1, VAR_TEMP_1
 	playfanfare MUS_LEVEL_UP
 	message SaffronCity_Dojo_Text_ReceivedMonFromKarateMaster
@@ -80,6 +74,7 @@ SaffronCity_Dojo_EventScript_ReceivedHitmonParty::
 
 SaffronCity_Dojo_EventScript_ReceivedHitmonPC::
 	removeobject VAR_LAST_TALKED
+	call_if_eq VAR_TEMP_1, SPECIES_HITMONLEE, SaffronCity_Dojo_EventScript_SetTookHitmonlee
 	bufferspeciesname STR_VAR_1, VAR_TEMP_1
 	playfanfare MUS_LEVEL_UP
 	message SaffronCity_Dojo_Text_ReceivedMonFromKarateMaster
@@ -97,9 +92,32 @@ SaffronCity_Dojo_EventScript_TransferredHitmonToPC::
 	goto SaffronCity_Dojo_EventScript_EndGiveMon
 	end
 
+@ Koichi takes the other Hitmon and leaves to train. He can be challenged again, see karate_master.inc
 SaffronCity_Dojo_EventScript_EndGiveMon::
+	textcolor NPC_TEXT_COLOR_MALE
+	msgbox SaffronCity_Dojo_Text_CannotBearDishonor
+	bufferspeciesname STR_VAR_1, SPECIES_HITMONLEE
+	call_if_set FLAG_TOOK_HITMONLEE_FROM_DOJO, SaffronCity_Dojo_EventScript_BufferHitmonchan
+	msgbox SaffronCity_Dojo_Text_WillTrainInSolitude
+	closemessage
+	call EventScript_RestorePrevTextColor
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_KARATE_MASTER
+	removeobject LOCALID_DOJO_HITMONLEE_BALL
+	removeobject LOCALID_DOJO_HITMONCHAN_BALL
+	playse SE_EXIT
+	delay 25
+	fadescreen FADE_FROM_BLACK
 	release
 	end
+
+SaffronCity_Dojo_EventScript_SetTookHitmonlee::
+	setflag FLAG_TOOK_HITMONLEE_FROM_DOJO
+	return
+
+SaffronCity_Dojo_EventScript_BufferHitmonchan::
+	bufferspeciesname STR_VAR_1, SPECIES_HITMONCHAN
+	return
 
 SaffronCity_Dojo_EventScript_Statue::
 	msgbox SaffronCity_Dojo_Text_FightingDojo, MSGBOX_SIGN
@@ -120,7 +138,12 @@ SaffronCity_Dojo_EventScript_Hitoshi::
 
 SaffronCity_Dojo_EventScript_Hideki::
 	trainerbattle_single TRAINER_BLACK_BELT_HIDEKI, SaffronCity_Dojo_Text_HidekiIntro, SaffronCity_Dojo_Text_HidekiDefeat
+	goto_if_set FLAG_GOT_HITMON_FROM_DOJO, SaffronCity_Dojo_EventScript_HidekiMasterLeft
 	msgbox SaffronCity_Dojo_Text_HidekiPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+SaffronCity_Dojo_EventScript_HidekiMasterLeft::
+	msgbox SaffronCity_Dojo_Text_HidekiMasterLeft, MSGBOX_AUTOCLOSE
 	end
 
 SaffronCity_Dojo_EventScript_Aaron::
@@ -130,18 +153,17 @@ SaffronCity_Dojo_EventScript_Aaron::
 
 SaffronCity_Dojo_EventScript_Mike::
 	trainerbattle_single TRAINER_BLACK_BELT_MIKE, SaffronCity_Dojo_Text_MikeIntro, SaffronCity_Dojo_Text_MikeDefeat
+	goto_if_set FLAG_GOT_HITMON_FROM_DOJO, SaffronCity_Dojo_EventScript_MikeMasterLeft
 	msgbox SaffronCity_Dojo_Text_MikePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+SaffronCity_Dojo_EventScript_MikeMasterLeft::
+	msgbox SaffronCity_Dojo_Text_MikeMasterLeft, MSGBOX_AUTOCLOSE
 	end
 
 SaffronCity_Dojo_EventScript_MasterKoichi::
 	trainerbattle_single TRAINER_BLACK_BELT_KOICHI, SaffronCity_Dojo_Text_MasterKoichiIntro, SaffronCity_Dojo_Text_MasterKoichiDefeat, SaffronCity_Dojo_EventScript_DefeatedMasterKoichi
-	goto_if_set FLAG_GOT_HITMON_FROM_DOJO, SaffronCity_Dojo_EventScript_MasterKoichiAlreadyGotHitmon
 	msgbox SaffronCity_Dojo_Text_ChoosePrizedFightingMon, MSGBOX_AUTOCLOSE
-	end
-
-SaffronCity_Dojo_EventScript_MasterKoichiAlreadyGotHitmon::
-	msgbox SaffronCity_Dojo_Text_StayAndTrainWithUs
-	release
 	end
 
 SaffronCity_Dojo_EventScript_DefeatedMasterKoichi::

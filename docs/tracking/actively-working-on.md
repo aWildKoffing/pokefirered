@@ -284,7 +284,7 @@ Format per entry:
   - Water source: the river runs from Mt. Moon B3F through the tunnel and B2F to the spring over B4F.
   - Mt. Moon: the way down is in the corner of B2F (41,37), behind a Strength boulder. B3F needs Strength (two boulders) and Waterfall to reach the tunnel. One-way ledges lead back out, so nobody who comes from Cerulean Cave is shut in.
   - From Cerulean City only Surf (and light) is needed to reach Mewtwo. Strength, Rock Smash and Waterfall open items and short cuts.
-  - Timing: HM07 is on Four Island, which opens with the Rainbow Pass, after Celio's Ruby. The guard in Cerulean leaves only after the Sapphire, so Mt. Moon can lead to Mewtwo a little earlier than the front door.
+  - Timing: HM07 is on Four Island, which opens with the Rainbow Pass, after Celio's Ruby. The guard in Cerulean leaves only after the Sapphire, so Mt. Moon can lead to Mewtwo a little earlier than the front door. The user chose to leave it so (2026-12-31).
   - Wild levels (grass table): Mt. Moon B3F 41-47, tunnel 50-55, 1F 48-52, 2F 50-54, B1F 53-57, B2F 56-60, B3F 59-63, B4F 62-67; Mewtwo stays at 70. Species follow Red and Blue's Cerulean Cave, with Psychic types and fully evolved Pokémon further down. Sudowoodo and Shuckle by Rock Smash. LeafGreen tables: only for the new maps.
   - Items: 15 item balls (flags 0x210-0x21E) and 3 hidden items (hidden flags 0x28, 0x2B, 0x2C). Chosen not to clash with the flags of the unmerged Mt. Silver branch.
   - Maps are in a new group, `gMapGroup_CeruleanCaveDepths`: `mapNum` is an s8 (include/global.h:397) and `gMapGroup_Dungeons` already has 123 maps. The Mt. Silver branch also adds a group at the end, so expect a small merge conflict in data/maps/map_groups.json.

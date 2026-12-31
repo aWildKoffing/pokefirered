@@ -758,8 +758,10 @@
 #define TRAINER_KOICHI_REMATCH_HITMONLEE         747
 #define TRAINER_KOICHI_REMATCH_HITMONCHAN        748
 #define TRAINER_NICK_MT_SILVER                   749
+#define TRAINER_COOLTRAINER_SVEN                 750
+#define TRAINER_COOLTRAINER_MIRA                 751
 
-#define NUM_TRAINERS                             750
+#define NUM_TRAINERS                             752
 #define MAX_TRAINERS_COUNT                       800
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_H

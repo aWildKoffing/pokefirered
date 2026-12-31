@@ -121,7 +121,7 @@ PP_ITEMS = {'ETHER', 'MAX ETHER', 'PP UP', 'PP MAX'}  # these ask which move to 
 POTIONS_PER_BATTLE, POTIONS_PER_MON = 3, 1
 # Battles that the player, not the autopilot, fights turn by turn.
 KEY_CLASSES = ('LEADER', 'BOSS', 'ELITE_FOUR', 'RIVAL_EARLY', 'RIVAL_LATE', 'CHAMPION', 'CHALLENGER')
-KEY_TRAINERS = ('NICK_MT_SILVER',)  # the same, for trainers whose class is an ordinary one
+KEY_TRAINERS = ('NICK_MT_SILVER', 'KOICHI_REMATCH_HITMONLEE', 'KOICHI_REMATCH_HITMONCHAN')  # the same, for trainers whose class is an ordinary one
 # Attacks with at most a side effect. One may replace a weaker one of its type unasked.
 PLAIN_EFFECTS = {0, 2, 3, 4, 5, 6, 17, 31, 34, 36, 43, *range(68, 74), 76, 125, 138, 139, 140, 146, 149, 150, 200, 202, 209}
 MIN_SWAP_PP = 10  # an attack with fewer PP is a trade-off, so it is never swapped in unasked

@@ -818,6 +818,8 @@ gStdScriptsEnd::
 	.include "data/maps/Route28/text.inc"
 	.include "data/maps/MtSilver_Exterior/text.inc"
 	.include "data/maps/MtSilver_Cave_HotSpring/text.inc"
+	.include "data/maps/MtSilver_LowerMountainside/text.inc"
+	.include "data/maps/MtSilver_UpperMountainside/text.inc"
 	.include "data/maps/MtSilver_Summit/text.inc"
 	.include "data/maps/MtSilver_PokemonCenter_1F/text.inc"
 

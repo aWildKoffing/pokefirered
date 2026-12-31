@@ -1,2 +1,7 @@
 MtSilver_LowerMountainside_MapScripts::
 	.byte 0
+
+MtSilver_LowerMountainside_EventScript_Sven::
+	trainerbattle_single TRAINER_COOLTRAINER_SVEN, MtSilver_LowerMountainside_Text_SvenIntro, MtSilver_LowerMountainside_Text_SvenDefeat
+	msgbox MtSilver_LowerMountainside_Text_SvenPostBattle, MSGBOX_AUTOCLOSE
+	end

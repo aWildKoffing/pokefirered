@@ -11723,3 +11723,79 @@ static const struct TrainerMonItemCustomMoves sParty_ChallengerNickMtSilver[] = 
         .moves = {MOVE_METEOR_MASH, MOVE_EARTHQUAKE, MOVE_PSYCHIC, MOVE_SHADOW_BALL},
     },
 };
+
+static const struct TrainerMonItemCustomMoves sParty_CooltrainerSven[] = {
+    {
+        .iv = 255,
+        .lvl = 60,
+        .species = SPECIES_BRELOOM,
+        .heldItem = ITEM_NONE,
+        .moves = {MOVE_SKY_UPPERCUT, MOVE_BULLET_SEED, MOVE_MACH_PUNCH, MOVE_LEECH_SEED},
+    },
+    {
+        .iv = 255,
+        .lvl = 60,
+        .species = SPECIES_MANECTRIC,
+        .heldItem = ITEM_NONE,
+        .moves = {MOVE_THUNDERBOLT, MOVE_BITE, MOVE_QUICK_ATTACK, MOVE_THUNDER_WAVE},
+    },
+    {
+        .iv = 255,
+        .lvl = 61,
+        .species = SPECIES_ALTARIA,
+        .heldItem = ITEM_NONE,
+        .moves = {MOVE_DRAGON_CLAW, MOVE_EARTHQUAKE, MOVE_AERIAL_ACE, MOVE_DRAGON_DANCE},
+    },
+    {
+        .iv = 255,
+        .lvl = 61,
+        .species = SPECIES_AGGRON,
+        .heldItem = ITEM_NONE,
+        .moves = {MOVE_ROCK_SLIDE, MOVE_IRON_TAIL, MOVE_EARTHQUAKE, MOVE_DOUBLE_EDGE},
+    },
+    {
+        .iv = 255,
+        .lvl = 62,
+        .species = SPECIES_MILOTIC,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_SURF, MOVE_ICE_BEAM, MOVE_BODY_SLAM, MOVE_RECOVER},
+    },
+};
+
+static const struct TrainerMonItemCustomMoves sParty_CooltrainerMira[] = {
+    {
+        .iv = 255,
+        .lvl = 65,
+        .species = SPECIES_SNEASEL,
+        .heldItem = ITEM_NONE,
+        .moves = {MOVE_FAINT_ATTACK, MOVE_BRICK_BREAK, MOVE_AERIAL_ACE, MOVE_SWORDS_DANCE},
+    },
+    {
+        .iv = 255,
+        .lvl = 65,
+        .species = SPECIES_GLALIE,
+        .heldItem = ITEM_NONE,
+        .moves = {MOVE_ICE_BEAM, MOVE_CRUNCH, MOVE_EARTHQUAKE, MOVE_EXPLOSION},
+    },
+    {
+        .iv = 255,
+        .lvl = 65,
+        .species = SPECIES_PILOSWINE,
+        .heldItem = ITEM_NONE,
+        .moves = {MOVE_EARTHQUAKE, MOVE_ICE_BEAM, MOVE_ROCK_SLIDE, MOVE_BODY_SLAM},
+    },
+    {
+        .iv = 255,
+        .lvl = 66,
+        .species = SPECIES_STARMIE,
+        .heldItem = ITEM_NONE,
+        .moves = {MOVE_SURF, MOVE_PSYCHIC, MOVE_THUNDERBOLT, MOVE_RECOVER},
+    },
+    {
+        .iv = 255,
+        .lvl = 67,
+        .species = SPECIES_LAPRAS,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_SURF, MOVE_ICE_BEAM, MOVE_THUNDERBOLT, MOVE_CONFUSE_RAY},
+    },
+};

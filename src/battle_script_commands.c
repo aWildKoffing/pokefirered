@@ -18,6 +18,7 @@
 #include "overworld.h"
 #include "party_menu.h"
 #include "trainer_pokemon_sprites.h"
+#include "field_player_avatar.h"
 #include "field_specials.h"
 #include "battle.h"
 #include "battle_message.h"
@@ -9769,7 +9770,9 @@ static void Cmd_handleballthrow(void)
                     ballMultiplier = 10;
                 break;
             case ITEM_DIVE_BALL:
-                if (GetCurrentMapType() == MAP_TYPE_UNDERWATER)
+                if (GetCurrentMapType() == MAP_TYPE_UNDERWATER
+                 || TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING)
+                 || gIsFishingEncounter)
                     ballMultiplier = 35;
                 else
                     ballMultiplier = 10;
@@ -9797,6 +9800,18 @@ static void Cmd_handleballthrow(void)
                 if (ballMultiplier > 40)
                     ballMultiplier = 40;
                 break;
+            case ITEM_DUSK_BALL:
+                if (GetCurrentMapType() == MAP_TYPE_UNDERGROUND)
+                    ballMultiplier = 35;
+                else
+                    ballMultiplier = 10;
+                break;
+            case ITEM_QUICK_BALL:
+                if (gBattleResults.battleTurnCounter == 0)
+                    ballMultiplier = 40;
+                else
+                    ballMultiplier = 10;
+                break;
             case ITEM_LUXURY_BALL:
             case ITEM_PREMIER_BALL:
                 ballMultiplier = 10;
@@ -9821,7 +9836,7 @@ static void Cmd_handleballthrow(void)
             {
                 gBattleResults.usedMasterBall = TRUE;
             }
-            else
+            else if (gLastUsedItem <= ITEM_PREMIER_BALL) // there is no counter for the Dusk and Quick Ball
             {
                 if (gBattleResults.catchAttempts[gLastUsedItem - ITEM_ULTRA_BALL] < 255)
                     gBattleResults.catchAttempts[gLastUsedItem - ITEM_ULTRA_BALL]++;

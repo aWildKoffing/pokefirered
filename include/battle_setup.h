@@ -5,6 +5,8 @@
 
 struct TrainerParty;
 
+extern bool8 gIsFishingEncounter;
+
 void StartWildBattle(void);
 void StartRoamerBattle(void);
 void StartOldManTutorialBattle(void);

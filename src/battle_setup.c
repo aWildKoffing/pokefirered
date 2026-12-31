@@ -82,6 +82,7 @@ static EWRAM_DATA u8 *sTrainerCannotBattleSpeech = NULL;
 static EWRAM_DATA u8 *sTrainerBattleEndScript = NULL;
 static EWRAM_DATA u8 *sTrainerABattleScriptRetAddr = NULL;
 static EWRAM_DATA u16 sRivalBattleFlags = 0;
+EWRAM_DATA bool8 gIsFishingEncounter = FALSE;
 
 // The first transition is used if the enemy pokemon are lower level than our pokemon.
 // Otherwise, the second transition is used.
@@ -215,6 +216,7 @@ static void CreateBattleStartTask(u8 transition, u16 song) // song == 0 means de
 {
     u8 taskId = CreateTask(Task_BattleStart, 1);
 
+    gIsFishingEncounter = FALSE;
     gTasks[taskId].tTransition = transition;
     PlayMapChosenOrBattleBGM(song);
 }

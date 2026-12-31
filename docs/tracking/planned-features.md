@@ -13,12 +13,6 @@ Format per entry:
 
 ---
 
-## [PF-1] Mt Silver post-E4 area
-- Objective: Add Mt Silver as a new explorable area unlocked after the Elite Four.
-- Priority: Med
-- Dependencies: Postgame progression flags
-- Added: 2026-09-11
-
 ## [PF-2] Cerulean Cave rework
 - Objective: Replace current 2-3 floor maze with a deeper multi-level cave, escalating wild Pokémon strength by depth, Flash required for deepest floors, underground water source (Mewtwo habitat justification), and a gated Mt Moon connection unlockable later in the game.
 - Priority: Med

@@ -530,23 +530,23 @@
 #define FLAG_HIDE_SILPH_CO_4F_TM41                              0x1FE
 
 // Unused?
-#define FLAG_0x1FF               0x1FF
-#define FLAG_0x200               0x200
-#define FLAG_0x201               0x201
-#define FLAG_0x202               0x202
-#define FLAG_0x203               0x203
-#define FLAG_0x204               0x204
-#define FLAG_0x205               0x205
-#define FLAG_0x206               0x206
-#define FLAG_0x207               0x207
-#define FLAG_0x208               0x208
-#define FLAG_0x209               0x209
-#define FLAG_0x20A               0x20A
-#define FLAG_0x20B               0x20B
-#define FLAG_0x20C               0x20C
-#define FLAG_0x20D               0x20D
-#define FLAG_0x20E               0x20E
-#define FLAG_0x20F               0x20F
+#define FLAG_HIDE_ROUTE28_PP_UP                                 0x1FF
+#define FLAG_HIDE_MT_SILVER_EXTERIOR_HP_UP                      0x200
+#define FLAG_HIDE_MT_SILVER_CAVE_1F_MAX_REVIVE                  0x201
+#define FLAG_HIDE_MT_SILVER_CAVE_1F_PROTEIN                     0x202
+#define FLAG_HIDE_MT_SILVER_CAVE_1F_NUGGET                      0x203
+#define FLAG_HIDE_MT_SILVER_LOWER_MOUNTAINSIDE_CARBOS           0x204
+#define FLAG_HIDE_MT_SILVER_LOWER_MOUNTAINSIDE_ULTRA_BALL       0x205
+#define FLAG_HIDE_MT_SILVER_LOWER_MOUNTAINSIDE_FULL_RESTORE     0x206
+#define FLAG_HIDE_MT_SILVER_CAVE_ITEM_CHAMBER_LUCKY_EGG         0x207
+#define FLAG_HIDE_MT_SILVER_CAVE_HOT_SPRING_SACRED_ASH          0x208
+#define FLAG_HIDE_MT_SILVER_CAVE_2F_PP_MAX                      0x209
+#define FLAG_HIDE_MT_SILVER_CAVE_2F_RARE_CANDY                  0x20A
+#define FLAG_HIDE_MT_SILVER_CAVE_2F_MAX_POTION                  0x20B
+#define FLAG_HIDE_MT_SILVER_UPPER_MOUNTAINSIDE_FULL_HEAL        0x20C
+#define FLAG_HIDE_MT_SILVER_UPPER_MOUNTAINSIDE_ZINC             0x20D
+#define FLAG_HIDE_MT_SILVER_UPPER_MOUNTAINSIDE_MAX_ELIXIR       0x20E
+#define FLAG_HIDE_MT_SILVER_CAVE_3F_MAX_REVIVE                  0x20F
 #define FLAG_0x210               0x210
 #define FLAG_0x211               0x211
 #define FLAG_0x212               0x212
@@ -1220,17 +1220,17 @@
 #define FLAG_HIDDEN_ITEM_SEVEN_ISLAND_SEVAULT_CANYON_ENTRANCE_RAWST_BERRY  (FLAG_HIDDEN_ITEMS_START + 188)
 #define FLAG_HIDDEN_ITEM_VIRIDIAN_CITY_GYM_MACHO_BRACE                     (FLAG_HIDDEN_ITEMS_START + 189)
 #define FLAG_HIDDEN_ITEM_SSANNE_EXTERIOR_LAVA_COOKIE                       (FLAG_HIDDEN_ITEMS_START + 190)
+#define FLAG_HIDDEN_ITEM_ROUTE28_RARE_CANDY                                (FLAG_HIDDEN_ITEMS_START + 191)
+#define FLAG_HIDDEN_ITEM_MT_SILVER_EXTERIOR_FULL_RESTORE                   (FLAG_HIDDEN_ITEMS_START + 192)
+#define FLAG_HIDDEN_ITEM_MT_SILVER_CAVE_1F_ULTRA_BALL                      (FLAG_HIDDEN_ITEMS_START + 193)
+#define FLAG_HIDDEN_ITEM_MT_SILVER_CAVE_1F_REVIVE                          (FLAG_HIDDEN_ITEMS_START + 194)
+#define FLAG_HIDDEN_ITEM_MT_SILVER_CAVE_2F_IRON                            (FLAG_HIDDEN_ITEMS_START + 195)
+#define FLAG_HIDDEN_ITEM_MT_SILVER_UPPER_MOUNTAINSIDE_RARE_CANDY           (FLAG_HIDDEN_ITEMS_START + 196)
+#define FLAG_HIDDEN_ITEM_MT_SILVER_UPPER_MOUNTAINSIDE_MAX_ETHER            (FLAG_HIDDEN_ITEMS_START + 197)
+#define FLAG_HIDDEN_ITEM_MT_SILVER_CAVE_3F_MAX_POTION                      (FLAG_HIDDEN_ITEMS_START + 198)
+#define FLAG_HIDDEN_ITEM_MT_SILVER_SUMMIT_STAR_PIECE                       (FLAG_HIDDEN_ITEMS_START + 199)
 
 // Unused hidden item flags
-#define FLAG_UNUSED_0x4A7               0x4A7 // Unused Flag
-#define FLAG_UNUSED_0x4A8               0x4A8 // Unused Flag
-#define FLAG_UNUSED_0x4A9               0x4A9 // Unused Flag
-#define FLAG_UNUSED_0x4AA               0x4AA // Unused Flag
-#define FLAG_UNUSED_0x4AB               0x4AB // Unused Flag
-#define FLAG_UNUSED_0x4AC               0x4AC // Unused Flag
-#define FLAG_UNUSED_0x4AD               0x4AD // Unused Flag
-#define FLAG_UNUSED_0x4AE               0x4AE // Unused Flag
-#define FLAG_UNUSED_0x4AF               0x4AF // Unused Flag
 
 // Boss clear flags, 1200
 #define FLAG_DEFEATED_BROCK           0x4B0
@@ -1460,9 +1460,9 @@
 #define FLAG_WORLD_MAP_THREE_ISLAND_DUNSPARCE_TUNNEL                (SYS_FLAGS + 0xC0)
 #define FLAG_WORLD_MAP_SEVEN_ISLAND_SEVAULT_CANYON_TANOBY_KEY       (SYS_FLAGS + 0xC1)
 #define FLAG_WORLD_MAP_BIRTH_ISLAND_EXTERIOR                        (SYS_FLAGS + 0xC2)
+#define FLAG_WORLD_MAP_ROUTE28                                      (SYS_FLAGS + 0xC3)
+#define FLAG_WORLD_MAP_MT_SILVER_EXTERIOR                           (SYS_FLAGS + 0xC4)
 
-#define FLAG_0x8C3                                                  (SYS_FLAGS + 0xC3)
-#define FLAG_0x8C4                                                  (SYS_FLAGS + 0xC4)
 #define FLAG_0x8C5                                                  (SYS_FLAGS + 0xC5)
 #define FLAG_0x8C6                                                  (SYS_FLAGS + 0xC6)
 #define FLAG_0x8C7                                                  (SYS_FLAGS + 0xC7)

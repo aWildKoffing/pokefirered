@@ -164,7 +164,7 @@ Format per entry:
   - Steps for adding more sprites, portraits and classes are in docs/adding_overworld_sprites.md.
   - Verified: builds without warnings. In the emulator, all nine frames and the mirrored right-facing ones match the PNG for all five sprites, and dialogue is blue for the Admin, Nick, Ben and Yang, and red for Brittany. Tested with temporary map edits in the Cerulean Pokémon Center, Viridian Forest, Cerulean City and Viridian City, since reverted. Yang's reflection in Viridian's pond has the right colors, and his colors are kept after closing the bag. Brittany's challenge in Viridian Forest was played from being spotted to the end of the battle, by temporarily clearing her trainer flag. The Admin's portrait, title and prize money were checked in a full battle by temporarily giving them to a Cerulean Gym trainer, since reverted. Nick's Cerulean battle was played to the end, and his second portrait was checked in the same battle. Ben's Mt. Moon battle was played to the end, and his second portrait and Yang's were checked there through temporary swaps, since reverted.
 - Remaining:
-  - Later battles for the second portraits of Nick and Ben.
+  - A later battle for Ben's second portrait. Nick's is used on Mt. Silver (AW-27).
 - Last updated: 2026-12-24
 
 ## [AW-18] More playable characters
@@ -298,24 +298,6 @@ Format per entry:
   - Not tested: Blaine's own battle and the gym's difficulty with sun, real hardware, link play.
 - Last updated: 2026-12-29
 
-## [AW-25] Karate Master Koichi's rematch for the other Hitmon
-- Source: PF-11 (story: SL-4)
-- Status: Needs testing (works; the location is temporary, and the difficulty has not been played)
-- Context (commit 4bef9a6ba; the Expert Belt came after it): after the player takes a Hitmon in the Fighting Dojo, Koichi leaves with the other one. He can be found in a cave and challenged again, and gives that Hitmon and leaves when he loses. Verified facts, unless marked:
-  - Dojo (data/maps/SaffronCity_Dojo): once a Hitmon is received, Koichi speaks, then he and the other ball disappear in a fade. All three objects now use `FLAG_GOT_HITMON_FROM_DOJO` as their flag. `FLAG_HIDE_DOJO_HITMONLEE_BALL` became `FLAG_TOOK_HITMONLEE_FROM_DOJO`, which remembers the choice. Hideki and Mike mention that he left. The unreachable lines "Better not get greedy" and "Stay and train at karate with us" are gone.
-  - Rematch: everything is in data/scripts/karate_master.inc, and its header says how to move him to another map (two object events, one call in OnTransition). For testing he stands in Diglett's Cave B1F at (79,72), beside the Vermilion ladder.
-  - Teams (src/data/trainer_parties.h): Medicham L70, Machamp L70, and the other Hitmon at L72, all with a Black Belt and custom moves. `TRAINER_KOICHI_REMATCH_HITMONLEE` and `_HITMONCHAN` (747, 748); 51 trainer IDs are left. He uses no items, as Hard Mode bosses do not heal either.
-  - Reward: the Hitmon at L72 with the moves of its level (not his custom moves) and no item, to the party or the PC. If both are full he keeps it and offers it again without another battle.
-  - Expert Belt (user, 2026-12-30): after giving the Hitmon he says he will start his training over and no longer needs the belt, then leaves for good in a fade. An item ball with the belt is left on his tile. `FLAG_HIDE_KOICHI_EXPERT_BELT` (0x07F) hides the ball until then and after the pickup. HeartGold and SoulSilver have the belt at Mt. Silver (Serebii), so a post-game place fits.
-  - Saves from before this change work: he has left the Dojo, and the right Hitmon is offered.
-- Tested (rigged, 2026-12-29: warps, and Lapras's stats raised to win the rematch): both choices, nickname yes and no, reward to party and PC, all boxes full and then one slot free, declining, losing, not in the cave before the Dojo is done, and a save made with the old build. On 2026-12-30: after the reward he is gone and the ball is on his tile, with and without a nickname, and still after leaving and returning; the belt can be taken once; with all boxes full he stays until he can give the Hitmon; a save whose rematch was won before the belt was added also gets the ball.
-- Not tested: picking up the belt with a full bag (it uses the shared item ball script).
-- One rematch with the autopilot and a Hard Mode Champion party (L54-59, not rigged apart from the warp) was lost to Medicham alone. That is one battle, not a balance result.
-- Remaining:
-  - Move him to Mt. Silver (PF-1) or the reworked Cerulean Cave once one of them exists (user, 2026-12-29).
-  - Play the rematch with a party of the level expected there, then settle his levels and the level of the gift.
-- Last updated: 2026-12-30
-
 ## [AW-26] Review/tweak/add abilities
 - Source: PF-13
 - Status: Needs testing (balance playtest)
@@ -348,4 +330,62 @@ Format per entry:
   - The other bosses with their natures are not playtested, Koga and Lorelei first (they took the most tries after these three, see AW-7).
   - User decision: natures for rivals, challengers and admins, and the second ability for the Hitmons of Koichi's rematch.
   - Decided 2026-12-30 (user): no Drizzle for Pelipper and no Drought for Torkoal.
+- Last updated: 2026-12-31
+
+## [AW-27] Mt Silver post-E4 area
+- Source: PF-1
+- Status: Playtested. Nick is at the summit for now
+- Context (older commits call this entry AW-24 and AW-26; both numbers went to work that was merged first): Route 28 and Mt. Silver, laid out after HeartGold/SoulSilver. The connections, warps and item positions of the original were read from pret/pokeheartgold. Rock Climb walls are stairs.
+  - Way in: a new west door in the Route 22 gatehouse (`Route22_NorthEntrance`, one column wider, so its events moved by x+1). A guard stands on the exit until `FLAG_SYS_GAME_CLEAR`.
+  - Maps (11): `Route28`, `MtSilver_Exterior`, `MtSilver_PokemonCenter_1F` (no second floor), and in the new group `gMapGroup_MtSilver` the cave 1F/2F/3F, item chamber, hot spring, lower and upper mountainside, and summit. They have a group of their own because `mapNum` is an s8 and `gMapGroup_Dungeons` would pass 127.
+  - As in Gen 4, the way up goes in and out of the mountain: 1F and the lower mountainside meet at 3 doors, 2F and the upper mountainside at 6.
+  - Changed from Gen 4: Moltres's chamber is a hot spring that heals, behind the lake and waterfall of 1F (Moltres is on Mt. Ember here). 2F and 3F have ice to slide on. One-way ledges make the way down shorter. Snow from 2F up.
+  - Needs no HM to reach the summit. Surf, Waterfall and Rock Smash open the hot spring, the lake shore and a room on 2F.
+  - Encounters: L50-54 on Route 28 up to L61-66 on the summit. Larvitar in the cave (30% in the item chamber), Pupitar higher up, Tyranitar 2% on the summit, Dratini line and Lapras in the water and on 3F. FireRed and LeafGreen tables are the same.
+  - Items: 17 item balls (flags 0x1FF-0x20F) and 9 hidden items (0x4A7-0x4AF, the last free hidden item flags). The best: Lucky Egg (item chamber), Sacred Ash (hot spring), PP Max (2F crater).
+  - Tilesets: `gTileset_MtSilver` (snow, built on General's rock tiles) and `gTileset_MtSilverCave` (silver palettes on Rock Tunnel's tiles).
+  - Town map, Fly, respawn and Pokédex areas: three new map sections after `MAPSEC_SPECIAL_AREA`. `InitRegionMap` (src/region_map.c) looked for every section from One Island on in the Sevii lists and would never have stopped, so it now leaves these out. In Nuzlocke Mode, Route 28, Mt. Silver and the cave give one encounter each.
+  - Engine fix: `WEATHER_SNOW` never showed snow, because `WaitSnowflakeSprite` (src/field_weather_effects.c) waited on a timer that nothing counted up. No other map uses this weather.
+  - Verified in the game (rigged, 2026-12-30): the whole way from the gatehouse to the summit and back on foot; both sides of the guard; the old Route 22 and Route 23 doors of the gatehouse; ice, Waterfall up and down, the hot spring, an item ball and a hidden item; wild battles in grass, cave and by fishing; nurse, respawn after a loss, town map and Fly.
+  - Verified by a search over the map data: every item and door can be reached, and no spot traps the player.
+  - Nick waits at the summit (15,7), in Red's place, as the user asked 2026-12-30: `TRAINER_NICK_MT_SILVER` (749), with his second portrait. The species are the user's; levels, moves and held items are a first draft (`sParty_ChallengerNickMtSilver`, src/data/trainer_parties.h): Tauros 75, Scizor 75, Walrein 75, Machamp 76, Charizard 76, Metagross 78, above the rival's rematch (L72-75).
+    - He asks before the battle, and mentions his Beldum if he was battled in Cerulean. A loss is a normal whiteout, and he can be tried again. Once beaten he stays and only talks; there is no rematch. He uses no items, so Hard Mode needs no exception for him.
+    - He is a PKMN TRAINER, not a CHAMPION: for that class the battle text prints the rival's name (src/battle_message.c:2095). `GetBattleBGM` (src/pokemon.c) gives him the Champion's music by trainer ID.
+    - His lines leave his past open (SL-1, SL-2).
+    - Verified in the game (rigged: warped to the summit): both greetings, no, a win with a party set to L100, a loss, talking again after the win, and after leaving and returning. The loss was one autopilot battle with a party of five at L54-59 that had just beaten the Champion.
+  - Battles on the snow maps (upper mountainside and summit) start with hail, as the user asked 2026-12-31: a `WEATHER_SNOW` case in `ABILITYEFFECT_SWITCH_IN_WEATHER` (src/battle_util.c). It lasts the whole battle through the new `B_WEATHER_HAIL_PERMANENT` (include/constants/battle.h); before, all hail ran on a turn counter. Weather from a Pokémon's ability or move replaces it, and it does not come back when that ends, like the other map weathers.
+    - Verified in the game (rigged): 15 turns of hail against Nick; Sunny Day and Sand Stream replace it (Sand Stream with a test ROM that gave it to Lapras); a wild battle on the upper mountainside has it, one in the cave does not.
+  - Trainers on the way up, as the user asked 2026-12-31 to make the climb harder:
+    - `TRAINER_COOLTRAINER_SVEN` (750), Lower Mountainside (13,27), L60-62: Breloom, Manectric, Altaria, Aggron, Milotic.
+    - `TRAINER_COOLTRAINER_MIRA` (751), Upper Mountainside (16,23), L65-67, made for the hail: Sneasel, Glalie, Piloswine, Starmie, Lapras.
+    - Koichi on 3F (data/scripts/karate_master.inc; was AW-25, done), L70-72. He asks first, so he can be passed.
+    - Verified by a search over the map data: Sven and Mira cannot be avoided on the way up, and none of the three blocks the way up or down. Verified in the game (rigged): Sven sees the player from every row, and both speak, battle and talk afterwards.
+  - The Pokémon Center is a lodge with three floors, as the user asked 2026-12-31:
+    - Outside: 7 tiles wide with three rows of windows (others are 5 wide with one), from General's own building tiles. 15 metatiles were added at the end of `sevii_islands_123` (0x39D-0x3AB).
+    - 1F (21x12): the nurse, at (11,2), so `SetWhiteoutRespawnWarpAndHealerNpc` (src/heal_location.c) has a case for this map. 2F (17x14): the healing clerk (Full Restore, Max Potion, Revive, Elixir, Max Repel) and the ball clerk (Ultra, Dusk, Quick, Timer, Dive, Premier, Luxury). 3F: the usual link counters, with the layout and scripts of every other Center's 2F.
+    - No Oil, because no floor here is dark (the user wanted it only then, 2026-12-31).
+    - The Dive Ball now has x3.5 on Pokémon met by surfing or fishing, as in Gen 4 (user, 2026-12-31). Before, it only worked on maps of type `MAP_TYPE_UNDERWATER`, and there are none. `gIsFishingEncounter` (src/battle_setup.c) is cleared at the start of every battle and set by `FishingWildEncounter`. The description says so too.
+      - Verified in the game (rigged, foes at 1 HP): surfing 9 of 9 caught, fishing 8 of 9, on land 3 of 9. In a land battle right after a fishing battle the flag is clear.
+    - Selling Escape Ropes was dropped by the user, and with it an exception that led them to the foot of the mountain. They lead to the last door outdoors, as everywhere.
+    - A save made inside an older version of the Center (only in this branch) keeps its old walls until the map is reloaded, and the test tool found no way out. Leave the Center before updating.
+    - Verified in the game (rigged): both escalators up and down, both clerks, the link attendant and her first-visit tutorial, healing, respawn after a loss, the exit.
+  - New items for the ball clerk: `ITEM_DUSK_BALL` (52) and `ITEM_QUICK_BALL` (53), ¥1,000 each, with their own art.
+    - Catch rate as in Gen 4 (`Cmd_handleballthrow`, src/battle_script_commands.c): Dusk x3.5 on maps of type underground (there is no clock, so no bonus at night), Quick x4 on the first turn; otherwise x1.
+    - A Pokémon stores its ball in 4 bits, so the two are saved as 13 and 14 (`ItemIdToStoredBall`, src/pokemon.c). Only 15 is left for another ball.
+    - Verified in the game (rigged, foes at 1 HP): Dusk in a cave 6 of 6 caught and Quick on turn one 6 of 6; Dusk outdoors 4 of 12 and Quick on turn two 3 of 12, about what x1 gives. Bag, shop, throw, send-out and summary screen show the right ball, also after saving and loading.
+    - Not tested: trading such a Pokémon by link.
+- Playtest (played, 2026-12-31; three saves from just after the Champion; (local, gitignored) `playtests/2026-12-31-REPORT-mtsilver.md`):
+  - Bug found and fixed: the nurse corrupted memory when no other Pokémon Center had been visited since power-on, because the map did not run `CableClub_OnResume`, which resets the Union Room player name. It happened in all three runs, and in none after the fix.
+  - Climb: easy. All three teams (L52-62) reached the summit first try with nine wild battles each and nobody fainting. The ice puzzles were solved from the map data.
+  - Nick: lost to at L53-66 (8 tries, 5 of them on autopilot), beaten at L68-71 by both teams that got there: Hard Mode with five and no items (20 turns, two left), and Normal Mode with three, 4 Revives and a Full Restore (16 turns, on the last possible hit). His Tauros one-shots teams around L60.
+  - Training from the Champion to that level took 6 h of play time with three Pokémon and 11 h with five.
+  - No shop near: without Fly, the closest with Revives was Cinnabar, because Victory Road's boulders are back in place. The Center has a shop since.
+- Second playtest, with the trainers (played, 2026-12-31; same report). Sven and Mira were fought by the autopilot, Koichi by hand.
+  - Sven: beat one team four times at L53-60. Two others won with L54-63, both badly worn. L66-70 beat him without a faint.
+  - Mira: beat teams at L54-63 three times. L65-66 won with one of three left, L66-67 with two of five, L68-70 without a faint.
+  - Koichi: beaten at L66-67 with two of five left, and at L68-71 with three of five.
+  - Not measured: whether the training before Nick is shorter now. The user keeps it as it is (2026-12-31).
+- Remaining:
+  - The summit battle may change: the user chose Nick "for now" (2026-12-30).
+  - Not played: the hot spring, the side rooms and most items; a player who does not know the maps.
 - Last updated: 2026-12-31

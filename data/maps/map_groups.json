@@ -43,7 +43,8 @@
     "gMapGroup_IndoorTwoIslandRoute",
     "gMapGroup_IndoorSixIslandRoute",
     "gMapGroup_IndoorSevenIslandRoute",
-    "gMapGroup_MtSilver"
+    "gMapGroup_MtSilver",
+    "gMapGroup_CeruleanCaveDepths"
   ],
   "gMapGroup_Link": [
     "BattleColosseum_2P",
@@ -570,5 +571,12 @@
     "MtSilver_UpperMountainside",
     "MtSilver_Cave_3F",
     "MtSilver_Summit"
+  ],
+  "gMapGroup_CeruleanCaveDepths": [
+    "MtMoon_B3F",
+    "CeruleanCave_Tunnel",
+    "CeruleanCave_B2F",
+    "CeruleanCave_B3F",
+    "CeruleanCave_B4F"
   ]
 }

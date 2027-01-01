@@ -525,6 +525,11 @@ gStdScriptsEnd::
 	.include "data/maps/MtSilver_PokemonCenter_1F/scripts.inc"
 	.include "data/maps/MtSilver_PokemonCenter_2F/scripts.inc"
 	.include "data/maps/MtSilver_PokemonCenter_3F/scripts.inc"
+	.include "data/maps/MtMoon_B3F/scripts.inc"
+	.include "data/maps/CeruleanCave_Tunnel/scripts.inc"
+	.include "data/maps/CeruleanCave_B2F/scripts.inc"
+	.include "data/maps/CeruleanCave_B3F/scripts.inc"
+	.include "data/maps/CeruleanCave_B4F/scripts.inc"
 
 	.include "data/maps/ViridianForest/text.inc"
 	.include "data/maps/MtMoon_1F/text.inc"
@@ -825,6 +830,8 @@ gStdScriptsEnd::
 	.include "data/maps/MtSilver_Summit/text.inc"
 	.include "data/maps/MtSilver_PokemonCenter_1F/text.inc"
 	.include "data/maps/MtSilver_PokemonCenter_2F/text.inc"
+	.include "data/maps/CeruleanCave_B3F/text.inc"
+	.include "data/maps/CeruleanCave_B4F/text.inc"
 
 	.include "data/scripts/std_msgbox.inc"
 	.include "data/scripts/trainer_battle.inc"

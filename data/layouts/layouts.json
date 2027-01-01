@@ -4524,6 +4524,66 @@
       "secondary_tileset": "gTileset_PokemonCenter",
       "border_filepath": "data/layouts/MtSilver_PokemonCenter_2F/border.bin",
       "blockdata_filepath": "data/layouts/MtSilver_PokemonCenter_2F/map.bin"
+    },
+    {
+      "id": "LAYOUT_MT_MOON_B3F",
+      "name": "MtMoon_B3F_Layout",
+      "width": 46,
+      "height": 32,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/MtMoon_B3F/border.bin",
+      "blockdata_filepath": "data/layouts/MtMoon_B3F/map.bin"
+    },
+    {
+      "id": "LAYOUT_CERULEAN_CAVE_TUNNEL",
+      "name": "CeruleanCave_Tunnel_Layout",
+      "width": 74,
+      "height": 18,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_CeruleanCave",
+      "border_filepath": "data/layouts/CeruleanCave_Tunnel/border.bin",
+      "blockdata_filepath": "data/layouts/CeruleanCave_Tunnel/map.bin"
+    },
+    {
+      "id": "LAYOUT_CERULEAN_CAVE_B2F",
+      "name": "CeruleanCave_B2F_Layout",
+      "width": 44,
+      "height": 32,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_CeruleanCave",
+      "border_filepath": "data/layouts/CeruleanCave_B2F/border.bin",
+      "blockdata_filepath": "data/layouts/CeruleanCave_B2F/map.bin"
+    },
+    {
+      "id": "LAYOUT_CERULEAN_CAVE_B3F",
+      "name": "CeruleanCave_B3F_Layout",
+      "width": 42,
+      "height": 28,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_CeruleanCave",
+      "border_filepath": "data/layouts/CeruleanCave_B3F/border.bin",
+      "blockdata_filepath": "data/layouts/CeruleanCave_B3F/map.bin"
+    },
+    {
+      "id": "LAYOUT_CERULEAN_CAVE_B4F",
+      "name": "CeruleanCave_B4F_Layout",
+      "width": 46,
+      "height": 31,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_CeruleanCave",
+      "border_filepath": "data/layouts/CeruleanCave_B4F/border.bin",
+      "blockdata_filepath": "data/layouts/CeruleanCave_B4F/map.bin"
     }
   ]
 }

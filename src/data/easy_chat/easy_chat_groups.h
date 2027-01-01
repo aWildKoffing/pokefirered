@@ -116,8 +116,8 @@ static const struct EasyChatGroup sEasyChatGroups[] = {
     },
     {
         .wordData = {.valueList = sEasyChatGroup_Move1},
-        .numWords = 154,
-        .numEnabledWords = 154
+        .numWords = 169,
+        .numEnabledWords = 169
     },
     {
         .wordData = {.valueList = sEasyChatGroup_Move2},

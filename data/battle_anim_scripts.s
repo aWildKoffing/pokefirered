@@ -376,7 +376,21 @@ gBattleAnims_Moves::
 	.4byte Move_DOOM_DESIRE
 	.4byte Move_PSYCHO_BOOST
 	.4byte Move_X_SCISSOR
-	.4byte Move_COUNT @ cannot be reached, because last move is Psycho Boost
+	.4byte Move_FLARE_BLITZ
+	.4byte Move_AQUA_TAIL
+	.4byte Move_DISCHARGE
+	.4byte Move_POISON_JAB
+	.4byte Move_EARTH_POWER
+	.4byte Move_AIR_SLASH
+	.4byte Move_BRAVE_BIRD
+	.4byte Move_BUG_BUZZ
+	.4byte Move_DRAGON_PULSE
+	.4byte Move_DARK_PULSE
+	.4byte Move_NIGHT_SLASH
+	.4byte Move_FLASH_CANNON
+	.4byte Move_ICE_FANG
+	.4byte Move_BUG_BITE
+	.4byte Move_COUNT @ cannot be reached, because last move is Bug Bite
 
 	.align 2
 gBattleAnims_StatusConditions::
@@ -672,6 +686,7 @@ ScreechRing:
 	delay 2
 	return
 
+Move_FLARE_BLITZ:
 Move_FLAME_WHEEL:
 	loadspritegfx ANIM_TAG_SMALL_EMBER
 	monbg ANIM_DEF_PARTNER
@@ -1582,6 +1597,7 @@ Move_DRILL_PECK:
 	waitforvisualfinish
 	end
 
+Move_AQUA_TAIL:
 Move_WATERFALL:
 	loadspritegfx ANIM_TAG_WATER_IMPACT
 	loadspritegfx ANIM_TAG_SMALL_BUBBLES
@@ -2659,6 +2675,20 @@ Move_EARTHQUAKE:
 	createsprite gComplexPaletteBlendSpriteTemplate, ANIM_ATTACKER, 2, F_PAL_BG, 3, 1, RGB_BLACK, 14, RGB_WHITE, 14
 	end
 
+Move_EARTH_POWER:
+	loadspritegfx ANIM_TAG_MUD_SAND
+	createvisualtask AnimTask_HorizontalShake, 3, (MAX_BATTLERS_COUNT + 1), 10, 50
+	createvisualtask AnimTask_HorizontalShake, 3, ANIM_TARGET, 10, 50
+	playsewithpan SE_M_EARTHQUAKE, SOUND_PAN_TARGET
+	delay 8
+	call FissureDirtPlumeFar
+	delay 15
+	call FissureDirtPlumeClose
+	delay 15
+	call FissureDirtPlumeFar
+	waitforvisualfinish
+	end
+
 Move_FISSURE:
 	loadspritegfx ANIM_TAG_MUD_SAND
 	createvisualtask AnimTask_HorizontalShake, 3, (MAX_BATTLERS_COUNT + 1), 10, 50
@@ -2974,6 +3004,9 @@ Move_BARRAGE:
 	loopsewithpan SE_M_STRENGTH, SOUND_PAN_TARGET, 8, 2
 	end
 
+Move_BRAVE_BIRD:
+	goto SkyAttackUnleash
+
 Move_SKY_ATTACK:
 	choosetwoturnanim SkyAttackSetUp, SkyAttackUnleash
 SkyAttackEnd:
@@ -3092,6 +3125,21 @@ Move_SUPER_FANG:
 	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 0, 7, 12, 1
 	waitforvisualfinish
 	blendoff
+	end
+
+Move_NIGHT_SLASH:
+	loadspritegfx ANIM_TAG_SLASH
+	fadetobg BG_DARK
+	waitbgfadein
+	createsprite gSlashSliceSpriteTemplate, ANIM_TARGET, 2, 1, -8, 0
+	playsewithpan SE_M_RAZOR_WIND, SOUND_PAN_TARGET
+	delay 4
+	createsprite gSlashSliceSpriteTemplate, ANIM_TARGET, 2, 1, 8, 0
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 4, 0, 18, 1
+	playsewithpan SE_M_RAZOR_WIND, SOUND_PAN_TARGET
+	waitforvisualfinish
+	restorebg
+	waitbgfadein
 	end
 
 Move_SLASH:
@@ -4265,6 +4313,7 @@ Move_FAKE_TEARS:
 	waitforvisualfinish
 	end
 
+Move_AIR_SLASH:
 Move_AIR_CUTTER:
 	loadspritegfx ANIM_TAG_AIR_WAVE
 	loadspritegfx ANIM_TAG_CUT
@@ -4616,6 +4665,7 @@ Move_DRAGON_DANCE:
 	delay 1
 	end
 
+Move_DISCHARGE:
 Move_SHOCK_WAVE:
 	loadspritegfx ANIM_TAG_ELECTRIC_ORBS
 	loadspritegfx ANIM_TAG_CIRCLE_OF_LIGHT
@@ -5016,6 +5066,7 @@ Move_SCRATCH:
 	waitforvisualfinish
 	end
 
+Move_DRAGON_PULSE:
 Move_DRAGON_BREATH:
 	loadspritegfx ANIM_TAG_SMALL_EMBER
 	monbg ANIM_DEF_PARTNER
@@ -5378,6 +5429,26 @@ Move_RAIN_DANCE:
 	waitforvisualfinish
 	end
 
+Move_ICE_FANG:
+	loadspritegfx ANIM_TAG_SHARP_TEETH
+	loadspritegfx ANIM_TAG_IMPACT
+	loadspritegfx ANIM_TAG_ICE_CRYSTALS
+	monbg ANIM_TARGET
+	setalpha 12, 8
+	playsewithpan SE_M_BITE, SOUND_PAN_TARGET
+	createsprite gSharpTeethSpriteTemplate, ANIM_ATTACKER, 2, 0, -32, 0, 0, 819, 10
+	createsprite gSharpTeethSpriteTemplate, ANIM_ATTACKER, 2, 0, 32, 4, 0, -819, 10
+	delay 10
+	createsprite gBasicHitSplatSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, ANIM_TARGET, 2
+	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 0, 4, 7, 1
+	waitforvisualfinish
+	call IceCrystalEffectShort
+	waitforvisualfinish
+	clearmonbg ANIM_TARGET
+	blendoff
+	end
+
+Move_BUG_BITE:
 Move_BITE:
 	loadspritegfx ANIM_TAG_SHARP_TEETH
 	loadspritegfx ANIM_TAG_IMPACT
@@ -7384,6 +7455,7 @@ Move_IRON_TAIL:
 	waitforvisualfinish
 	end
 
+Move_POISON_JAB:
 Move_POISON_TAIL:
 	loadspritegfx ANIM_TAG_IMPACT
 	loadspritegfx ANIM_TAG_POISON_BUBBLE
@@ -7470,6 +7542,7 @@ Move_EGG_BOMB:
 	waitforvisualfinish
 	end
 
+Move_DARK_PULSE:
 Move_SHADOW_BALL:
 	loadspritegfx ANIM_TAG_SHADOW_BALL
 	fadetobg BG_GHOST
@@ -8494,6 +8567,7 @@ SweetScentEffect:
 	delay 2
 	return
 
+Move_FLASH_CANNON:
 Move_HYPER_BEAM:
 	loadspritegfx ANIM_TAG_ORBS
 	createsprite gSimplePaletteBlendSpriteTemplate, ANIM_ATTACKER, 2, F_PAL_BG, 4, 0, 16, RGB_BLACK
@@ -8641,6 +8715,7 @@ Move_BLAZE_KICK:
 	blendoff
 	end
 
+Move_BUG_BUZZ:
 Move_HYPER_VOICE:
 	loadspritegfx ANIM_TAG_THIN_RING
 	call HyperVoiceEffect

@@ -47,6 +47,7 @@ static const u16 sEasyChatWordsByLetter_A[] = {
     EC_POKEMON(AIPOM),
     EC_MOVE(AIR_CUTTER),
     EC_WORD_AIR_LOCK,
+    EC_MOVE(AIR_SLASH),
     EC_WORD_AIYEEH,
     -1, 2, // Doubled pokemon species name
     EC_POKEMON2(ALAKAZAM),
@@ -85,6 +86,7 @@ static const u16 sEasyChatWordsByLetter_A[] = {
     EC_WORD_APPEARS,
     EC_WORD_APPRECIATE,
     EC_WORD_APPROVED,
+    EC_MOVE(AQUA_TAIL),
     EC_POKEMON(ARBOK),
     EC_POKEMON(ARCANINE),
     EC_WORD_ARE,
@@ -192,6 +194,7 @@ static const u16 sEasyChatWordsByLetter_B[] = {
     EC_MOVE2(BOUNCE),
     EC_WORD_BOY,
     EC_WORD_BRAG,
+    EC_MOVE(BRAVE_BIRD),
     EC_WORD_BREAK,
     EC_POKEMON2(BRELOOM),
     EC_MOVE(BRICK_BREAK),
@@ -199,6 +202,8 @@ static const u16 sEasyChatWordsByLetter_B[] = {
     EC_MOVE(BUBBLE),
     EC_MOVE2(BUBBLE_BEAM),
     EC_WORD_BUG,
+    EC_MOVE(BUG_BITE),
+    EC_MOVE(BUG_BUZZ),
     EC_POKEMON(BULBASAUR),
     EC_MOVE2(BULK_UP),
     EC_MOVE2(BULLET_SEED),
@@ -333,6 +338,7 @@ static const u16 sEasyChatWordsByLetter_D[] = {
     EC_WORD_DANCE,
     EC_WORD_DANGER,
     EC_WORD_DARK,
+    EC_MOVE(DARK_PULSE),
     EC_WORD_DARN,
     EC_WORD_DATE,
     EC_WORD_DAUGHTER,
@@ -368,6 +374,7 @@ static const u16 sEasyChatWordsByLetter_D[] = {
     EC_WORD_DISAPPOINTED,
     EC_WORD_DISAPPOINTS,
     EC_WORD_DISASTER,
+    EC_MOVE(DISCHARGE),
     EC_WORD_DISLIKE,
     EC_WORD_DISLIKES,
     EC_POKEMON(DITTO),
@@ -398,6 +405,7 @@ static const u16 sEasyChatWordsByLetter_D[] = {
     EC_WORD_DRAGON,
     EC_MOVE2(DRAGON_CLAW),
     EC_MOVE2(DRAGON_DANCE),
+    EC_MOVE(DRAGON_PULSE),
     EC_MOVE2(DRAGON_RAGE),
     EC_POKEMON(DRAGONAIR),
     EC_MOVE2(DRAGON_BREATH),
@@ -424,6 +432,7 @@ static const u16 sEasyChatWordsByLetter_D[] = {
 static const u16 sEasyChatWordsByLetter_E[] = {
     EC_WORD_EARLIER,
     EC_WORD_EARLY_BIRD,
+    EC_MOVE(EARTH_POWER),
     EC_MOVE(EARTHQUAKE),
     EC_WORD_EASY,
     EC_WORD_EAT,
@@ -525,8 +534,10 @@ static const u16 sEasyChatWordsByLetter_F[] = {
     EC_WORD_FLAME_BODY,
     EC_MOVE(FLAME_WHEEL),
     EC_MOVE(FLAMETHROWER),
+    EC_MOVE(FLARE_BLITZ),
     EC_POKEMON(FLAREON),
     EC_MOVE2(FLASH),
+    EC_MOVE(FLASH_CANNON),
     EC_WORD_FLASH_FIRE,
     EC_WORD_FLATTEN,
     EC_MOVE(FLATTER),
@@ -766,6 +777,7 @@ static const u16 sEasyChatWordsByLetter_I[] = {
     EC_WORD_ICE,
     EC_MOVE(ICE_BALL),
     EC_MOVE2(ICE_BEAM),
+    EC_MOVE(ICE_FANG),
     EC_MOVE2(ICE_PUNCH),
     EC_MOVE2(ICICLE_SPEAR),
     EC_MOVE(ICY_WIND),
@@ -1103,6 +1115,7 @@ static const u16 sEasyChatWordsByLetter_N[] = {
     EC_POKEMON(NIDORINO),
     EC_WORD_NIGHT,
     EC_MOVE2(NIGHT_SHADE),
+    EC_MOVE(NIGHT_SLASH),
     EC_MOVE(NIGHTMARE),
     EC_WORD_NIGHTTIME,
     EC_POKEMON2(NINCADA),
@@ -1228,6 +1241,7 @@ static const u16 sEasyChatWordsByLetter_P[] = {
     EC_WORD_POISON,
     EC_MOVE2(POISON_FANG),
     EC_MOVE2(POISON_GAS),
+    EC_MOVE(POISON_JAB),
     EC_WORD_POISON_POINT,
     EC_MOVE2(POISON_STING),
     EC_MOVE2(POISON_TAIL),
@@ -1926,6 +1940,7 @@ static const u16 sEasyChatWordsByLetter_W[] = {
 };
 
 static const u16 sEasyChatWordsByLetter_X[] = {
+    EC_MOVE(X_SCISSOR),
     -1, 2, // Doubled pokemon species name
     EC_POKEMON2(XATU),
     EC_POKEMON(XATU),
@@ -1970,11 +1985,11 @@ static const struct EasyChatWordsByLetter sEasyChatWordsByLetterPointers[] = {
     },
     {
         .words = sEasyChatWordsByLetter_A,
-        .numWords = 106,
+        .numWords = 108,
     },
     {
         .words = sEasyChatWordsByLetter_B,
-        .numWords = 86,
+        .numWords = 89,
     },
     {
         .words = sEasyChatWordsByLetter_C,
@@ -1982,15 +1997,15 @@ static const struct EasyChatWordsByLetter sEasyChatWordsByLetterPointers[] = {
     },
     {
         .words = sEasyChatWordsByLetter_D,
-        .numWords = 94,
+        .numWords = 97,
     },
     {
         .words = sEasyChatWordsByLetter_E,
-        .numWords = 58,
+        .numWords = 59,
     },
     {
         .words = sEasyChatWordsByLetter_F,
-        .numWords = 79,
+        .numWords = 81,
     },
     {
         .words = sEasyChatWordsByLetter_G,
@@ -2002,7 +2017,7 @@ static const struct EasyChatWordsByLetter sEasyChatWordsByLetterPointers[] = {
     },
     {
         .words = sEasyChatWordsByLetter_I,
-        .numWords = 48,
+        .numWords = 49,
     },
     {
         .words = sEasyChatWordsByLetter_J,
@@ -2022,7 +2037,7 @@ static const struct EasyChatWordsByLetter sEasyChatWordsByLetterPointers[] = {
     },
     {
         .words = sEasyChatWordsByLetter_N,
-        .numWords = 54,
+        .numWords = 55,
     },
     {
         .words = sEasyChatWordsByLetter_O,
@@ -2030,7 +2045,7 @@ static const struct EasyChatWordsByLetter sEasyChatWordsByLetterPointers[] = {
     },
     {
         .words = sEasyChatWordsByLetter_P,
-        .numWords = 102,
+        .numWords = 103,
     },
     {
         .words = sEasyChatWordsByLetter_Q,
@@ -2062,7 +2077,7 @@ static const struct EasyChatWordsByLetter sEasyChatWordsByLetterPointers[] = {
     },
     {
         .words = sEasyChatWordsByLetter_X,
-        .numWords = 4,
+        .numWords = 5,
     },
     {
         .words = sEasyChatWordsByLetter_Y,

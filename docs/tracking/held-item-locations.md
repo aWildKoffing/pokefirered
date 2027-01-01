@@ -41,7 +41,7 @@ The current state described here was checked in the source at 0dad2bd1c. How wel
 | 8 badges | Victory Road 2F | Smooth Rock | item ball |
 | 8 badges | Victory Road 1F | Focus Sash (second) | item ball |
 | 8 badges | Victory Road 3F | Life Orb | item ball |
-| Post-game (temporarily Diglett's Cave B1F) | Rematch with Karate Master Koichi | Expert Belt | item ball |
+| Post-game, Mt. Silver Cave 3F | Rematch with Karate Master Koichi | Expert Belt | item ball |
 
 \* The Dojo and Silph Co. can be done before Koga (AW-7). Their trainers average L39-41, about the level of the Fuchsia Gym, so a player who gets these items early has earned them. If that is too early, the Specs can wait for `FLAG_DEFEATED_KOGA`.
 

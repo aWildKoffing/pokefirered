@@ -669,3 +669,131 @@ SevenIsland_SevaultCanyon_House_EventScript_ItemLuckyPunch::
 SilphCo_4F_EventScript_ItemTM41::
 	finditem ITEM_TM41
 	end
+
+Route28_EventScript_ItemPPUp::
+	finditem ITEM_PP_UP
+	end
+
+MtSilver_Exterior_EventScript_ItemHPUp::
+	finditem ITEM_HP_UP
+	end
+
+MtSilver_Cave_1F_EventScript_ItemMaxRevive::
+	finditem ITEM_MAX_REVIVE
+	end
+
+MtSilver_Cave_1F_EventScript_ItemProtein::
+	finditem ITEM_PROTEIN
+	end
+
+MtSilver_Cave_1F_EventScript_ItemNugget::
+	finditem ITEM_NUGGET
+	end
+
+MtSilver_LowerMountainside_EventScript_ItemCarbos::
+	finditem ITEM_CARBOS
+	end
+
+MtSilver_LowerMountainside_EventScript_ItemUltraBall::
+	finditem ITEM_ULTRA_BALL
+	end
+
+MtSilver_LowerMountainside_EventScript_ItemFullRestore::
+	finditem ITEM_FULL_RESTORE
+	end
+
+MtSilver_Cave_ItemChamber_EventScript_ItemLuckyEgg::
+	finditem ITEM_LUCKY_EGG
+	end
+
+MtSilver_Cave_HotSpring_EventScript_ItemSacredAsh::
+	finditem ITEM_SACRED_ASH
+	end
+
+MtSilver_Cave_2F_EventScript_ItemPPMax::
+	finditem ITEM_PP_MAX
+	end
+
+MtSilver_Cave_2F_EventScript_ItemRareCandy::
+	finditem ITEM_RARE_CANDY
+	end
+
+MtSilver_Cave_2F_EventScript_ItemMaxPotion::
+	finditem ITEM_MAX_POTION
+	end
+
+MtSilver_UpperMountainside_EventScript_ItemFullHeal::
+	finditem ITEM_FULL_HEAL
+	end
+
+MtSilver_UpperMountainside_EventScript_ItemZinc::
+	finditem ITEM_ZINC
+	end
+
+MtSilver_UpperMountainside_EventScript_ItemMaxElixir::
+	finditem ITEM_MAX_ELIXIR
+	end
+
+MtSilver_Cave_3F_EventScript_ItemMaxRevive::
+	finditem ITEM_MAX_REVIVE
+	end
+
+MtMoon_B3F_EventScript_ItemMoonStone::
+	finditem ITEM_MOON_STONE
+	end
+
+MtMoon_B3F_EventScript_ItemMaxEther::
+	finditem ITEM_MAX_ETHER
+	end
+
+MtMoon_B3F_EventScript_ItemRareCandy::
+	finditem ITEM_RARE_CANDY
+	end
+
+CeruleanCave_Tunnel_EventScript_ItemFullRestore::
+	finditem ITEM_FULL_RESTORE
+	end
+
+CeruleanCave_Tunnel_EventScript_ItemBigPearl::
+	finditem ITEM_BIG_PEARL
+	end
+
+CeruleanCave_Tunnel_EventScript_ItemPPUp::
+	finditem ITEM_PP_UP
+	end
+
+CeruleanCave_B2F_EventScript_ItemMaxRevive::
+	finditem ITEM_MAX_REVIVE
+	end
+
+CeruleanCave_B2F_EventScript_ItemUltraBall::
+	finditem ITEM_ULTRA_BALL
+	end
+
+CeruleanCave_B2F_EventScript_ItemNugget::
+	finditem ITEM_NUGGET
+	end
+
+CeruleanCave_B2F_EventScript_ItemMaxPotion::
+	finditem ITEM_MAX_POTION
+	end
+
+CeruleanCave_B3F_EventScript_ItemMaxElixir::
+	finditem ITEM_MAX_ELIXIR
+	end
+
+CeruleanCave_B3F_EventScript_ItemPPUp::
+	finditem ITEM_PP_UP
+	end
+
+CeruleanCave_B3F_EventScript_ItemFullRestore::
+	finditem ITEM_FULL_RESTORE
+	end
+
+CeruleanCave_B4F_EventScript_ItemPPMax::
+	finditem ITEM_PP_MAX
+	end
+
+CeruleanCave_B4F_EventScript_ItemMaxRevive::
+	finditem ITEM_MAX_REVIVE
+	end

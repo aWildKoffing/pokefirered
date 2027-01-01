@@ -746,3 +746,25 @@ const struct Tileset gTileset_HallOfFame =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_MtSilver =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MtSilver,
+    .palettes = gTilesetPalettes_MtSilver,
+    .metatiles = gMetatiles_MtSilver,
+    .metatileAttributes = gMetatileAttributes_MtSilver,
+    .callback = NULL,
+};
+
+// Silver palettes on the tiles of Rock Tunnel
+const struct Tileset gTileset_MtSilverCave =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RockTunnel,
+    .palettes = gTilesetPalettes_MtSilverCave,
+    .metatiles = gMetatiles_RockTunnel,
+    .metatileAttributes = gMetatileAttributes_RockTunnel,
+    .callback = NULL,
+};

@@ -1,4 +1,5 @@
-@ Karate Master Koichi, training in a cave with the Hitmon that the player did not choose in the Fighting Dojo.
+@ Karate Master Koichi, training in Mt. Silver (MtSilver_Cave_3F) with the Hitmon that the player did not choose in
+@ the Fighting Dojo.
 @ To move him to another map:
 @  - move his object event, which uses KarateMaster_EventScript_Koichi and FLAG_TEMP_A
 @  - move the item ball LOCALID_KOICHI_EXPERT_BELT to the same tile. It appears when he leaves

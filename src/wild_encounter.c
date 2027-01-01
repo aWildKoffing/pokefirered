@@ -532,6 +532,7 @@ void FishingWildEncounter(u8 rod)
     GenerateFishingEncounter(gWildMonHeaders[GetCurrentMapWildMonHeaderId()].fishingMonsInfo, rod);
     IncrementGameStat(GAME_STAT_FISHING_CAPTURES);
     StartWildBattle();
+    gIsFishingEncounter = TRUE; // after the call above, which clears it
 }
 
 u16 GetLocalWildMon(bool8 *isWaterMon)

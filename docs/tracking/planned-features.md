@@ -13,18 +13,6 @@ Format per entry:
 
 ---
 
-## [PF-1] Mt Silver post-E4 area
-- Objective: Add Mt Silver as a new explorable area unlocked after the Elite Four.
-- Priority: Med
-- Dependencies: Postgame progression flags
-- Added: 2026-09-11
-
-## [PF-2] Cerulean Cave rework
-- Objective: Replace current 2-3 floor maze with a deeper multi-level cave, escalating wild Pokémon strength by depth, Flash required for deepest floors, underground water source (Mewtwo habitat justification), and a gated Mt Moon connection unlockable later in the game.
-- Priority: Med
-- Dependencies: AW-16 (Lantern and Oil, was PF-3; done, closed 2026-12-25). Decided 2026-12-24: Oil lights the Flash-gated floors just as Flash does.
-- Added: 2026-09-11
-
 ## [PF-9] Review/tweak TM learnsets
 - Objective: Review and adjust which Pokémon learn which TMs.
 - Priority: Med
